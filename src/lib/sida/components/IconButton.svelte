@@ -1,0 +1,56 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		children: Snippet;
+		label: string;
+		variant?: 'default' | 'subtle' | 'danger' | 'accent';
+		size?: 'small' | 'medium' | 'large';
+		disabled?: boolean;
+		class?: string;
+		[key: string]: unknown;
+	}
+
+	let {
+		children,
+		label,
+		variant = 'default',
+		size = 'medium',
+		disabled = false,
+		class: klass = '',
+		...rest
+	}: Props = $props();
+
+	const sizeClass = $derived(
+		{
+			small: 'size-9',
+			medium: 'size-11',
+			large: 'size-12'
+		}[size]
+	);
+
+	const variantClass = $derived(
+		{
+			default: 'text-ink-secondary hover:bg-elevated hover:text-ink',
+			subtle: 'text-accent-text hover:bg-accent-subtle',
+			danger: 'text-danger hover:bg-danger-subtle',
+			accent: 'bg-accent text-accent-contrast hover:bg-accent-hover shadow-sm'
+		}[variant]
+	);
+
+	const base =
+		'inline-flex shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] ' +
+		'transition disabled:pointer-events-none disabled:opacity-50 ' +
+		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
+</script>
+
+<button
+	{...rest}
+	type="button"
+	aria-label={label}
+	title={label}
+	{disabled}
+	class="{base} {sizeClass} {variantClass} {klass}"
+>
+	{@render children()}
+</button>

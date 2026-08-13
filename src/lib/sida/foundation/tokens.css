@@ -1,0 +1,262 @@
+/*
+ * YOUreka SIDA design tokens.
+ *
+ * This file is the single source of truth for the SIDA visual system.
+ * Components and Tailwind utilities must consume these semantic custom
+ * properties rather than scattering raw hex values through markup.
+ *
+ * Layers:
+ *   :root             — base / light theme defaults
+ *   .theme-dark       — dark re-mapping (same tokens, different values)
+ *   .product-<id>     — product accent re-mapping (values change per product)
+ *   .tone-<id>        — visual tone presentation remap (IA/behaviour unchanged)
+ */
+
+:root {
+	color-scheme: light;
+
+	/* ---- Ecosystem brand (fixed) ---- */
+	--sida-brand-orange: #fe7303;
+	--sida-brand-green: #1a9b48;
+
+	/* ---- Product accent family ----
+	 * One set of names; values swap when the active product changes.
+	 * Default scope below = PayIQue (green-derived). */
+	--sida-product-accent: #0d7c43;
+	--sida-product-accent-hover: #0b6b3a;
+	--sida-product-accent-active: #095b31;
+	--sida-product-accent-subtle: #e4f5ec;
+	--sida-product-accent-border: #a9ddc0;
+	--sida-product-accent-text: #0c7742;
+	--sida-product-accent-contrast: #ffffff;
+
+	/* ---- Surfaces ---- */
+	--sida-surface-canvas: #ffffff;
+	--sida-surface-panel: #f4f4f4;
+	--sida-surface-elevated: #f5f5f5;
+	--sida-surface-overlay: rgba(17, 19, 23, 0.4);
+	--sida-surface-inverse: #17191d;
+
+	/* ---- Text ---- */
+	--sida-text-primary: #1a1c21;
+	--sida-text-secondary: #52565f;
+	--sida-text-tertiary: #6a707d;
+	--sida-text-disabled: #9aa0ab;
+	--sida-text-on-contrast: #ffffff;
+
+	/* ---- Borders ---- */
+	--sida-border-subtle: #e4e7eb;
+	--sida-border-default: #cdd2d9;
+	--sida-border-strong: #aab0ba;
+
+	/* ---- Status ---- */
+	--sida-status-success: #1a9b48;
+	--sida-status-success-subtle: #e3f5ea;
+	--sida-status-warning: #b36200;
+	--sida-status-warning-subtle: #fbf0df;
+	--sida-status-danger: #c63a3a;
+	--sida-status-danger-subtle: #fbe7e7;
+	--sida-status-information: #2266c0;
+	--sida-status-information-subtle: #e4ecfb;
+
+	/* ---- Focus ---- */
+	--sida-focus-ring: #1873d4;
+	--sida-focus-ring-inverse: #79b6f7;
+	--sida-focus-ring-width: 2px;
+	--sida-focus-ring-offset: 2px;
+
+	/* ---- Scrollbars ---- */
+	--sida-scrollbar-thumb: color-mix(in srgb, var(--sida-text-primary) 22%, transparent);
+	--sida-scrollbar-thumb-hover: color-mix(in srgb, var(--sida-text-primary) 40%, transparent);
+
+	/* ---- Radius (4 / 8 / 999 ladder) ---- */
+	--sida-radius-xs: 4px;
+	--sida-radius-sm: 8px;
+	--sida-radius-full: 999px;
+
+	/* ---- Spacing (4 px grid) ---- */
+	--sida-space-1: 4px;
+	--sida-space-2: 8px;
+	--sida-space-3: 12px;
+	--sida-space-4: 16px;
+	--sida-space-5: 20px;
+	--sida-space-6: 24px;
+	--sida-space-7: 28px;
+	--sida-space-8: 32px;
+	--sida-space-9: 36px;
+	--sida-space-10: 40px;
+	--sida-space-12: 48px;
+	--sida-space-16: 64px;
+
+	/* ---- Elevation ---- */
+	--sida-shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.06), 0 1px 1px rgba(16, 18, 22, 0.04);
+	--sida-shadow-md: 0 4px 12px rgba(16, 18, 22, 0.12), 0 2px 4px rgba(16, 18, 22, 0.06);
+	--sida-shadow-lg: 0 12px 32px rgba(16, 18, 22, 0.18), 0 4px 12px rgba(16, 18, 22, 0.1);
+
+	/* ---- Motion ---- */
+	--sida-duration-fast: 120ms;
+	--sida-duration-base: 200ms;
+	--sida-duration-slow: 320ms;
+	--sida-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--sida-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.1);
+	--sida-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+
+	/* ---- Dimension ---- */
+	--sida-touch-target: 44px;
+	--sida-nav-expanded: 272px;
+	--sida-nav-collapsed: 72px;
+
+	/* ---- Mobile page gutter (mainframe content padding) ----
+	 * 320–359px → 16px; 360px+ mobile baseline → 20px (see media query). */
+	--sida-page-gutter-mobile: 20px;
+}
+
+/* Narrow mobile: tighten the shared mainframe gutter below the 360px baseline. */
+@media (max-width: 359.98px) {
+	:root {
+		--sida-page-gutter-mobile: 16px;
+	}
+}
+
+/* ============================= Theme: Dark ============================= */
+.theme-dark {
+	color-scheme: dark;
+
+	--sida-surface-canvas: #0f1115;
+	--sida-surface-panel: #17191e;
+	--sida-surface-elevated: #1e2127;
+	--sida-surface-overlay: rgba(8, 10, 13, 0.6);
+	--sida-surface-inverse: #f4f6f8;
+
+	--sida-text-primary: #eceef2;
+	--sida-text-secondary: #a7adb8;
+	--sida-text-tertiary: #87909e;
+	--sida-text-disabled: #5b616c;
+	--sida-text-on-contrast: #16181c;
+
+	--sida-border-subtle: #23262d;
+	--sida-border-default: #2f333b;
+	--sida-border-strong: #464c58;
+
+	--sida-status-success-subtle: #12331f;
+	--sida-status-warning-subtle: #33260f;
+	--sida-status-danger-subtle: #3a1616;
+	--sida-status-information-subtle: #13263f;
+
+	--sida-focus-ring: #5ea9f6;
+	--sida-focus-ring-inverse: #0b3f75;
+
+	/* Re-map accent-derived tints for dark surfaces (overridden per product) */
+	--sida-product-accent-subtle: #11331f;
+	--sida-product-accent-border: #1f5a38;
+	--sida-product-accent-text: #5fd38f;
+
+	--sida-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--sida-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+	--sida-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================ Product accents ========================== */
+
+/* PayIQue — green accent (mirrors the :root defaults so the product can be
+   pinned green inside any scope, e.g. the product switcher). */
+.product-payique {
+	--sida-product-accent: #0d7c43;
+	--sida-product-accent-hover: #0b6b3a;
+	--sida-product-accent-active: #095b31;
+	--sida-product-accent-subtle: #e4f5ec;
+	--sida-product-accent-border: #a9ddc0;
+	--sida-product-accent-text: #0c7742;
+	--sida-product-accent-contrast: #ffffff;
+}
+.theme-dark.product-payique {
+	--sida-product-accent-subtle: #11331f;
+	--sida-product-accent-border: #1f5a38;
+	--sida-product-accent-text: #5fd38f;
+}
+
+/* ClinIQx — controlled cyan/blue accent */
+.product-cliniqx {
+	--sida-product-accent: #1479b6;
+	--sida-product-accent-hover: #126fa7;
+	--sida-product-accent-active: #0e5c8b;
+	--sida-product-accent-subtle: #e3f2fb;
+	--sida-product-accent-border: #a8d4ee;
+	--sida-product-accent-text: #12639c;
+}
+.theme-dark.product-cliniqx {
+	--sida-product-accent-subtle: #10293a;
+	--sida-product-accent-border: #1b5575;
+	--sida-product-accent-text: #62bdf0;
+}
+
+/* ============================ Visual tone ================================ */
+
+/*
+ * Research-led (default) is defined by the base tokens above: restrained,
+ * enterprise, quiet. Expressive re-maps surface/radius/shadow/weight only —
+ * IA, interaction, accessibility and forms are identical to research-led.
+ */
+.tone-expressive {
+	--sida-product-accent-text: color-mix(
+		in srgb,
+		var(--sida-product-accent) 78%,
+		var(--sida-text-primary)
+	);
+
+	--sida-shadow-md: 0 8px 20px rgba(16, 18, 22, 0.14), 0 2px 4px rgba(16, 18, 22, 0.08);
+	--sida-shadow-lg: 0 20px 44px rgba(16, 18, 22, 0.22);
+}
+.theme-dark.tone-expressive {
+	--sida-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.55);
+	--sida-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.7);
+}
+
+/* Base element reset that leans on tokens */
+* {
+	border-color: var(--sida-border-default);
+}
+
+html,
+body {
+	height: 100%;
+}
+
+html,
+body {
+	overflow-x: clip;
+}
+
+body {
+	margin: 0;
+	background: var(--sida-surface-canvas);
+	color: var(--sida-text-primary);
+	font-family:
+		ui-sans-serif,
+		system-ui,
+		-System,
+		'Segoe UI',
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* 44px minimum primary interactive target is asserted in components, but a
+ * consistent focus-visible ring is guaranteed here. */
+:focus-visible {
+	outline: var(--sida-focus-ring-width) solid var(--sida-focus-ring);
+	outline-offset: var(--sida-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

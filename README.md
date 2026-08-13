@@ -1,0 +1,57 @@
+# YOUreka SIDA — Interactive Concept Prototype
+
+System Interface Design Architecture. A mobile-first coded UX prototype demonstrating how one recognisable YOUreka interaction system can support multiple ecosystem products.
+
+Two products run against a single shared shell:
+
+- **PayIQue** — payments, requests, wallet, receipts (`product-payique`, green accent)
+- **ClinIQx** — appointments, patients, records, billing (`product-cliniqx`, cyan accent)
+
+> **Fresh clean-room build.** This workspace was intentionally empty. Nothing was imported, migrated, or borrowed from any previous SIDA / Cedar / SvelteKit / Carbon experiment. The prototype starts from this specification only.
+
+## Getting started
+
+```sh
+npm install
+npm run dev        # SvelteKit dev server
+npm run check      # svelte-check (types + a11y)
+npm run build      # production build
+```
+
+## The concept
+
+SIDA provides **one recognisable YOUreka experience across products.** Product configuration — navigation, hot actions, InfoNET, command suggestions, accent — swaps under the same shell, the same components, and the same interaction discipline. There is one shell, not one shell per product.
+
+## The spatial doctrine
+
+> Navigate from the left. Transact at the centre. Stay informed from the right.
+
+The semantic regions are the **Context Bar**, **Product Navigation**, the **Transactional Mainframe**, and **InfoNET**. On desktop they occupy the classic three-column SIDA layout with the mainframe receiving layout priority. On mobile the regions stay semantically identical but reposition responsively: navigation collapses into a left drawer, InfoNET into a right/bottom sheet, and the mainframe remains the primary surface.
+
+## The hybrid law
+
+> Use conversation to understand intent. Use structured interfaces to complete work.
+
+The **Command Centre** is the front door — a prominent composer where you can ask, find, discover, and initiate. It is *not* the room where every transaction happens. When the composer understands an intent, the mainframe transforms into the **right structured workflow** (Make Payment, Book Appointment) with steps, back/continue, inline validation, an editable review and a leave-with-confirmation prompt. Intent recognition is deliberately simple predefined matching — no real AI, and the composer discloses that commands are demo-only.
+
+## Carbon
+
+Carbon is being used as a **research, interaction and accessibility reference only** — focus management, keyboard behaviour, form structure, validation, component states, token architecture. It is not visually copied and is not a dependency of this prototype.
+
+## Tailwind
+
+Tailwind is the **styling implementation layer**. The visual system is governed by **semantic SIDA tokens** (`src/lib/sida/foundation/tokens.css`): brand and product accents, surfaces, text, borders, status, radius, spacing, elevation, focus and motion, plus light/dark theme and visual-tone mappings. Tailwind utilities consume those variables through the `@theme inline` bridge — no arbitrary per-component hex values, no random radii or spacing.
+
+## Mobile
+
+Mobile is the **architectural starting point** (≈360×800), not a shrink of a desktop layout. The shell, navigation, command centre, workflows and InfoNET are all designed mobile-first; desktop emerges by adding behaviour at larger breakpoints.
+
+> **Navigation deviation (documented):** the human-centered design standard defaults to a persistent mobile bottom navigation and warns against hamburger menus. This prototype deliberately keeps the **left product rail / drawer** on all sizes, because the SIDA spatial doctrine — *navigate from the left, transact at the centre, stay informed from the right* — prescribes the rail as the product's navigation home. The deviation is project-led, not accidental.
+
+## Prototype limitations
+
+This is an interactive UX concept, a design-engineering exploration and a reusable-shell demonstration. Everything is **mock**: products, commands, transactions, appointments, patients, bills, receipts and data. There is no backend, database, real authentication, real payment processing, real medical data, or LLM integration, and there are no real health records.
+
+- **No** Vue, Carbon Components, Carbon Icons or other UI frameworks.
+- **No** gradients, invented purple branding, or hard-coded visual values.
+- Not yet a production design system, a finished product, or an enterprise framework.
