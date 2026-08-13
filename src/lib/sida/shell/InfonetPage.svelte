@@ -54,7 +54,7 @@
 			</div>
 		</div>
 
-		<div class="mt-4 flex shrink-0 gap-1">
+		<div class="mt-4 flex shrink-0 justify-center gap-1">
 			{#each tabs as tab (tab.id)}
 				<button
 					type="button"

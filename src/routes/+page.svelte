@@ -8,6 +8,7 @@
 	import Toast from '$lib/sida/components/Toast.svelte';
 	import Status from '$lib/sida/components/Status.svelte';
 	import SearchField from '$lib/sida/components/SearchField.svelte';
+	import { formatNaira } from '$lib/sida/foundation/format';
 	import { resolve, type IntentResult } from '$lib/sida/shell/intents';
 	import { appState, activeProduct, closeWorkflow, backFromInfoNet } from '$lib/sida/shell/appstate';
 	import { payiqueTransactions } from '$lib/mock/payiqueMock';
@@ -26,7 +27,7 @@
 	const filteredTransactions = $derived(
 		txQuery.trim()
 			? payiqueTransactions.filter((t) =>
-					`${t.beneficiary} ${t.reference} ${t.purpose} ${t.currency} ${t.amount}`.toLowerCase().includes(txQuery.toLowerCase())
+					`${t.beneficiary} ${t.reference} ${t.purpose} ${t.amount} ${formatNaira(t.amount)}`.toLowerCase().includes(txQuery.toLowerCase())
 				)
 			: payiqueTransactions
 	);
@@ -89,7 +90,7 @@
 </script>
 
 <Shell>
-	<div class="flex min-h-0 w-full flex-1 flex-col" aria-live="polite">
+	<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col" aria-live="polite">
 		{#if workflow === 'make-payment'}
 			<MakePayment onclose={closeWorkflow} />
 		{:else if workflow === 'book-appointment'}
@@ -110,26 +111,28 @@
 						<div class="flex items-center gap-2">
 							<SearchField bind:value={txQuery} class="flex-1" placeholder="Search transactions" />
 						</div>
-						<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
-							{#each filteredTransactions as t (t.id)}
-								<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
-									<div class="min-w-0 flex-1">
-										<p class="truncate text-sm font-medium text-ink" title={t.beneficiary}>{t.beneficiary}</p>
-										<p class="truncate text-xs text-ink-tertiary" title={`${t.reference}, ${t.date}, ${t.purpose}`}>{t.reference}, {t.date}, {t.purpose}</p>
+						<div class="w-full max-w-full overflow-x-auto overflow-y-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
+							<div class="min-w-[32rem]">
+								{#each filteredTransactions as t (t.id)}
+									<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
+										<div class="min-w-0 flex-1">
+											<p class="truncate text-sm font-medium text-ink" title={t.beneficiary}>{t.beneficiary}</p>
+											<p class="truncate text-xs text-ink-tertiary" title={`${t.reference}, ${t.date}, ${t.purpose}`}>{t.reference}, {t.date}, {t.purpose}</p>
+										</div>
+										<span class="shrink-0 whitespace-nowrap text-sm font-semibold text-ink">{formatNaira(t.amount)}</span>
+										<Status
+											status={t.status === 'confirmed' ? 'success' : t.status === 'pending' ? 'warning' : 'danger'}
+											label={t.status === 'confirmed' ? 'Confirmed' : t.status === 'pending' ? 'Pending' : 'Failed'}
+											size="sm"
+										/>
 									</div>
-									<span class="text-sm font-semibold text-ink">{t.currency} {t.amount}</span>
-								<Status
-									status={t.status === 'confirmed' ? 'success' : t.status === 'pending' ? 'warning' : 'danger'}
-									label={t.status === 'confirmed' ? 'Confirmed' : t.status === 'pending' ? 'Pending' : 'Failed'}
-									size="sm"
-								/>
-								</div>
-							{:else}
-								<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-									<p class="text-sm font-medium text-ink">No transactions match "{txQuery}"</p>
-									<button type="button" onclick={() => (txQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
-								</div>
-							{/each}
+								{:else}
+									<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+										<p class="text-sm font-medium text-ink">No transactions match "{txQuery}"</p>
+										<button type="button" onclick={() => (txQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
+									</div>
+								{/each}
+							</div>
 						</div>
 					</div>
 				{/snippet}
@@ -138,25 +141,27 @@
 				{#snippet appt()}
 					<div class="flex flex-col gap-2">
 						<SearchField bind:value={apptQuery} placeholder="Search appointments" />
-						<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
-							{#each filteredAppointments as a (a.id)}
-								<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
-									<div class="min-w-0 flex-1">
-										<p class="truncate text-sm font-medium text-ink" title={`${a.patient}, ${a.service}`}>{a.patient}, {a.service}</p>
-										<p class="truncate text-xs text-ink-tertiary" title={`${a.facility}, ${a.date} at ${a.time}`}>{a.facility}, {a.date} at {a.time}</p>
+						<div class="w-full max-w-full overflow-x-auto overflow-y-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
+							<div class="min-w-[32rem]">
+								{#each filteredAppointments as a (a.id)}
+									<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
+										<div class="min-w-0 flex-1">
+											<p class="truncate text-sm font-medium text-ink" title={`${a.patient}, ${a.service}`}>{a.patient}, {a.service}</p>
+											<p class="truncate text-xs text-ink-tertiary" title={`${a.facility}, ${a.date} at ${a.time}`}>{a.facility}, {a.date} at {a.time}</p>
+										</div>
+										<Status
+											status={a.status === 'confirmed' ? 'success' : a.status === 'tentative' ? 'warning' : 'neutral'}
+											label={a.status === 'confirmed' ? 'Confirmed' : a.status === 'tentative' ? 'Tentative' : 'Completed'}
+											size="sm"
+										/>
 									</div>
-								<Status
-									status={a.status === 'confirmed' ? 'success' : a.status === 'tentative' ? 'warning' : 'neutral'}
-									label={a.status === 'confirmed' ? 'Confirmed' : a.status === 'tentative' ? 'Tentative' : 'Completed'}
-									size="sm"
-								/>
-								</div>
-							{:else}
-								<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-									<p class="text-sm font-medium text-ink">No appointments match "{apptQuery}"</p>
-									<button type="button" onclick={() => (apptQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
-								</div>
-							{/each}
+								{:else}
+									<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+										<p class="text-sm font-medium text-ink">No appointments match "{apptQuery}"</p>
+										<button type="button" onclick={() => (apptQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
+									</div>
+								{/each}
+							</div>
 						</div>
 					</div>
 				{/snippet}
@@ -165,20 +170,22 @@
 				{#snippet patients()}
 					<div class="flex flex-col gap-2">
 						<SearchField bind:value={patientQuery} placeholder="Search patients" />
-						<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
-							{#each filteredPatients as p (p.id)}
-								<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
-									<div class="min-w-0 flex-1">
-										<p class="truncate text-sm font-medium text-ink" title={p.name}>{p.name}</p>
-										<p class="truncate text-xs text-ink-tertiary" title={`${p.record}, ${p.careGiver}`}>{p.record}, {p.careGiver}</p>
+						<div class="w-full max-w-full overflow-x-auto overflow-y-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel shadow-sm">
+							<div class="min-w-[32rem]">
+								{#each filteredPatients as p (p.id)}
+									<div class="flex items-center gap-3 border-b border-line-subtle px-4 py-3 last:border-b-0">
+										<div class="min-w-0 flex-1">
+											<p class="truncate text-sm font-medium text-ink" title={p.name}>{p.name}</p>
+											<p class="truncate text-xs text-ink-tertiary" title={`${p.record}, ${p.careGiver}`}>{p.record}, {p.careGiver}</p>
+										</div>
 									</div>
-								</div>
-							{:else}
-								<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-									<p class="text-sm font-medium text-ink">No patients match "{patientQuery}"</p>
-									<button type="button" onclick={() => (patientQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
-								</div>
-							{/each}
+								{:else}
+									<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+										<p class="text-sm font-medium text-ink">No patients match "{patientQuery}"</p>
+										<button type="button" onclick={() => (patientQuery = '')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Clear search</button>
+									</div>
+								{/each}
+							</div>
 						</div>
 					</div>
 				{/snippet}

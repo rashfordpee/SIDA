@@ -39,7 +39,7 @@
 		</span>
 	</div>
 
-	<div class="ml-auto flex items-center gap-1">
+	<div class="ml-auto flex min-w-0 items-center gap-1">
 		<ProductSwitcher />
 
 		<Tooltip content="Switch theme" placement="right" direction="bottom">

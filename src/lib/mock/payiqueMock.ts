@@ -3,8 +3,7 @@ export interface PayIQueTransaction {
 	reference: string;
 	beneficiary: string;
 	counterparty: string;
-	amount: string;
-	currency: 'R' | 'USD' | 'EUR';
+	amount: number;
 	status: 'confirmed' | 'pending' | 'failed';
 	date: string;
 	purpose: string;
@@ -29,10 +28,9 @@ export const payiqueTransactions: PayIQueTransaction[] = [
 	{
 		id: 't1',
 		reference: 'YOU-48213',
-		beneficiary: 'Kwanda Suppliers',
+		beneficiary: 'Lagos Industrial Suppliers',
 		counterparty: 'Trans 2 #48213',
-		amount: '4 250.00',
-		currency: 'R',
+		amount: 4250,
 		status: 'pending',
 		date: 'Today, 09:41',
 		purpose: 'Supplier invoice INV-2201'
@@ -40,10 +38,9 @@ export const payiqueTransactions: PayIQueTransaction[] = [
 	{
 		id: 't2',
 		reference: 'YOU-48192',
-		beneficiary: 'Thandi M.',
+		beneficiary: 'Adebayo O.',
 		counterparty: 'Personal',
-		amount: '850.00',
-		currency: 'R',
+		amount: 850,
 		status: 'confirmed',
 		date: 'Yesterday',
 		purpose: 'Remittance'
@@ -51,10 +48,9 @@ export const payiqueTransactions: PayIQueTransaction[] = [
 	{
 		id: 't3',
 		reference: 'YOU-48140',
-		beneficiary: 'Novo Design Studio',
+		beneficiary: 'Lekki Design Studio',
 		counterparty: 'Trans 7',
-		amount: '12 400.00',
-		currency: 'R',
+		amount: 12400,
 		status: 'confirmed',
 		date: 'Mon, 08:05',
 		purpose: 'Invoice 88-D'
@@ -62,10 +58,9 @@ export const payiqueTransactions: PayIQueTransaction[] = [
 	{
 		id: 't4',
 		reference: 'YOU-48088',
-		beneficiary: 'Lerato Khumalo',
+		beneficiary: 'Ngozi Okonkwo',
 		counterparty: 'Personal',
-		amount: '320.00',
-		currency: 'R',
+		amount: 320,
 		status: 'failed',
 		date: 'Sun, 14:22',
 		purpose: 'Refund adjustment'
@@ -73,15 +68,15 @@ export const payiqueTransactions: PayIQueTransaction[] = [
 ];
 
 export const payBeneficiaries: PayIQueBeneficiary[] = [
-	{ id: 'b1', name: 'Kwanda Suppliers', account: '••• 8241', bank: 'First Republic', favorite: true },
-	{ id: 'b2', name: 'Thandiwe Mokoena', account: '••• 3390', bank: 'Aura Bank', favorite: true },
-	{ id: 'b3', name: 'Novo Design Studio', account: '••• 7712', bank: 'Zenith', favorite: false },
-	{ id: 'b4', name: 'Cape Coffee Collective', account: '••• 2401', bank: 'Aura Bank', favorite: false }
+	{ id: 'b1', name: 'Lagos Industrial Suppliers', account: '••• 8241', bank: 'Zenith', favorite: true },
+	{ id: 'b2', name: 'Adebayo Osho', account: '••• 3390', bank: 'GTBank', favorite: true },
+	{ id: 'b3', name: 'Lekki Design Studio', account: '••• 7712', bank: 'First Bank', favorite: false },
+	{ id: 'b4', name: 'Abuja Food Mart', account: '••• 2401', bank: 'Access Bank', favorite: false }
 ];
 
 export const fxRate: FxQuote = {
 	from: 'USD',
-	to: 'R',
-	rate: 18.72,
+	to: 'NGN',
+	rate: 1500,
 	expiresMin: 7
 };

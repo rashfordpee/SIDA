@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { Settings2 } from 'lucide-svelte';
 	import Header from './Header.svelte';
 	import ProductNavigation from './ProductNavigation.svelte';
 	import InfoNETPanel from './InfoNETPanel.svelte';
 	import InfoNetEdgeTab from './InfoNetEdgeTab.svelte';
 	import Drawer from '$lib/sida/components/Drawer.svelte';
-	import PresentationControls from './PresentationControls.svelte';
 	import { activeProduct, appState, goToInfoNet } from './appstate';
 	import { sidaSettings, sidaScopes } from '$lib/sida/foundation/stores';
 
@@ -28,31 +26,6 @@
 	function closeDrawer() {
 		appState.update((s) => ({ ...s, drawerOpen: false }));
 	}
-
-	let controlsOpen = $state(false);
-	let fabVisible = $state(true);
-	let fabTimer: ReturnType<typeof setTimeout> | undefined;
-
-	function onScroll() {
-		fabVisible = false;
-		clearTimeout(fabTimer);
-		fabTimer = setTimeout(() => (fabVisible = true), 240);
-	}
-
-	// The mainframe no longer owns scrolling (inner pages scroll instead), so a
-	// capture-phase listener keeps the FAB reacting to any inner scroll.
-	function scrollCapture(node: HTMLElement) {
-		node.addEventListener('scroll', onScroll, true);
-		return {
-			destroy() {
-				node.removeEventListener('scroll', onScroll, true);
-			}
-		};
-	}
-
-	function toggleControls() {
-		controlsOpen = true;
-	}
 </script>
 
 <div class="flex h-dvh flex-col bg-canvas text-ink {scopes}">
@@ -73,7 +46,7 @@
 		</div>
 
 		<!-- centre: mainframe (layout priority) -->
-		<main class="flex min-w-0 flex-1 flex-col overflow-hidden" use:scrollCapture>{@render children()}</main>
+		<main class="flex min-w-0 flex-1 flex-col overflow-hidden">{@render children()}</main>
 
 		<!-- right: InfoNET (removed entirely when collapsed; reopened from the right-edge tab) -->
 		{#if infoNetExpanded}
@@ -106,7 +79,7 @@
 
 	<!-- Mobile single-column region -->
 	<div class="flex flex-1 flex-col overflow-hidden lg:hidden">
-		<main class="flex min-h-0 flex-1 flex-col overflow-hidden" use:scrollCapture>{@render children()}</main>
+		<main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{@render children()}</main>
 	</div>
 
 	<!-- Mobile product-navigation drawer -->
@@ -121,24 +94,4 @@
 			<div><ProductNavigation mounted="drawer" onchange={closeDrawer} /></div>
 		</Drawer>
 	{/if}
-
-	<!-- Presentation controls: compact authoring surface, separate from app UI -->
-	<Drawer
-		bind:open={controlsOpen}
-		position="bottom"
-		title="Presentation"
-		class="max-w-md mx-auto sm:bottom-4 sm:left-auto sm:right-4 sm:rounded-[var(--sida-radius-sm)]"
-	>
-		<div><PresentationControls /></div>
-	</Drawer>
-
-	<!-- Floating trigger (hides while the mainframe scrolls so it never blocks content) -->
-	<button
-		type="button"
-		aria-label="Open presentation controls"
-		onclick={toggleControls}
-		class="fixed bottom-4 right-4 z-30 flex size-11 items-center justify-center rounded-full bg-accent text-accent-contrast shadow-lg transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) {fabVisible ? 'opacity-100' : 'pointer-events-none opacity-0'}"
-	>
-		<Settings2 size={19} />
-	</button>
 </div>

@@ -9,6 +9,7 @@
 	import LoadingState from '$lib/sida/components/LoadingState.svelte';
 	import Dialog from '$lib/sida/components/Dialog.svelte';
 	import { payBeneficiaries } from '$lib/mock/payiqueMock';
+	import { formatNaira } from '$lib/sida/foundation/format';
 	import { toasts } from '$lib/sida/foundation/toasts';
 
 	interface Props {
@@ -45,8 +46,7 @@
 	);
 	let confirmClose = $state(false);
 
-	const currency = new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR' });
-	const formattedAmount = $derived(amount === '' ? '' : currency.format(Number(amount)));
+	const formattedAmount = $derived(amount === '' ? '' : formatNaira(Number(amount)));
 
 	function requestClose() {
 		if (phase === 'done') {
