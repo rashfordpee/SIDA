@@ -36,13 +36,13 @@
 </script>
 
 <article
-	class="rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4 transition hover:border-line-strong {kind === 'alert' ? 'border-danger-subtle bg-danger-subtle/30' : ''} {!read ? 'bg-accent-subtle/40' : ''} {klass}"
+	class="rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4 transition hover:border-line-strong {kind === 'alert' ? 'border-danger-subtle bg-danger-subtle-30' : ''} {!read ? 'bg-accent-subtle-40' : ''} {klass}"
 	aria-label={headline}
 >
 	<div class="flex items-center justify-between gap-2">
 		<p class="flex items-center gap-2 text-xs text-ink-tertiary">
 			<span class="font-medium text-ink-secondary">{kindLabel[kind]}</span>
-			<span aria-hidden="true" class="size-1 shrink-0 rounded-full bg-ink-tertiary/60"></span>
+			<span aria-hidden="true" class="size-1 shrink-0 rounded-full bg-ink-tertiary-60"></span>
 			<span>{timestamp}</span>
 		</p>
 		{#if !read}

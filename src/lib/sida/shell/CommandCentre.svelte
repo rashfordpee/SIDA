@@ -235,7 +235,7 @@
 	<!-- Idle: dead-centred command-entry composition. -->
 	<div class="flex min-h-0 flex-1 w-full min-w-0 flex-col overflow-hidden">
 		<div
-			class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-gutter md:px-8"
+			class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter md:px-8"
 			style="margin-bottom: {kb}px"
 		>
 			<div class="grid min-h-full w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center py-10">
@@ -271,11 +271,11 @@
 	</div>
 {:else}
 	<!-- Active: conversation workspace row + persistent command dock row. -->
-	<div class="grid min-h-0 flex-1 w-full min-w-0 grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
+	<div class="grid min-h-0 flex-1 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
 		<div
 			bind:this={convoEl}
 			onscroll={onConvoScroll}
-			class="min-h-0 overflow-y-auto overflow-x-hidden px-gutter md:px-8"
+			class="min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter md:px-8"
 			aria-live="polite"
 		>
 			<div class="mx-auto w-full max-w-2xl space-y-3 pb-10 pt-5 md:pt-8">
@@ -287,7 +287,7 @@
 								{entry.text}
 							</div>
 						{:else}
-							<p class="max-w-[min(85%,34rem)] py-1.5 text-[15px] leading-relaxed text-ink-secondary">
+							<p class="max-w-[min(85%,34rem)] break-words py-1.5 text-[15px] leading-relaxed text-ink-secondary">
 								{entry.text}
 							</p>
 						{/if}
@@ -298,7 +298,7 @@
 
 		<!-- Fixed bottom command dock: a grid row of the Home Mainframe, centred
 		     and constrained, stable while InfoNET or navigation resizes. -->
-		<div class="shrink-0" style="margin-bottom: {kb}px">
+		<div class="min-w-0 shrink-0" style="margin-bottom: {kb}px">
 			<div
 				class="bg-gradient-to-t from-canvas via-canvas to-transparent px-gutter pb-[max(24px,env(safe-area-inset-bottom))] pt-2 md:px-8 md:pb-8"
 			>

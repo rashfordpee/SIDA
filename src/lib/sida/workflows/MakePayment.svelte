@@ -134,7 +134,7 @@
 	}
 </script>
 
-<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-5 overflow-y-auto px-gutter py-6 md:px-8">
+<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-y-contain px-gutter py-6 md:px-8">
 	{#if phase === 'done'}
 		<div class="flex flex-col items-center gap-4 py-10 text-center">
 			<span class="flex size-16 items-center justify-center rounded-full bg-success-subtle text-success"><ReceiptText size={30} aria-hidden="true" /></span>

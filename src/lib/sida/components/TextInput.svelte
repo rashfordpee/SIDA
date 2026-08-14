@@ -52,7 +52,7 @@
 		{disabled}
 		aria-invalid={error ? 'true' : undefined}
 		aria-describedby={error ? `${inputId}-error` : helper ? `${inputId}-helper` : undefined}
-		class="h-11 w-full rounded-[var(--sida-radius-sm)] border bg-panel px-3 text-[15px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
+		class="min-h-11 w-full rounded-[var(--sida-radius-sm)] border bg-panel px-3 py-2.5 text-[16px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
 	>
 	{#if error}
 		<p class="text-xs font-medium text-danger" id="{inputId}-error">{error}</p>

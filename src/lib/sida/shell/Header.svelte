@@ -17,7 +17,7 @@
 	const theme = $derived($sidaSettings.theme);
 </script>
 
-<header class="flex h-14 shrink-0 items-center gap-2 border-b border-line-subtle bg-panel px-3 lg:h-16 {klass}">
+<header class="flex h-14 shrink-0 items-center gap-2 border-b border-line-subtle bg-panel pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] lg:h-16 {klass}">
 	<button
 		type="button"
 		aria-label="Open product menu"

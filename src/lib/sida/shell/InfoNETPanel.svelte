@@ -57,7 +57,7 @@
 		{/each}
 	</div>
 
-	<div class="flex-1 space-y-3 overflow-y-auto p-3">
+	<div class="flex-1 space-y-3 overflow-y-auto overscroll-y-contain p-3">
 		{#if list.length > 0}
 			{#each list as item (item.id)}
 				<InfoNETCard

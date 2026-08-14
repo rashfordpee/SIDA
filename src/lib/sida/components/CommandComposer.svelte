@@ -62,7 +62,7 @@
 					handleSubmit();
 				}
 			}}
-			class="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-[15px] text-ink placeholder:text-ink-tertiary outline-none focus:outline-none"
+			class="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-[16px] text-ink placeholder:text-ink-tertiary outline-none focus:outline-none"
 		></textarea>
 		<button
 			type="submit"

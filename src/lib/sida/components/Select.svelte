@@ -55,7 +55,7 @@
 			{disabled}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={error ? `${selectId}-error` : helper ? `${selectId}-helper` : undefined}
-			class="h-11 w-full cursor-pointer appearance-none rounded-[var(--sida-radius-sm)] border bg-panel px-3 pr-9 text-[15px] text-ink transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
+			class="min-h-11 w-full cursor-pointer appearance-none rounded-[var(--sida-radius-sm)] border bg-panel px-3 py-2.5 pr-9 text-[16px] text-ink transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
 		>
 			<option value="" disabled>{placeholder}</option>
 			{#each options as opt (opt.value)}

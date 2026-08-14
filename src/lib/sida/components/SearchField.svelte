@@ -35,6 +35,6 @@
 		bind:value
 		{placeholder}
 		{disabled}
-		class="h-11 w-full rounded-full border border-line-default bg-panel pl-9 pr-3 text-[15px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-50"
+		class="min-h-11 w-full rounded-full border border-line-default bg-panel py-2.5 pl-9 pr-3 text-[16px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-50"
 	/>
 </div>

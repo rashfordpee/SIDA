@@ -59,6 +59,11 @@
 	--sida-status-information: #2266c0;
 	--sida-status-information-subtle: #e4ecfb;
 
+	/* ---- Composite tints (alpha pre-mixed, color-mix-free) ---- */
+	--sida-status-danger-subtle-30: rgba(251, 231, 231, 0.3);
+	--sida-product-accent-subtle-40: rgba(228, 245, 236, 0.4);
+	--sida-text-tertiary-60: rgba(106, 112, 125, 0.6);
+
 	/* ---- Focus ---- */
 	--sida-focus-ring: #1873d4;
 	--sida-focus-ring-inverse: #79b6f7;
@@ -66,8 +71,8 @@
 	--sida-focus-ring-offset: 2px;
 
 	/* ---- Scrollbars ---- */
-	--sida-scrollbar-thumb: color-mix(in srgb, var(--sida-text-primary) 22%, transparent);
-	--sida-scrollbar-thumb-hover: color-mix(in srgb, var(--sida-text-primary) 40%, transparent);
+	--sida-scrollbar-thumb: rgba(26, 28, 33, 0.22);
+	--sida-scrollbar-thumb-hover: rgba(26, 28, 33, 0.4);
 
 	/* ---- Radius (4 / 8 / 999 ladder) ---- */
 	--sida-radius-xs: 4px;
@@ -107,15 +112,9 @@
 	--sida-nav-collapsed: 72px;
 
 	/* ---- Mobile page gutter (mainframe content padding) ----
-	 * 320–359px → 16px; 360px+ mobile baseline → 20px (see media query). */
-	--sida-page-gutter-mobile: 20px;
-}
-
-/* Narrow mobile: tighten the shared mainframe gutter below the 360px baseline. */
-@media (max-width: 359.98px) {
-	:root {
-		--sida-page-gutter-mobile: 16px;
-	}
+	 * Constant 20px at every mobile width; grows into the notch-safe inset
+	 * on devices that report a horizontal safe area (landscape iPhone). */
+	--sida-page-gutter-mobile: max(20px, env(safe-area-inset-left));
 }
 
 /* ============================= Theme: Dark ============================= */
@@ -143,8 +142,15 @@
 	--sida-status-danger-subtle: #3a1616;
 	--sida-status-information-subtle: #13263f;
 
+	--sida-status-danger-subtle-30: rgba(58, 22, 22, 0.3);
+	--sida-product-accent-subtle-40: rgba(17, 51, 31, 0.4);
+	--sida-text-tertiary-60: rgba(135, 144, 158, 0.6);
+
 	--sida-focus-ring: #5ea9f6;
 	--sida-focus-ring-inverse: #0b3f75;
+
+	--sida-scrollbar-thumb: rgba(236, 238, 242, 0.22);
+	--sida-scrollbar-thumb-hover: rgba(236, 238, 242, 0.4);
 
 	/* Re-map accent-derived tints for dark surfaces (overridden per product) */
 	--sida-product-accent-subtle: #11331f;
@@ -168,11 +174,13 @@
 	--sida-product-accent-border: #a9ddc0;
 	--sida-product-accent-text: #0c7742;
 	--sida-product-accent-contrast: #ffffff;
+	--sida-product-accent-subtle-40: rgba(228, 245, 236, 0.4);
 }
 .theme-dark.product-payique {
 	--sida-product-accent-subtle: #11331f;
 	--sida-product-accent-border: #1f5a38;
 	--sida-product-accent-text: #5fd38f;
+	--sida-product-accent-subtle-40: rgba(17, 51, 31, 0.4);
 }
 
 /* ClinIQx — controlled cyan/blue accent */
@@ -183,11 +191,13 @@
 	--sida-product-accent-subtle: #e3f2fb;
 	--sida-product-accent-border: #a8d4ee;
 	--sida-product-accent-text: #12639c;
+	--sida-product-accent-subtle-40: rgba(227, 242, 251, 0.4);
 }
 .theme-dark.product-cliniqx {
 	--sida-product-accent-subtle: #10293a;
 	--sida-product-accent-border: #1b5575;
 	--sida-product-accent-text: #62bdf0;
+	--sida-product-accent-subtle-40: rgba(16, 41, 58, 0.4);
 }
 
 /* ============================ Visual tone ================================ */
@@ -198,18 +208,23 @@
  * IA, interaction, accessibility and forms are identical to research-led.
  */
 .tone-expressive {
-	--sida-product-accent-text: color-mix(
-		in srgb,
-		var(--sida-product-accent) 78%,
-		var(--sida-text-primary)
-	);
+	/* accent blended with the page text (pre-mixed, no color-mix) */
+	--sida-product-accent-text: #10673c;
 
 	--sida-shadow-md: 0 8px 20px rgba(16, 18, 22, 0.14), 0 2px 4px rgba(16, 18, 22, 0.08);
 	--sida-shadow-lg: 0 20px 44px rgba(16, 18, 22, 0.22);
 }
+.product-cliniqx.tone-expressive {
+	--sida-product-accent-text: #156595;
+}
 .theme-dark.tone-expressive {
+	--sida-product-accent-text: #3e956a;
+
 	--sida-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.55);
 	--sida-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.7);
+}
+.theme-dark.product-cliniqx.tone-expressive {
+	--sida-product-accent-text: #4493c3;
 }
 
 /* Base element reset that leans on tokens */
@@ -242,6 +257,17 @@ body {
 		sans-serif;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+	overscroll-behavior-x: none;
+}
+
+/* No grey tap flash on Android while iOS shows none; focus stays on
+ * :focus-visible rings so keyboard navigation is unaffected. */
+a,
+button,
+input,
+select,
+textarea {
+	-webkit-tap-highlight-color: transparent;
 }
 
 /* 44px minimum primary interactive target is asserted in components, but a

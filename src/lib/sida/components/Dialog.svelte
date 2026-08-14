@@ -88,7 +88,7 @@
 <svelte:window onkeydown={onKeydown} />
 
 {#if shown}
-	<div class="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
+	<div class="fixed inset-0 z-50 flex items-end justify-center pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] pl-4 pr-4 sm:items-center sm:p-5">
 		<div
 			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-200 {reveal ? 'opacity-100' : 'opacity-0'}"
 			onclick={close}

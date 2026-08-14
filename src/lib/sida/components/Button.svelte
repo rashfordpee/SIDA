@@ -31,9 +31,9 @@
 
 const sizeClass = $derived(
 		{
-			small: 'h-9 px-3 text-sm gap-2 rounded-[var(--sida-radius-sm)]',
-			medium: 'h-11 px-4 text-sm gap-2 rounded-[var(--sida-radius-sm)]',
-			large: 'h-12 px-5 text-base gap-2 rounded-[var(--sida-radius-sm)]'
+			small: 'min-h-9 px-3 text-sm gap-2 rounded-[var(--sida-radius-sm)]',
+			medium: 'min-h-11 px-4 text-sm gap-2 rounded-[var(--sida-radius-sm)]',
+			large: 'min-h-12 px-5 text-base gap-2 rounded-[var(--sida-radius-sm)]'
 		}[size]
 	);
 

@@ -7,6 +7,8 @@
 		title?: string;
 		onclose?: () => void;
 		position?: 'left' | 'right' | 'bottom';
+		/** classes applied to the scrollable body (defaults to p-4) */
+		bodyClass?: string;
 		class?: string;
 	}
 
@@ -16,6 +18,7 @@
 		title = '',
 		onclose,
 		position = 'left',
+		bodyClass = 'p-4',
 		class: klass = ''
 	}: Props = $props();
 
@@ -86,7 +89,7 @@
 		{
 			left: 'inset-y-0 left-0 w-[min(24rem,92vw)] rounded-r-2xl',
 			right: 'inset-y-0 right-0 w-[min(24rem,92vw)] rounded-l-2xl',
-			bottom: 'inset-x-0 bottom-0 rounded-t-2xl max-h-[85dvh]'
+			bottom: 'inset-x-0 bottom-0 rounded-t-2xl max-h-[85vh] supports-[height:100dvh]:max-h-[85dvh]'
 		}[position]
 	);
 
@@ -119,7 +122,7 @@
 		role="dialog"
 		aria-modal="true"
 		aria-label={title}
-		class="fixed z-50 flex flex-col bg-panel shadow-lg transition-transform duration-200 ease-standard {positionClass} {slideIn} {klass}"
+		class="fixed z-50 flex flex-col bg-panel pt-[env(safe-area-inset-top)] shadow-lg transition-transform duration-200 ease-standard {positionClass} {slideIn} {klass}"
 	>
 		<header class="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
 			<h2 class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>
@@ -132,7 +135,7 @@
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
 			</button>
 		</header>
-		<div class="drawer-body flex-1 overflow-y-auto p-4">{@render children()}</div>
+		<div class="drawer-body flex-1 overflow-y-auto {bodyClass}">{@render children()}</div>
 	</div>
 {/if}
 

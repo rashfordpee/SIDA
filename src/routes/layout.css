@@ -45,6 +45,11 @@
 	--color-information: var(--sida-status-information);
 	--color-information-subtle: var(--sida-status-information-subtle);
 
+	/* composite tints (pre-mixed alpha, no color-mix) */
+	--color-danger-subtle-30: var(--sida-status-danger-subtle-30);
+	--color-accent-subtle-40: var(--sida-product-accent-subtle-40);
+	--color-ink-tertiary-60: var(--sida-text-tertiary-60);
+
 	/* borders */
 	--color-line-subtle: var(--sida-border-subtle);
 	--color-line-default: var(--sida-border-default);
@@ -129,5 +134,28 @@
 	}
 	*::-webkit-scrollbar-corner {
 		background: transparent;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Hover states are desktop-only. On coarse-pointer (touch) devices the
+ * sticky-hover behaviour differs per platform (iOS keeps the hover
+ * applied until you tap elsewhere; Android flashes it transiently), so
+ * all hover utilities are gated behind `@media (hover: hover)`.
+ * Focus (keyboard) is unaffected: it uses :focus-visible separately.  *
+ * ------------------------------------------------------------------ */
+@custom-variant hover {
+	&:hover {
+		@media (hover: hover) {
+			@slot;
+		}
+	}
+}
+
+@custom-variant group-hover {
+	&:is(:where(.group):hover *) {
+		@media (hover: hover) {
+			@slot;
+		}
 	}
 }

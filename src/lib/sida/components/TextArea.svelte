@@ -48,7 +48,7 @@
 		{disabled}
 		aria-invalid={error ? 'true' : undefined}
 		aria-describedby={error ? `${textareaId}-error` : helper ? `${textareaId}-helper` : undefined}
-		class="w-full resize-y rounded-[var(--sida-radius-sm)] border bg-panel px-3 py-3 text-[15px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
+		class="min-h-11 w-full resize-y rounded-[var(--sida-radius-sm)] border bg-panel px-3 py-3 text-[16px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong disabled:pointer-events-none disabled:opacity-50 {stateClass}"
 	></textarea>
 	{#if error}
 		<p class="text-xs font-medium text-danger" id="{textareaId}-error">{error}</p>

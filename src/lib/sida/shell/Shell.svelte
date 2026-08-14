@@ -28,7 +28,7 @@
 	}
 </script>
 
-<div class="flex h-dvh flex-col bg-canvas text-ink {scopes}">
+<div class="flex h-screen supports-[height:100dvh]:h-dvh flex-col bg-canvas pt-[env(safe-area-inset-top)] text-ink {scopes}">
 	<!-- Shared context bar: menu (mobile) + product name + theme. Profile lives
 	     in the navigation drawer; InfoNET is a repositionable right-edge control. -->
 	<Header onmenu={openDrawer} />
@@ -56,12 +56,14 @@
 		{/if}
 	</div>
 
-	<!-- Mobile InfoNET edge control: always attached to the right viewport edge,
-	     opens the full InfoNET Mainframe page (no right panel on mobile). Hidden
-	     while that page is already open. -->
+	<!-- Mobile InfoNET edge control: hugs the left viewport edge so it never
+	     crowds the conversation gutter, opens the full InfoNET Mainframe page
+	     (no right panel on mobile). Hidden while that page is already open. -->
 	{#if $appState.view !== 'infonet'}
 		<InfoNetEdgeTab
 			unread={unread}
+			edge="left"
+			sideDrag
 			class="lg:hidden"
 			onopen={() => goToInfoNet('all')}
 		/>
@@ -89,6 +91,7 @@
 			position="left"
 			title="Product menu"
 			onclose={closeDrawer}
+			bodyClass="px-0"
 			class="lg:hidden"
 		>
 			<div><ProductNavigation mounted="drawer" onchange={closeDrawer} /></div>

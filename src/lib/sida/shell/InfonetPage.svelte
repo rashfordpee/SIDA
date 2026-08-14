@@ -35,7 +35,7 @@
 	];
 </script>
 
-<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto px-gutter py-6 md:px-8 {klass}">
+<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-gutter py-6 md:px-8 {klass}">
 	<div class="mx-auto w-full max-w-3xl">
 		<div class="flex items-start gap-3">
 			{#if onback}

@@ -9,6 +9,6 @@
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<div class="h-full min-h-dvh {scopes}">
+<div class="h-full min-h-screen supports-[height:100dvh]:min-h-dvh {scopes}">
 	{@render children()}
 </div>
