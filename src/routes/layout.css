@@ -9,6 +9,18 @@
 /* Tailwind v4 namespaces resolve to SIDA tokens. Because these use `inline`,
  * the utilities transparently follow theme / product / tone switches. */
 @theme inline {
+	/* typography (IBM Plex Sans variable; system stack as fallback) */
+	--font-sans:
+		'IBM Plex Sans Variable',
+		ui-sans-serif,
+		system-ui,
+		-System,
+		'Segoe UI',
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif;
+
 	/* surfaces */
 	--color-canvas: var(--sida-surface-canvas);
 	--color-panel: var(--sida-surface-panel);

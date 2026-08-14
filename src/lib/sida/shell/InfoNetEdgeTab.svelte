@@ -11,9 +11,10 @@
 		/** when true the tab is dragged horizontally and snaps between the left and
 		 *  right edges (mobile). When false it is dragged vertically (desktop). */
 		sideDrag?: boolean;
+		[key: string]: unknown;
 	}
 
-	let { unread = 0, onopen, class: klass = '', edge = 'right', sideDrag = false }: Props = $props();
+	let { unread = 0, onopen, class: klass = '', edge = 'right', sideDrag = false, ...rest }: Props = $props();
 
 	const STORAGE_KEY = 'sida:infonet-tab-y';
 	const SIDE_STORAGE_KEY = 'sida:infonet-tab-side';
@@ -30,6 +31,7 @@
 	let top = $state(0);
 	let side = $state<'left' | 'right'>(initialSide());
 	let tabEl = $state<HTMLElement>();
+	let reduced = $state(false);
 
 	// Initial side comes from the edge prop (never re-synced: after that the user
 	// owns the side, and sideDrag stores their choice).
@@ -68,6 +70,17 @@
 			vv?.removeEventListener('resize', onResize);
 			vv?.removeEventListener('scroll', onResize);
 		};
+	});
+
+	// Reduced motion: match the panel's motion-reduce treatment — no animated
+	// repositioning or fade, the tab snaps instead of gliding.
+	$effect(() => {
+		if (typeof window === 'undefined') return;
+		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+		reduced = mq.matches;
+		const onChange = () => (reduced = mq.matches);
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
 	});
 
 	// Pointer Events (mouse, touch, pen). In sideDrag mode the tab is dragged
@@ -141,6 +154,13 @@
 		hovering = false;
 	}
 	const tipY = $derived(top + TAB / 2);
+	const transition = $derived(
+		reduced
+			? 'none'
+			: dragging
+				? 'color var(--sida-duration-fast)'
+				: 'top var(--sida-duration-base) var(--sida-ease-standard), transform var(--sida-duration-base) var(--sida-ease-standard), color var(--sida-duration-fast) var(--sida-ease-standard), opacity var(--sida-duration-fast) var(--sida-ease-standard)'
+	);
 
 	// ---- Auto-repositioning ------------------------------------------------
 	// When the view changes or anything scrolls, an interactive element can end
@@ -254,8 +274,9 @@
 	onblur={hideTip}
 	style:top="{top}px"
 	style:transform="translateX({dragX}px)"
-	style:transition={dragging ? 'color 150ms' : 'top 200ms ease, transform 200ms ease, color 150ms'}
+	style:transition={transition}
 	class="fixed z-30 flex size-11 {sideDrag ? 'cursor-grab active:cursor-grabbing' : 'cursor-ns-resize'} touch-none items-center justify-center border border-line-subtle bg-panel text-ink-secondary shadow-md hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {side === 'left' ? 'left-[env(safe-area-inset-left)] rounded-r-[var(--sida-radius-sm)] border-l-0' : 'right-[env(safe-area-inset-right)] rounded-l-[var(--sida-radius-sm)] border-r-0'} {klass}"
+	{...rest}
 >
 	<Newspaper size={18} aria-hidden="true" />
 	{#if unread > 0}

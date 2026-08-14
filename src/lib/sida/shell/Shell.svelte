@@ -19,6 +19,7 @@
 	let scopes = $derived($sidaScopes.join(' '));
 	let navExpanded = $derived($sidaSettings.navExpanded);
 	let infoNetExpanded = $derived($sidaSettings.infoNetExpanded);
+	const isInfoNet = $derived($appState.view === 'infonet');
 
 	function openDrawer() {
 		appState.update((s) => ({ ...s, drawerOpen: true }));
@@ -48,36 +49,44 @@
 		<!-- centre: mainframe (layout priority) -->
 		<main class="flex min-w-0 flex-1 flex-col overflow-hidden">{@render children()}</main>
 
-		<!-- right: InfoNET (removed entirely when collapsed; reopened from the right-edge tab) -->
-		{#if infoNetExpanded}
-			<div class="w-[340px] shrink-0 border-l border-line-subtle">
+		<!-- right: InfoNET (stays mounted so its width animates — the mainframe
+		     grows smoothly instead of jumping. Reopened from the right-edge tab.) -->
+		<div
+			class="shrink-0 overflow-hidden border-l transition-[width] duration-200 ease-standard motion-reduce:transition-none {infoNetExpanded ? 'w-[340px] border-line-subtle' : 'w-0 border-l-0'}"
+			inert={!infoNetExpanded}
+			aria-hidden={!infoNetExpanded}
+		>
+			<div class="h-full w-[340px] shrink-0">
 				<InfoNETPanel />
 			</div>
-		{/if}
+		</div>
 	</div>
 
 	<!-- Mobile InfoNET edge control: hugs the left viewport edge so it never
 	     crowds the conversation gutter, opens the full InfoNET Mainframe page
-	     (no right panel on mobile). Hidden while that page is already open. -->
-	{#if $appState.view !== 'infonet'}
-		<InfoNetEdgeTab
-			unread={unread}
-			edge="left"
-			sideDrag
-			class="lg:hidden"
-			onopen={() => goToInfoNet('all')}
-		/>
-	{/if}
+	     (no right panel on mobile). Stays mounted and fades out while that page
+	     is open (inert + hidden from the a11y tree), fades back in on return —
+	     the same treatment as the desktop tab. -->
+	<InfoNetEdgeTab
+		unread={unread}
+		edge="left"
+		sideDrag
+		class="lg:hidden {isInfoNet ? 'opacity-0' : 'opacity-100'}"
+		inert={isInfoNet}
+		aria-hidden={isInfoNet}
+		onopen={() => goToInfoNet('all')}
+	/>
 
 	<!-- Desktop InfoNET edge control: restores the right InfoNET panel when it
-	     has been collapsed. -->
-	{#if !infoNetExpanded}
-		<InfoNetEdgeTab
-			unread={unread}
-			class="hidden lg:flex"
-			onopen={() => sidaSettings.update((s) => ({ ...s, infoNetExpanded: true }))}
-		/>
-	{/if}
+	     has been collapsed. Stays mounted and fades out while the panel expands
+	     (inert + hidden from the a11y tree), fades back in when it shrinks. -->
+	<InfoNetEdgeTab
+		unread={unread}
+		class="hidden lg:flex {infoNetExpanded ? 'opacity-0' : 'opacity-100'}"
+		inert={infoNetExpanded}
+		aria-hidden={infoNetExpanded}
+		onopen={() => sidaSettings.update((s) => ({ ...s, infoNetExpanded: true }))}
+	/>
 
 	<!-- Mobile single-column region -->
 	<div class="flex flex-1 flex-col overflow-hidden lg:hidden">

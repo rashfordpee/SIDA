@@ -1,0 +1,55 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import type { HeroMedia } from './content/types';
+
+	interface Props {
+		media: HeroMedia;
+	}
+
+	let { media }: Props = $props();
+
+	const aspect = $derived(media.aspect ?? 'aspect-[4/3] md:aspect-[16/10]');
+
+	let broken = $state(false);
+	let reduced = $state(false);
+
+	onMount(() => {
+		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	});
+
+	const videoAutoplay = $derived(media.mode === 'video' && !reduced);
+</script>
+
+{#if media.mode === 'video' && media.video}
+	<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+		<video
+			src={media.video.src}
+			poster={media.video.poster}
+			controls
+			muted
+			playsinline
+			loop
+			autoplay={videoAutoplay}
+			aria-label={media.video.alt}
+			class="h-full w-full object-cover"
+		></video>
+	</div>
+{:else if media.image && !broken}
+	<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+		<img
+			src={media.image.src}
+			alt={media.image.alt}
+			loading="lazy"
+			onerror={() => (broken = true)}
+			class="h-full w-full object-cover"
+			style:object-position={media.image.focal}
+		/>
+	</div>
+{:else}
+	<div class="flex items-center justify-center rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+		<div
+			aria-hidden="true"
+			class="h-1/2 w-3/4 rounded-[var(--sida-radius-sm)] bg-elevated animate-pulse"
+		></div>
+	</div>
+{/if}

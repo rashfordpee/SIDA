@@ -11,6 +11,7 @@
 		loading?: boolean;
 		disabled?: boolean;
 		type?: 'button' | 'submit' | 'reset';
+		href?: string;
 		class?: string;
 		[key: string]: unknown;
 	}
@@ -25,6 +26,7 @@
 		loading = false,
 		disabled = false,
 		type = 'button',
+		href = '',
 		class: klass = '',
 		...rest
 	}: Props = $props();
@@ -56,21 +58,41 @@ const sizeClass = $derived(
 		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
 </script>
 
-<button
-	{type}
-	{disabled}
-	class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
-	{...rest}
->
-	{#if loading}
-		<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
-	{:else if startIcon}
-		{@render startIcon()}
-	{/if}
+{#if href}
+	<a
+		{href}
+		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
+		{...rest}
+	>
+		{#if loading}
+			<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+		{:else if startIcon}
+			{@render startIcon()}
+		{/if}
 
-	{#if children}<span class="truncate">{@render children()}</span>{/if}
+		{#if children}<span class="truncate">{@render children()}</span>{/if}
 
-	{#if endIcon}
-		{@render endIcon()}
-	{/if}
-</button>
+		{#if endIcon}
+			{@render endIcon()}
+		{/if}
+	</a>
+{:else}
+	<button
+		{type}
+		{disabled}
+		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
+		{...rest}
+	>
+		{#if loading}
+			<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+		{:else if startIcon}
+			{@render startIcon()}
+		{/if}
+
+		{#if children}<span class="truncate">{@render children()}</span>{/if}
+
+		{#if endIcon}
+			{@render endIcon()}
+		{/if}
+	</button>
+{/if}

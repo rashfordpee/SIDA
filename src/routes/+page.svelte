@@ -10,9 +10,17 @@
 	import SearchField from '$lib/sida/components/SearchField.svelte';
 	import { formatNaira } from '$lib/sida/foundation/format';
 	import { resolve, type IntentResult } from '$lib/sida/shell/intents';
-	import { appState, activeProduct, closeWorkflow, backFromInfoNet } from '$lib/sida/shell/appstate';
+	import { appState, activeProduct, closeWorkflow, backFromInfoNet, switchProduct } from '$lib/sida/shell/appstate';
 	import { payiqueTransactions } from '$lib/mock/payiqueMock';
 	import { cliniqxAppointments, cliniqxPatients } from '$lib/mock/cliniqxMock';
+	import { browser } from '$app/environment';
+	import { page } from '$app/state';
+
+	const launch = browser ? page.url.searchParams.get('launch') : null;
+	if (launch === 'payique' || launch === 'cliniqx') {
+		switchProduct(launch);
+		history.replaceState(history.state, '', '/');
+	}
 
 	let busy = $state(false);
 	let txQuery = $state('');

@@ -200,6 +200,26 @@
 	--sida-product-accent-subtle-40: rgba(16, 41, 58, 0.4);
 }
 
+/* 1School — rose accent (provisional).
+   Landing-local product: not part of the authenticated shell registry yet.
+   Values are a provisional non-purple placeholder pending brand confirmation. */
+.product-1school {
+	--sida-product-accent: #b62f5b;
+	--sida-product-accent-hover: #9e2a50;
+	--sida-product-accent-active: #862344;
+	--sida-product-accent-subtle: #f9e9ef;
+	--sida-product-accent-border: #e6b4c7;
+	--sida-product-accent-text: #a52a52;
+	--sida-product-accent-contrast: #ffffff;
+	--sida-product-accent-subtle-40: rgba(249, 233, 239, 0.4);
+}
+.theme-dark.product-1school {
+	--sida-product-accent-subtle: #3a1424;
+	--sida-product-accent-border: #6b2a45;
+	--sida-product-accent-text: #f08cb0;
+	--sida-product-accent-subtle-40: rgba(58, 20, 36, 0.4);
+}
+
 /* ============================ Visual tone ================================ */
 
 /*
@@ -247,6 +267,7 @@ body {
 	background: var(--sida-surface-canvas);
 	color: var(--sida-text-primary);
 	font-family:
+		'IBM Plex Sans Variable',
 		ui-sans-serif,
 		system-ui,
 		-System,

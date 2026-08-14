@@ -24,7 +24,12 @@ import {
 	CalendarClock,
 	Bug,
 	Megaphone,
-	ShieldAlert
+	ShieldAlert,
+	Lock,
+	ShieldCheck,
+	Fingerprint,
+	UserCheck,
+	ArrowRight
 } from 'lucide-svelte';
 
 export const iconRegistry: Record<string, IconComponent> = {
@@ -49,7 +54,12 @@ export const iconRegistry: Record<string, IconComponent> = {
 	'calendar-clock': CalendarClock,
 	bug: Bug,
 	megaphone: Megaphone,
-	'shield-alert': ShieldAlert
+	'shield-alert': ShieldAlert,
+	lock: Lock,
+	'shield-check': ShieldCheck,
+	fingerprint: Fingerprint,
+	'user-check': UserCheck,
+	'arrow-right': ArrowRight
 };
 
 export function iconFor(name: string): IconComponent {

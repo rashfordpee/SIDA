@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import '@fontsource-variable/ibm-plex-sans';
 	import favicon from '$lib/assets/favicon.svg';
 	import { sidaScopes } from '$lib/sida/foundation/stores';
 
