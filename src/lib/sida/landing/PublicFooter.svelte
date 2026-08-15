@@ -11,55 +11,27 @@
 </script>
 
 <footer class="border-t border-line-subtle">
-	<div class="mx-auto w-full max-w-[76rem] px-gutter py-8 md:px-8 md:py-10">
-		<!-- mobile brand block -->
-		<div class="flex flex-col gap-1.5 md:hidden">
-			<div class="flex items-center gap-2.5">
-				<span
-					class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] bg-accent-subtle text-sm font-bold text-accent-text"
-				>
-					{content.monogram}
-				</span>
-				<span class="text-[15px] font-semibold text-ink">{content.name}</span>
-			</div>
-			<p class="text-sm text-ink-tertiary">{content.brand}</p>
+	<div class="mx-auto w-full max-w-[76rem] px-gutter py-4 md:px-8 md:py-5">
+		<div
+			class="flex flex-col items-center gap-3 md:flex-row md:items-center md:justify-between md:gap-6"
+		>
+			<p class="text-sm text-ink-tertiary">
+				<span class="text-ink-secondary">{content.brand}</span>
+				<span aria-hidden="true" class="mx-1.5 hidden md:inline">&middot;</span>
+				<span class="hidden md:inline">&copy; 2026 YOUreka</span>
+			</p>
+
+			<ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-end">
+				{#each allLinks as link (link.href + link.label)}
+					<li>
+						<a href={link.href} class="text-sm text-ink-secondary transition hover:text-ink">
+							{link.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+
+			<p class="text-sm text-ink-tertiary md:hidden">&copy; 2026 YOUreka</p>
 		</div>
-
-		<!-- desktop tagline -->
-		<p class="hidden text-center text-sm text-ink-tertiary md:block">{content.brand}</p>
-
-		<!-- mobile groups -->
-		<div class="mt-6 space-y-5 md:hidden">
-			{#each content.footer.columns as column (column.title)}
-				<div>
-					<h3 class="text-sm font-semibold text-ink">{column.title}</h3>
-					<ul class="mt-2 space-y-1.5">
-						{#each column.links as link (link.href + link.label)}
-							<li>
-								<a href={link.href} class="text-sm text-ink-secondary transition hover:text-ink">
-									{link.label}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-
-		<!-- desktop link row -->
-		<ul class="mt-4 hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 md:flex">
-			{#each allLinks as link (link.href + link.label)}
-				<li>
-					<a href={link.href} class="text-sm text-ink-secondary transition hover:text-ink">
-						{link.label}
-					</a>
-				</li>
-			{/each}
-		</ul>
-
-		<!-- copyright -->
-		<p class="mt-6 text-center text-sm text-ink-tertiary">
-			&copy; 2026 YOUreka &middot; {content.name}
-		</p>
 	</div>
 </footer>
