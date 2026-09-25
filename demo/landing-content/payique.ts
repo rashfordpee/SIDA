@@ -9,7 +9,7 @@ export const payiqueContent: LandingContent = {
 	monogram: 'P',
 	brand: 'PayIQue, a YOUreka product',
 	byline: 'by YOUreka',
-	accentClass: 'product-payique',
+	accentClass: 'sida-product-payique',
 	nav: {
 		destinations: [
 			{ id: 'about', label: 'About' },

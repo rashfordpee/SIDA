@@ -5,6 +5,25 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="interactive-widget" content="resizes-content" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Pre-hydration scope seeding: apply persisted theme/product/font-size
+			// classes to <html> BEFORE first paint so hydration renders identically
+			// and no post-paint transition (or rem shift) ever plays on reload.
+			// Mirrors readPersisted()/DEFAULTS in sida/foundation/stores.ts —
+			// <html> is the single scope owner; inner wrappers carry no theme.
+			// sida-preload disarms ALL transitions until hydration releases it —
+			// otherwise each subtree cross-fades light→dark one by one.
+			try {
+				var s = JSON.parse(localStorage.getItem('sida:settings') || '{}');
+				var root = document.documentElement;
+				root.classList.add('theme-' + (s.theme || 'light'));
+				root.classList.add('sida-product-' + (s.product || 'payique'));
+				root.classList.add('font-size-' + (s.fontSize || 'default'));
+				root.classList.add('sida-preload');
+			} catch (e) {
+				/* storage unavailable — SSR defaults stand */
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

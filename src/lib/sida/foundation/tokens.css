@@ -8,13 +8,13 @@
  * Layers:
  *   :root             — base / light theme defaults
  *   .theme-dark       — dark re-mapping (same tokens, different values)
- *   .product-<id>     — product accent re-mapping (values change per product)
+ *   .sida-product-<id>     — product accent re-mapping (values change per product)
  *
  * Scope ownership: theme/product classes live on <html> (seeded pre-paint by
  * app.html, synced live by the sidaSettings subscriber). Inner wrappers must
  * NOT carry their own theme/product classes — a stale wrapper scope would
  * override the persisted root on reload (white flash) and break the
- * co-located `.theme-dark.product-<id>` compounds below.
+ * co-located `.theme-dark.sida-product-<id>` compounds below.
  */
 
 :root {
@@ -29,7 +29,7 @@
 	 * The default scope below is the package's neutral default accent
 	 * (green) for unscoped surfaces — it belongs to no product. Each
 	 * product overrides these same names inside its own
-	 * `.product-<slug>` scope (see the zero-built-in template below). */
+	 * `.sida-product-<slug>` scope (see the zero-built-in template below). */
 	--sida-product-accent: #0d7c43;
 	--sida-product-accent-hover: #0b6b3a;
 	--sida-product-accent-active: #095b31;
@@ -182,15 +182,16 @@
 
 /* Zero-built-in template: the package ships the accent-scope PATTERN only,
  * with none of any real product's color values. Each product authors one
- * `.product-<slug>` block (8 variables) plus one
- * `.theme-dark.product-<slug>` block (4 dark overrides) in its OWN
+ * `.sida-product-<slug>` block (8 variables) plus one
+ * `.theme-dark.sida-product-<slug>` block (4 dark overrides) in its OWN
  * stylesheet — see `demo/product-accents.css` for the four reference
- * products' worked values. `product-*` is a reserved class prefix owned by
- * the `sidaSettings` subscriber (renamed to `sida-product-*` separately).
+ * products' worked values. `sida-product-*` is a reserved class prefix owned
+ * by the `sidaSettings` subscriber — hosts must not use it for anything but
+ * product accent scopes.
  *
  * Template (replace <slug> and every value):
  *
- * .product-<slug> {
+ * .sida-product-<slug> {
  * 	--sida-product-accent: #000000;
  * 	--sida-product-accent-hover: #000000;
  * 	--sida-product-accent-active: #000000;
@@ -200,7 +201,7 @@
  * 	--sida-product-accent-contrast: #ffffff;
  * 	--sida-product-accent-subtle-40: rgba(0, 0, 0, 0.4);
  * }
- * .theme-dark.product-<slug> {
+ * .theme-dark.sida-product-<slug> {
  * 	--sida-product-accent-subtle: #000000;
  * 	--sida-product-accent-border: #000000;
  * 	--sida-product-accent-text: #000000;
@@ -301,7 +302,7 @@ textarea:focus-visible {
  * The component library is not part of any single product, so it pins its own
  * accent family (YOUreka brand orange) that no product scope can change.
  * Declared directly on the docs root element, these own declarations override
- * any inherited `product-*` value for the docs subtree. */
+ * any inherited `sida-product-*` value for the docs subtree. */
 .docs-accent {
 	--sida-product-accent: #fe7303;
 	--sida-product-accent-hover: #e66602;

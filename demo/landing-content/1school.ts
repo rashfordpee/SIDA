@@ -12,7 +12,7 @@ export const oneSchoolContent: LandingContent = {
 	monogram: '1',
 	brand: '1School, a YOUreka product',
 	byline: 'by YOUreka',
-	accentClass: 'product-1school',
+	accentClass: 'sida-product-1school',
 	nav: {
 		destinations: [
 			{ id: 'about', label: 'About' },

@@ -144,12 +144,12 @@
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			SIDA has no "accent color" field — the visual accent is a small block of CSS
 			you author, named
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">.product-&lt;slug&gt;</code>.
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">.sida-product-&lt;slug&gt;</code>.
 			Take the hex from your spec template and fill in this block in your app CSS,
 			right after the SIDA styles import:
 		</p>
 		<CodeBlock
-			code={`.product-<slug> {\n  --sida-product-accent: <hex>;\n  --sida-product-accent-hover: <darker>;\n  --sida-product-accent-active: <darkest>;\n  --sida-product-accent-subtle: <pale tint>;\n  --sida-product-accent-border: <mid tint>;\n  --sida-product-accent-text: <readable-on-pale>;\n  --sida-product-accent-contrast: #ffffff;\n  --sida-product-accent-subtle-40: <pale tint at 40%>;\n}\n.theme-dark.product-<slug> {\n  --sida-product-accent-subtle: <dark-surface tint>;\n  --sida-product-accent-border: <dark mid tint>;\n  --sida-product-accent-text: <bright readable-on-dark>;\n  --sida-product-accent-subtle-40: <dark tint at 40%>;\n}`}
+			code={`.sida-product-<slug> {\n  --sida-product-accent: <hex>;\n  --sida-product-accent-hover: <darker>;\n  --sida-product-accent-active: <darkest>;\n  --sida-product-accent-subtle: <pale tint>;\n  --sida-product-accent-border: <mid tint>;\n  --sida-product-accent-text: <readable-on-pale>;\n  --sida-product-accent-contrast: #ffffff;\n  --sida-product-accent-subtle-40: <pale tint at 40%>;\n}\n.theme-dark.sida-product-<slug> {\n  --sida-product-accent-subtle: <dark-surface tint>;\n  --sida-product-accent-border: <dark mid tint>;\n  --sida-product-accent-text: <bright readable-on-dark>;\n  --sida-product-accent-subtle-40: <dark tint at 40%>;\n}`}
 			label="Copy accent scope template"
 			class="mt-3 max-w-2xl"
 		/>
@@ -159,7 +159,7 @@
 			content's
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">accentClass</code>
 			to
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">product-&lt;slug&gt;</code>
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-&lt;slug&gt;</code>
 			and the shell picks it up automatically. Two rules of thumb: keep the
 			text-on-tint pairs readable (dark text on the pale tint, bright text on the
 			dark tint), and if your hex sits close to an existing product accent, reuse
@@ -167,7 +167,11 @@
 			pattern only — no real product's color values. This repo's four reference
 			accents live in the demo stylesheet
 			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/product-accents.css</code>),
-			outside the published package.
+			outside the published package. The
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-*</code>
+			prefix is reserved and collision-proof: the shell sweeps every scope
+			with that prefix on each switch, so a newly registered product's
+			accent can never leak into (or inherit) another product's.
 		</p>
 	</section>
 

@@ -142,7 +142,7 @@
 				<p class="px-3 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Switch product</p>
 				{#each productList as p (p.id)}
 					{@const current = isCurrent(p.id)}
-					{@const scope = `product-${p.id}`}
+					{@const scope = `sida-product-${p.id}`}
 					{#snippet ItemLogo()}
 						<p.logo size={19} aria-hidden="true" />
 					{/snippet}

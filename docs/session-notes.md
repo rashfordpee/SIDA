@@ -231,3 +231,20 @@ fixes land (next tasks).
   intent types (state-function exports arrive with item 3).
 - Docs in same task: `building-with-ai` (intents + deployment-model
   sections), `shells` (switcher behaviour + prop).
+
+## Items 2+6 — collision-proof scopes + theme-flip fix committed (implemented)
+
+- `product-` renamed to `sida-product-*` (reserved, collision-proof) across
+  the subscriber, seeder, switcher, admin scope, tokens template, demo
+  accents/landing values, styles comment, and docs.
+- Hardcoded `PRODUCT_CLASSES` replaced by a dynamic prefix sweep in the
+  `sidaSettings` subscriber (THEME_/FONT_SIZE_ lists stay — closed sets).
+- Commits the prior uncommitted theme fix verbatim (app.html seeder +
+  `sida-preload`, `<html>` as single scope owner, bare `+layout` wrapper):
+  root cause was SSR/hydration flash, not the class leak.
+- Regression guard `scripts/guard-scope-ownership.mjs` wired into
+  `npm run check`: bans theme/product/font-size scopes in `sidaScopes`
+  and the root wrapper, requires the seeder, bans stale `.product-`
+  selectors in shipped + demo CSS.
+- Docs in same task: `building-with-ai` accent section (template prefix +
+  sweep note).

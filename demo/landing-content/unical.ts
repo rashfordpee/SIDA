@@ -9,7 +9,7 @@ export const unicalContent: LandingContent = {
 	monogram: 'U',
 	brand: 'UNICAL IDID, a YOUreka product',
 	byline: 'by YOUreka',
-	accentClass: 'product-unical',
+	accentClass: 'sida-product-unical',
 	nav: {
 		destinations: [
 			{ id: 'about', label: 'About' },

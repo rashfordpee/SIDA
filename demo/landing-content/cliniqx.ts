@@ -9,7 +9,7 @@ export const cliniqxContent: LandingContent = {
 	monogram: 'C',
 	brand: 'ClinIQx, a YOUreka product',
 	byline: 'by YOUreka',
-	accentClass: 'product-cliniqx',
+	accentClass: 'sida-product-cliniqx',
 	nav: {
 		destinations: [
 			{ id: 'about', label: 'About' },

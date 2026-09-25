@@ -4,18 +4,16 @@
  * `sida/foundation/tokens.css`); the four reference products' actual color
  * values live here, in this repo's demo stylesheet, imported by
  * `src/routes/layout.css`. A consumer authors the same two-block shape for
- * their own `product-<slug>` scope in their own CSS.
- *
- * NOTE: `product-` is being renamed to `sida-product-` (collision-proof
- * prefix) — see the pending class-management fix. This file will be renamed
- * with it; do not copy these selectors verbatim into a new product.
+ * their own `sida-product-<slug>` scope in their own CSS (`sida-product-*`
+ * is the collision-proof reserved prefix owned by the `sidaSettings`
+ * subscriber).
  */
 
 /* ============================ Product accents ========================== */
 
 /* PayIQue — green accent (mirrors the :root defaults so the product can be
    pinned green inside any scope, e.g. the product switcher). */
-.product-payique {
+.sida-product-payique {
 	--sida-product-accent: #0d7c43;
 	--sida-product-accent-hover: #0b6b3a;
 	--sida-product-accent-active: #095b31;
@@ -25,7 +23,7 @@
 	--sida-product-accent-contrast: #ffffff;
 	--sida-product-accent-subtle-40: rgba(228, 245, 236, 0.4);
 }
-.theme-dark.product-payique {
+.theme-dark.sida-product-payique {
 	--sida-product-accent-subtle: #11331f;
 	--sida-product-accent-border: #1f5a38;
 	--sida-product-accent-text: #5fd38f;
@@ -33,7 +31,7 @@
 }
 
 /* ClinIQx — controlled cyan/blue accent */
-.product-cliniqx {
+.sida-product-cliniqx {
 	--sida-product-accent: #1479b6;
 	--sida-product-accent-hover: #126fa7;
 	--sida-product-accent-active: #0e5c8b;
@@ -42,7 +40,7 @@
 	--sida-product-accent-text: #12639c;
 	--sida-product-accent-subtle-40: rgba(227, 242, 251, 0.4);
 }
-.theme-dark.product-cliniqx {
+.theme-dark.sida-product-cliniqx {
 	--sida-product-accent-subtle: #10293a;
 	--sida-product-accent-border: #1b5575;
 	--sida-product-accent-text: #62bdf0;
@@ -52,7 +50,7 @@
 /* 1School — rose accent (provisional).
    Landing-local product: not part of the authenticated shell registry yet.
    Values are a provisional non-purple placeholder pending brand confirmation. */
-.product-1school {
+.sida-product-1school {
 	--sida-product-accent: #b62f5b;
 	--sida-product-accent-hover: #9e2a50;
 	--sida-product-accent-active: #862344;
@@ -62,7 +60,7 @@
 	--sida-product-accent-contrast: #ffffff;
 	--sida-product-accent-subtle-40: rgba(249, 233, 239, 0.4);
 }
-.theme-dark.product-1school {
+.theme-dark.sida-product-1school {
 	--sida-product-accent-subtle: #3a1424;
 	--sida-product-accent-border: #6b2a45;
 	--sida-product-accent-text: #f08cb0;
@@ -72,7 +70,7 @@
 /* UNICAL IDID — royal blue accent (#003893). Single source value; the whole
    family (hover/active/subtle/border/text/contrast + dark variants) is
    derived from it. */
-.product-unical {
+.sida-product-unical {
 	--sida-product-accent: #003893;
 	--sida-product-accent-hover: #003077;
 	--sida-product-accent-active: #002a68;
@@ -82,7 +80,7 @@
 	--sida-product-accent-contrast: #ffffff;
 	--sida-product-accent-subtle-40: rgba(224, 231, 242, 0.4);
 }
-.theme-dark.product-unical {
+.theme-dark.sida-product-unical {
 	--sida-product-accent-subtle: #12264a;
 	--sida-product-accent-border: #1e3d70;
 	--sida-product-accent-text: #85a4de;
