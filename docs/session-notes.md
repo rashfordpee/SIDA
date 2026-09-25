@@ -289,3 +289,15 @@ Docs in same task: `shells` (export-surface rewrite), `building-with-ai`
 - `product-spec-template.md` updated (`/app` CTAs, root-relative links).
 - Docs in same task: `building-with-ai` (landing + route-shape section),
   `shells` (NotFound/PageError surfaces), spec template.
+
+## Item 7 — InfoNET storage versioning (implemented)
+
+- `INFONET_STORAGE_VERSION` constant composes the persistence key
+  (`sida:infonet-v<N>`): bumping reseeds by orphaning the previous key, so
+  stale rows can never resurrect deleted items. Bump procedure + edit-wipe
+  warning documented at the declaration. (Symptom-specific last mile still
+  conditional on identifying the exact reappeared item — no removal commit
+  exists, so mechanisms, not history, were fixed.)
+- `dist/` + `*.tgz` added to `.gitignore`: stale build output can no longer
+  sit in the tree and be mistaken for source.
+- Docs: session-notes only; no public-page impact.

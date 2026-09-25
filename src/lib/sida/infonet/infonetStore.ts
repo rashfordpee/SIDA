@@ -77,11 +77,16 @@ function withProduct(
 // ─────────────────────────────────────────────────────────────────────────────
 // MOCK PERSISTENCE — localStorage-backed (was in-memory only).
 // CMS entries survive reloads and HMR in this browser; nothing leaves the
-// device. Bump STORAGE_VERSION to reseed (e.g. when seed content changes).
+// device. Bump INFONET_STORAGE_VERSION to reseed (e.g. when seed content
+// changes): the version is part of the key, so old keys are orphaned by
+// design — stale rows can never resurrect deleted items. This also means a
+// bump wipes local CMS edits; document it when you bump.
 // Uploaded-image blob: URLs still die on reload (session-only by nature) —
 // those figures degrade via InfoNetBody's onerror removal until real storage.
 // ─────────────────────────────────────────────────────────────────────────────
-const STORAGE_KEY = 'sida:infonet-v1';
+/** Bump to reseed persisted InfoNET entries (orphans the previous key). */
+export const INFONET_STORAGE_VERSION = 1;
+const STORAGE_KEY = `sida:infonet-v${INFONET_STORAGE_VERSION}`;
 
 const PRODUCT_IDS = Object.keys(products) as ProductId[];
 
