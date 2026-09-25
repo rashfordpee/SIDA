@@ -1,5 +1,5 @@
 import { HeartPulse } from 'lucide-svelte';
-import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '../types';
+import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '$lib/sida/config/types';
 
 export const cliniqxNav: NavGroup[] = [
 	{
@@ -11,8 +11,8 @@ export const cliniqxNav: NavGroup[] = [
 		id: 'cliniqx-care',
 		label: 'Care',
 		items: [
-			{ id: 'appointments', label: 'Appointments', icon: 'calendar-days', badge: 1 },
-			{ id: 'patients', label: 'Patients', icon: 'person-standing' },
+			{ id: 'appointments', label: 'Appointments', icon: 'calendar-days', pageId: 'appointments', badge: 1 },
+			{ id: 'patients', label: 'Patients', icon: 'person-standing', pageId: 'patients' },
 			{ id: 'health-records', label: 'Health Records', icon: 'heart-pulse' }
 		]
 	},
@@ -116,5 +116,9 @@ export const cliniqxConfig: ProductConfig = {
 	logo: HeartPulse,
 	navigation: cliniqxNav,
 	hotActions: cliniqxHotActions,
-	infoNet: cliniqxInfoNet
+	infoNet: cliniqxInfoNet,
+	profileFields: [
+		{ label: 'Marital status', value: 'Single' },
+		{ label: 'Blood group', value: 'O+' }
+	]
 };

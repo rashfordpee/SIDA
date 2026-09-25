@@ -1,117 +1,50 @@
 @import 'tailwindcss';
 
-/* SIDA semantic tokens are the source of truth. Tailwind utilities consume
- * these variables so the visual system is governed by SIDA, not by arbitrary
- * per-component values. Values re-map per theme, product and tone via the
- * class scopes defined in foundation/tokens.css. */
-@import '../lib/sida/foundation/tokens.css';
-
-/* Tailwind v4 namespaces resolve to SIDA tokens. Because these use `inline`,
- * the utilities transparently follow theme / product / tone switches. */
-@theme inline {
-	/* typography (IBM Plex Sans variable; system stack as fallback) */
-	--font-sans:
-		'IBM Plex Sans Variable',
-		ui-sans-serif,
-		system-ui,
-		-System,
-		'Segoe UI',
-		Roboto,
-		Helvetica,
-		Arial,
-		sans-serif;
-
-	/* surfaces */
-	--color-canvas: var(--sida-surface-canvas);
-	--color-panel: var(--sida-surface-panel);
-	--color-elevated: var(--sida-surface-elevated);
-	--color-inverse: var(--sida-surface-inverse);
-
-	/* text */
-	--color-ink: var(--sida-text-primary);
-	--color-ink-secondary: var(--sida-text-secondary);
-	--color-ink-tertiary: var(--sida-text-tertiary);
-	--color-ink-disabled: var(--sida-text-disabled);
-	--color-on-contrast: var(--sida-text-on-contrast);
-
-	/* brand */
-	--color-brand-orange: var(--sida-brand-orange);
-	--color-brand-green: var(--sida-brand-green);
-
-	/* product accent */
-	--color-accent: var(--sida-product-accent);
-	--color-accent-hover: var(--sida-product-accent-hover);
-	--color-accent-active: var(--sida-product-accent-active);
-	--color-accent-subtle: var(--sida-product-accent-subtle);
-	--color-accent-border: var(--sida-product-accent-border);
-	--color-accent-text: var(--sida-product-accent-text);
-	--color-accent-contrast: var(--sida-product-accent-contrast);
-
-	/* status */
-	--color-success: var(--sida-status-success);
-	--color-success-subtle: var(--sida-status-success-subtle);
-	--color-warning: var(--sida-status-warning);
-	--color-warning-subtle: var(--sida-status-warning-subtle);
-	--color-danger: var(--sida-status-danger);
-	--color-danger-subtle: var(--sida-status-danger-subtle);
-	--color-information: var(--sida-status-information);
-	--color-information-subtle: var(--sida-status-information-subtle);
-
-	/* composite tints (pre-mixed alpha, no color-mix) */
-	--color-danger-subtle-30: var(--sida-status-danger-subtle-30);
-	--color-accent-subtle-40: var(--sida-product-accent-subtle-40);
-	--color-ink-tertiary-60: var(--sida-text-tertiary-60);
-
-	/* borders */
-	--color-line-subtle: var(--sida-border-subtle);
-	--color-line-default: var(--sida-border-default);
-	--color-line-strong: var(--sida-border-strong);
-
-	/* radius (4 / 8 / 999 ladder) */
-	--radius-xs: var(--sida-radius-xs);
-	--radius-sm: var(--sida-radius-sm);
-
-	/* elevation */
-	--shadow-sm: var(--sida-shadow-sm);
-	--shadow-md: var(--sida-shadow-md);
-	--shadow-lg: var(--sida-shadow-lg);
-
-	/* motion */
-	--ease-standard: var(--sida-ease-standard);
-	--ease-emphasized: var(--sida-ease-emphasized);
-	--ease-decelerate: var(--sida-ease-decelerate);
-	--duration-fast: var(--sida-duration-fast);
-	--duration-base: var(--sida-duration-base);
-	--duration-slow: var(--sida-duration-slow);
-
-	/* dimension */
-	--spacing-touch: var(--sida-touch-target);
-
-	/* spacing: 4px system ladder bridged from SIDA tokens */
-	--spacing-1: var(--sida-space-1); /* 4px */
-	--spacing-2: var(--sida-space-2); /* 8px */
-	--spacing-3: var(--sida-space-3); /* 12px */
-	--spacing-4: var(--sida-space-4); /* 16px */
-	--spacing-5: var(--sida-space-5); /* 20px */
-	--spacing-6: var(--sida-space-6); /* 24px */
-	--spacing-7: var(--sida-space-7); /* 28px */
-	--spacing-8: var(--sida-space-8); /* 32px */
-	--spacing-9: var(--sida-space-9); /* 36px */
-	--spacing-10: var(--sida-space-10); /* 40px */
-	--spacing-11: 44px;
-	--spacing-12: var(--sida-space-12); /* 48px */
-	--spacing-16: var(--sida-space-16); /* 64px */
-
-	/* mobile page gutter: 16px <360px, 20px >=360px (desktop overrides md:px-8) */
-	--spacing-gutter: var(--sida-page-gutter-mobile);
-}
+/* SIDA semantic tokens are the source of truth, plus the Tailwind v4 bridge
+ * that maps utilities onto them. Both live in the packaged library
+ * (`$lib/styles.css`) so consumers share the exact same source.
+ * Demo-only product accent values live outside the package in
+ * `demo/product-accents.css` (the package ships the pattern, not the values). */
+@import '../lib/styles.css';
+@import '../../demo/product-accents.css';
 
 @layer base {
+	button,
+	[role='button'] {
+		cursor: pointer;
+	}
+
 	button,
 	input,
 	select,
 	textarea {
 		font: inherit;
+	}
+
+	/* Hide the native number input stepper; amounts use custom controls or none. */
+	input[type='number'] {
+		appearance: textfield;
+		-moz-appearance: textfield;
+	}
+
+	input[type='number']::-webkit-outer-spin-button,
+	input[type='number']::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	/* Hide the native search clear button — SearchField renders its own
+	 * labelled clear control, so the browser's built-in ✕ would duplicate it. */
+	input[type='search']::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		display: none;
+	}
+
+	/* Long words, links and IDs stay inside their container. Labels and
+	 * badges opt out with `whitespace-nowrap` (plus truncation) so they
+	 * never wrap — `nowrap` takes precedence where both apply. */
+	:where(p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4, a) {
+		overflow-wrap: break-word;
 	}
 }
 
@@ -169,5 +102,26 @@
 		@media (hover: hover) {
 			@slot;
 		}
+	}
+}
+
+/* Touch fallback: `no-hover:` applies only where hover is impossible, so
+ * hover-revealed controls (paired with `group-hover:` / `group-focus-within:`
+ * plus `focus-visible:`) stay reachable on touch instead of stranded at
+ * `opacity-0`. The hover-gated variants above never fire there by design. */
+@custom-variant no-hover {
+	@media (hover: none) {
+		@slot;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom tooltips are a desktop hover affordance. Coarse-pointer
+ * devices cannot hover (and would otherwise pop them on tap-focus);
+ * hide them entirely so mobile never shows hover labels.             *
+ * ------------------------------------------------------------------ */
+@media (hover: none) {
+	.sida-tooltip {
+		display: none;
 	}
 }

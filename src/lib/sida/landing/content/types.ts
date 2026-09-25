@@ -1,4 +1,9 @@
+import type { IconProps } from 'lucide-svelte';
+import type { Component } from 'svelte';
+
 export type CtaVariant = 'primary' | 'secondary' | 'ghost' | 'subtle' | 'danger';
+
+export type LucideIcon = Component<IconProps>;
 
 export interface LandingCTA {
 	label: string;
@@ -11,6 +16,13 @@ export interface ContentSection {
 	body: string[];
 }
 
+/** Peer sub-sections of the same page rendered as underline tabs (see Tabs.svelte). */
+export interface TabbedSection {
+	id: string;
+	label: string;
+	sections: ContentSection[];
+}
+
 export interface NavDestination {
 	id: string;
 	label: string;
@@ -21,9 +33,14 @@ export interface NavDestination {
 	sections?: ContentSection[];
 	/** Render sections as an expandable accordion instead of static blocks. */
 	accordion?: boolean;
+	/** Optional peer categories rendered as underline tabs (takes precedence over sections/accordion). */
+	tabs?: TabbedSection[];
 }
 
 export interface HeroImage {
+	/** stable semantic key (e.g. "acme-mobile-workspace-01"), NOT an asset
+	 *  import. The host resolves each key to a real image URL and passes it in
+	 *  (see the demo resolver in src/routes/landing/). */
 	src: string;
 	alt: string;
 	/** CSS object-position focal point, e.g. 'center' | 'top' | '40% 60%' */
@@ -56,6 +73,24 @@ export interface HeroMedia {
 	slides?: HeroSlide[];
 }
 
+/**
+ * A single proof/metric item for the TrustStrip. Values must be verified —
+ * never manufactured. Keep placeholder values ("—") until real data exists.
+ */
+export interface TrustItem {
+	/** Verified value, e.g. "24,812", "214K+", or a clearly-marked placeholder ("—"). */
+	value: string;
+	/** Short label, e.g. "Active users". */
+	label: string;
+	/** Stable key for future dynamic wiring (backend/stats endpoints), e.g. "activeUsers". */
+	metric?: string;
+	/** Optional quiet provenance, e.g. "As of Aug 2026". */
+	asOf?: string;
+	/** Optional supporting icon (decorative; metrics items typically omit it). */
+	icon?: LucideIcon;
+	ariaLabel?: string;
+}
+
 export interface FooterColumn {
 	title: string;
 	links: { label: string; href: string }[];
@@ -83,6 +118,8 @@ export interface LandingContent {
 		/** Mobile media placement relative to hero copy. Defaults to 'after-copy'. */
 		mobileMediaPosition?: MobileMediaPosition;
 	};
+	/** Per-product proof layer rendered as a TrustStrip after the hero. */
+	trust?: { items: TrustItem[] };
 	pages: NavDestination[];
 	footer: {
 		columns: FooterColumn[];

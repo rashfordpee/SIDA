@@ -1,0 +1,247 @@
+<script lang="ts">
+	import { Copy, Check, Download } from 'lucide-svelte';
+	import Button from '$lib/sida/components/Button.svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
+	import CodeBlock from '../CodeBlock.svelte';
+
+	const TEMPLATE_HREF = '/product-spec-template.md';
+
+	let templateCopied = $state(false);
+	let copyFailed = $state(false);
+
+	async function copyTemplate() {
+		copyFailed = false;
+		try {
+			const res = await fetch(TEMPLATE_HREF);
+			if (!res.ok) throw new Error('fetch failed');
+			await navigator.clipboard.writeText(await res.text());
+			templateCopied = true;
+			setTimeout(() => (templateCopied = false), 2000);
+		} catch {
+			copyFailed = true;
+		}
+	}
+</script>
+
+<div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
+	<section class="mb-12 flex flex-col gap-3">
+		<h1 class="text-3xl font-semibold tracking-tight text-ink">Building with AI</h1>
+		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+			The fastest way to add a product to SIDA is with an AI coding agent. You
+			describe your product by filling in one template file; the agent reads it
+			and builds everything. No prior SIDA knowledge needed — this page is
+			the whole manual.
+		</p>
+		<div class="mt-2 flex flex-wrap items-center gap-2">
+			<Button href="/docs" variant="secondary">Back to Overview</Button>
+		</div>
+	</section>
+
+	<section id="mental-model" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The mental model</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			A SIDA product is two things. First, a <strong class="font-semibold text-ink">registration</strong>:
+			an entry describing the product's identity, navigation, actions and starter
+			content, validated by SIDA and plugged into the shared shell (header,
+			navigation rail, command centre, InfoNET, profile). Second, a
+			<strong class="font-semibold text-ink">landing page</strong>: public hero,
+			trust strip, inner pages and footer. The shell, the components and the
+			design tokens (the named colors, spacing, and radii) already exist — a new
+			product adds content and configuration, never new infrastructure.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			So building with AI is a handoff, not a conversation. You fill in the
+			product spec template (below), send it to your agent with the ready-made
+			prompt, and review what comes back. Your job is words and decisions; the
+			agent's job is code and wiring.
+		</p>
+	</section>
+
+	<section id="template" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The product spec template</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			One Markdown file, two parts. Save your filled copy as
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">&lt;product-slug&gt;.product.md</code>
+			— for example
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">my-product.product.md</code>.
+		</p>
+		<div class="mt-4 flex max-w-2xl flex-col gap-4">
+			<div>
+				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part A — Registration (validated by code)</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Identity (name, slug, monogram, brand, tagline, members, logo icon),
+					accent color preference, navigation groups and items, hot actions,
+					InfoNET seed items and optional profile fields. Every field maps 1:1 to
+					SIDA's product schema, and the agent runs
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">validateProduct</code>
+					on it — blanks and bad values fail loudly with the exact field named,
+					so nothing slips through half-filled.
+				</p>
+			</div>
+			<div>
+				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part B — Landing content (words, not code)</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Landing nav, hero title and description, calls to action, media
+					descriptions with alt text, trust-strip metrics (use
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
+					until values are verified — never invent numbers), the standard inner
+					pages (About, Features, FAQ, Contact, Privacy, Terms) and footer
+					columns. Your job here is writing; the agent handles assets and wiring.
+				</p>
+			</div>
+		</div>
+		<div class="mt-5 flex max-w-2xl flex-wrap items-center gap-2">
+			<Button variant="primary" onclick={copyTemplate}>
+				{#snippet startIcon()}
+					{#if templateCopied}
+						<Check size={15} aria-hidden="true" />
+					{:else}
+						<Copy size={15} aria-hidden="true" />
+					{/if}
+				{/snippet}
+				{templateCopied ? 'Copied!' : 'Copy template'}
+			</Button>
+			<Button href={TEMPLATE_HREF} download="product-spec-template.md" variant="secondary">
+				{#snippet startIcon()}
+					<Download size={15} aria-hidden="true" />
+				{/snippet}
+				Download template
+			</Button>
+		</div>
+		{#if copyFailed}
+			<p class="mt-3 max-w-2xl text-sm text-ink-secondary">
+				Copy didn't work in this browser — use
+				<Tooltip content="Download the template file">
+					<a
+						href={TEMPLATE_HREF}
+						download="product-spec-template.md"
+						class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+					>
+						Download template
+					</a>
+				</Tooltip>
+				instead.
+			</p>
+		{/if}
+	</section>
+
+	<section id="agent-prompt" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The agent prompt</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Attach your filled
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">&lt;product-slug&gt;.product.md</code>
+			to the conversation and send this prompt as-is:
+		</p>
+		<CodeBlock
+			code={`I want to add a new product to my SIDA app. My filled-in product spec is attached: <product-slug>.product.md (replace with the real filename).\n\nUsing the SIDA component library docs (especially "Building with AI" and "Shells") and the registration API (defineProduct / registerProduct / validateProduct from '@rashfordpee/youreka-sida'):\n\n1. Scaffold my product from Part A of the spec and register it with defineProduct + registerProduct.\n2. Build the landing content from Part B of the spec, resolving hero media to real assets.\n3. Run validateProduct on the registration and fix every problem it reports — do not ship with validation errors.\n4. Reuse existing shell pieces (Shell, CommandCentre, InfonetPage, PageRenderer) and register your own pages with registerPage; flag anything the spec asks for that needs a brand-new page component.\n5. Give the product its accent scope and wire views per the "Building with AI" walkthrough (accent section, view-wiring recipe).\n6. Do not invent fields outside the spec. Ask me before adding anything I didn't describe.`}
+			label="Copy agent prompt"
+			class="mt-3 max-w-2xl"
+		/>
+	</section>
+
+	<section id="accent" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Give your product its accent</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			SIDA has no "accent color" field — the visual accent is a small block of CSS
+			you author, named
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">.product-&lt;slug&gt;</code>.
+			Take the hex from your spec template and fill in this block in your app CSS,
+			right after the SIDA styles import:
+		</p>
+		<CodeBlock
+			code={`.product-<slug> {\n  --sida-product-accent: <hex>;\n  --sida-product-accent-hover: <darker>;\n  --sida-product-accent-active: <darkest>;\n  --sida-product-accent-subtle: <pale tint>;\n  --sida-product-accent-border: <mid tint>;\n  --sida-product-accent-text: <readable-on-pale>;\n  --sida-product-accent-contrast: #ffffff;\n  --sida-product-accent-subtle-40: <pale tint at 40%>;\n}\n.theme-dark.product-<slug> {\n  --sida-product-accent-subtle: <dark-surface tint>;\n  --sida-product-accent-border: <dark mid tint>;\n  --sida-product-accent-text: <bright readable-on-dark>;\n  --sida-product-accent-subtle-40: <dark tint at 40%>;\n}`}
+			label="Copy accent scope template"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			That is 8 tokens for light mode and 4 overrides for dark mode — the main,
+			hover, and pressed colors stay the same in the dark. Set your landing
+			content's
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">accentClass</code>
+			to
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">product-&lt;slug&gt;</code>
+			and the shell picks it up automatically. Two rules of thumb: keep the
+			text-on-tint pairs readable (dark text on the pale tint, bright text on the
+			dark tint), and if your hex sits close to an existing product accent, reuse
+			that scope instead of adding a near-duplicate. The package ships this
+			pattern only — no real product's color values. This repo's four reference
+			accents live in the demo stylesheet
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/product-accents.css</code>),
+			outside the published package.
+		</p>
+	</section>
+
+	<section id="registration" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the agent does</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The agent turns Part A into a registration call. It checks that call with
+			validation code before anything ships. Below is the shape it must produce.
+			The id shown is a placeholder — yours comes from the spec.
+		</p>
+		<CodeBlock
+			code={`import { defineProduct, registerProduct } from '@rashfordpee/youreka-sida';\n\nregisterProduct(\n  defineProduct({\n    id: 'my-product',\n    name: 'My Product',\n    /* ...every Part A field from your spec file... */\n  })\n);`}
+			label="Copy registration snippet"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			All three registries start empty — the package ships zero product data,
+			zero pages, and zero landing content. Register pages
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerPage</code>)
+			before products, because product validation rejects nav items whose
+			pageId is not yet registered; register landing content with
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerLandingContent</code>.
+			This repo's demo wires all four reference products this way in
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/registry.ts</code>
+			— read it as the worked example. Product ids are plain strings: any
+			slug is accepted, and looking up an id with no registered product
+			throws immediately instead of rendering something wrong.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
+			Part B becomes landing content alongside it. When the agent hands the work
+			back, your review checklist is short: every nav destination opens, every
+			validation passes, no invented content, and trust metrics show
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
+			wherever you didn't supply verified numbers.
+		</p>
+	</section>
+
+	<section id="view-wiring" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Wire your views</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The shell draws the frame; you draw what goes inside it. View-switching
+			state is deliberately yours to own — about thirty lines. Keep a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">view</code>
+			variable, render the matching piece inside
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>,
+			and let your nav set the variable:
+		</p>
+		<CodeBlock
+			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage } from '@rashfordpee/youreka-sida';\n\nlet view = $state('home');\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} {busy} />\n  {:else if view === 'infonet'}\n    <InfonetPage />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
+			label="Copy view-wiring recipe"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			That is the whole pattern: home gets the command centre, InfoNET gets its
+			page, profile gets its page, and every nav item without its own screen falls
+			back to a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ModuleView</code>
+			titled from the item. A blessed navigation module (shared view state the
+			library owns) comes later, once real consumer shapes are known — this recipe
+			is the supported path until then, proven in SIDA's own consumer test.
+		</p>
+	</section>
+
+	<section id="not-included" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Two boundaries, stated so nobody goes looking. First, the Content Editor UI
+			you may have seen in SIDA's demo app is reference code, not package content:
+			registration seeds your InfoNET items directly (see Part A of the template),
+			but building an editing UI for your own product — plus the real sign-in and
+			storage behind it — is your build, not something the package provides today.
+			Second, hero images and media files are yours to host and resolve; the
+			landing content carries descriptions and alt text, and your app maps each
+			image key to a real URL.
+		</p>
+	</section>
+</div>

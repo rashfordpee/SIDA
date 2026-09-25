@@ -9,7 +9,12 @@
  *   :root             — base / light theme defaults
  *   .theme-dark       — dark re-mapping (same tokens, different values)
  *   .product-<id>     — product accent re-mapping (values change per product)
- *   .tone-<id>        — visual tone presentation remap (IA/behaviour unchanged)
+ *
+ * Scope ownership: theme/product classes live on <html> (seeded pre-paint by
+ * app.html, synced live by the sidaSettings subscriber). Inner wrappers must
+ * NOT carry their own theme/product classes — a stale wrapper scope would
+ * override the persisted root on reload (white flash) and break the
+ * co-located `.theme-dark.product-<id>` compounds below.
  */
 
 :root {
@@ -21,7 +26,10 @@
 
 	/* ---- Product accent family ----
 	 * One set of names; values swap when the active product changes.
-	 * Default scope below = PayIQue (green-derived). */
+	 * The default scope below is the package's neutral default accent
+	 * (green) for unscoped surfaces — it belongs to no product. Each
+	 * product overrides these same names inside its own
+	 * `.product-<slug>` scope (see the zero-built-in template below). */
 	--sida-product-accent: #0d7c43;
 	--sida-product-accent-hover: #0b6b3a;
 	--sida-product-accent-active: #095b31;
@@ -111,10 +119,18 @@
 	--sida-nav-expanded: 272px;
 	--sida-nav-collapsed: 72px;
 
-	/* ---- Mobile page gutter (mainframe content padding) ----
-	 * Constant 20px at every mobile width; grows into the notch-safe inset
-	 * on devices that report a horizontal safe area (landscape iPhone). */
-	--sida-page-gutter-mobile: max(20px, env(safe-area-inset-left));
+	/* ---- Mobile page gutter (shared primary alignment system) ----
+	 * 16px below 360px, 20px at 360px and above (approved SIDA mobile
+	 * gutters); grows into the notch-safe inset on devices that report a
+	 * horizontal safe area (landscape iPhone). */
+	--sida-page-gutter-mobile: max(16px, env(safe-area-inset-left));
+}
+
+/* Approved SIDA mobile gutters step from 16px to 20px at 360px. */
+@media (min-width: 360px) {
+	:root {
+		--sida-page-gutter-mobile: max(20px, env(safe-area-inset-left));
+	}
 }
 
 /* ============================= Theme: Dark ============================= */
@@ -164,92 +180,48 @@
 
 /* ============================ Product accents ========================== */
 
-/* PayIQue — green accent (mirrors the :root defaults so the product can be
-   pinned green inside any scope, e.g. the product switcher). */
-.product-payique {
-	--sida-product-accent: #0d7c43;
-	--sida-product-accent-hover: #0b6b3a;
-	--sida-product-accent-active: #095b31;
-	--sida-product-accent-subtle: #e4f5ec;
-	--sida-product-accent-border: #a9ddc0;
-	--sida-product-accent-text: #0c7742;
-	--sida-product-accent-contrast: #ffffff;
-	--sida-product-accent-subtle-40: rgba(228, 245, 236, 0.4);
-}
-.theme-dark.product-payique {
-	--sida-product-accent-subtle: #11331f;
-	--sida-product-accent-border: #1f5a38;
-	--sida-product-accent-text: #5fd38f;
-	--sida-product-accent-subtle-40: rgba(17, 51, 31, 0.4);
-}
-
-/* ClinIQx — controlled cyan/blue accent */
-.product-cliniqx {
-	--sida-product-accent: #1479b6;
-	--sida-product-accent-hover: #126fa7;
-	--sida-product-accent-active: #0e5c8b;
-	--sida-product-accent-subtle: #e3f2fb;
-	--sida-product-accent-border: #a8d4ee;
-	--sida-product-accent-text: #12639c;
-	--sida-product-accent-subtle-40: rgba(227, 242, 251, 0.4);
-}
-.theme-dark.product-cliniqx {
-	--sida-product-accent-subtle: #10293a;
-	--sida-product-accent-border: #1b5575;
-	--sida-product-accent-text: #62bdf0;
-	--sida-product-accent-subtle-40: rgba(16, 41, 58, 0.4);
-}
-
-/* 1School — rose accent (provisional).
-   Landing-local product: not part of the authenticated shell registry yet.
-   Values are a provisional non-purple placeholder pending brand confirmation. */
-.product-1school {
-	--sida-product-accent: #b62f5b;
-	--sida-product-accent-hover: #9e2a50;
-	--sida-product-accent-active: #862344;
-	--sida-product-accent-subtle: #f9e9ef;
-	--sida-product-accent-border: #e6b4c7;
-	--sida-product-accent-text: #a52a52;
-	--sida-product-accent-contrast: #ffffff;
-	--sida-product-accent-subtle-40: rgba(249, 233, 239, 0.4);
-}
-.theme-dark.product-1school {
-	--sida-product-accent-subtle: #3a1424;
-	--sida-product-accent-border: #6b2a45;
-	--sida-product-accent-text: #f08cb0;
-	--sida-product-accent-subtle-40: rgba(58, 20, 36, 0.4);
-}
-
-/* ============================ Visual tone ================================ */
-
-/*
- * Research-led (default) is defined by the base tokens above: restrained,
- * enterprise, quiet. Expressive re-maps surface/radius/shadow/weight only —
- * IA, interaction, accessibility and forms are identical to research-led.
+/* Zero-built-in template: the package ships the accent-scope PATTERN only,
+ * with none of any real product's color values. Each product authors one
+ * `.product-<slug>` block (8 variables) plus one
+ * `.theme-dark.product-<slug>` block (4 dark overrides) in its OWN
+ * stylesheet — see `demo/product-accents.css` for the four reference
+ * products' worked values. `product-*` is a reserved class prefix owned by
+ * the `sidaSettings` subscriber (renamed to `sida-product-*` separately).
+ *
+ * Template (replace <slug> and every value):
+ *
+ * .product-<slug> {
+ * 	--sida-product-accent: #000000;
+ * 	--sida-product-accent-hover: #000000;
+ * 	--sida-product-accent-active: #000000;
+ * 	--sida-product-accent-subtle: #000000;
+ * 	--sida-product-accent-border: #000000;
+ * 	--sida-product-accent-text: #000000;
+ * 	--sida-product-accent-contrast: #ffffff;
+ * 	--sida-product-accent-subtle-40: rgba(0, 0, 0, 0.4);
+ * }
+ * .theme-dark.product-<slug> {
+ * 	--sida-product-accent-subtle: #000000;
+ * 	--sida-product-accent-border: #000000;
+ * 	--sida-product-accent-text: #000000;
+ * 	--sida-product-accent-subtle-40: rgba(0, 0, 0, 0.4);
+ * }
  */
-.tone-expressive {
-	/* accent blended with the page text (pre-mixed, no color-mix) */
-	--sida-product-accent-text: #10673c;
-
-	--sida-shadow-md: 0 8px 20px rgba(16, 18, 22, 0.14), 0 2px 4px rgba(16, 18, 22, 0.08);
-	--sida-shadow-lg: 0 20px 44px rgba(16, 18, 22, 0.22);
-}
-.product-cliniqx.tone-expressive {
-	--sida-product-accent-text: #156595;
-}
-.theme-dark.tone-expressive {
-	--sida-product-accent-text: #3e956a;
-
-	--sida-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.55);
-	--sida-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.7);
-}
-.theme-dark.product-cliniqx.tone-expressive {
-	--sida-product-accent-text: #4493c3;
-}
 
 /* Base element reset that leans on tokens */
-* {
-	border-color: var(--sida-border-default);
+@layer base {
+	* {
+		border-color: var(--sida-border-default);
+	}
+
+	/* Pre-hydration lock (set by the inline script in app.html, released by
+	 * the root layout onMount): disarm transitions so the persisted-theme
+	 * flip lands instantly instead of cascading subtree by subtree. */
+	html.sida-preload *,
+	html.sida-preload *::before,
+	html.sida-preload *::after {
+		transition: none !important;
+	}
 }
 
 html,
@@ -277,6 +249,7 @@ body {
 		Arial,
 		sans-serif;
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
 	overscroll-behavior-x: none;
 }
@@ -298,6 +271,22 @@ textarea {
 	outline-offset: var(--sida-focus-ring-offset);
 }
 
+/* Text-like form fields signal focus with their border recolour, not the
+ * global outline — otherwise the outline doubles up with the border stroke
+ * and reads as two concentric rings. Checkboxes/radios/ranges keep the ring. */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: none;
+}
+
+/* ---- Font-size scopes ----
+ * Shell-wide text scaling for accessibility. Tailwind text utilities use rem
+ * units, so changing the root font size scales everything proportionally. */
+.font-size-default { font-size: 16px; }
+.font-size-large   { font-size: 18px; }
+.font-size-larger  { font-size: 20px; }
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -306,4 +295,29 @@ textarea {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 	}
+}
+
+/* ======================= Docs: fixed brand accent ========================
+ * The component library is not part of any single product, so it pins its own
+ * accent family (YOUreka brand orange) that no product scope can change.
+ * Declared directly on the docs root element, these own declarations override
+ * any inherited `product-*` value for the docs subtree. */
+.docs-accent {
+	--sida-product-accent: #fe7303;
+	--sida-product-accent-hover: #e66602;
+	--sida-product-accent-active: #c75702;
+	--sida-product-accent-subtle: #fdf0e1;
+	--sida-product-accent-border: #f9d3ab;
+	--sida-product-accent-text: #c95502;
+	--sida-product-accent-contrast: #ffffff;
+}
+
+.theme-dark .docs-accent {
+	--sida-product-accent: #ff7a0d;
+	--sida-product-accent-hover: #fe7303;
+	--sida-product-accent-active: #e66602;
+	--sida-product-accent-subtle: #3a2410;
+	--sida-product-accent-border: #7a4a1c;
+	--sida-product-accent-text: #ffa04a;
+	--sida-product-accent-contrast: #16181c;
 }

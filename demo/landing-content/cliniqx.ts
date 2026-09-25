@@ -1,5 +1,5 @@
-import type { LandingContent } from './types';
-import { heroPlaceholder } from './assets';
+import type { LandingContent } from '$lib/sida/landing/content/types';
+import { authRedirectFaq } from '$lib/sida/landing/content/shared';
 
 const base = '/landing/cliniqx';
 
@@ -16,7 +16,7 @@ export const cliniqxContent: LandingContent = {
 			{ id: 'services', label: 'Services' },
 			{ id: 'info', label: 'Info' }
 		],
-		signIn: { label: 'Sign in', href: '/', variant: 'ghost' },
+		signIn: { label: 'Sign in', href: '/?launch=cliniqx', variant: 'ghost' },
 		getStarted: { label: 'Get started', href: '/?launch=cliniqx', variant: 'primary' }
 	},
 	hero: {
@@ -24,16 +24,24 @@ export const cliniqxContent: LandingContent = {
 		description:
 			'Book appointments, find patients, and manage records from one shared YOUreka command centre, so the whole care team always works from the same view of the day.',
 		primaryCta: { label: 'Get started', href: '/?launch=cliniqx', variant: 'primary' },
-		secondaryCta: { label: 'See how it works', href: `${base}/info`, variant: 'secondary' },
+		secondaryCta: { label: 'Contact us', href: `${base}/contact`, variant: 'secondary' },
 		media: {
 			mode: 'image',
 			aspect: 'aspect-[4/3] md:aspect-[16/10]',
 			image: {
-				src: heroPlaceholder,
-				alt: 'ClinIQx care coordination overview'
+				src: 'cliniqx-care-team-reception-01',
+				alt: 'ClinIQx care team together at reception'
 			}
 		},
 		mobileMediaPosition: 'before-copy',
+	},
+	trust: {
+		items: [
+			{ value: '20', label: 'Active facilities', metric: 'activeFacilities' },
+			{ value: '69', label: 'Care professionals', metric: 'careProfessionals' },
+			{ value: '400', label: 'Patient encounters handled', metric: 'encounters' },
+			{ value: '15', label: 'Locations served', metric: 'locations' }
+		]
 	},
 	pages: [
 		{
@@ -92,6 +100,7 @@ export const cliniqxContent: LandingContent = {
 						'Sign in once with your YOUreka identity. The day, schedule and records are then ready in one place for the whole care team.'
 					]
 				},
+				authRedirectFaq,
 				{
 					heading: 'Who can see a patient record?',
 					body: [

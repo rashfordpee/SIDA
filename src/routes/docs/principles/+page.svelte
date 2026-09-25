@@ -1,0 +1,163 @@
+<script lang="ts">
+	import Button from '$lib/sida/components/Button.svelte';
+</script>
+
+<div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
+	<section class="mb-12 flex flex-col gap-3">
+		<h1 class="text-3xl font-semibold tracking-tight text-ink">Design Principles</h1>
+		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+			The rules SIDA actually follows when making decisions. Each one shows up in
+			the shipped components — file references are included, so you can check our
+			work instead of taking our word for it. This page describes consistent
+			practice, not a wishlist.
+		</p>
+		<div class="mt-2 flex flex-wrap items-center gap-2">
+			<Button href="/docs" variant="secondary">Back to Overview</Button>
+		</div>
+	</section>
+
+	<section id="token-driven" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">1. Token-driven, never raw values</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Every style points at a named SIDA token: surfaces, text, status colors, the
+			4px spacing grid, and the 4 / 8 / full corner-radius ladder. No made-up hex
+			values. No off-grid spacing. Switching theme or product accent swaps the same
+			tokens everywhere at once, through small scope classes on the root element.
+			The tokens file states it outright:
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">tokens.css</code>
+			is the single source of truth. Components read named values from it instead
+			of scattering raw values through markup.
+		</p>
+	</section>
+
+	<section id="progressive-disclosure" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">2. Progressive disclosure over dumping</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Show the essentials first. Advanced, raw, destructive, or rarely-used options
+			live one step away — behind a disclosure, a picker, or a secondary screen.
+			The InfoNET editor hides its markup reference inside a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">details</code>
+			disclosure. Authors pick actions from a picker instead of hand-writing markup.
+			Destructive operations live behind overflow menus — never beside the primary
+			call to action.
+		</p>
+	</section>
+
+	<section id="two-actions" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">3. Two actions max per group</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Never put more than two action buttons together, side by side or stacked.
+			Extra actions go into the library
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Menu</code>
+			behind a 3-dot overflow button (Lab candidate
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">OVL-03</code>).
+			The CMS list, the editor header, and both chat menus all follow this: two
+			visible actions, everything else behind the overflow. Formatting toolbars and
+			docs galleries are the only exemption.
+		</p>
+	</section>
+
+	<section id="delete" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">4. Delete means confirm + disintegrate</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Every delete action opens a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ConfirmDialog</code>
+			that makes you type the word
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">DELETE</code>.
+			And where the deleted item animates out of a list that stays on screen, a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">DisintegrationEffect</code>
+			plays before the data is actually removed. Nothing destructive happens silently.
+		</p>
+	</section>
+
+	<section id="one-shell" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">5. One shell, products swap underneath</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			There are no per-product shells. One composable
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
+			holds the navigation, the main content column, and InfoNET. A product
+			configuration — its navigation, hot actions, InfoNET content, and accent —
+			swaps in underneath the same components and the same discipline. A new product
+			is configuration plus registration, not a new interface. See <a href="/docs/shells" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">Shells</a>.
+		</p>
+	</section>
+
+	<section id="hybrid-law" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">6. Hybrid law: conversation understands, structure completes</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The Command Centre composer is the front door, not the room. Conversation
+			figures out intent; structured workflows finish the job — with steps,
+			back/continue, inline validation, an editable review, and confirmation before
+			leaving. Intent matching itself stays deliberately simple and predefined.
+			Status: this doctrine is in active use, but see the caveats below — it has
+			not been usability-validated.
+		</p>
+	</section>
+
+	<section id="allowlist" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">7. Allowlist, don’t escape</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Where non-developers write content, the system allowlists instead of escaping.
+			An allowlist names exactly what is permitted — everything else is denied by
+			default. The InfoNET body parser pulls out a small explicit tag allowlist
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ActionButton</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Callout</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Link</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Image</code>)
+			before markdown runs, so everything else renders as inert text. Smuggling in
+			an arbitrary component or script is impossible by construction.
+		</p>
+	</section>
+
+	<section id="canonical-ids" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">8. Canonical ids over ad-hoc strings</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Navigation targets, page references, and icons resolve through registries
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerPage</code>
+			/
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">pageRegistry</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">iconRegistry</code>).
+			A rename or typo therefore breaks loudly at type- or runtime-check time,
+			instead of silently rendering an empty page. Dangling references throw at startup.
+		</p>
+	</section>
+
+	<section id="touch-first" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">9. Touch-first, hover is enhancement</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Mobile (≈360px) is where the design starts. Desktop behavior is added on top
+			at larger breakpoints. Hover styles only apply where hover exists
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@media (hover: hover)</code>).
+			Tooltips hide entirely on touch. Primary interactive targets are 44px. Never
+			rely on hover alone for anything touch users need.
+		</p>
+	</section>
+
+	<section id="declared" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">10. Stubs and origins are declared, never half-built</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Every component declares its origin —
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">origin: 'lab'</code>
+			means it passed through the Component Lab's testing gallery;
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">origin: 'organic'</code>
+			means it is a primitive from before the Lab existed. Intentional stubs (like
+			the landing auth handoff) carry comments stating exactly what they are and
+			what they must not become. Nothing enters production undeclared, and nothing
+			looks finished while secretly incomplete.
+		</p>
+	</section>
+
+	<section id="caveats" class="scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Honest caveats</h2>
+		<div class="max-w-2xl rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
+			<p class="text-sm leading-relaxed text-ink-secondary">
+				The hybrid law and spatial doctrine above are working assumptions, not
+				validated findings. This prototype has had expert review only — no
+				representative users. Screen-reader passes, 200% zoom, tablet layouts, and
+				the 412px / 1440px viewports are explicitly untested. Treat this page as a
+				record of consistent decisions, and the flagged items as provisional until a
+				real validation pass lands.
+			</p>
+		</div>
+	</section>
+</div>

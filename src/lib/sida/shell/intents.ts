@@ -36,7 +36,9 @@ export interface Suggestion {
 
 const VIEW_OVERRIDES: Record<ProductId, string> = {
 	payique: 'transactions',
-	cliniqx: 'appointments'
+	cliniqx: 'appointments',
+	unical: 'home',
+	'1school': 'home'
 };
 
 const EXACT: Record<string, IntentResult> = {
@@ -169,7 +171,9 @@ const MENUS: Record<ProductId, Record<string, QuickMenu>> = {
 			title: 'Today',
 			items: [{ id: 'todays-appointments', label: "Today's appointments", command: 'What appointments do I have today?' }]
 		}
-	}
+	},
+	unical: {},
+	'1school': {}
 };
 
 interface CommandDef {
@@ -193,7 +197,9 @@ const SLASHES: Record<ProductId, CommandDef[]> = {
 		{ token: 'patients', label: 'Patients and records', menu: 'patient' },
 		{ token: 'records', label: 'Patients and records', menu: 'patient' },
 		{ token: 'today', label: "Today's appointments", direct: "What appointments do I have today?" }
-	]
+	],
+	unical: [],
+	'1school': []
 };
 
 const HASHES: Record<ProductId, CommandDef[]> = {
@@ -206,7 +212,9 @@ const HASHES: Record<ProductId, CommandDef[]> = {
 		{ token: 'appointments', label: 'Appointments', menu: 'appointment' },
 		{ token: 'patients', label: 'Patients', menu: 'patient' },
 		{ token: 'records', label: 'Records', menu: 'patient' }
-	]
+	],
+	unical: [],
+	'1school': []
 };
 
 function buildSuggestion(def: CommandDef, prefix: '/' | '#', productId: ProductId): Suggestion {

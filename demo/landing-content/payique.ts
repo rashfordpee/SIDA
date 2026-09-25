@@ -1,5 +1,5 @@
-import type { LandingContent } from './types';
-import { heroPlaceholder } from './assets';
+import type { LandingContent } from '$lib/sida/landing/content/types';
+import { authRedirectFaq } from '$lib/sida/landing/content/shared';
 
 const base = '/landing/payique';
 
@@ -16,7 +16,7 @@ export const payiqueContent: LandingContent = {
 			{ id: 'services', label: 'Services' },
 			{ id: 'info', label: 'Info' }
 		],
-		signIn: { label: 'Sign in', href: '/', variant: 'ghost' },
+		signIn: { label: 'Sign in', href: '/?launch=payique', variant: 'ghost' },
 		getStarted: { label: 'Get started', href: '/?launch=payique', variant: 'primary' }
 	},
 	hero: {
@@ -24,7 +24,7 @@ export const payiqueContent: LandingContent = {
 		description:
 			'Send money, request payments, and manage your wallet from one shared YOUreka command centre, with every step tracked and every payment recorded.',
 		primaryCta: { label: 'Get started', href: '/?launch=payique', variant: 'primary' },
-		secondaryCta: { label: 'See how it works', href: `${base}/info`, variant: 'secondary' },
+		secondaryCta: { label: 'Contact us', href: `${base}/contact`, variant: 'secondary' },
 		media: {
 			mode: 'carousel',
 			aspect: 'aspect-[4/3] md:aspect-[16/10]',
@@ -35,8 +35,8 @@ export const payiqueContent: LandingContent = {
 					copy: 'Send money to a beneficiary or raise a request in a few steps, without switching tools or waiting on follow-ups.',
 					cta: { label: 'Get started', href: '/?launch=payique', variant: 'primary' },
 					media: {
-						src: heroPlaceholder,
-						alt: 'PayIQue payment flow'
+						src: 'payique-mobile-workspace-01',
+						alt: 'PayIQue mobile payment workspace'
 					}
 				},
 				{
@@ -45,23 +45,31 @@ export const payiqueContent: LandingContent = {
 					copy: 'Follow each payment from initiation to completion, and approve anything that needs your sign-off with one action.',
 					cta: { label: 'Explore services', href: `${base}/services`, variant: 'secondary' },
 					media: {
-						src: heroPlaceholder,
-						alt: 'PayIQue request tracking'
+						src: 'payique-customer-counter-02',
+						alt: 'PayIQue payment request tracking'
 					}
 				},
 				{
 					id: 'history',
 					heading: 'A clear transaction history.',
 					copy: 'Every payment is recorded automatically with its reference, date and status, so the record stays accurate and easy to search.',
-					cta: { label: 'Learn more', href: `${base}/about`, variant: 'secondary' },
+					cta: { label: 'About PayIQue', href: `${base}/about`, variant: 'secondary' },
 					media: {
-						src: heroPlaceholder,
-						alt: 'PayIQue transaction history'
+						src: 'payique-receipt-review-03',
+						alt: 'PayIQue receipt and transaction history'
 					}
 				}
 			]
 		},
 		mobileMediaPosition: 'before-copy',
+	},
+	trust: {
+		items: [
+			{ value: '—', label: 'Active users', metric: 'activeUsers' },
+			{ value: '—', label: 'Transactions completed', metric: 'transactionsCompleted' },
+			{ value: '—', label: 'Transaction value processed', metric: 'transactionValue' },
+			{ value: '—', label: 'Institutions using PayIQue', metric: 'institutions' }
+		]
 	},
 	pages: [
 		{
@@ -120,6 +128,7 @@ export const payiqueContent: LandingContent = {
 						'Sign in once with your YOUreka identity. Your balances, accounts and history are then ready in one place, and the same sign-in works across every YOUreka product.'
 					]
 				},
+				authRedirectFaq,
 				{
 					heading: 'Are my payments encrypted?',
 					body: [

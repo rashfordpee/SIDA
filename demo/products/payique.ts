@@ -1,5 +1,5 @@
 import { WandSparkles } from 'lucide-svelte';
-import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '../types';
+import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '$lib/sida/config/types';
 
 export const payiqueNav: NavGroup[] = [
 	{
@@ -11,9 +11,9 @@ export const payiqueNav: NavGroup[] = [
 		id: 'payique-money',
 		label: 'Money',
 		items: [
-			{ id: 'Payments', label: 'Payments', icon: 'send-horizonal', badge: 1 },
+			{ id: 'Payments', label: 'Payments', icon: 'send-horizontal', badge: 1 },
 			{ id: 'payment-requests', label: 'Payment Requests', icon: 'arrow-left-right' },
-			{ id: 'transactions', label: 'Transactions', icon: 'wallet' }
+			{ id: 'transactions', label: 'Transactions', icon: 'wallet', pageId: 'transactions' }
 		]
 	},
 	{
@@ -39,7 +39,7 @@ export const payiqueHotActions: HotAction[] = [
 	{
 		id: 'make-payment',
 		label: 'Make payment',
-		icon: 'send-horizonal',
+		icon: 'send-horizontal',
 		command: 'Make a payment'
 	},
 	{
