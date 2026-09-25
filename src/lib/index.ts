@@ -154,3 +154,12 @@ export { iconRegistry, iconFor } from './sida/config/icons';
 // ── Product registration ────────────────────────────────────────────────────
 export { validateProduct, defineProduct, registerProduct } from './sida/config/register';
 export type { DraftProductConfig } from './sida/config/register';
+export { registerIntents, registerGlobalCommands } from './sida/shell/intents';
+export type {
+	CommandDef,
+	ProductIntents,
+	IntentResult,
+	QuickMenuAction,
+	QuickMenu,
+	Suggestion
+} from './sida/shell/intents';

@@ -1,6 +1,12 @@
 import type { SvelteComponent } from 'svelte';
 
-export type ProductId = 'payique' | 'cliniqx';
+/**
+ * Product identity is a plain string slug. The package ships zero products;
+ * hosts register their own via defineProduct + registerProduct and any slug
+ * is accepted. Looking up an id with no registered product throws — fail
+ * loudly, never silently render another product's shell.
+ */
+export type ProductId = string;
 
 /** Component class reference (lucide-svelte style). */
 export type IconComponent = new (...args: any[]) => SvelteComponent;
@@ -15,6 +21,9 @@ export interface NavItem {
 	id: string;
 	label: string;
 	icon: string;
+	/** page id in pageRegistry when this nav item opens a registered dashboard
+	 *  screen; validated at startup so a dangling reference fails loudly */
+	pageId?: string;
 	/** badge that renders over the icon corner in the nav rail */
 	badge?: number;
 }
@@ -54,12 +63,26 @@ export interface ProductConfig {
 	tagline: string;
 	members: number;
 	logo: IconComponent;
+	/** Deployed URL of this product when it lives on its own domain/site
+	 *  (the real deployment model: one product per domain). Absent = internal
+	 *  product coexisting in this running app. An external product's
+	 *  ProductSwitcher entry is a hyperlink to this URL, never an internal
+	 *  state change. Validated as an absolute https:// URL when present. */
+	externalUrl?: string;
 	navigation: NavGroup[];
 	hotActions: HotAction[];
 	infoNet: {
 		items: InfoNetItem[];
 		counts: Record<InfoNetKind, number>;
 	};
+	/** product-specific profile fields rendered in the Profile Identity section */
+	profileFields?: ProfileField[];
+}
+
+/** Extra field shown in the Profile Identity section, supplied by a product config. */
+export interface ProfileField {
+	label: string;
+	value: string;
 }
 
 /** helper: count InfoNet items by kind and imply read/unread */

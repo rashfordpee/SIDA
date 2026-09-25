@@ -34,37 +34,62 @@ export interface Suggestion {
 	direct?: string;
 }
 
-const VIEW_OVERRIDES: Record<ProductId, string> = {
-	payique: 'transactions',
-	cliniqx: 'appointments',
-	unical: 'home',
-	'1school': 'home'
-};
+/* ------------------------------------------------------------------ *
+ * Intent registries. All start EMPTY — the published package ships zero
+ * product-specific commands. Hosts populate them per product via
+ * `registerIntents` (and globally via `registerGlobalCommands`); this
+ * repo's demo seeds its reference packs in `demo/registry.ts`. Unregistered
+ * products fall back to the conversational response / empty autocomplete,
+ * never to another product's commands.                              *
+ * ------------------------------------------------------------------ */
 
-const EXACT: Record<string, IntentResult> = {
-	'make a payment': { kind: 'workflow', workflow: 'make-payment' },
-	'make payment': { kind: 'workflow', workflow: 'make-payment' },
-	'pay now': { kind: 'workflow', workflow: 'make-payment' },
-	'send money': { kind: 'workflow', workflow: 'make-payment' },
-	'request a payment': { kind: 'view', view: 'payment-requests' },
-	'request payment': { kind: 'view', view: 'payment-requests' },
-	'view pending payments': { kind: 'view', view: 'transactions' },
-	'show pending payments': { kind: 'view', view: 'transactions' },
-	'pending payments': { kind: 'view', view: 'transactions' },
-	'pending transactions': { kind: 'view', view: 'transactions' },
-	'what payments are pending': { kind: 'view', view: 'transactions' },
-	'download a receipt': { kind: 'view', view: 'receipts' },
-	'show receipts': { kind: 'view', view: 'receipts' },
-	'book an appointment': { kind: 'workflow', workflow: 'book-appointment' },
-	'book appointment': { kind: 'workflow', workflow: 'book-appointment' },
-	'schedule an appointment': { kind: 'workflow', workflow: 'book-appointment' },
-	'find a patient': { kind: 'view', view: 'patients' },
-	'what appointments do i have today': { kind: 'view', view: 'appointments' },
-	'appointments today': { kind: 'view', view: 'appointments' },
-	'view todays appointments': { kind: 'view', view: 'appointments' },
-	'register a patient': { kind: 'view', view: 'patients' },
-	'review pending requests': { kind: 'view', view: 'appointments' }
-};
+/** Per-product fallback view for loose "pending"-style matches. */
+const VIEW_OVERRIDES: Record<string, string> = {};
+
+/** Product-independent exact matches (populated by hosts). */
+const EXACT: Record<string, IntentResult> = {};
+
+/** Per-product named action menus referenced by slash/hash defs. */
+const MENUS: Record<string, Record<string, QuickMenu>> = {};
+
+/** Per-product slash (`/`) and hashtag (`#`) command definitions. */
+const SLASHES: Record<string, CommandDef[]> = {};
+const HASHES: Record<string, CommandDef[]> = {};
+
+export interface CommandDef {
+	token: string;
+	label: string;
+	menu?: string;
+	direct?: string;
+}
+
+export interface ProductIntents {
+	/** fallback view for loose "pending"-style matches (default: 'home') */
+	viewOverride?: string;
+	slashes?: CommandDef[];
+	hashes?: CommandDef[];
+	menus?: Record<string, QuickMenu>;
+}
+
+/**
+ * Register (or replace) a product's command surface. Overwriting is allowed
+ * so HMR and tests can re-register. Missing sections default to empty —
+ * autocomplete degrades to nothing rather than to another product's menus.
+ */
+export function registerIntents(productId: string, def: ProductIntents): void {
+	if (def.viewOverride !== undefined) VIEW_OVERRIDES[productId] = def.viewOverride;
+	if (def.slashes !== undefined) SLASHES[productId] = [...def.slashes];
+	if (def.hashes !== undefined) HASHES[productId] = [...def.hashes];
+	if (def.menus !== undefined) MENUS[productId] = { ...def.menus };
+}
+
+/**
+ * Register product-independent exact-match commands (available in every
+ * product's scope). Later registrations win on key collision.
+ */
+export function registerGlobalCommands(map: Record<string, IntentResult>): void {
+	Object.assign(EXACT, map);
+}
 
 /** Resolve free-text input into an intent. Returns a conversational
  *  `response` (never a toast) when nothing structured matches. */
@@ -90,7 +115,7 @@ export function resolve(input: string, product: ProductConfig): IntentResult {
 		return { kind: 'workflow', workflow: 'make-payment' };
 	}
 	if (/pending|in flight|awaiting/.test(q)) {
-		return { kind: 'view', view: VIEW_OVERRIDES[productId] };
+		return { kind: 'view', view: VIEW_OVERRIDES[productId] ?? 'home' };
 	}
 	if (/today/.test(q)) {
 		return { kind: 'view', view: 'appointments' };
@@ -118,107 +143,8 @@ function normalize(s: string): string {
  * This is command completion, not a conversation.                    *
  * ------------------------------------------------------------------ */
 
-const MENUS: Record<ProductId, Record<string, QuickMenu>> = {
-	payique: {
-		payment: {
-			title: 'Payments',
-			items: [
-				{ id: 'make-payment', label: 'Make a payment', command: 'Make a payment' },
-				{ id: 'request-payment', label: 'Request a payment', command: 'Request a payment' },
-				{ id: 'pending-transactions', label: 'Pending transactions', command: 'Pending transactions' },
-				{ id: 'payment-history', label: 'Payment history', command: 'View pending payments', icon: 'receipt-text' }
-			]
-		},
-		pending: {
-			title: 'Pending payments',
-			items: [
-				{ id: 'show-pending', label: 'Show pending payments', command: 'Show pending payments', icon: 'hourglass' },
-				{ id: 'pending-transactions', label: 'Pending transactions', command: 'Pending transactions' }
-			]
-		},
-		receipt: {
-			title: 'Receipts',
-			items: [
-				{ id: 'download-receipt', label: 'Download a receipt', command: 'Download a receipt', icon: 'file-down' },
-				{ id: 'show-receipts', label: 'Show receipts', command: 'Show receipts', icon: 'receipt-text' }
-			]
-		}
-	},
-	cliniqx: {
-		appointment: {
-			title: 'Appointments',
-			items: [
-				{ id: 'book-appointment', label: 'Book an appointment', command: 'Book an appointment' },
-				{ id: 'todays-appointments', label: "Today's appointments", command: 'What appointments do I have today?' },
-				{ id: 'pending-requests', label: 'Review pending requests', command: 'Review pending requests', icon: 'hourglass' }
-			]
-		},
-		patient: {
-			title: 'Patients & records',
-			items: [
-				{ id: 'find-patient', label: 'Find a patient', command: 'Find a patient' },
-				{ id: 'register-patient', label: 'Register a patient', command: 'Register a patient' }
-			]
-		},
-		record: {
-			title: 'Patients & records',
-			items: [
-				{ id: 'find-patient', label: 'Find a patient', command: 'Find a patient' },
-				{ id: 'register-patient', label: 'Register a patient', command: 'Register a patient' }
-			]
-		},
-		today: {
-			title: 'Today',
-			items: [{ id: 'todays-appointments', label: "Today's appointments", command: 'What appointments do I have today?' }]
-		}
-	},
-	unical: {},
-	'1school': {}
-};
-
-interface CommandDef {
-	token: string;
-	label: string;
-	menu?: string;
-	direct?: string;
-}
-
-const SLASHES: Record<ProductId, CommandDef[]> = {
-	payique: [
-		{ token: 'payment', label: 'Payments and transfers', menu: 'payment' },
-		{ token: 'payments', label: 'Payments and transfers', menu: 'payment' },
-		{ token: 'request', label: 'Request a payment', direct: 'Request a payment' },
-		{ token: 'transactions', label: 'Payment history', direct: 'View pending payments' },
-		{ token: 'receipts', label: 'Receipts', direct: 'Download a receipt' }
-	],
-	cliniqx: [
-		{ token: 'appointment', label: 'Book or review appointments', menu: 'appointment' },
-		{ token: 'appointments', label: 'Book or review appointments', menu: 'appointment' },
-		{ token: 'patients', label: 'Patients and records', menu: 'patient' },
-		{ token: 'records', label: 'Patients and records', menu: 'patient' },
-		{ token: 'today', label: "Today's appointments", direct: "What appointments do I have today?" }
-	],
-	unical: [],
-	'1school': []
-};
-
-const HASHES: Record<ProductId, CommandDef[]> = {
-	payique: [
-		{ token: 'payments', label: 'Payments', menu: 'payment' },
-		{ token: 'transactions', label: 'Payment history', direct: 'View pending payments' },
-		{ token: 'receipts', label: 'Receipts', direct: 'Download a receipt' }
-	],
-	cliniqx: [
-		{ token: 'appointments', label: 'Appointments', menu: 'appointment' },
-		{ token: 'patients', label: 'Patients', menu: 'patient' },
-		{ token: 'records', label: 'Records', menu: 'patient' }
-	],
-	unical: [],
-	'1school': []
-};
-
 function buildSuggestion(def: CommandDef, prefix: '/' | '#', productId: ProductId): Suggestion {
-	const menu = def.menu ? (MENUS[productId][def.menu as string] ?? null) : null;
+	const menu = def.menu ? (MENUS[productId]?.[def.menu] ?? null) : null;
 	return {
 		command: `${prefix}${def.token}`,
 		label: def.label,
@@ -233,7 +159,7 @@ export function suggestions(value: string, productId: ProductId): Suggestion[] {
 	const prefix = v.startsWith('/') ? '/' : v.startsWith('#') ? '#' : null;
 	if (!prefix) return [];
 	const token = v.slice(1).toLowerCase().trim().replace(/s$/, '');
-	const defs = prefix === '/' ? SLASHES[productId] : HASHES[productId];
+	const defs = prefix === '/' ? (SLASHES[productId] ?? []) : (HASHES[productId] ?? []);
 	if (!defs) return [];
 	const filtered = defs.filter((d) => d.token.startsWith(token));
 	if (!token || filtered.length === 0) {

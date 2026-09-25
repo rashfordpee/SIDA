@@ -231,9 +231,63 @@
 		</p>
 	</section>
 
-	<section id="not-included" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>
+	<section id="intents" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Commands and intents for your product</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The command engine starts empty — no product's slash commands ship in
+			the package. Register your surface alongside everything else, before
+			first render:
+		</p>
+		<CodeBlock
+			code={`import { registerIntents, registerGlobalCommands } from '@rashfordpee/youreka-sida';\n\nregisterIntents('my-product', {\n  viewOverride: 'schedule',\n  slashes: [{ token: 'schedule', label: 'Schedule and visits', menu: 'scheduling' }],\n  hashes: [{ token: 'visits', label: 'Visits', direct: 'Show upcoming visits' }],\n  menus: { scheduling: { title: 'Scheduling', items: [{ id: 'book', label: 'Book a visit', command: 'Book a visit' }] } }\n});\n\n// Exact free-text matches available in every product scope:\nregisterGlobalCommands({ 'book a visit': { kind: 'view', view: 'schedule' } });`}
+			label="Copy intents registration"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Unregistered products get the conversational fallback and empty
+			autocomplete — never another product's menus. Loose "pending"-style
+			matches fall back to your
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">viewOverride</code>
+			(or
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">'home'</code>),
+			so always set one.
+		</p>
+	</section>
+
+	<section id="deployment" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Deployment model: internal vs external products</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The real model is one product per domain (e.g.
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">careflow.yrka.app</code>).
+			A product that lives on its own domain is marked
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">external</code>
+			with its deployed URL:
+		</p>
+		<CodeBlock
+			code={`registerProduct(defineProduct({\n  id: 'my-product',\n  externalUrl: 'https://my-product.yrka.app',\n  /* ... */\n}));`}
+			label="Copy external product marking"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			An external product's switcher entry is a hyperlink to that URL, never
+			an internal state change — and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>
+			must be an absolute
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">https://</code>
+			URL or validation rejects it. Products without the field are internal
+			and switch SPA state. The switcher hides itself when one or fewer
+			internal products are registered (a landing-only or externally-hosted
+			app needs no switching machinery); override per mount with
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.
+			The
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">?launch=</code>
+			query is demo-only for multi-product hosting — a single-product
+			deployment renders its one registered product with no launch param.
+		</p>
+	</section>
+
+	<section id="not-included" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Two boundaries, stated so nobody goes looking. First, the Content Editor UI
 			you may have seen in SIDA's demo app is reference code, not package content:
 			registration seeds your InfoNET items directly (see Part A of the template),

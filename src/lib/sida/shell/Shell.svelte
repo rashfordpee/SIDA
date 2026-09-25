@@ -22,9 +22,12 @@
 
 	interface Props {
 		children: import('svelte').Snippet;
+		/** ProductSwitcher visibility (`auto` hides it when ≤1 internal
+		 *  product is registered). Explicit override for edge cases. */
+		switcher?: 'auto' | 'always' | 'never';
 	}
 
-	let { children }: Props = $props();
+	let { children, switcher = 'auto' }: Props = $props();
 
 	const product = $derived($activeProduct);
 	const unread = $derived(
@@ -50,7 +53,7 @@
 	<!-- Shared context bar: menu (mobile) + product name + theme. Profile opens
 	     inside the Mainframe via the header avatar (desktop) or the navigation
 	     drawer (mobile); InfoNET is a repositionable right-edge control. -->
-	<Header onmenu={openDrawer} />
+	<Header onmenu={openDrawer} {switcher} />
 
 	<!-- Desktop 3-column region -->
 	<div class="hidden min-h-0 flex-1 overflow-hidden lg:flex">

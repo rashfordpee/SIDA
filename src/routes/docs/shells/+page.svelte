@@ -56,7 +56,13 @@
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					The top bar. It shows your product name, the product switcher, the
 					light/dark toggle, and the profile entry. On mobile it also opens the
-					navigation drawer and shows the active chat title.
+					navigation drawer and shows the active chat title. The switcher lists
+					every registered product: internal ones switch SPA state, external
+					ones (marked with
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>)
+					link out to their domain — and hides itself when one or fewer
+					internal products are registered. Override per mount with
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.
 				</p>
 			</div>
 			<div>

@@ -1,20 +1,32 @@
 <script lang="ts">
 	import { Menu, Sun, Moon } from 'lucide-svelte';
-	import { activeProduct } from './appstate';
-	import { sidaSettings } from '$lib/sida/foundation/stores';
+	import { activeProduct, appState, goToView } from './appstate';
+	import { sidaSettings, sidaMember } from '$lib/sida/foundation/stores';
 	import ProductSwitcher from './ProductSwitcher.svelte';
+	import ChatMenu from './ChatMenu.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
+	import Avatar from '$lib/sida/components/Avatar.svelte';
+	import { activeChat } from './chats';
 
 	interface Props {
 		onmenu: () => void;
 		class?: string;
+		/** ProductSwitcher visibility — see its `mode` prop. */
+		switcher?: 'auto' | 'always' | 'never';
 	}
 
-	let { onmenu, class: klass = '' }: Props = $props();
+	let { onmenu, class: klass = '', switcher = 'auto' }: Props = $props();
 
 	const product = $derived($activeProduct);
 	const Brand = $derived(product.logo);
 	const theme = $derived($sidaSettings.theme);
+
+	const chatTitle = $derived.by(() => {
+		const chat = $activeChat;
+		if (!chat) return null;
+		if ($appState.view !== 'home') return null;
+		return chat.title.length > 12 ? chat.title.slice(0, 12) + '\u2026' : chat.title;
+	});
 </script>
 
 <header class="flex h-14 shrink-0 items-center gap-2 border-b border-line-subtle bg-panel pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] lg:h-16 {klass}">
@@ -34,13 +46,19 @@
 			<Brand size={18} aria-hidden="true" />
 		</span>
 		<span class="flex min-w-0 flex-col leading-tight">
-			<span class="truncate text-[15px] font-semibold text-ink">{product.name}</span>
+			{#if chatTitle}
+				<span class="flex items-center gap-1 lg:hidden">
+					<span title={chatTitle} class="truncate text-[15px] font-semibold text-ink">{chatTitle}</span>
+					<ChatMenu />
+				</span>
+			{/if}
+			<span class="truncate text-[15px] font-semibold text-ink {chatTitle ? 'hidden lg:block' : ''}">{product.name}</span>
 			<span class="hidden truncate text-xs text-ink-tertiary lg:block">{product.brand}</span>
 		</span>
 	</div>
 
 	<div class="ml-auto flex min-w-0 items-center gap-1">
-		<ProductSwitcher />
+		<ProductSwitcher mode={switcher} />
 
 		<Tooltip content="Switch theme" placement="right" direction="bottom">
 			<button
@@ -55,10 +73,11 @@
 
 		<button
 			type="button"
-			aria-label="Account menu — {product.name} member"
+			aria-label="Open your profile"
+			onclick={() => goToView('profile')}
 			class="hidden size-11 shrink-0 items-center justify-center rounded-full transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) lg:flex"
 		>
-			<span class="flex size-8 items-center justify-center rounded-full bg-accent-subtle text-sm font-semibold text-accent-text">{product.monogram}</span>
+			<Avatar profile={$sidaMember} size="sm" class="bg-accent-subtle text-sm font-semibold text-accent-text" />
 		</button>
 	</div>
 </header>

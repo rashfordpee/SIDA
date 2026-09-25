@@ -208,3 +208,26 @@ examples naming products (`TrustStrip`, `HeroImage.src`) were generalized.
 The closed `ProductId` union literal and `DEFAULTS.product` /
 `PRODUCT_CLASSES` references remain until the identity + class-management
 fixes land (next tasks).
+
+## Items 1+4+8 — open identity, intent registries, external switcher (implemented)
+
+- `ProductId` is now `string`; `products`/intent/infonet records are
+  `Record<string, …>`. `getProduct` (and therefore `activeProduct`) throws
+  on unregistered ids; `defineProduct` needs no cast; `?launch=` is
+  registry-driven (unknown slugs ignored, external products never
+  state-switched).
+- `intents.ts` registries start empty: `registerIntents(productId, …)` per
+  product, `registerGlobalCommands(map)` globally; fallbacks `?? 'home'` /
+  `?? []`. Demo seeds the verbatim payique/cliniqx packs (plus empty
+  unical/1school packs) in `demo/registry.ts`.
+- `ProductConfig.externalUrl?` (absolute https, validated). Switcher rows:
+  internal → `switchProduct` button, external → hyperlink. Visibility
+  derives from the registered internal count (hide at ≤1) with a
+  `<Shell switcher>` / Header `mode` override — no usesTransactionalShell
+  boolean. `productsVersion` store re-renders the switcher on registration.
+- `infonetStore.load()` unions persisted + registered keys so late
+  registrations survive reloads.
+- Public API now also exports `registerIntents`/`registerGlobalCommands` +
+  intent types (state-function exports arrive with item 3).
+- Docs in same task: `building-with-ai` (intents + deployment-model
+  sections), `shells` (switcher behaviour + prop).

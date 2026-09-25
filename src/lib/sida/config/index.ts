@@ -1,3 +1,4 @@
+import { writable } from 'svelte/store';
 import type { ProductConfig, ProductId } from './types';
 
 /**
@@ -8,10 +9,17 @@ import type { ProductConfig, ProductId } from './types';
  * Looking up an id with no registered product throws (fail loudly, never
  * silently render another product's shell).
  */
-export const products: Record<ProductId, ProductConfig> = {} as Record<ProductId, ProductConfig>;
+export const products: Record<string, ProductConfig> = {};
+
+/**
+ * Bumped on every registration so UI derived from the plain `products`
+ * record (e.g. ProductSwitcher) can subscribe and re-render. The record
+ * itself stays a plain object for cheap synchronous reads.
+ */
+export const productsVersion = writable(0);
 
 export function getProduct(id: ProductId): ProductConfig {
-	const config = (products as Record<string, ProductConfig | undefined>)[id];
+	const config = products[id];
 	if (!config) {
 		throw new Error(
 			`[getProduct] no product registered for id "${id}". Register it with defineProduct + registerProduct before rendering Shell.`
