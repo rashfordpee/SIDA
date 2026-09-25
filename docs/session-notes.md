@@ -301,3 +301,10 @@ Docs in same task: `shells` (export-surface rewrite), `building-with-ai`
 - `dist/` + `*.tgz` added to `.gitignore`: stale build output can no longer
   sit in the tree and be mistaken for source.
 - Docs: session-notes only; no public-page impact.
+
+## Follow-up: neutral default product (P0 backlog completion)
+
+`DEFAULTS.product` is now `''` (was the `'payique'` literal): the
+subscriber and the app.html seeder add no product scope pre-registration
+(neutral `:root` accent), and `demo/registry.ts` activates the demo's own
+default after registering. Documented in `building-with-ai`.

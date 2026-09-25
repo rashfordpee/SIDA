@@ -17,7 +17,9 @@
 				var s = JSON.parse(localStorage.getItem('sida:settings') || '{}');
 				var root = document.documentElement;
 				root.classList.add('theme-' + (s.theme || 'light'));
-				root.classList.add('sida-product-' + (s.product || 'payique'));
+				// No product fallback: an empty/unregistered product adds no
+				// scope (neutral :root accent) until the host activates one.
+				if (s.product) root.classList.add('sida-product-' + s.product);
 				root.classList.add('font-size-' + (s.fontSize || 'default'));
 				root.classList.add('sida-preload');
 			} catch (e) {

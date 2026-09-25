@@ -13,7 +13,10 @@ export interface SidaSettings {
 }
 
 const DEFAULTS: SidaSettings = {
-	product: 'payique',
+	// No default product: the registry starts empty and looking up an
+	// unregistered id throws. Hosts activate their product after
+	// registering; Shell throws on an empty registry before this is read.
+	product: '',
 	theme: 'light',
 	fontSize: 'default',
 	navExpanded: true,
@@ -109,7 +112,9 @@ if (typeof window !== 'undefined') {
 		for (const cls of [...root.classList]) {
 			if (cls.startsWith('sida-product-')) root.classList.remove(cls);
 		}
-		root.classList.add(`sida-product-${settings.product}`);
+		// Empty product (pre-registration) adds no scope — the accent falls
+		// back to the package's neutral :root default until activation.
+		if (settings.product) root.classList.add(`sida-product-${settings.product}`);
 		root.classList.remove(...FONT_SIZE_CLASSES);
 		root.classList.add(`font-size-${settings.fontSize}`);
 	});

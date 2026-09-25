@@ -11,6 +11,7 @@
  * Imported once by `src/routes/+layout.svelte` before anything renders.
  */
 import { registerProduct } from '$lib/sida/config/register';
+import { sidaSettings } from '$lib/sida/foundation/stores';
 import { registerLandingContent } from '$lib/sida/landing/content';
 import { registerPage } from '$lib/sida/config/pageRegistry';
 import { registerGlobalCommands, registerIntents } from '$lib/sida/shell/intents';
@@ -68,6 +69,11 @@ registerProduct(payiqueConfig);
 registerProduct(cliniqxConfig);
 registerProduct(unicalConfig);
 registerProduct(oneSchoolConfig);
+
+// Demo default: the package default product is '' (neutralized — the
+// registry starts empty), so the demo activates its own default here.
+// Consumers do the same for their product after registering.
+sidaSettings.update((s) => ({ ...s, product: 'payique' }));
 
 registerLandingContent(payiqueContent);
 registerLandingContent(cliniqxContent);

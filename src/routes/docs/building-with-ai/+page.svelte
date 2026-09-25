@@ -196,7 +196,11 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerLandingContent</code>.
 			This repo's demo wires all four reference products this way in
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/registry.ts</code>
-			— read it as the worked example. Product ids are plain strings: any
+			— read it as the worked example. The default active product is empty,
+			so activate yours after registering (the demo selects its default the
+			same way) — mounting
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
+			with nothing registered throws. Product ids are plain strings: any
 			slug is accepted, and looking up an id with no registered product
 			throws immediately instead of rendering something wrong.
 		</p>
