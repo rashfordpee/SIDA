@@ -220,18 +220,22 @@
 			and let your nav set the variable:
 		</p>
 		<CodeBlock
-			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage } from '@rashfordpee/youreka-sida';\n\nlet view = $state('home');\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} {busy} />\n  {:else if view === 'infonet'}\n    <InfonetPage />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
+			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage, appState, activeProduct, closeWorkflow, backFromInfoNet, backFromInfoNetDetail, goToInfoNetDetail, resolve } from '@rashfordpee/youreka-sida';\n\nconst product = $derived($activeProduct);\nconst view = $derived($appState.view);\nconst workflow = $derived($appState.workflow);\n\nfunction handleCommand(raw: string) {\n  const result = resolve(raw, product);\n  if (result.kind === 'workflow' && result.workflow) {\n    appState.update((s) => ({ ...s, workflow: result.workflow }));\n  } else if (result.kind === 'view' && result.view) {\n    appState.update((s) => ({ ...s, view: result.view, workflow: null }));\n  }\n  return result;\n}\n\n<Shell>\n  {#if workflow}\n    <!-- your workflow component, onclose={closeWorkflow} -->\n  {:else if view === 'home'}\n    <CommandCentre onresolve={handleCommand} />\n  {:else if view === 'infonet'}\n    <InfonetPage\n      defaultChannel={$appState.infonetChannel}\n      itemId={$appState.infonetItem}\n      oncommand={(command) => handleCommand(command)}\n      onback={backFromInfoNet}\n      onopenitem={(id, channel) => goToInfoNetDetail(id, channel)}\n      onbacklist={backFromInfoNetDetail}\n    />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
 			label="Copy view-wiring recipe"
 			class="mt-3 max-w-2xl"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			That is the whole pattern: home gets the command centre, InfoNET gets its
-			page, profile gets its page, and every nav item without its own screen falls
-			back to a
+			That is the whole pattern: read
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
+			as the single source of truth (not a parallel local variable), resolve
+			commands through the exported
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">resolve</code>
+			into state updates, and pass all four InfoNET callbacks — without
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">onback / onbacklist</code>,
+			no back button renders, by design. Every nav item without its own
+			screen falls back to a
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ModuleView</code>
-			titled from the item. A blessed navigation module (shared view state the
-			library owns) comes later, once real consumer shapes are known — this recipe
-			is the supported path until then, proven in SIDA's own consumer test.
+			titled from the item.
 		</p>
 	</section>
 

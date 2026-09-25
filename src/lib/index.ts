@@ -99,7 +99,7 @@ export type { SidaSettings, SidaMember, ThemeId, FontSizeId } from './sida/found
 // NOTE: the package ships zero product-specific data — the `products`
 // registry starts empty and is populated via defineProduct/registerProduct.
 // This repo's demo registers its reference products in `demo/registry.ts`.
-export { getProduct } from './sida/config';
+export { getProduct, products, productsVersion } from './sida/config';
 export type {
 	ProductId,
 	ProductConfig,
@@ -150,6 +150,32 @@ export type { PageDef } from './sida/config/pageRegistry';
 
 // ── Icon registry ───────────────────────────────────────────────────────────
 export { iconRegistry, iconFor } from './sida/config/icons';
+
+// ── Shell state (singletons: one product per deployment, so shared
+// library-owned state is correct — no per-app factory) ───────────────────
+export {
+	appState,
+	activeProduct,
+	activeProductId,
+	openWorkflow,
+	closeWorkflow,
+	goToView,
+	switchProduct,
+	goToInfoNet,
+	goToInfoNetDetail,
+	backFromInfoNetDetail,
+	backFromInfoNet,
+	markInfoNetRead,
+	isInfoNetItemRead,
+	isNavBadgeVisible
+} from './sida/shell/appstate';
+export type {
+	AppState,
+	ActiveView,
+	WorkflowId,
+	InfoNetChannel
+} from './sida/shell/appstate';
+export { resolve, suggestions, sectionToken } from './sida/shell/intents';
 
 // ── Product registration ────────────────────────────────────────────────────
 export { validateProduct, defineProduct, registerProduct } from './sida/config/register';

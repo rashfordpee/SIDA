@@ -248,3 +248,18 @@ fixes land (next tasks).
   selectors in shipped + demo CSS.
 - Docs in same task: `building-with-ai` accent section (template prefix +
   sweep note).
+
+## Item 3 — shell state exported as singletons (implemented)
+
+Root re-exports from `src/lib/index.ts` (no new subpaths): `appState`,
+`activeProduct`, `activeProductId`, `openWorkflow`/`closeWorkflow`,
+`goToView`, `switchProduct`, InfoNET nav (`goToInfoNet`,
+`goToInfoNetDetail`, `backFromInfoNetDetail`, `backFromInfoNet`,
+`markInfoNetRead`, `isInfoNetItemRead`, `isNavBadgeVisible`) + types, and
+`resolve`/`suggestions`/`sectionToken` from intents. Also exported:
+`products` + `productsVersion` (reactive listing). Singleton rationale
+recorded: one product per deployment. Still internal: chat stores,
+InfoNET entry store, and Shell-mounted chrome (InfoNETPanel,
+InfoNetEdgeTab, ChatTitleBar, ProductSwitcher).
+Docs in same task: `shells` (export-surface rewrite), `building-with-ai`
+(full InfonetPage wiring with `$appState.view` as single source of truth).

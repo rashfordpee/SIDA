@@ -152,17 +152,38 @@
 	</section>
 
 	<section id="scope" class="scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What’s not included</h2>
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What’s exported, what’s not</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			Some pieces are deliberately <em>not</em> exported, so you wire your own state
-			around the exported surfaces. That means the state and logic modules (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">appstate</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">chats</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">intents</code>,
-			the InfoNET stores) and shell internals
+			The shell state is exported singletons — one product per deployment,
+			so shared library-owned state is correct and no per-app factory is
+			needed:
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">appState</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">activeProduct</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToView</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">switchProduct</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openWorkflow / closeWorkflow</code>,
+			the InfoNET navigation functions
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToInfoNet</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToInfoNetDetail</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">backFromInfoNet</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">backFromInfoNetDetail</code>),
+			and the command engine
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">resolve</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">suggestions</code>).
+			Read
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
+			as the single source of truth for your mainframe branch — not a
+			parallel local variable. Still deliberately internal: the chat stores
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">chats</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">conversation</code>,
+			the InfoNET entry store) and shell chrome internals
 			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNETPanel</code>,
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNetEdgeTab</code>,
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ChatTitleBar</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ProductSwitcher</code>).
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ProductSwitcher</code> —
+			mounted by
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
+			itself).
 			Register new products with
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">defineProduct</code> /
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerProduct</code>.
