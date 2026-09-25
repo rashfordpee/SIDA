@@ -141,6 +141,10 @@
 				<p class="text-sm leading-relaxed text-ink-secondary">The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</p>
 			</div>
 			<div>
+				<h3 class="mb-1.5 text-sm font-semibold text-ink">NotFound / PageError</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</p>
+			</div>
+			<div>
 				<h3 class="mb-1.5 text-sm font-semibold text-ink">ModuleView</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">The fallback page for a view with no content yet, with a route back to the command centre.</p>
 			</div>

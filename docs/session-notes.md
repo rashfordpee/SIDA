@@ -263,3 +263,29 @@ InfoNET entry store, and Shell-mounted chrome (InfoNETPanel,
 InfoNetEdgeTab, ChatTitleBar, ProductSwitcher).
 Docs in same task: `shells` (export-surface rewrite), `building-with-ai`
 (full InfonetPage wiring with `$appState.view` as single source of truth).
+
+## Item 5 + 404 + route-shape 5c/5d/5e (implemented)
+
+- 5a: `resolveContentImages(content, imageUrls = IMAGE_URLS)` — host map
+  injection with `?? src` passthrough documented as the raw-URL escape hatch.
+- 5b: 404-everywhere — unknown landing slugs and sub-pages
+  (`landing/[product]/+layout.ts`, `[page]/+page.ts`) throw branded 404s;
+  silent 307s removed.
+- 5c: admin `[product]` → `[[product]]` optional param in one tree: explicit
+  slug validates registered (404 unknown); bare `/admin` resolves the
+  deployment's single internal product (500 on zero/ambiguous — deployment
+  misconfiguration). Demo keeps multi-product use via explicit slugs +
+  header switcher; `/admin` index redirects to the first registered
+  internal product (registry-driven, hardcoded payique fallback removed).
+- 5d: real-deployment route shape is docs-only (routes never ship):
+  landing at `/` with top-level sub-paths, shell at `/app`, content
+  `base: ''`, CTAs to `/app`, `?launch=` retired to demo-only.
+  `/app` confirmed free of auth-integration constraints (stub specifies no
+  return path; FAQ promises product-level return only) — recorded as SIDA
+  convention with an override clause for the future real integration.
+- 5e audit: only two `/[thing]/[product]/…` instances exist
+  (`admin/[product]`, `landing/[product]`); `docs/components/[slug]` is a
+  component slug, unrelated. No third instance.
+- `product-spec-template.md` updated (`/app` CTAs, root-relative links).
+- Docs in same task: `building-with-ai` (landing + route-shape section),
+  `shells` (NotFound/PageError surfaces), spec template.

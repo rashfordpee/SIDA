@@ -294,6 +294,39 @@
 		</p>
 	</section>
 
+	<section id="landing" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Landing for your product</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			On your domain the landing page <em>is</em> the site root —
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/</code>
+			hero,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/about</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/faq</code>,
+			top-level paths with no prefix and no slug. Set your content's base
+			to
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">''</code>,
+			point CTAs at the shell path
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/app</code>
+			(the SIDA convention unless your auth integration dictates otherwise),
+			and mount the shell there. The
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">?launch=&lt;slug&gt;</code>
+			flow and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/landing/&lt;slug&gt;</code>
+			routes are demo-only multi-product hosting. Unknown slugs throw a
+			branded 404 everywhere — never a silent redirect. Same for admin:
+			real deployments serve flat
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin</code>
+			(resolving the deployment's single registered internal product;
+			ambiguous registrations fail loudly), while the demo keeps
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin/&lt;slug&gt;</code>.
+		</p>
+		<CodeBlock
+			code={`import { getLandingContent } from '@rashfordpee/youreka-sida';\nimport { resolveContentImages } from './resolveHeroImages';\n\n// HeroImage.src values are semantic keys, not URLs. Resolve them with YOUR\n// key→URL map (asset pipeline / CMS); unknown keys pass through, so raw\n// URLs work as an escape hatch.\nconst IMAGE_URLS: Record<string, string> = {\n  'acme-mobile-workspace-01': acmeMobile\n};\n\nexport const load = () => {\n  const content = getLandingContent('acme');\n  if (!content) throw error(404, 'No landing for product "acme"');\n  return { content: resolveContentImages(content, IMAGE_URLS) };\n};`}
+			label="Copy landing load + resolver contract"
+			class="mt-3 max-w-2xl"
+		/>
+	</section>
+
 	<section id="not-included" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Two boundaries, stated so nobody goes looking. First, the Content Editor UI

@@ -1,0 +1,23 @@
+/* YOUreka SIDA consumer stylesheet.
+ *
+ * Tailwind CSS v4 consumers ONLY. This file assumes the consuming app builds
+ * with Tailwind v4 (`@tailwindcss/vite`) — the `@theme inline` bridge in
+ * `sida/foundation/theme.css` is v4 syntax and does nothing on v3 or on
+ * non-Tailwind setups. Non-Tailwind support is a future task: it has no
+ * known consumer yet, so it is deliberately not built here.
+ *
+ * Consumer setup (order matters):
+ *   1. In your own CSS, import Tailwind first:
+ *        @import 'tailwindcss';
+ *   2. Then import this file (tokens + Tailwind bridge):
+ *        @import '@rashfordpee/youreka-sida/styles.css';
+ *   3. Once, at your app entry, load the typeface (shipped as a dependency):
+ *        import '@fontsource-variable/ibm-plex-sans';
+ *
+ * Theme / product re-maps apply via scope classes on <html>
+ * (`theme-dark`, `sida-product-<id>`) — see `sidaSettings` in the
+ * package root. Fonts beyond IBM Plex Sans Variable are not bundled.
+ */
+
+@import './sida/foundation/tokens.css';
+@import './sida/foundation/theme.css';
