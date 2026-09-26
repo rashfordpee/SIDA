@@ -39,7 +39,7 @@
 	);
 
 	const base =
-		'inline-flex shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] ' +
+		'inline-flex shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] ' +
 		'transition disabled:pointer-events-none disabled:opacity-50 ' +
 		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
 </script>
