@@ -195,9 +195,9 @@
 	{/if}
 </div>
 
-<!-- Orientation trial: icon-only overflow triggers, horizontal vs vertical.
-     Same items, same keyboard contract — reviewers compare and approve one
-     for row actions. Nothing here is promoted until approved. -->
+	<!-- Orientation trial RESOLVED: reviewers approved the vertical trigger
+	     for row actions. Horizontal remains the default labelled/menu trigger;
+	     vertical is the row-actions trigger (see production Table rowActions). -->
 <div class="mt-8 flex items-start gap-8">
 	<div class="flex flex-col items-center gap-2">
 		<div class="relative inline-block">

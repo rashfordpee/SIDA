@@ -526,10 +526,11 @@ meta['Table'] = m('Table', 'A data table: columns, selection, expandable rows.',
 	{ name: 'expandable', type: 'boolean', required: false, default: 'false', description: 'Rows open a detail row' },
 	{ name: 'expandedId', type: 'string | null', required: false, default: 'null', description: 'The open row id (two-way)' },
 	{ name: 'detail', type: 'Snippet<[row]>', required: false, description: 'Content of the open row' },
-	{ name: 'rowActions', type: '(row) => MenuItem[]', required: false, description: 'Per-row overflow menu items (vertical 3-dot trigger; Lab-gated, ask before using)' },
+	{ name: 'rowActions', type: '(row) => MenuItem[]', required: false, description: 'Per-row overflow menu items (vertical 3-dot trigger, promoted from OVL-03)' },
 	{ name: 'onRowAction', type: '(row, id) => void', required: false, description: 'Runs with the row and the picked action id' },
 	{ name: 'rowActionsLabel', type: 'string', required: false, default: "'Row actions'", description: 'Base name announced to screen readers (row name appended)' },
-	{ name: 'emptyText', type: 'string', required: false, default: "'No rows to show'", description: 'Text when there are no rows' }]);
+	{ name: 'emptyText', type: 'string', required: false, default: "'No rows to show'", description: 'Text when there are no rows' }],
+	{ origin: 'lab' });
 
 meta['Tabs'] = m('Tabs', 'A tab bar for switching between peer sections.', 'navigation',
 	'A keyboard-navigable row of tabs for peer sections of one page — same context, different data. Underline or background active indicator.',

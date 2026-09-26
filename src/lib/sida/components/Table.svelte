@@ -31,11 +31,10 @@
 		detail?: Snippet<[row: Record<string, unknown>]>;
 		/**
 		 * Per-row overflow actions. When provided, a trailing actions column
-		 * renders a vertical-ellipsis Menu per row (LAB TRIAL — OVL-03: do not
-		 * pass this from production pages until the vertical trigger is
-		 * explicitly promoted). The callback decides each row's items, so
-		 * different pages/rows get different menus; Table owns the trigger,
-		 * direction flip and labelling.
+		 * renders a vertical-ellipsis Menu per row (promoted from Lab trial
+		 * OVL-03 — approved orientation for row actions). The callback decides
+		 * each row's items, so different pages/rows get different menus; Table
+		 * owns the trigger, direction flip and labelling.
 		 */
 		rowActions?: (row: Record<string, unknown>) => MenuItem[];
 		/** fired with the row and the chosen action id */

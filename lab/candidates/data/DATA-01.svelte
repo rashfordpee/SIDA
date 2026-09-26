@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, Search } from 'lucide-svelte';
+	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, Search, ReceiptText, Trash2 } from 'lucide-svelte';
 	import { payiqueTransactions } from '$mock/payiqueMock';
 	import { formatNaira } from '$lib/sida/foundation/format';
+	import Table, { type TableColumn } from '$lib/sida/components/Table.svelte';
+	import type { MenuItem } from '$lib/sida/components/Menu.svelte';
 	import PILL from '../pills/PILL-02.svelte';
 
 	let query = $state('');
@@ -41,6 +43,27 @@
 		s === 'confirmed' ? 'success' : s === 'pending' ? 'warning' : 'danger';
 	const statusLabel = (s: string) =>
 		s === 'confirmed' ? 'Confirmed' : s === 'pending' ? 'Pending' : 'Failed';
+
+	// Production Table audit block: the same rows through the published
+	// Table with rowActions (vertical 3-dot trigger, promoted from OVL-03).
+	const auditColumns: TableColumn[] = [
+		{ id: 'beneficiary', label: 'Beneficiary' },
+		{ id: 'amount', label: 'Amount', sortable: true },
+		{ id: 'status', label: 'Status' }
+	];
+	const auditRows = $derived(
+		rows.map((t) => ({
+			id: t.id,
+			beneficiary: t.beneficiary,
+			amount: formatNaira(t.amount),
+			status: statusLabel(t.status)
+		}))
+	);
+	const auditActions = (row: Record<string, unknown>): MenuItem[] => [
+		{ id: 'receipt', label: 'View receipt', icon: ReceiptText },
+		{ id: 'delete', label: 'Delete record', icon: Trash2, danger: true }
+	];
+	let lastAuditAction = $state<string | null>(null);
 </script>
 
 <div class="flex w-full flex-col gap-3">
@@ -170,4 +193,23 @@
 		On mobile the table stays a table and scrolls horizontally inside its own viewport — it is not
 		converted into cards.
 	</p>
+
+	<div class="mt-6 flex w-full flex-col gap-2 border-t border-line-subtle pt-4">
+		<p class="text-sm font-semibold text-ink">Production Table + row actions (promoted)</p>
+		<p class="text-xs text-ink-tertiary">
+			The same rows through the published Table component with per-row overflow menus (vertical
+			3-dot trigger). Pick an action to verify the callback path.
+		</p>
+		<Table
+			columns={auditColumns}
+			rows={auditRows}
+			getRowId={(row) => String(row.id)}
+			getRowLabel={(row) => String(row.beneficiary)}
+			rowActions={auditActions}
+			onRowAction={(row, id) => (lastAuditAction = `${id} on ${String(row.beneficiary)}`)}
+		/>
+		{#if lastAuditAction}
+			<p class="text-xs text-ink-tertiary">Last action: {lastAuditAction}</p>
+		{/if}
+	</div>
 </div>

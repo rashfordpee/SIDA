@@ -1020,7 +1020,7 @@ export const candidates: CandidateMeta[] = [
 		states: 'Closed, open, item hover/focus, disabled, danger item.',
 		responsive: 'Width-constrained to the menu; fits 320px frames.',
 		a11y: 'aria-haspopup=menu, aria-expanded, role=menu/menuitem, arrow/home/end/escape, click-away close.',
-		note: 'The overflow (⋯) trigger is the same component as the labelled trigger. Trial in progress: horizontal vs vertical icon-only triggers below — vertical is NOT approved for production row actions until this trial is explicitly promoted.'
+		note: 'The overflow (⋯) trigger is the same component as the labelled trigger. Orientation trial resolved: vertical is the approved row-actions trigger (production Table rowActions); horizontal remains the default.'
 	},
 	{
 		id: 'OVL-04',
