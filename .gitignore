@@ -29,3 +29,6 @@ vite.config.ts.timestamp-*
 
 #Personal
 human-centered-design
+
+# Local tool state (agent working plans) — never committed.
+.opencode/
