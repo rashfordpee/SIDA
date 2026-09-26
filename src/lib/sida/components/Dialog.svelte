@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { X } from 'lucide-svelte';
 	import Button from './Button.svelte';
+	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {
 		open: boolean;
@@ -8,6 +10,11 @@
 		children: Snippet;
 		actions?: Snippet;
 		onclose?: () => void;
+		width?: 'sm' | 'md' | 'lg' | 'full';
+		closeLabel?: string;
+		/** tapping the backdrop closes (default). Set false when closing would
+		 *  discard in-progress work (e.g. the image editor). Escape/X still close. */
+		dismissOnOverlayTap?: boolean;
 		class?: string;
 	}
 
@@ -17,6 +24,9 @@
 		children,
 		actions,
 		onclose,
+		width = 'md',
+		closeLabel = 'Close dialog',
+		dismissOnOverlayTap = true,
 		class: klass = ''
 	}: Props = $props();
 
@@ -27,9 +37,11 @@
 
 	$effect(() => {
 		if (open) {
+			lockScroll();
 			shown = true;
 			previouslyFocused = document.activeElement as HTMLElement | null;
 			requestAnimationFrame(() => (reveal = true));
+			return () => unlockScroll();
 		} else {
 			reveal = false;
 			const t = setTimeout(() => {
@@ -79,6 +91,10 @@
 		}
 	}
 
+	const widthClass = $derived(
+		{ sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-lg', full: 'max-w-full' }[width]
+	);
+
 	function close() {
 		open = false;
 		onclose?.();
@@ -91,7 +107,9 @@
 	<div class="fixed inset-0 z-50 flex items-end justify-center pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] pl-4 pr-4 sm:items-center sm:p-5">
 		<div
 			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-200 {reveal ? 'opacity-100' : 'opacity-0'}"
-			onclick={close}
+			onclick={() => {
+				if (dismissOnOverlayTap) close();
+			}}
 			aria-hidden="true"
 		></div>
 		<div
@@ -100,15 +118,15 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label={title}
-			class="relative flex w-full max-w-md flex-col rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-all duration-200 ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
+			class="relative flex max-h-[min(90dvh,44rem)] w-full {widthClass} flex-col overflow-hidden rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-all duration-200 ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
 		>
 			<header class="flex items-center gap-3 border-b border-line-subtle px-5 py-4">
-				<h2 class="flex-1 text-base font-semibold text-ink">{title}</h2>
-				<button type="button" aria-label="Close dialog" onclick={close} class="flex size-11 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)">
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+				<h2 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">{title}</h2>
+				<button type="button" aria-label={closeLabel} onclick={close} class="flex size-11 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)">
+					<X size={18} aria-hidden="true" />
 				</button>
 			</header>
-			<div class="px-5 py-4">{@render children()}</div>
+			<div class="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain break-words px-5 py-4" data-sida-scroll-lock-allow>{@render children()}</div>
 			{#if actions}
 				<footer class="flex flex-col-reverse gap-2 border-t border-line-subtle px-5 py-4 sm:flex-row sm:justify-end">
 					{@render actions()}

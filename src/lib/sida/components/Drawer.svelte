@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { X } from 'lucide-svelte';
+	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {
 		open: boolean;
@@ -7,6 +9,8 @@
 		title?: string;
 		onclose?: () => void;
 		position?: 'left' | 'right' | 'bottom';
+		width?: 'sm' | 'md' | 'lg';
+		closeLabel?: string;
 		/** classes applied to the scrollable body (defaults to p-4) */
 		bodyClass?: string;
 		class?: string;
@@ -18,6 +22,8 @@
 		title = '',
 		onclose,
 		position = 'left',
+		width = 'md',
+		closeLabel,
 		bodyClass = 'p-4',
 		class: klass = ''
 	}: Props = $props();
@@ -29,10 +35,12 @@
 
 	$effect(() => {
 		if (open) {
+			lockScroll();
 			shown = true;
 			previouslyFocused = document.activeElement as HTMLElement | null;
 			// Wait a frame so the panel can mount before transitioning in.
 			requestAnimationFrame(() => (reveal = true));
+			return () => unlockScroll();
 		} else {
 			reveal = false;
 			const t = setTimeout(() => {
@@ -85,11 +93,16 @@
 		onclose?.();
 	}
 
+	const widthClass = $derived(
+		{ sm: 'w-[min(20rem,92vw)]', md: 'w-[min(24rem,92vw)]', lg: 'w-[min(32rem,92vw)]' }[width]
+	);
+
 	const positionClass = $derived(
 		{
-			left: 'inset-y-0 left-0 w-[min(24rem,92vw)] rounded-r-2xl',
-			right: 'inset-y-0 right-0 w-[min(24rem,92vw)] rounded-l-2xl',
-			bottom: 'inset-x-0 bottom-0 rounded-t-2xl max-h-[85vh] supports-[height:100dvh]:max-h-[85dvh]'
+			left: `inset-y-0 left-0 ${widthClass}`,
+			right: `inset-y-0 right-0 ${widthClass}`,
+			bottom:
+				'inset-x-0 bottom-0 rounded-t-[var(--sida-radius-sm)] max-h-[85vh] supports-[height:100dvh]:max-h-[85dvh]'
 		}[position]
 	);
 
@@ -125,17 +138,17 @@
 		class="fixed z-50 flex flex-col bg-panel pt-[env(safe-area-inset-top)] shadow-lg transition-transform duration-200 ease-standard {positionClass} {slideIn} {klass}"
 	>
 		<header class="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
-			<h2 class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>
+			<h2 title={title} class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>
 			<button
 				type="button"
-				aria-label="Close {title}"
+				aria-label={closeLabel ?? `Close ${title}`}
 				onclick={close}
 				class="flex size-11 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 			>
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+				<X size={18} aria-hidden="true" />
 			</button>
 		</header>
-		<div class="drawer-body flex-1 overflow-y-auto {bodyClass}">{@render children()}</div>
+		<div class="drawer-body min-w-0 flex-1 overflow-y-auto overscroll-contain break-words [scrollbar-gutter:stable] {bodyClass}" data-sida-scroll-lock-allow>{@render children()}</div>
 	</div>
 {/if}
 
