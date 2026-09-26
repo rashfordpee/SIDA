@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { PanelRightClose } from 'lucide-svelte';
-	import { activeProduct } from './appstate';
+	import { activeProduct, appState, goToInfoNetDetail, isInfoNetItemRead } from './appstate';
 	import { sidaSettings } from '$lib/sida/foundation/stores';
+	import { customerEntries, infonetEntries } from '$lib/sida/infonet/infonetStore';
+	import { formatDeadline } from '$lib/sida/foundation/format';
 	import InfoNETCard from '$lib/sida/components/InfoNETCard.svelte';
+	import Pill from '$lib/sida/components/Pill.svelte';
 	import type { InfoNetKind } from '$lib/sida/config/types';
 
 	interface Props {
@@ -12,14 +15,13 @@
 	let { class: klass = '' }: Props = $props();
 
 	const product = $derived($activeProduct);
+	const items = $derived(customerEntries($infonetEntries, product.id));
 
 	let channel = $state<'all' | InfoNetKind>('all');
-	let list = $derived(
-		channel === 'all'
-			? product.infoNet.items
-			: product.infoNet.items.filter((i) => i.kind === channel)
+	let list = $derived(channel === 'all' ? items : items.filter((i) => i.kind === channel));
+	const unread = $derived(
+		items.filter((i) => !isInfoNetItemRead(i, $appState.viewedInfoNetIds)).length
 	);
-	const unread = $derived(product.infoNet.items.filter((i) => !i.read).length);
 
 	const tabs: Array<{ id: 'all' | InfoNetKind; label: string }> = [
 		{ id: 'all', label: 'All' },
@@ -32,7 +34,9 @@
 <aside class="flex h-full w-full flex-col overflow-hidden border-l border-line-subtle bg-panel {klass}" aria-label="InfoNET">
 	<div class="flex shrink-0 items-center gap-2 border-b border-line-subtle px-3 py-3">
 		<h2 class="text-sm font-bold text-ink">InfoNET</h2>
-		<span class="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent-text">{unread} new</span>
+		{#if unread > 0}
+			<Pill tone="accent" size="md" weight="semibold">{unread} new</Pill>
+		{/if}
 
 		<div class="ml-auto">
 			<button
@@ -57,16 +61,19 @@
 		{/each}
 	</div>
 
-	<div class="flex-1 space-y-3 overflow-y-auto overscroll-y-contain p-3">
+	<div class="flex-1 space-y-3 overflow-y-auto overscroll-y-contain p-3 [scrollbar-gutter:stable]">
 		{#if list.length > 0}
 			{#each list as item (item.id)}
+				{@const itemCue = formatDeadline(item.deadlineAt)}
 				<InfoNETCard
 					kind={item.kind}
 					headline={item.headline}
 					summary={item.summary}
 					timestamp={item.timestamp}
-					read={item.read}
-					actionLabel={item.actionLabel}
+					deadlineText={itemCue?.text ?? ''}
+					deadlineTone={itemCue?.tone === 'warning' ? 'warning' : 'accent'}
+					read={isInfoNetItemRead(item, $appState.viewedInfoNetIds)}
+					onclick={() => goToInfoNetDetail(item.id, item.kind)}
 				/>
 			{/each}
 		{:else}
