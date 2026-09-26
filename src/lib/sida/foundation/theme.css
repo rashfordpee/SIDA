@@ -1,0 +1,105 @@
+/* SIDA Tailwind v4 bridge (packaged with the library).
+ *
+ * Maps Tailwind namespaces to SIDA semantic tokens so utilities like
+ * `bg-canvas` or `text-ink-secondary` resolve against `tokens.css`. Because
+ * these use `inline`, the utilities transparently follow theme / product
+ * switches (scoped on <html> — see sida/foundation/stores.ts). Consumers import this via `youreka-sida/styles.css`
+ * AFTER their own `@import 'tailwindcss'` — see that file's comment block. */
+
+@theme inline {
+	/* typography (IBM Plex Sans variable; system stack as fallback) */
+	--font-sans:
+		'IBM Plex Sans Variable',
+		ui-sans-serif,
+		system-ui,
+		-System,
+		'Segoe UI',
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif;
+
+	/* surfaces */
+	--color-canvas: var(--sida-surface-canvas);
+	--color-panel: var(--sida-surface-panel);
+	--color-elevated: var(--sida-surface-elevated);
+	--color-inverse: var(--sida-surface-inverse);
+
+	/* text */
+	--color-ink: var(--sida-text-primary);
+	--color-ink-secondary: var(--sida-text-secondary);
+	--color-ink-tertiary: var(--sida-text-tertiary);
+	--color-ink-disabled: var(--sida-text-disabled);
+	--color-on-contrast: var(--sida-text-on-contrast);
+
+	/* brand */
+	--color-brand-orange: var(--sida-brand-orange);
+	--color-brand-green: var(--sida-brand-green);
+
+	/* product accent */
+	--color-accent: var(--sida-product-accent);
+	--color-accent-hover: var(--sida-product-accent-hover);
+	--color-accent-active: var(--sida-product-accent-active);
+	--color-accent-subtle: var(--sida-product-accent-subtle);
+	--color-accent-border: var(--sida-product-accent-border);
+	--color-accent-text: var(--sida-product-accent-text);
+	--color-accent-contrast: var(--sida-product-accent-contrast);
+
+	/* status */
+	--color-success: var(--sida-status-success);
+	--color-success-subtle: var(--sida-status-success-subtle);
+	--color-warning: var(--sida-status-warning);
+	--color-warning-subtle: var(--sida-status-warning-subtle);
+	--color-danger: var(--sida-status-danger);
+	--color-danger-subtle: var(--sida-status-danger-subtle);
+	--color-information: var(--sida-status-information);
+	--color-information-subtle: var(--sida-status-information-subtle);
+
+	/* composite tints (pre-mixed alpha, no color-mix) */
+	--color-danger-subtle-30: var(--sida-status-danger-subtle-30);
+	--color-accent-subtle-40: var(--sida-product-accent-subtle-40);
+	--color-ink-tertiary-60: var(--sida-text-tertiary-60);
+
+	/* borders */
+	--color-line-subtle: var(--sida-border-subtle);
+	--color-line-default: var(--sida-border-default);
+	--color-line-strong: var(--sida-border-strong);
+
+	/* radius (4 / 8 / 999 ladder) */
+	--radius-xs: var(--sida-radius-xs);
+	--radius-sm: var(--sida-radius-sm);
+
+	/* elevation */
+	--shadow-sm: var(--sida-shadow-sm);
+	--shadow-md: var(--sida-shadow-md);
+	--shadow-lg: var(--sida-shadow-lg);
+
+	/* motion */
+	--ease-standard: var(--sida-ease-standard);
+	--ease-emphasized: var(--sida-ease-emphasized);
+	--ease-decelerate: var(--sida-ease-decelerate);
+	--duration-fast: var(--sida-duration-fast);
+	--duration-base: var(--sida-duration-base);
+	--duration-slow: var(--sida-duration-slow);
+
+	/* dimension */
+	--spacing-touch: var(--sida-touch-target);
+
+	/* spacing: 4px system ladder bridged from SIDA tokens */
+	--spacing-1: var(--sida-space-1); /* 4px */
+	--spacing-2: var(--sida-space-2); /* 8px */
+	--spacing-3: var(--sida-space-3); /* 12px */
+	--spacing-4: var(--sida-space-4); /* 16px */
+	--spacing-5: var(--sida-space-5); /* 20px */
+	--spacing-6: var(--sida-space-6); /* 24px */
+	--spacing-7: var(--sida-space-7); /* 28px */
+	--spacing-8: var(--sida-space-8); /* 32px */
+	--spacing-9: var(--sida-space-9); /* 36px */
+	--spacing-10: var(--sida-space-10); /* 40px */
+	--spacing-11: 44px;
+	--spacing-12: var(--sida-space-12); /* 48px */
+	--spacing-16: var(--sida-space-16); /* 64px */
+
+	/* mobile page gutter: 16px <360px, 20px >=360px (desktop overrides md:px-8) */
+	--spacing-gutter: var(--sida-page-gutter-mobile);
+}
