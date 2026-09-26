@@ -56,11 +56,15 @@ const sizeClass = $derived(
 		'inline-flex items-center justify-center whitespace-nowrap font-medium transition ' +
 		'select-none disabled:pointer-events-none disabled:opacity-50 ' +
 		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
+
+	const isBusy = $derived(loading);
 </script>
 
 {#if href}
 	<a
 		{href}
+		aria-busy={isBusy ? 'true' : undefined}
+		aria-disabled={isBusy ? 'true' : undefined}
 		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
 		{...rest}
 	>
@@ -79,12 +83,14 @@ const sizeClass = $derived(
 {:else}
 	<button
 		{type}
-		{disabled}
+		disabled={disabled || loading}
+		aria-busy={loading ? 'true' : undefined}
 		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
 		{...rest}
 	>
 		{#if loading}
 			<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+			<span class="sr-only">Working…</span>
 		{:else if startIcon}
 			{@render startIcon()}
 		{/if}

@@ -9,6 +9,9 @@
 		direction?: 'top' | 'bottom';
 		/** set false to suppress the tooltip (e.g. while a related menu is open) */
 		show?: boolean;
+		/** allow multi-line tooltip content */
+		wrap?: boolean;
+		size?: 'sm' | 'md';
 		class?: string;
 		children: Snippet;
 	}
@@ -18,6 +21,8 @@
 		placement = 'center',
 		direction = 'top',
 		show = true,
+		wrap = false,
+		size = 'sm',
 		class: klass = '',
 		children
 	}: Props = $props();
@@ -26,6 +31,8 @@
 		placement === 'right' ? 'right-0' : placement === 'left' ? 'left-0' : 'left-1/2 -translate-x-1/2'
 	);
 	const edge = $derived(direction === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2');
+	const wrapClass = $derived(wrap ? 'break-words' : 'whitespace-nowrap');
+	const sizeClass = $derived(size === 'sm' ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-sm');
 </script>
 
 <span class="group relative inline-flex {klass}">
@@ -33,7 +40,7 @@
 	{#if show}
 		<span
 			role="tooltip"
-			class="pointer-events-none absolute z-50 whitespace-nowrap rounded-[var(--sida-radius-xs)] bg-inverse px-3 py-2 text-xs font-medium text-on-contrast shadow-md opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 {edge} {align}"
+			class="sida-tooltip pointer-events-none absolute z-50 max-w-[15rem] {wrapClass} overflow-hidden text-ellipsis rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium text-on-contrast shadow-md opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 {edge} {align}"
 		>
 			{content}
 		</span>

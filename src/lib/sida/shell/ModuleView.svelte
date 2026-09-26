@@ -21,7 +21,7 @@
 	}: Props = $props();
 </script>
 
-<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-y-contain px-gutter py-6 md:px-8 {klass}">
+<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-y-contain px-gutter py-6 [scrollbar-gutter:stable] md:px-8 {klass}">
 	<div>
 		<h1 class="text-lg font-bold text-ink">{title}</h1>
 		{#if description}<p class="mt-2 text-sm text-ink-secondary">{description}</p>{/if}
