@@ -1,0 +1,51 @@
+<script lang="ts">
+	import { CircleAlert, RefreshCw, X } from 'lucide-svelte';
+
+	interface Props {
+		title?: string;
+		description?: string;
+		actionLabel?: string;
+		surface?: 'filled' | 'outlined';
+		class?: string;
+	}
+
+	let {
+		title = 'This section could not be loaded',
+		description = 'The latest activity failed to sync. Your saved work is safe — you can retry, or continue with what is shown.',
+		actionLabel = 'Retry',
+		surface = 'filled',
+		class: klass = ''
+	}: Props = $props();
+
+	let dismissed = $state(false);
+</script>
+
+{#if !dismissed}
+	<div
+		class="flex w-full items-start gap-3 rounded-[4px] px-4 py-3 {klass} {surface === 'outlined'
+			? 'border border-danger bg-canvas'
+			: 'border border-danger bg-danger-subtle'}"
+	>
+		<span aria-hidden="true" class="mt-0.5 shrink-0 text-danger"><CircleAlert class="size-4" /></span>
+		<div class="min-w-0 flex-1">
+			<p class="text-sm font-semibold text-ink">{title}</p>
+			{#if description}<p class="mt-0.5 text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
+			<button
+				type="button"
+				onclick={() => (title = 'Refreshing…')}
+				class="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-danger transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+			>
+				<RefreshCw class="size-3.5" aria-hidden="true" />
+				{actionLabel}
+			</button>
+		</div>
+		<button
+			type="button"
+			aria-label="Dismiss error"
+			onclick={() => (dismissed = true)}
+			class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[4px] text-ink-tertiary transition hover:bg-black/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+		>
+			<X class="size-4" aria-hidden="true" />
+		</button>
+	</div>
+{/if}
