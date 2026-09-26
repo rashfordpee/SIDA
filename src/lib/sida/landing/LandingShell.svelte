@@ -4,7 +4,7 @@
 	import LandingNav from './LandingNav.svelte';
 	import LandingMobileNav from './LandingMobileNav.svelte';
 	import PublicFooter from './PublicFooter.svelte';
-	import SupportFab from './SupportFab.svelte';
+	import AuthRedirectModal from './AuthRedirectModal.svelte';
 
 	interface Props {
 		content: LandingContent;
@@ -19,7 +19,8 @@
 <LandingNav {content} onmenu={() => (mobileOpen = true)} />
 <LandingMobileNav {content} bind:open={mobileOpen} />
 
-<main class="flex-1">{@render children()}</main>
+<main class="flex flex-1 flex-col">{@render children()}</main>
 
 <PublicFooter {content} />
-<SupportFab name={content.name} />
+
+<AuthRedirectModal {content} />

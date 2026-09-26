@@ -10,23 +10,51 @@
 	let { name = 'the product' }: Props = $props();
 
 	let panelOpen = $state(false);
-	let nearFooter = $state(false);
+	// Docked above the footer whenever the footer is in view so the FAB stays
+	// persistently visible on short landing pages while never covering the
+	// footer links or copyright line (HCD: FAB may dock/collapse while
+	// scrolling). The open panel stays available until dismissed.
+	let dockedBottom = $state(16);
 
-	// Fade the floating control out while the footer is in view so it never
-	// covers footer links or the copyright line (HCD: FAB may collapse
-	// during active scrolling). The open panel stays available until dismissed.
 	$effect(() => {
-		const footer = document.querySelector('footer');
-		if (!footer) return;
+		let raf = 0;
 		const update = () => {
-			nearFooter = footer.getBoundingClientRect().top <= window.innerHeight;
+			const footer = document.querySelector('footer');
+			if (!footer) return;
+			const vh = window.innerHeight;
+			const footerTop = footer.getBoundingClientRect().top;
+			if (footerTop > vh) {
+				dockedBottom = 16;
+				return;
+			}
+			// The TrustStrip sits directly above the footer. Dock above the
+			// top of whichever of the two is higher so the FAB never covers
+			// the strip or the footer links/copyright line.
+			const strip = document.querySelector('[data-trust-strip]');
+			const anchorTop = strip ? Math.min(strip.getBoundingClientRect().top, footerTop) : footerTop;
+			dockedBottom = Math.max(16, vh - anchorTop + 16);
+		};
+		const schedule = () => {
+			if (raf) return;
+			raf = requestAnimationFrame(() => {
+				raf = 0;
+				update();
+			});
 		};
 		update();
 		window.addEventListener('scroll', update, { passive: true });
 		window.addEventListener('resize', update, { passive: true });
+		window.addEventListener('load', schedule, { passive: true });
+		const mo = new MutationObserver(schedule);
+		mo.observe(document.body, { childList: true, subtree: true });
+		const t = setTimeout(update, 250);
 		return () => {
 			window.removeEventListener('scroll', update);
 			window.removeEventListener('resize', update);
+			window.removeEventListener('load', schedule);
+			mo.disconnect();
+			clearTimeout(t);
+			if (raf) cancelAnimationFrame(raf);
 		};
 	});
 
@@ -36,6 +64,7 @@
 
 	const inset =
 		'right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))]';
+	const bottom = $derived('max(' + dockedBottom + 'px, env(safe-area-inset-bottom))');
 </script>
 
 <svelte:window onkeydown={onKeydown} />
@@ -45,7 +74,8 @@
 {/if}
 
 <div
-	class="fixed z-40 flex flex-col items-end gap-3 transition-opacity duration-200 ease-standard {inset} {nearFooter && !panelOpen ? 'pointer-events-none opacity-0' : 'opacity-100'}"
+	class="fixed z-40 flex flex-col items-end gap-3 {inset}"
+	style:bottom={bottom}
 >
 	{#if panelOpen}
 		<div
