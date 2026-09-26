@@ -330,13 +330,38 @@
 		/>
 	</section>
 
+	<section id="cms" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Mount the CMS</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The InfoNET Content Editor ships in the package — mount it, don't rebuild
+			it. Create
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin/new</code> and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin/[id]</code>
+			rendering
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNetAdminList</code>
+			and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNetEditor</code>,
+			wiring
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">onSave / onDelete / onCancel</code>
+			(and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">onCreate / onEdit / onBack</code>)
+			to your router. Bare
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin</code>
+			resolves your single registered internal product — zero or ambiguous
+			registrations throw. Entries persist to
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">localStorage</code>
+			under a versioned key; swap the store layer when your backend lands.
+		</p>
+	</section>
+
 	<section id="not-included" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			First, the Content Editor UI
-			you may have seen in SIDA's demo app is reference code, not package content:
-			registration seeds your InfoNET items directly (see Part A of the template),
-			but building an editing UI for your own product — plus the real sign-in and
-			storage behind it — is your build, not something the package provides.
+			First, the real sign-in and storage behind the Content Editor — the
+			editor UI itself (`InfoNetEditor`, `InfoNetAdminList`) ships in the
+			package and mounts at your own `/admin` routes (see Mount the CMS
+			above), but the production auth and content backend behind it are
+			your build, not something the package provides.
 			Second, hero images and media files are yours to host and resolve; the
 			landing content carries descriptions and alt text, and your app maps each
 			image key to a real URL.

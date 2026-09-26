@@ -97,9 +97,9 @@ Each: `id`, `kind` (exactly `news` | `notice` | `alert` — enforced),
 Unread counts derive automatically — do not specify them.
 
 > Boundary note for the agent: these seeds are the consumer's InfoNET content.
-> The Content Editor UI in SIDA's demo app is reference code, NOT package
-> content — do not promise the consumer an editing UI. See "What the package
-> doesn't include" in *Building with AI*.
+> The Content Editor UI (`InfoNetEditor`, `InfoNetAdminList`) ships in the
+> package and mounts at the host's own `/admin` routes — promise it as
+> installed, not copied. See "Mount the CMS" in *Building with AI*.
 
 ```text
 - id:        ⟦e.g. welcome-01⟧

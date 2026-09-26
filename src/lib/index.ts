@@ -199,6 +199,8 @@ export type {
 	ActionVariant,
 	InfoNetSegment
 } from './sida/infonet/parseInfoNetBody';
+export { default as InfoNetEditor } from './sida/infonet/InfoNetEditor.svelte';
+export { default as InfoNetAdminList } from './sida/infonet/InfoNetAdminList.svelte';
 
 // ── Product registration ────────────────────────────────────────────────────
 export { validateProduct, defineProduct, registerProduct } from './sida/config/register';

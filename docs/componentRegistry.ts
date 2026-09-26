@@ -296,6 +296,29 @@ meta['InfoNETCard'] = m('InfoNETCard', 'One card in the InfoNET feed.', 'data',
 	{ name: 'read', type: 'boolean', required: false, default: 'false', description: 'Whether it already looks read' },
 	{ name: 'onaction', type: '() => void', required: false, description: 'Runs when the card action is pressed' }]);
 
+meta['InfoNetEditor'] = m('InfoNetEditor', 'Create/edit form for one InfoNET item.', 'data',
+	'Kind, headline, summary, MDX-lite body with toolbar, deadline, image upload with crop, live preview, delete with typed confirm. Props-driven: onSave/onDelete/onCancel/onViewInInfoNet carry navigation.',
+	['The /admin/new and /admin/[id] routes'],
+	['Customer surfaces - they read entries, never edit them'],
+	[{ name: 'productId', type: 'string', required: true, description: 'Owning product slug' },
+	{ name: 'entry', type: 'InfoNetEntry | null', required: false, default: 'null', description: 'Item under edit (null = create)' },
+	{ name: 'onSave', type: '(id: string) => void', required: true, description: 'Fired after save with the entry id' },
+	{ name: 'onDelete', type: '() => void', required: true, description: 'Fired after delete completes' },
+	{ name: 'onCancel', type: '() => void', required: true, description: 'Fired for Back/Cancel' },
+	{ name: 'onViewInInfoNet', type: '() => void', required: true, description: 'Fired for the toast View action' }],
+	{ origin: 'organic' });
+
+meta['InfoNetAdminList'] = m('InfoNetAdminList', 'Kind-tabbed list of InfoNET items with delete.', 'data',
+	'All/news/notice/alert/event tabs, per-row stamps and deadline cues, inline edit/delete on desktop with a 3-dot menu on mobile, typed-DELETE confirm with disintegration. Props-driven: onBack/onCreate/onEdit carry navigation.',
+	['The /admin route'],
+	['Customer feed surfaces - use InfonetPage'],
+	[{ name: 'productId', type: 'string', required: true, description: 'Owning product slug' },
+	{ name: 'productName', type: 'string', required: true, description: 'Display name for the heading' },
+	{ name: 'onBack', type: '() => void', required: true, description: 'Fired for the Back control' },
+	{ name: 'onCreate', type: '() => void', required: true, description: 'Fired for every create affordance' },
+	{ name: 'onEdit', type: '(id: string) => void', required: true, description: 'Fired with the entry id for every edit affordance' }],
+	{ origin: 'organic' });
+
 meta['InlineError'] = m('InlineError', 'An error message right where things broke.', 'feedback',
 	'An error shown inline, in context: filled or outlined surface, optional retry-style action, dismissible.',
 	['Errors the user can recover from', 'Failed requests with a retry'],

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import {
 		Bold,
 		ChevronRight,
@@ -40,15 +39,22 @@
 	} from '$lib/sida/infonet/infonetStore';
 	import { relativeTime } from '$lib/sida/foundation/format';
 	import { toasts } from '$lib/sida/foundation/toasts';
-	import { switchProduct, goToInfoNet } from '$lib/sida/shell/appstate';
 	import type { ProductId } from '$lib/sida/config/types';
 
 	interface Props {
 		productId: ProductId;
 		entry?: InfoNetEntry | null;
+		/** fired after save with the saved entry id (host navigates) */
+		onSave: (id: string) => void;
+		/** fired after delete + disintegration completes (host navigates) */
+		onDelete: () => void;
+		/** fired for Back/Cancel (host navigates) */
+		onCancel: () => void;
+		/** fired for the toast "View" action (host shows the customer feed) */
+		onViewInInfoNet: () => void;
 	}
 
-	let { productId, entry = null }: Props = $props();
+	let { productId, entry = null, onSave, onDelete, onCancel, onViewInInfoNet }: Props = $props();
 
 	let kind = $state<InfoNetEditorKind>('notice');
 	let headline = $state('');
@@ -336,28 +342,20 @@
 				tone: 'success',
 				title: 'Item updated',
 				actionLabel: 'View',
-				onAction: viewInInfoNet
+				onAction: onViewInInfoNet
 			});
+			onSave(entry.id);
 		} else {
-			addEntry(productId, { id: newEntryId(), timestamp: 'Just now', ...patch });
+			const id = newEntryId();
+			addEntry(productId, { id, timestamp: 'Just now', ...patch });
 			toasts.push({
 				tone: 'success',
 				title: 'Post published',
 				actionLabel: 'View',
-				onAction: viewInInfoNet
+				onAction: onViewInInfoNet
 			});
+			onSave(id);
 		}
-		goto(`/admin/${productId}`);
-	}
-
-	/**
-	 * Close the loop: land on this product's customer InfoNET feed (same tab,
-	 * same product, All channel) so the author sees exactly what readers see.
-	 */
-	function viewInInfoNet() {
-		switchProduct(productId);
-		goToInfoNet('all');
-		goto('/');
 	}
 
 	function requestDelete() {
@@ -373,7 +371,7 @@
 		if (!entry) return;
 		removeEntry(productId, entry.id);
 		toasts.push({ tone: 'information', title: 'Item deleted' });
-		goto(`/admin/${productId}`);
+		onDelete();
 	}
 </script>
 
@@ -382,7 +380,7 @@
 >
 	<div class="mx-auto w-full max-w-5xl">
 		<DisintegrationEffect trigger={disintegrating} onComplete={onDisintegrated}>
-			<BackNavigation parent="InfoNET items" onclick={() => goto(`/admin/${productId}`)} />
+			<BackNavigation parent="InfoNET items" onclick={onCancel} />
 
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				<h1 class="text-lg font-bold text-ink">{entry ? 'Edit InfoNET item' : 'New InfoNET item'}</h1>
@@ -584,7 +582,7 @@
 				<Button variant="primary" onclick={save} disabled={!canPublish}>
 					{entry ? 'Save changes' : 'Publish post'}
 				</Button>
-				<Button href="/admin/{productId}" variant="secondary">Cancel</Button>
+				<Button variant="secondary" onclick={onCancel}>Cancel</Button>
 			</div>
 			{#if !canPublish}
 				<p class="text-xs text-ink-tertiary">Fill in headline, summary and body to publish.</p>

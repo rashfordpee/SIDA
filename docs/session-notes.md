@@ -316,3 +316,20 @@ default after registering. Documented in `building-with-ai`.
 - `config/icons.ts` key `send-horizonal` (typo) renamed to
   `send-horizontal`; `Home` → `House`, `Fingerprint` →
   `FingerprintPattern` component swaps. Update icon name strings.
+
+## Section 4A — CMS packaging, Option A mountable (implemented)
+
+- Data layer exported from package root: infonetStore fns/types,
+  InfoNetBody, parseInfoNetBody + ACTION_IDS (plus ImageEditor, which the
+  editor needs and was missing).
+- EditorForm moved routes → src/lib/sida/infonet/InfoNetEditor.svelte,
+  converted props-driven (onSave/onDelete/onCancel/onViewInInfoNet replace
+  all goto/switchProduct calls); list body extracted as
+  InfoNetAdminList (onBack/onCreate/onEdit). Demo routes repointed as thin
+  shells with goto wiring; demo keeps explicit slugs + switcher.
+- Origin verdict: organic for both, with this record as approval — neither
+  surface went through the Component Lab (no candidate covers CMS
+  authoring), so 'lab' would be false.
+- Docs in same commit: building-with-ai Mount-the-CMS section +
+  held-row rewrite (editor now package content; sign-in/storage ownership
+  kept), spec-template boundary note, componentRegistry entries.
