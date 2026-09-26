@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { fade } from 'svelte/transition';
 	import CommandComposer from '$lib/sida/components/CommandComposer.svelte';
 	import HotAction from '$lib/sida/components/HotAction.svelte';
-	import { CornerDownLeft } from 'lucide-svelte';
+	import YrkaWorking from '$lib/sida/components/YrkaWorking.svelte';
+	import { CornerDownLeft, FileText, ArrowDown } from 'lucide-svelte';
 	import { activeProduct } from './appstate';
+	import { sidaMemberFirstName } from '$lib/sida/foundation/stores';
 	import { iconFor } from '$lib/sida/config/icons';
 	import {
 		suggestions,
@@ -18,8 +21,12 @@
 		newChatSignal,
 		pushUser,
 		pushYoureka,
-		clearConversation
+		clearConversation,
+		unloadChat
 	} from './conversation';
+	import ChatTitleBar from './ChatTitleBar.svelte';
+	import { createChat, autoTitle, activeChatId, addChatFile, openFiles } from './chats';
+	import type { PickedFile } from '$lib/sida/components/CommandComposer.svelte';
 
 	interface Props {
 		/** resolve a command into an intent; navigates on workflow/view */
@@ -29,6 +36,20 @@
 
 	let { onresolve, busy = false }: Props = $props();
 	const product = $derived($activeProduct);
+
+	// Pending YOUreka reply while a command is processing. Set synchronously in
+	// execute(); flushed into the conversation when the busy window closes.
+	interface PendingReply {
+		text: string | null;
+		actions: QuickMenuAction[] | null;
+	}
+	let pending = $state<PendingReply | null>(null);
+	$effect(() => {
+		if (busy || !pending) return;
+		if (pending.text) pushYoureka(pending.text);
+		contextActions.set(pending.actions);
+		pending = null;
+	});
 
 	// Two Home modes: Idle shows a centred command-entry composition; the first
 	// message moves the Mainframe into the Active conversation workspace with the
@@ -147,11 +168,17 @@
 	}
 	$effect(() => {
 		if ($conversation.length === 0 || !convoEl) return;
+		const p = pending;
 		requestAnimationFrame(() => {
 			if (!nearBottom || !convoEl) return;
 			convoEl.scrollTo({ top: convoEl.scrollHeight, behavior: 'smooth' });
 		});
 	});
+
+	function jumpToLatest() {
+		if (!convoEl) return;
+		convoEl.scrollTo({ top: convoEl.scrollHeight, behavior: 'smooth' });
+	}
 
 	function actionIcon(id: string): string {
 		return product.hotActions.find((h) => h.id === id)?.icon ?? 'home';
@@ -170,12 +197,26 @@
 		execute(s.direct ?? s.command, s.label);
 	}
 
+	function onFiles(files: PickedFile[]) {
+		const id = $activeChatId ?? createChat('Shared files', product.id);
+		addChatFile(id, ...files);
+		const now = Date.now();
+		pushUser(
+			'',
+			files.map((f) => ({ ...f, id: crypto.randomUUID(), addedAt: now }))
+		);
+	}
+
 	function execute(command: string, echo: string) {
+		const wasIdle = !active;
+		if (wasIdle) createChat(autoTitle(echo), product.id);
 		pushUser(echo);
 		const r = onresolve(command);
 		if (r.kind === 'response') {
-			if (r.text) pushYoureka(r.text);
-			contextActions.set(r.actions && r.actions.length > 0 ? r.actions : null);
+			// Defer the reply: while the command is processing (busy), the
+			// pending YOUreka position shows the YrkaWorking "Tinkering…"
+			// indicator; the resolved response lands only when busy clears.
+			pending = { text: r.text ?? null, actions: r.actions && r.actions.length > 0 ? r.actions : null };
 		}
 	}
 
@@ -227,7 +268,7 @@
 				</div>
 			</div>
 		{/if}
-		<CommandComposer bind:value={draft} submitting={busy} onsubmit={run} />
+		<CommandComposer bind:value={draft} submitting={busy} onsubmit={run} {onFiles} />
 	</div>
 {/snippet}
 
@@ -235,12 +276,14 @@
 	<!-- Idle: dead-centred command-entry composition. -->
 	<div class="flex min-h-0 flex-1 w-full min-w-0 flex-col overflow-hidden">
 		<div
-			class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter md:px-8"
+			class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter [scrollbar-gutter:stable] md:px-8"
 			style="margin-bottom: {kb}px"
 		>
 			<div class="grid min-h-full w-full min-w-0 grid-cols-[minmax(0,1fr)] place-items-center py-10">
 				<div class="w-full min-w-0 text-center">
-					<h1 class="text-2xl font-bold text-ink">What will you be doing today, Youreka?</h1>
+					<h1 class="text-2xl font-bold text-ink">
+						{#if $sidaMemberFirstName}What will you be doing today, {$sidaMemberFirstName}?{:else}What will you be doing today?{/if}
+					</h1>
 
 					<div class="mx-auto mt-8 w-full max-w-[46rem]">
 						<div class="text-left">{@render commandSurface()}</div>
@@ -271,30 +314,89 @@
 	</div>
 {:else}
 	<!-- Active: conversation workspace row + persistent command dock row. -->
-	<div class="grid min-h-0 flex-1 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
+	<div class="relative grid min-h-0 flex-1 w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
 		<div
 			bind:this={convoEl}
 			onscroll={onConvoScroll}
-			class="min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter md:px-8"
+			class="min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain px-gutter [scrollbar-gutter:stable] md:px-8"
 			aria-live="polite"
 		>
+			<ChatTitleBar />
+			{#snippet entryFiles(images: { id: string; name: string; url: string }[], docs: { id: string; name: string; url: string }[])}
+				{#if images.length > 0 || docs.length > 0}
+					<div class="mt-2 flex flex-col gap-2">
+						{#if images.length > 0}
+							<div class="flex flex-wrap gap-1.5">
+								{#each images as file (file.id)}
+									<button
+										type="button"
+										title={file.name}
+										aria-label={`Preview ${file.name} in Files`}
+										onclick={() => openFiles('images')}
+										class="block size-16 overflow-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle transition hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+									>
+										<img src={file.url} alt="" aria-hidden="true" loading="lazy" class="size-full object-cover" />
+									</button>
+								{/each}
+							</div>
+						{/if}
+						{#each docs as file (file.id)}
+							<a
+								href={file.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								title={`${file.name} (opens in a new tab)`}
+								class="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas px-2.5 text-xs font-medium text-ink transition hover:border-line-strong hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+							>
+								<FileText size={14} aria-hidden="true" class="shrink-0 text-ink-tertiary" />
+								<span class="min-w-0 flex-1 truncate">{file.name}</span>
+							</a>
+						{/each}
+					</div>
+				{/if}
+			{/snippet}
 			<div class="mx-auto w-full max-w-2xl space-y-3 pb-10 pt-5 md:pt-8">
 				{#each $conversation as entry (entry.id)}
 					{@const mine = entry.role === 'user'}
+					{@const entryImages = entry.files?.filter((f) => f.kind === 'image') ?? []}
+					{@const entryDocs = entry.files?.filter((f) => f.kind !== 'image') ?? []}
 					<div class="flex {mine ? 'justify-end' : 'justify-start'}">
 						{#if mine}
 							<div class="max-w-[min(85%,26rem)] break-words rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel px-4 py-2.5 text-sm text-ink">
-								{entry.text}
+								{#if entry.text}{entry.text}{/if}
+								{@render entryFiles(entryImages, entryDocs)}
 							</div>
 						{:else}
-							<p class="max-w-[min(85%,34rem)] break-words py-1.5 text-[15px] leading-relaxed text-ink-secondary">
-								{entry.text}
-							</p>
+							<div class="max-w-[min(85%,34rem)] break-words py-1.5 text-[15px] leading-relaxed text-ink-secondary">
+								{#if entry.text}<p>{entry.text}</p>{/if}
+								{@render entryFiles(entryImages, entryDocs)}
+							</div>
 						{/if}
 					</div>
 				{/each}
+				{#if busy && pending}
+					<div class="flex justify-start">
+						<div class="flex items-center gap-2 py-1.5" aria-label="YOUreka is processing your command">
+							<YrkaWorking class="size-7 shrink-0" />
+							<span class="text-[15px] text-ink-secondary">Tinkering…</span>
+						</div>
+					</div>
+				{/if}
 			</div>
 		</div>
+
+		{#if !nearBottom}
+			<div class="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center" transition:fade={{ duration: 150 }}>
+				<button
+					type="button"
+					onclick={jumpToLatest}
+					class="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line-subtle bg-panel/95 py-2 pl-3 pr-4 text-sm font-medium text-ink-secondary shadow-md backdrop-blur transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+				>
+					<ArrowDown size={16} aria-hidden="true" />
+					Jump to latest message
+				</button>
+			</div>
+		{/if}
 
 		<!-- Fixed bottom command dock: a grid row of the Home Mainframe, centred
 		     and constrained, stable while InfoNET or navigation resizes. -->
