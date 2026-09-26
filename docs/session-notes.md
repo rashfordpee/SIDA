@@ -308,3 +308,11 @@ Docs in same task: `shells` (export-surface rewrite), `building-with-ai`
 subscriber and the app.html seeder add no product scope pre-registration
 (neutral `:root` accent), and `demo/registry.ts` activates the demo's own
 default after registering. Documented in `building-with-ai`.
+
+## Triage group 8 migration note (BREAKING)
+
+- `StepIndicator current` is 1-based (was 0-based): pass `step + 1`.
+  Visuals changed dots → `Step N: label` + progressbar.
+- `config/icons.ts` key `send-horizonal` (typo) renamed to
+  `send-horizontal`; `Home` → `House`, `Fingerprint` →
+  `FingerprintPattern` component swaps. Update icon name strings.

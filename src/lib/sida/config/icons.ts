@@ -3,9 +3,9 @@ import type { IconComponent } from './types';
 // iconRegistry available to components via $lib/sida/config
 
 import {
-	Home,
+	House,
 	CreditCard,
-	SendHorizonal,
+	SendHorizontal,
 	ArrowLeftRight,
 	Wallet,
 	Users,
@@ -27,15 +27,15 @@ import {
 	ShieldAlert,
 	Lock,
 	ShieldCheck,
-	Fingerprint,
+	FingerprintPattern,
 	UserCheck,
 	ArrowRight
 } from 'lucide-svelte';
 
 export const iconRegistry: Record<string, IconComponent> = {
-	home: Home,
+	home: House,
 	'credit-card': CreditCard,
-	'send-horizonal': SendHorizonal,
+	'send-horizontal': SendHorizontal,
 	'arrow-left-right': ArrowLeftRight,
 	wallet: Wallet,
 	users: Users,
@@ -57,11 +57,11 @@ export const iconRegistry: Record<string, IconComponent> = {
 	'shield-alert': ShieldAlert,
 	lock: Lock,
 	'shield-check': ShieldCheck,
-	fingerprint: Fingerprint,
+	fingerprint: FingerprintPattern,
 	'user-check': UserCheck,
 	'arrow-right': ArrowRight
 };
 
 export function iconFor(name: string): IconComponent {
-	return iconRegistry[name] ?? Home;
+	return iconRegistry[name] ?? House;
 }

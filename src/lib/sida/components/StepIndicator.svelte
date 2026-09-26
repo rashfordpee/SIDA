@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { Check } from 'lucide-svelte';
-
 	interface Step {
 		label: string;
 	}
@@ -8,40 +6,43 @@
 	interface Props {
 		steps: Step[];
 		current: number;
+		completeLabel?: string;
+		ariaLabel?: string;
 		class?: string;
 	}
 
 	let {
 		steps,
-		current, // zero-based index of active step label ("current step")
+		current, // 1-based step number (1 = first step)
+		completeLabel = 'Complete',
+		ariaLabel = 'Step progress',
 		class: klass = ''
 	}: Props = $props();
 
-	let currentId = crypto.randomUUID();
+	const total = $derived(steps.length);
+	const label = $derived(steps[current - 1]?.label ?? '');
+	const done = $derived(current >= total);
+	const pct = $derived(total ? Math.round((current / total) * 100) : 0);
 </script>
 
-<div role="list" class="flex items-center gap-2 {klass}">
-	{#each steps as step, i (i)}
-		{#if i > 0}
-			<div aria-hidden="true" class="h-px flex-1 min-w-4 {i <= current ? 'bg-accent' : 'bg-line-default'} transition-colors"></div>
+<div class="w-full {klass}">
+	<div class="flex items-baseline justify-between gap-3">
+		<p class="min-w-0 flex-1 text-sm font-semibold text-ink">Step {current}: {label}</p>
+		{#if done}
+			<span class="shrink-0 text-xs font-medium text-success">{completeLabel}</span>
 		{/if}
-
-		<div role="listitem" class="flex items-center gap-2">
-			<span
-				class="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors {
-					i < current ? 'bg-success text-white' :
-					i === current ? 'bg-accent text-accent-contrast ring-2 ring-accent-subtle' :
-					'border border-line-default text-ink-tertiary'
-				}"
-				aria-current={i === current ? 'step' : undefined}
-			>
-				{#if i < current}
-					<Check size={14} />
-				{:else}
-					{i + 1}
-				{/if}
-			</span>
-			<span class="hidden text-xs font-medium sm:inline {i === current ? 'text-ink' : 'text-ink-tertiary'}">{step.label}</span>
-		</div>
-	{/each}
+	</div>
+	<div
+		class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-elevated"
+		role="progressbar"
+		aria-valuenow={pct}
+		aria-valuemin="0"
+		aria-valuemax="100"
+		aria-label={ariaLabel}
+	>
+		<div
+			class="h-full rounded-full bg-accent transition-[width] duration-300 ease-standard"
+			style="width: {pct}%"
+		></div>
+	</div>
 </div>

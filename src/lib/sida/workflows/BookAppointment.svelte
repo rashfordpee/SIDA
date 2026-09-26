@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { ArrowLeft, ArrowRight, CalendarCheck } from 'lucide-svelte';
+	import { ArrowRight, CalendarCheck } from 'lucide-svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import Select from '$lib/sida/components/Select.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';
 	import Button from '$lib/sida/components/Button.svelte';
@@ -7,14 +8,16 @@
 	import ReviewSummary from '$lib/sida/components/ReviewSummary.svelte';
 	import LoadingState from '$lib/sida/components/LoadingState.svelte';
 	import Dialog from '$lib/sida/components/Dialog.svelte';
-	import { facilities, clinicalServices } from '$lib/mock/cliniqxMock';
 	import { toasts } from '$lib/sida/foundation/toasts';
 
 	interface Props {
+		parent?: string | null;
+		facilities: string[];
+		clinicalServices: string[];
 		onclose: () => void;
 	}
 
-	let { onclose }: Props = $props();
+	let { parent = null, facilities, clinicalServices, onclose }: Props = $props();
 
 	const steps = [
 		{ label: 'Facility' },
@@ -23,8 +26,8 @@
 		{ label: 'Review' }
 	];
 
-	const facilityOptions = facilities.map((f) => ({ value: f, label: f }));
-	const serviceOptions = clinicalServices.map((s) => ({ value: s, label: s }));
+	const facilityOptions = $derived(facilities.map((f) => ({ value: f, label: f })));
+	const serviceOptions = $derived(clinicalServices.map((s) => ({ value: s, label: s })));
 	const dateOptions = ['Today', 'Tomorrow', 'Sat 15 Aug', 'Mon 17 Aug'].map((d) => ({ value: d, label: d }));
 	const timeOptions = ['08:00', '09:30', '11:00', '13:30', '15:00', '16:30'].map((t) => ({ value: t, label: t }));
 
@@ -121,7 +124,8 @@
 	}
 </script>
 
-<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-y-contain px-gutter py-6 md:px-8">
+<div class="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-gutter py-6 [scrollbar-gutter:stable] md:px-8">
+	<div class="mx-auto flex min-h-full w-full min-w-0 shrink-0 flex-col gap-5">
 	{#if phase === 'done'}
 		<div class="flex flex-col items-center gap-4 py-10 text-center">
 			<span class="flex size-16 items-center justify-center rounded-full bg-success-subtle text-success"><CalendarCheck size={30} aria-hidden="true" /></span>
@@ -131,18 +135,14 @@
 			</p>
 			<div class="mt-2 flex flex-col gap-2 sm:flex-row">
 				<Button variant="secondary" onclick={copyRef}>Copy reference</Button>
-				<Button variant="primary" onclick={onclose}>Back to command centre</Button>
+				<Button variant="primary" onclick={onclose}>{parent ? `Back to ${parent}` : 'Back to command centre'}</Button>
 			</div>
 		</div>
 	{:else}
-		<header class="flex flex-col gap-3">
-			<div class="flex items-center gap-2">
-				<button type="button" onclick={requestClose} aria-label="Close appointment workflow" class="flex size-11 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
-					<ArrowLeft size={18} />
-				</button>
-				<h1 class="text-lg font-bold text-ink">Book an appointment</h1>
-			</div>
-			<StepIndicator {steps} current={step} />
+		<header>
+			<BackNavigation {parent} onclick={requestClose} />
+			<h1 class="text-lg font-bold text-ink">Book an appointment</h1>
+			<StepIndicator {steps} current={step + 1} class="mt-5" />
 		</header>
 
 		{#if phase === 'processing'}
@@ -177,6 +177,7 @@
 			</footer>
 		{/if}
 	{/if}
+	</div>
 
 	{#if confirmClose}
 		<Dialog
