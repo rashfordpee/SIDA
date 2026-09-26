@@ -1,12 +1,18 @@
 import { writable } from 'svelte/store';
 
 export type ToastTone = 'success' | 'information' | 'warning' | 'danger' | 'neutral';
+export type ToastVariant = 'rounded' | 'sharp';
 
 export interface Toast {
 	id: string;
 	title: string;
 	description?: string;
 	tone: ToastTone;
+	variant?: ToastVariant;
+	/** optional action button (e.g. "Review", "Copy reference") */
+	actionLabel?: string;
+	/** fired when the action button is clicked */
+	onAction?: () => void;
 }
 
 function createToastStore() {

@@ -18,16 +18,26 @@
 	aria-atomic="true"
 >
 	{#each $toasts as toast (toast.id)}
-		<div class="pointer-events-auto relative flex w-full max-w-md items-start gap-3 overflow-hidden rounded-[var(--sida-radius-sm)] bg-panel shadow-md ring-1 ring-line-subtle sm:w-80">
-			<span aria-hidden="true" class="absolute inset-y-0 left-0 w-1 {tones[toast.tone].bar}"></span>
+		{@const sharp = toast.variant !== 'rounded'}
+		<div class="pointer-events-auto relative flex w-full max-w-md items-start gap-3 overflow-hidden {sharp ? 'bg-canvas shadow-sm ring-1 ring-line-subtle' : 'rounded-[var(--sida-radius-sm)] bg-panel shadow-md ring-1 ring-line-subtle'} sm:w-80">
+			<span aria-hidden="true" class="absolute inset-y-0 left-0 {sharp ? 'w-0.5' : 'w-1'} {tones[toast.tone].bar}"></span>
 			{#each [toast.tone] as tone}
 				{@const t = tones[tone]}
 				<span aria-hidden="true" class="mt-3 pl-4 {t.text}"><t.Icon size={18} /></span>
 			{/each}
 			<div class="min-w-0 flex-1 py-3 pr-2">
-				<p class="text-sm font-semibold text-ink">{toast.title}</p>
+				<p class="break-words text-sm font-semibold text-ink">{toast.title}</p>
 				{#if toast.description}
-					<p class="mt-1 text-sm text-ink-secondary">{toast.description}</p>
+					<p class="mt-1 break-words text-sm text-ink-secondary">{toast.description}</p>
+				{/if}
+				{#if toast.actionLabel && toast.onAction}
+					<button
+						type="button"
+						onclick={toast.onAction}
+						class="mt-1.5 text-sm font-semibold {tones[toast.tone].text} transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+					>
+						{toast.actionLabel}
+					</button>
 				{/if}
 			</div>
 			<button
