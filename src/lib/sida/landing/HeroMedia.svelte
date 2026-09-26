@@ -21,7 +21,7 @@
 </script>
 
 {#if media.mode === 'video' && media.video}
-	<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+	<div class="h-full w-full overflow-hidden bg-panel lg:h-auto lg:rounded-[var(--sida-radius-sm)] lg:border lg:border-line-subtle {aspect}">
 		<video
 			src={media.video.src}
 			poster={media.video.poster}
@@ -35,7 +35,7 @@
 		></video>
 	</div>
 {:else if media.image && !broken}
-	<div class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+	<div class="h-full w-full overflow-hidden bg-panel lg:h-auto lg:rounded-[var(--sida-radius-sm)] lg:border lg:border-line-subtle {aspect}">
 		<img
 			src={media.image.src}
 			alt={media.image.alt}
@@ -46,7 +46,7 @@
 		/>
 	</div>
 {:else}
-	<div class="flex items-center justify-center rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}">
+	<div class="flex h-full w-full items-center justify-center bg-panel lg:h-auto lg:rounded-[var(--sida-radius-sm)] lg:border lg:border-line-subtle {aspect}">
 		<div
 			aria-hidden="true"
 			class="h-1/2 w-3/4 rounded-[var(--sida-radius-sm)] bg-elevated animate-pulse"
