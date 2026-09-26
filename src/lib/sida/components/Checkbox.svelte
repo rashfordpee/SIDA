@@ -1,9 +1,14 @@
 <script lang="ts">
+	import { Check, Minus } from 'lucide-svelte';
+
 	interface Props {
 		label: string;
 		checked?: boolean;
+		/** render the box in the indeterminate (mixed) state */
+		indeterminate?: boolean;
 		disabled?: boolean;
 		helper?: string;
+		size?: 'sm' | 'md';
 		class?: string;
 		[key: string]: unknown;
 	}
@@ -11,11 +16,34 @@
 	let {
 		label,
 		checked = $bindable(),
+		indeterminate = false,
 		disabled = false,
 		helper = '',
+		size = 'md',
 		class: klass = '',
 		...rest
 	}: Props = $props();
+
+	let inputEl = $state<HTMLInputElement>();
+	$effect(() => {
+		if (inputEl) inputEl.indeterminate = indeterminate;
+	});
+
+	const checkSize = $derived(size === 'sm' ? 'size-3.5' : 'size-4');
+	const boxSize = $derived(size === 'sm' ? 'size-4 mt-0.5' : 'size-5 mt-1');
+	const labelSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
+	const boxTint = $derived(
+		indeterminate
+			? 'border-accent bg-accent'
+			: 'border-line-default bg-panel peer-checked:border-accent peer-checked:bg-accent'
+	);
+	const mark = $derived(
+		indeterminate ? Minus : Check
+	);
+	const Mark = $derived(mark);
+	const markClass = $derived(
+		`${checkSize} text-accent-contrast ${indeterminate || checked ? 'opacity-100' : 'opacity-0'}`
+	);
 </script>
 
 <label class="inline-flex cursor-pointer items-start gap-3 {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
@@ -23,20 +51,18 @@
 		{...rest}
 		type="checkbox"
 		bind:checked
+		bind:this={inputEl}
 		{disabled}
 		class="peer sr-only"
 	/>
 	<span
 		aria-hidden="true"
-		class="mt-1 flex size-5 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] border transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring) border-line-default bg-panel peer-checked:border-accent peer-checked:bg-accent"
+		class="flex {boxSize} shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] border transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring) {boxTint}"
 	>
-		<svg viewBox="0 0 20 20" fill="none" class="size-4 text-accent-contrast"
-			class:opacity-100={checked} class:opacity-0={!checked}>
-			<path d="m5 10 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-		</svg>
+		<Mark aria-hidden="true" class={markClass} />
 	</span>
 	<span class="flex flex-col">
-		<span class="text-sm text-ink">{label}</span>
+		<span class="{labelSize} text-ink">{label}</span>
 		{#if helper}<span class="text-xs text-ink-tertiary">{helper}</span>{/if}
 	</span>
 </label>

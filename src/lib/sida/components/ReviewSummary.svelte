@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Pencil } from 'lucide-svelte';
+	import type { IconComponent } from '../config/types';
 
 	interface Field {
 		label: string;
@@ -10,12 +11,16 @@
 	interface Props {
 		title?: string;
 		fields: Field[];
+		editLabel?: string;
+		editIcon?: IconComponent;
 		class?: string;
 	}
 
 	let {
 		title = '',
 		fields,
+		editLabel = 'Edit',
+		editIcon: EditIcon = Pencil,
 		class: klass = ''
 	}: Props = $props();
 </script>
@@ -31,16 +36,16 @@
 			<div class="flex items-start justify-between gap-3 px-4 py-3">
 				<div class="min-w-0">
 					<dt class="text-xs text-ink-tertiary">{field.label}</dt>
-					<dd class="mt-1 text-sm font-medium text-ink">{field.value}</dd>
+					<dd class="mt-1 min-w-0 break-words text-sm font-medium text-ink">{field.value}</dd>
 				</div>
 				{#if field.onedit}
 					<button
 						type="button"
 						onclick={field.onedit}
-						aria-label="Edit {field.label}"
+						aria-label={`${editLabel} ${field.label}`}
 						class="flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] text-ink-tertiary transition hover:bg-elevated hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 					>
-						<Pencil size={15} />
+						<EditIcon size={15} />
 					</button>
 				{/if}
 			</div>
