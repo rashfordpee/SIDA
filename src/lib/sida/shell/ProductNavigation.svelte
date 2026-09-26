@@ -1,9 +1,13 @@
 <script lang="ts">
 	import { Plus, PanelLeftClose, PanelLeftOpen, LogOut, ChevronDown, ChevronRight, Pin } from 'lucide-svelte';
+	import { goto } from '$app/navigation';
 	import { activeProduct, appState, goToView, isNavBadgeVisible } from './appstate';
 	import { newChat, unloadChat, loadChat } from './conversation';
 	import { iconFor } from '$lib/sida/config/icons';
-	import { sidaSettings, sidaMember } from '$lib/sida/foundation/stores';
+	import { sidaSettings, sidaMember, resetMember, resetSettings } from '$lib/sida/foundation/stores';
+	import { clearChats } from './chats';
+	import Dialog from '$lib/sida/components/Dialog.svelte';
+	import Button from '$lib/sida/components/Button.svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import { activeChatId, chatsForProduct, updateChat } from './chats';
@@ -55,6 +59,23 @@
 		newChat();
 		goToView('home');
 		onchange?.();
+	}
+
+	let confirmSignOut = $state(false);
+
+	/**
+	 * INTENTIONAL AUTH STUB — do not "complete" this.
+	 * Real sign-out is a proprietary YOUreka OS/Auth integration owned by the
+	 * senior engineering team outside this codebase. This only resets the local
+	 * prototype session and returns to the public landing; there is no session,
+	 * token, or redirect-out here.
+	 */
+	function continueToSignOut() {
+		confirmSignOut = false;
+		resetMember();
+		resetSettings();
+		clearChats();
+		goto('/landing');
 	}
 </script>
 
@@ -219,6 +240,13 @@
 						<p title={$sidaMember.email} class="truncate text-xs text-ink-tertiary">{$sidaMember.email}</p>
 					</div>
 				</button>
+				<button
+					type="button"
+					aria-label="Sign out"
+					onclick={() => (confirmSignOut = true)}
+					class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
+					<LogOut size={17} />
+				</button>
 			</div>
 		{/if}
 	</div>
@@ -247,3 +275,15 @@
 	>{tip.text}</span>
 {/if}
 
+{#if confirmSignOut}
+	<Dialog bind:open={confirmSignOut} title="Are you sure you want to sign out?">
+		<p class="text-sm text-ink-secondary">
+			You’ll be signed out of this product and returned to the public landing. Your local prototype
+			session will be cleared.
+		</p>
+		{#snippet actions()}
+			<Button variant="ghost" onclick={() => (confirmSignOut = false)}>Stay signed in</Button>
+			<Button variant="danger" onclick={continueToSignOut}>Sign out</Button>
+		{/snippet}
+	</Dialog>
+{/if}
