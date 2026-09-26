@@ -85,7 +85,7 @@
 				<h3 class="text-sm font-semibold text-ink">3. Import</h3>
 				<CodeBlock code={`import { Button, Progress, Shell, toasts } from '@rashfordpee/youreka-sida';`} label="Copy import snippet" />
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					That import is just an example. The package root exports everything: all
+					The package root exports everything: all
 					components, the shell pieces
 					(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>,
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Header</code>,
@@ -113,6 +113,19 @@
 		</p>
 	</section>
 
+	<!-- See it live -->
+	<section id="see-it-live" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">See it live</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			The deployed demo runs the documented patterns end to end — switch
+			products, open a row-actions menu, submit an empty view. When docs and
+			demo disagree, the docs are wrong:
+			<a href="https://DEMO_URL.example.invalid" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">open the live demo</a>
+			and file the discrepancy. (Replace DEMO_URL with the Vercel URL;
+			example.invalid is a placeholder domain, not a real link.)
+		</p>
+	</section>
+
 	<!-- Core design principles -->
 	<section id="principles" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Core design principles</h2>
@@ -132,8 +145,7 @@
 					<p class="text-sm leading-relaxed text-ink-secondary">
 						Components use Svelte 5 building blocks:
 						<code class="font-mono text-xs">$state</code>,
-						<code class="font-mono text-xs">$derived</code> and snippets. There is no
-						old Svelte 4 syntax anywhere in the library.
+						<code class="font-mono text-xs">$derived</code> and snippets, throughout.
 					</p>
 				</div>
 				<div>
@@ -164,9 +176,8 @@
 				</div>
 			</div>
 			<p class="mt-4 text-sm leading-relaxed text-ink-secondary">
-				This is the short version.
 				<a href="/docs/principles" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">Read the full Design Principles reference</a>,
-				with the evidence behind each rule — including honest notes on what is still provisional.
+				with the evidence behind each rule.
 			</p>
 		</div>
 	</section>

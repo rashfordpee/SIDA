@@ -29,8 +29,7 @@
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The fastest way to add a product to SIDA is with an AI coding agent. You
 			describe your product by filling in one template file; the agent reads it
-			and builds everything. No prior SIDA knowledge needed — this page is
-			the whole manual.
+			and builds everything.
 		</p>
 		<div class="mt-2 flex flex-wrap items-center gap-2">
 			<Button href="/docs" variant="secondary">Back to Overview</Button>
@@ -206,7 +205,7 @@
 		</p>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
 			Part B becomes landing content alongside it. When the agent hands the work
-			back, your review checklist is short: every nav destination opens, every
+			back, your review checklist: every nav destination opens, every
 			validation passes, no invented content, and trust metrics show
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
 			wherever you didn't supply verified numbers.
@@ -217,11 +216,10 @@
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Wire your views</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The shell draws the frame; you draw what goes inside it. View-switching
-			state is deliberately yours to own — about thirty lines. Keep a
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">view</code>
-			variable, render the matching piece inside
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>,
-			and let your nav set the variable:
+			state is deliberately yours to own. Read
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
+			as the single source of truth and render the matching piece inside
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>:
 		</p>
 		<CodeBlock
 			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage, appState, activeProduct, closeWorkflow, backFromInfoNet, backFromInfoNetDetail, goToInfoNetDetail, resolve } from '@rashfordpee/youreka-sida';\n\nconst product = $derived($activeProduct);\nconst view = $derived($appState.view);\nconst workflow = $derived($appState.workflow);\n\nfunction handleCommand(raw: string) {\n  const result = resolve(raw, product);\n  if (result.kind === 'workflow' && result.workflow) {\n    appState.update((s) => ({ ...s, workflow: result.workflow }));\n  } else if (result.kind === 'view' && result.view) {\n    appState.update((s) => ({ ...s, view: result.view, workflow: null }));\n  }\n  return result;\n}\n\n<Shell>\n  {#if workflow}\n    <!-- your workflow component, onclose={closeWorkflow} -->\n  {:else if view === 'home'}\n    <CommandCentre onresolve={handleCommand} />\n  {:else if view === 'infonet'}\n    <InfonetPage\n      defaultChannel={$appState.infonetChannel}\n      itemId={$appState.infonetItem}\n      oncommand={(command) => handleCommand(command)}\n      onback={backFromInfoNet}\n      onopenitem={(id, channel) => goToInfoNetDetail(id, channel)}\n      onbacklist={backFromInfoNetDetail}\n    />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
@@ -229,7 +227,7 @@
 			class="mt-3 max-w-2xl"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			That is the whole pattern: read
+			Read
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
 			as the single source of truth (not a parallel local variable), resolve
 			commands through the exported
@@ -311,7 +309,8 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">''</code>,
 			point CTAs at the shell path
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/app</code>
-			(the SIDA convention unless your auth integration dictates otherwise),
+			(the SIDA convention; a future auth integration overrides it only if
+			it mandates a return path),
 			and mount the shell there. The
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">?launch=&lt;slug&gt;</code>
 			flow and
@@ -333,11 +332,11 @@
 
 	<section id="not-included" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			Two boundaries, stated so nobody goes looking. First, the Content Editor UI
+			First, the Content Editor UI
 			you may have seen in SIDA's demo app is reference code, not package content:
 			registration seeds your InfoNET items directly (see Part A of the template),
 			but building an editing UI for your own product — plus the real sign-in and
-			storage behind it — is your build, not something the package provides today.
+			storage behind it — is your build, not something the package provides.
 			Second, hero images and media files are yours to host and resolve; the
 			landing content carries descriptions and alt text, and your app maps each
 			image key to a real URL.

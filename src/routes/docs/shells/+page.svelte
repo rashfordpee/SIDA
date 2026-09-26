@@ -12,7 +12,7 @@
 			the shared app frame with navigation, content area, and InfoNET feed. You
 			don't build a new frame per product — you plug your product's content into
 			this one. This page documents what exists: its regions, its props, and how
-			views plug in. No new shell functionality is introduced here.
+			views plug in.
 		</p>
 		<div class="mt-2 flex flex-wrap items-center gap-2">
 			<Button href="/docs" variant="secondary">Back to Overview</Button>
@@ -159,8 +159,7 @@
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What’s exported, what’s not</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The shell state is exported singletons — one product per deployment,
-			so shared library-owned state is correct and no per-app factory is
-			needed:
+			so shared library-owned state is correct:
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">appState</code>,
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">activeProduct</code>,
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToView</code>,
@@ -177,17 +176,9 @@
 			Read
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
 			as the single source of truth for your mainframe branch — not a
-			parallel local variable. Still deliberately internal: the chat stores
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">chats</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">conversation</code>,
-			the InfoNET entry store) and shell chrome internals
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNETPanel</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">InfoNetEdgeTab</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ChatTitleBar</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ProductSwitcher</code> —
-			mounted by
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
-			itself).
+			parallel local variable. Shell mounts its own chrome (side panel, edge
+			tab, switcher) and keeps the chat history and entry stores inside
+			the package — build on the exported state functions instead.
 			Register new products with
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">defineProduct</code> /
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerProduct</code>.

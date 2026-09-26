@@ -7,9 +7,8 @@
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Design Principles</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The rules SIDA actually follows when making decisions. Each one shows up in
-			the shipped components — file references are included, so you can check our
-			work instead of taking our word for it. This page describes consistent
-			practice, not a wishlist.
+			the shipped components — file references are included. This page describes
+			consistent practice, not a wishlist.
 		</p>
 		<div class="mt-2 flex flex-wrap items-center gap-2">
 			<Button href="/docs" variant="secondary">Back to Overview</Button>
@@ -89,8 +88,6 @@
 			figures out intent; structured workflows finish the job — with steps,
 			back/continue, inline validation, an editable review, and confirmation before
 			leaving. Intent matching itself stays deliberately simple and predefined.
-			Status: this doctrine is in active use, but see the caveats below — it has
-			not been usability-validated.
 		</p>
 	</section>
 
@@ -148,16 +145,9 @@
 	</section>
 
 	<section id="caveats" class="scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Honest caveats</h2>
-		<div class="max-w-2xl rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
-			<p class="text-sm leading-relaxed text-ink-secondary">
-				The hybrid law and spatial doctrine above are working assumptions, not
-				validated findings. This prototype has had expert review only — no
-				representative users. Screen-reader passes, 200% zoom, tablet layouts, and
-				the 412px / 1440px viewports are explicitly untested. Treat this page as a
-				record of consistent decisions, and the flagged items as provisional until a
-				real validation pass lands.
-			</p>
-		</div>
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Validation status</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			These patterns carry expert review only — no representative-user validation yet.
+		</p>
 	</section>
 </div>
