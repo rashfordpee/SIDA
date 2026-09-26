@@ -27,6 +27,7 @@ export { default as FloatingInput } from './sida/components/FloatingInput.svelte
 export { default as HotAction } from './sida/components/HotAction.svelte';
 export { default as Hyperlink } from './sida/components/Hyperlink.svelte';
 export { default as IconButton } from './sida/components/IconButton.svelte';
+export { default as ImageEditor } from './sida/components/ImageEditor.svelte';
 export { default as InfoNETCard } from './sida/components/InfoNETCard.svelte';
 export { default as InlineError } from './sida/components/InlineError.svelte';
 export { default as KeyValue } from './sida/components/KeyValue.svelte';
@@ -176,6 +177,28 @@ export type {
 	InfoNetChannel
 } from './sida/shell/appstate';
 export { resolve, suggestions, sectionToken } from './sida/shell/intents';
+
+// ── InfoNET content layer (store, body renderer, parser) ───────────────────
+export {
+	infonetEntries,
+	newEntryId,
+	addEntry,
+	updateEntry,
+	removeEntry,
+	customerEntries,
+	isCustomerKind,
+	INFO_NET_EDITOR_KINDS,
+	INFONET_STORAGE_VERSION
+} from './sida/infonet/infonetStore';
+export type { InfoNetEntry, InfoNetEditorKind, CustomerInfoNetEntry } from './sida/infonet/infonetStore';
+export { default as InfoNetBody } from './sida/infonet/InfoNetBody.svelte';
+export { parseInfoNetBody, ACTION_IDS } from './sida/infonet/parseInfoNetBody';
+export type {
+	ActionId,
+	CalloutTone,
+	ActionVariant,
+	InfoNetSegment
+} from './sida/infonet/parseInfoNetBody';
 
 // ── Product registration ────────────────────────────────────────────────────
 export { validateProduct, defineProduct, registerProduct } from './sida/config/register';
