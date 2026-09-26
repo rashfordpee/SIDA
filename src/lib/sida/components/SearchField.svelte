@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Search } from 'lucide-svelte';
+	import { Search, X } from 'lucide-svelte';
+	import { fieldSurfaceClass, fieldBorderClass } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
 		label?: string;
@@ -24,7 +25,7 @@
 </script>
 
 <div class="relative {klass}">
-	<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink-tertiary">
+	<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-ink-tertiary">
 		<Search class="size-4" />
 	</span>
 	<input
@@ -35,6 +36,16 @@
 		bind:value
 		{placeholder}
 		{disabled}
-		class="min-h-11 w-full rounded-full border border-line-default bg-panel py-2.5 pl-9 pr-3 text-[16px] text-ink placeholder:text-ink-tertiary transition hover:border-line-strong focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-50"
+		class="{fieldSurfaceClass} {fieldBorderClass('')} min-h-11 pl-11 pr-11"
 	/>
+	{#if value}
+		<button
+			type="button"
+			aria-label="Clear search"
+			onclick={() => (value = '')}
+			class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+		>
+			<X class="size-4" />
+		</button>
+	{/if}
 </div>
