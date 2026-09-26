@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title">
+	<title id="title">UNICAL IDID hero placeholder</title>
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#0d4ea8"/>
+			<stop offset="1" stop-color="#002d6e"/>
+		</linearGradient>
+		<radialGradient id="soft" cx="0.5" cy="0.42" r="0.75">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+	<rect width="1600" height="1000" fill="url(#bg)"/>
+	<rect width="1600" height="1000" fill="url(#soft)"/>
+	<g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+		<line x1="0" y1="250" x2="1600" y2="250"/>
+		<line x1="0" y1="500" x2="1600" y2="500"/>
+		<line x1="0" y1="750" x2="1600" y2="750"/>
+		<line x1="400" y1="0" x2="400" y2="1000"/>
+		<line x1="800" y1="0" x2="800" y2="1000"/>
+		<line x1="1200" y1="0" x2="1200" y2="1000"/>
+	</g>
+	<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
+		<text x="80" y="888" font-size="40" font-weight="600" fill="#ffffff" fill-opacity="0.92" letter-spacing="6">UNICAL IDID</text>
+		<text x="80" y="932" font-size="22" font-weight="400" fill="#ffffff" fill-opacity="0.55" letter-spacing="3">by YOUreka</text>
+	</g>
+</svg>
