@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Newspaper } from 'lucide-svelte';
+	import Pill from '$lib/sida/components/Pill.svelte';
 
 	interface Props {
 		unread?: number;
@@ -280,14 +281,14 @@
 >
 	<Newspaper size={18} aria-hidden="true" />
 	{#if unread > 0}
-		<span class="pointer-events-none absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-xs font-bold text-white">{unread}</span>
+		<Pill tone="danger" variant="solid" size="xs" weight="bold" class="pointer-events-none absolute top-1 right-1">{unread}</Pill>
 	{/if}
 </button>
 
 {#if hovering && !dragging}
 	<span
 		role="tooltip"
-		class="pointer-events-none fixed z-50 -translate-y-1/2 rounded-[var(--sida-radius-xs)] bg-inverse px-3 py-2 text-xs font-medium text-on-contrast shadow-md"
+		class="sida-tooltip pointer-events-none fixed z-50 -translate-y-1/2 rounded-[var(--sida-radius-xs)] bg-inverse px-3 py-2 text-xs font-medium text-on-contrast shadow-md"
 		style="top: {tipY}px; {side === 'left' ? 'left: 52px' : 'right: 52px'}"
 	>{sideDrag ? 'InfoNET — click to open, drag to move (sideways switches edge)' : 'InfoNET — click to open, drag vertically to reposition'}</span>
 {/if}

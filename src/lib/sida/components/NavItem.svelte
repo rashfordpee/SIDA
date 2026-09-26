@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Pill from './Pill.svelte';
 
 	interface Props {
 		label: string;
@@ -37,14 +38,14 @@
 	} {collapsed ? 'justify-center px-0' : ''} {klass}"
 >
 	{#if icon}
-		<span aria-hidden="true" class="shrink-0 {active ? 'text-accent-text' : 'text-ink-secondary'}">
+		<span aria-hidden="true" class="inline-flex shrink-0 items-center {active ? 'text-accent-text' : 'text-ink-secondary'}">
 			{@render icon()}
 		</span>
 	{/if}
 	{#if !collapsed}
 		<span class="truncate">{label}</span>
 		{#if badge}
-			<span class="ml-auto rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent-text">{badge}</span>
+			<Pill tone="accent" size="md" weight="semibold" class="ml-auto">{badge}</Pill>
 		{/if}
 	{/if}
 </button>
