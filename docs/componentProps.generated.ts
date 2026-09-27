@@ -792,6 +792,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		},
 		{
+			"name": "dismissOnOverlayTap",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "tapping the backdrop closes (default). Set false when closing would discard in-progress work (e.g. the image editor). Escape/X still close."
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,
@@ -1112,6 +1119,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "recommended limit: enforced while typing + shown as a live counter"
 		},
 		{
+			"name": "min",
+			"type": "string",
+			"required": false,
+			"description": "minimum value for date inputs (e.g. today, as YYYY-MM-DD)"
+		},
+		{
 			"name": "showCount",
 			"type": "boolean",
 			"required": false,
@@ -1232,6 +1245,55 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		}
 	],
+	"ImageEditor": [
+		{
+			"name": "open",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"bindable": true,
+			"description": "visibility — closing returns via oncancel/onconfirm/onclose"
+		},
+		{
+			"name": "source",
+			"type": "string",
+			"required": true,
+			"description": "object URL of the picked file (source of truth for the canvas)"
+		},
+		{
+			"name": "preset",
+			"type": "ImageEditorPreset",
+			"required": false,
+			"default": "'free'",
+			"description": "crop frame: avatar (1:1), banner (3:1), free (source aspect)"
+		},
+		{
+			"name": "fileType",
+			"type": "string",
+			"required": false,
+			"default": "'image/jpeg'",
+			"description": "original file MIME — PNG stays PNG, everything else becomes JPEG"
+		},
+		{
+			"name": "title",
+			"type": "string",
+			"required": false,
+			"default": "'Adjust image'",
+			"description": "title override for the dialog"
+		},
+		{
+			"name": "onconfirm",
+			"type": "(result: { blob: Blob; url: string }) => void",
+			"required": true,
+			"description": ""
+		},
+		{
+			"name": "oncancel",
+			"type": "() => void",
+			"required": false,
+			"description": ""
+		}
+	],
 	"InfoNETCard": [
 		{
 			"name": "kind",
@@ -1256,6 +1318,20 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "timestamp",
 			"type": "string",
 			"required": true,
+			"description": ""
+		},
+		{
+			"name": "deadlineText",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "deadline cue text (from formatDeadline) — replaces the timestamp slot when set"
+		},
+		{
+			"name": "deadlineTone",
+			"type": "'accent' | 'warning'",
+			"required": false,
+			"default": "'accent'",
 			"description": ""
 		},
 		{
@@ -2296,6 +2372,25 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "Snippet<[row: Record<string, unknown>]>",
 			"required": false,
 			"description": "expanded-row content"
+		},
+		{
+			"name": "rowActions",
+			"type": "(row: Record<string, unknown>) => MenuItem[]",
+			"required": false,
+			"description": "Per-row overflow actions. When provided, a trailing actions column renders a vertical-ellipsis Menu per row (promoted from Lab trial OVL-03 — approved orientation for row actions). The callback decides each row's items, so different pages/rows get different menus; Table owns the trigger, direction flip and labelling."
+		},
+		{
+			"name": "onRowAction",
+			"type": "(row: Record<string, unknown>, id: string) => void",
+			"required": false,
+			"description": "fired with the row and the chosen action id"
+		},
+		{
+			"name": "rowActionsLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Row actions'",
+			"description": "base accessible name for row menus (row label appended when known)"
 		},
 		{
 			"name": "emptyText",
