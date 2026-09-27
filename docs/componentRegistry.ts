@@ -633,7 +633,8 @@ meta['YrkaWorking'] = m('YrkaWorking', 'A "working on it" animation for AI waits
 	'An animated thinking indicator for the Command Centre while the system processes. For unknown-length waits with no layout to preview.',
 	['Showing the system is processing', 'Long operations with no measurable end'],
 	['Plain loading - use LoadingState', 'Measurable progress - use Progress'],
-	[]);
+	[],
+	{ origin: 'lab' });
 
 /**
  * Auto-discover all production components from the filesystem.
