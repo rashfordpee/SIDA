@@ -430,7 +430,8 @@ meta['Pagination'] = m('Pagination', 'Page-by-page controls for long lists.', 'n
 	['Endless scrolling - not supported', 'Short lists that fit on one page'],
 	[{ name: 'total', type: 'number', required: false, default: '0', description: 'How many items in total' },
 	{ name: 'perPage', type: 'number', required: false, default: '10', description: 'How many items each page holds' },
-	{ name: 'page', type: 'number', required: false, description: 'The current page (two-way)' }]);
+	{ name: 'page', type: 'number', required: false, description: 'The current page (two-way)' }],
+	{ origin: 'lab' });
 
 meta['Pill'] = m('Pill', 'A small colored badge: labels, counts, statuses.', 'feedback',
 	'One badge component for labels, unread counts, and inline statuses. Six tones, four sizes, subtle or solid fills — and it centres its own contents, so text-plus-pill rows align by eye.',
