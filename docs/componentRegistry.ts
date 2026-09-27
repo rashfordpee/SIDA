@@ -670,6 +670,7 @@ export function getAllComponents(): ComponentDoc[] {
 			avoidWhen: m?.avoidWhen ?? [],
 			props: m?.props ?? [],
 			videoUrl: m?.videoUrl,
+			origin: m?.origin,
 		};
 	});
 }
@@ -688,6 +689,7 @@ export function getComponentById(id: string): ComponentDoc | undefined {
 		avoidWhen: m.avoidWhen,
 		props: m.props,
 		videoUrl: m.videoUrl,
+		origin: m.origin,
 	};
 }
 
