@@ -1,0 +1,58 @@
+<script lang="ts">
+	interface Option {
+		value: string;
+		label: string;
+		helper?: string;
+		disabled?: boolean;
+	}
+
+	interface Props {
+		label: string;
+		options: Option[];
+		value?: string;
+		disabled?: boolean;
+		class?: string;
+	}
+
+	let {
+		label,
+		options,
+		value = $bindable(''),
+		disabled = false,
+		class: klass = ''
+	}: Props = $props();
+
+	const groupId = crypto.randomUUID();
+</script>
+
+<fieldset class="min-w-0 {klass}" disabled={disabled}>
+	<legend class="mb-3 text-sm font-medium text-ink">{label}</legend>
+	<div class="flex flex-col gap-2">
+		{#each options as opt (opt.value)}
+			{@const isChecked = value === opt.value}
+			{@const isDisabled = opt.disabled || disabled}
+			<label
+				class="group inline-flex cursor-pointer items-center gap-3 rounded-[var(--sida-radius-xs)] px-1 py-0.5 transition hover:bg-elevated {opt.helper ? 'items-start' : 'items-center'} {isDisabled ? 'cursor-not-allowed opacity-50' : ''}"
+			>
+				<input
+					type="radio"
+					name={groupId}
+					checked={isChecked}
+					disabled={isDisabled}
+					onchange={() => (value = opt.value)}
+					class="peer sr-only"
+				/>
+				<span
+					aria-hidden="true"
+					class="relative flex size-5 shrink-0 items-center justify-center rounded-full border transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring) {isChecked ? 'border-accent bg-accent' : 'border-line-default bg-canvas'}"
+				>
+					<span class="size-2.5 rounded-full bg-accent-contrast opacity-0 transition group-has-[:checked]:opacity-100"></span>
+				</span>
+				<span class="flex flex-col">
+					<span class="text-sm text-ink">{opt.label}</span>
+					{#if opt.helper}<span class="text-xs text-ink-tertiary">{opt.helper}</span>{/if}
+				</span>
+			</label>
+		{/each}
+	</div>
+</fieldset>
