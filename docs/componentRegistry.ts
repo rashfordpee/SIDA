@@ -498,7 +498,8 @@ meta['SegmentedControl'] = m('SegmentedControl', 'A row of visible choices; pick
 	[{ name: 'options', type: 'Option[]', required: true, description: 'The choices: { id, label, disabled? }' },
 	{ name: 'value', type: 'string', required: true, description: 'The active option id (two-way)' },
 	{ name: 'label', type: 'string', required: false, default: "'Options'", description: 'The group label for screen readers' },
-	{ name: 'onchange', type: '(value: string) => void', required: false, description: 'Runs when the pick changes' }]);
+	{ name: 'onchange', type: '(value: string) => void', required: false, description: 'Runs when the pick changes' }],
+	{ origin: 'lab' });
 
 meta['Select'] = m('Select', 'A dropdown for picking one value.', 'forms',
 	'A styled dropdown for choosing one value from a fixed list. Labels, errors, and helper text included.',
