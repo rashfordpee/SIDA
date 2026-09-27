@@ -163,7 +163,8 @@ meta['Chip'] = m('Chip', 'A small tag or filter pill.', 'selection',
 	{ name: 'variant', type: "'tag' | 'chip'", required: false, default: "'tag'", description: 'Tag look or chip look' },
 	{ name: 'selected', type: 'boolean', required: false, default: 'false', description: 'Whether it looks toggled on' },
 	{ name: 'removable', type: 'boolean', required: false, default: 'false', description: 'Shows a small remove button' },
-	{ name: 'onremove', type: '() => void', required: false, description: 'Runs when the remove button is pressed' }]);
+	{ name: 'onremove', type: '() => void', required: false, description: 'Runs when the remove button is pressed' }],
+	{ origin: 'lab' });
 
 meta['CommandComposer'] = m('CommandComposer', 'The chat-style message box with send.', 'data-entry',
 	'A multi-line input that looks and acts like a chat composer: greyed-out hint, attachment button, Enter to send.',
