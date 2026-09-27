@@ -253,7 +253,8 @@ meta['EntityRow'] = m('EntityRow', 'One row: avatar, name, and an action.', 'dat
 	[{ name: 'name', type: 'string', required: true, description: 'The row title' },
 	{ name: 'meta', type: 'string', required: false, description: 'Smaller secondary text' },
 	{ name: 'avatar', type: 'Snippet', required: false, description: 'Leading avatar or icon' },
-	{ name: 'action', type: 'Snippet', required: false, description: 'Trailing action slot' }]);
+	{ name: 'action', type: 'Snippet', required: false, description: 'Trailing action slot' }],
+	{ origin: 'lab' });
 
 meta['FloatingInput'] = m('FloatingInput', 'A text field whose label floats up on focus.', 'forms',
 	'A single-line text input. The label sits inside the field and floats above it when you focus or type. Pick the emphasis that fits the density.',
