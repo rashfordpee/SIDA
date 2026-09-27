@@ -533,7 +533,8 @@ meta['Slider'] = m('Slider', 'Drag to pick a number in a range.', 'selection',
 	{ name: 'max', type: 'number', required: false, default: '100', description: 'Highest allowed number' },
 	{ name: 'step', type: 'number', required: false, default: '1', description: 'How much each nudge moves' },
 	{ name: 'unit', type: 'string', required: false, description: 'Unit shown beside the number' },
-	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the slider' }]);
+	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the slider' }],
+	{ origin: 'lab' });
 
 meta['Status'] = m('Status', 'A colored word saying how something stands.', 'feedback',
 	'A small badge pairing a color with a word: success, warning, danger, information, or neutral. The word always carries the meaning — color never works alone.',
