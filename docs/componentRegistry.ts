@@ -470,7 +470,8 @@ meta['Radio'] = m('Radio', 'Pick exactly one from a visible set.', 'selection',
 	[{ name: 'label', type: 'string', required: true, description: 'The group label' },
 	{ name: 'options', type: 'Option[]', required: true, description: 'The choices: { value, label, helper?, disabled? }' },
 	{ name: 'value', type: 'string', required: false, description: 'The picked value (two-way)' },
-	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables every option' }]);
+	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables every option' }],
+	{ origin: 'lab' });
 
 meta['ReviewSummary'] = m('ReviewSummary', 'A check-before-you-submit summary.', 'feedback',
 	'A review layout of label/value pairs with optional edit buttons beside each row — the "look it over" screen in multi-step flows.',
