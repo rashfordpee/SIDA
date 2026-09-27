@@ -42,6 +42,10 @@ Carbon is being used as a **research, interaction and accessibility reference on
 
 Tailwind is the **styling implementation layer**. The visual system is governed by **semantic SIDA tokens** (`src/lib/sida/foundation/tokens.css`): brand and product accents, surfaces, text, borders, status, radius, spacing, elevation, focus and motion, plus light/dark theme and visual-tone mappings. Tailwind utilities consume those variables through the `@theme inline` bridge — no arbitrary per-component hex values, no random radii or spacing.
 
+## Text + pill alignment
+
+Adjacent text + pill compositions (**e.g. `InfoNET [3 new]`**) use **visual centre alignment, not baseline alignment**. `Pill.svelte` is the single shared pill/badge/count component and owns its own internal centring, size, typography, radius and semantic tone (`inline-flex items-center justify-center whitespace-nowrap`); the **parent row** centres the Pill relative to neighbouring text via `display:flex; align-items:center`. Do not introduce `vertical-align`, baseline alignment, or manual offsets for text+pill rows. Things that *look* pill-shaped but are not pills — command chips, filter tabs, action buttons, step indicators, presence dots, avatar/monogram tiles — keep their own components and are deliberately **not** replaced by `Pill`.
+
 ## Mobile
 
 Mobile is the **architectural starting point** (≈360×800), not a shrink of a desktop layout. The shell, navigation, command centre, workflows and InfoNET are all designed mobile-first; desktop emerges by adding behaviour at larger breakpoints.
