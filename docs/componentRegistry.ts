@@ -192,7 +192,8 @@ meta['ConfirmDialog'] = m('ConfirmDialog', 'A ready-made "are you sure?" dialog.
 	{ name: 'confirmLabel', type: 'string', required: false, default: "'Delete permanently'", description: 'The confirm button label' },
 	{ name: 'cancelLabel', type: 'string', required: false, default: "'Cancel'", description: 'The cancel button label' },
 	{ name: 'onConfirm', type: '() => void', required: false, description: 'Runs when confirmed' },
-	{ name: 'onCancel', type: '() => void', required: false, description: 'Runs when cancelled' }]);
+	{ name: 'onCancel', type: '() => void', required: false, description: 'Runs when cancelled' }],
+	{ origin: 'lab' });
 
 meta['ContextControl'] = m('ContextControl', 'A compact switcher for the active context.', 'navigation',
 	'One small button showing a label with an optional icon and chevron. Opens switching between things like schools, accounts, or locations.',
