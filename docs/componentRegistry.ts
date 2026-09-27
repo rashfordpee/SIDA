@@ -511,7 +511,8 @@ meta['Skeleton'] = m('Skeleton', 'A shimmering stand-in while content loads.', '
 	{ name: 'motion', type: "'static' | 'pulse' | 'shimmer'", required: false, default: "'pulse'", description: 'Still, pulsing, or shimmering' },
 	{ name: 'lines', type: 'number', required: false, default: '3', description: 'How many text lines' },
 	{ name: 'rows', type: 'number', required: false, default: '3', description: 'How many data rows' },
-	{ name: 'dataVariant', type: "'table' | 'list' | 'profile' | 'dashboard'", required: false, description: 'Which data layout to mimic' }]);
+	{ name: 'dataVariant', type: "'table' | 'list' | 'profile' | 'dashboard'", required: false, description: 'Which data layout to mimic' }],
+	{ origin: 'lab' });
 
 meta['Slider'] = m('Slider', 'Drag to pick a number in a range.', 'selection',
 	'A draggable control for picking a number between a minimum and maximum — volume, brightness, and threshold controls.',
