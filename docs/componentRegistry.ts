@@ -341,7 +341,8 @@ meta['KeyValue'] = m('KeyValue', 'Label/value rows for detail screens.', 'data',
 	'A vertical stack of label/value pairs for detail views. Values can use monospace type and carry a copy button.',
 	['Structured details (IDs, amounts, dates)', 'Values the user may need to copy'],
 	['Editable fields - use FloatingInput per field'],
-	[{ name: 'rows', type: 'KeyValueRow[]', required: true, description: 'The rows: { label, value, mono?, copyable? }' }]);
+	[{ name: 'rows', type: 'KeyValueRow[]', required: true, description: 'The rows: { label, value, mono?, copyable? }' }],
+	{ origin: 'lab' });
 
 meta['List'] = m('List', 'A scrollable list with selectable rows.', 'data',
 	'A scrollable collection where you draw each row yourself. Supports single selection — one highlighted row at a time.',
