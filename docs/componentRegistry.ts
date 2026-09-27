@@ -430,7 +430,8 @@ meta['Pill'] = m('Pill', 'A small colored badge: labels, counts, statuses.', 'fe
 	{ name: 'weight', type: "'normal' | 'medium' | 'semibold' | 'bold'", required: false, default: "'medium'", description: 'How heavy the text is' },
 	{ name: 'count', type: 'number', required: false, description: 'A number to show instead of text content' },
 	{ name: 'max', type: 'number', required: false, default: '99', description: 'Caps the count as "99+"' },
-	{ name: 'children', type: 'Snippet', required: false, description: 'The badge text' }]);
+	{ name: 'children', type: 'Snippet', required: false, description: 'The badge text' }],
+	{ origin: 'lab' });
 
 meta['Progress'] = m('Progress', 'A bar showing percent-complete.', 'feedback',
 	'A horizontal bar for tasks with a known end, with an optional percent label.',
