@@ -618,7 +618,8 @@ meta['Toggle'] = m('Toggle', 'An on/off switch. Flipping it applies immediately.
 	[{ name: 'label', type: 'string', required: false, description: 'The visible label' },
 	{ name: 'checked', type: 'boolean', required: false, description: 'Whether it is on (two-way)' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the toggle' },
-	{ name: 'helper', type: 'string', required: false, default: "''", description: 'Smaller text under the label' }]);
+	{ name: 'helper', type: 'string', required: false, default: "''", description: 'Smaller text under the label' }],
+	{ origin: 'lab' });
 
 meta['Tooltip'] = m('Tooltip', 'A small hint on hover or keyboard focus.', 'overlays',
 	'A floating hint attached to a control. Hidden entirely on touch devices — never put anything essential in one.',
