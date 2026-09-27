@@ -587,7 +587,8 @@ meta['Timer'] = m('Timer', 'A ticking time readout.', 'feedback',
 	'A time value formatted as HH:MM:SS — counting up elapsed time or down to zero.',
 	['Elapsed time and countdowns', 'Session and duration readouts'],
 	['Calendar dates - format them directly'],
-	[{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: small, medium, or large' }]);
+	[{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: small, medium, or large' }],
+	{ origin: 'lab' });
 
 meta['Toast'] = m('Toast', 'A brief popup that dismisses itself.', 'feedback',
 	'Small notifications driven by a store, not by markup: call toasts.push({ title, tone }) from anywhere and it appears, then leaves on its own.',
