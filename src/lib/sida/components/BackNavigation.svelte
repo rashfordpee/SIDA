@@ -1,0 +1,25 @@
+<script lang="ts">
+	import { ArrowLeft } from 'lucide-svelte';
+	import type { IconComponent } from '../config/types';
+
+	interface Props {
+		/** stable parent destination name (e.g. 'Home'); null renders a bare "Back" for contextual screens */
+		parent?: string | null;
+		icon?: IconComponent;
+		label?: string;
+		onclick: () => void;
+		class?: string;
+	}
+
+	let { parent = null, icon: Icon = ArrowLeft, label, onclick, class: klass = '' }: Props = $props();
+</script>
+
+<button
+	type="button"
+	onclick={onclick}
+	aria-label={label ?? (parent ? `Back to ${parent}` : 'Back to where you were')}
+	class="group -ml-2 mb-3 inline-flex h-11 items-center gap-1.5 rounded-[var(--sida-radius-xs)] px-2 text-sm font-medium text-ink-secondary transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) hover:text-accent-text {klass}"
+>
+	<Icon size={17} aria-hidden="true" class="shrink-0" />
+	<span class="min-w-0 truncate">{label ?? (parent ? `Back to ${parent}` : 'Back')}</span>
+</button>
