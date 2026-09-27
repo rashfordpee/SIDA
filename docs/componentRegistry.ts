@@ -94,7 +94,8 @@ meta['Breadcrumb'] = m('Breadcrumb', 'You-are-here trail with tappable ancestors
 	['Showing where a deep page sits', 'Letting users jump to any ancestor'],
 	['Flat pages with no hierarchy'],
 	[{ name: 'trail', type: 'Crumb[]', required: false, default: '[]', description: 'The crumbs: { label, current? }' },
-	{ name: 'onNavigate', type: '(index: number) => void', required: false, description: 'Runs with the tapped crumb index' }]);
+	{ name: 'onNavigate', type: '(index: number) => void', required: false, description: 'Runs with the tapped crumb index' }],
+	{ origin: 'lab' });
 
 meta['Button'] = m('Button', 'The button. Use it for actions and navigation.', 'buttons',
 	'One component for every button in your product. Pick one of five looks (primary, secondary, ghost, danger, subtle) and three sizes. Add an icon before or after the label. Show a spinner while something loads. Pass href and it renders as a link instead — same styling, correct semantics.',
