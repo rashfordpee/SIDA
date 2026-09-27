@@ -265,7 +265,8 @@ meta['FloatingInput'] = m('FloatingInput', 'A text field whose label floats up o
 	{ name: 'value', type: 'string', required: false, description: 'The field value (two-way)' },
 	{ name: 'emphasis', type: "'restrained' | 'strong'", required: false, default: "'restrained'", description: 'How much visual weight it carries' },
 	{ name: 'error', type: 'string', required: false, default: "''", description: 'Error message (empty means valid)' },
-	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }]);
+	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }],
+	{ origin: 'lab' });
 
 meta['HotAction'] = m('HotAction', 'The big action button for the Command Centre.', 'buttons',
 	'A high-emphasis button for the single most important action on screen — sending a message or running a command. One per view.',
