@@ -68,7 +68,8 @@ meta['Avatar'] = m('Avatar', 'A person in a circle: photo or initials.', 'identi
 	['Several people together - use AvatarGroup'],
 	[{ name: 'profile', type: '{ name: string; avatar?: string | null }', required: true, description: 'The person: name plus optional photo URL' },
 	{ name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: extra-small to large' },
-	{ name: 'shape', type: "'circle' | 'square'", required: false, default: "'circle'", description: 'Circle or rounded square' }]);
+	{ name: 'shape', type: "'circle' | 'square'", required: false, default: "'circle'", description: 'Circle or rounded square' }],
+	{ origin: 'lab' });
 
 meta['AvatarGroup'] = m('AvatarGroup', 'Overlapping faces with a "+N" overflow.', 'identity',
 	'Several Avatars in an overlapping row. Past the limit, the rest fold into a "+N" count.',
