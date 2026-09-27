@@ -6,6 +6,9 @@
 	import type { TableColumn } from '$lib/sida/components/Table.svelte';
 	import CodeBlock from './CodeBlock.svelte';
 
+	/** Live demo URL, set when the demo deploys. Empty = show inert text. */
+	const DEMO_URL = '';
+
 	const grouped = getComponentsByCategory();
 	const allComponents = grouped.flatMap((g) => g.components);
 
@@ -120,9 +123,12 @@
 			The deployed demo runs the documented patterns end to end — switch
 			products, open a row-actions menu, submit an empty view. When docs and
 			demo disagree, the docs are wrong:
-			<a href="https://DEMO_URL.example.invalid" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">open the live demo</a>
-			and file the discrepancy. (Replace DEMO_URL with the Vercel URL;
-			example.invalid is a placeholder domain, not a real link.)
+			{#if DEMO_URL}
+				<a href={DEMO_URL} class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">open the live demo</a>
+			{:else}
+				<span class="font-semibold text-ink-tertiary">Demo URL — to be supplied</span>
+			{/if}
+			and file the discrepancy.
 		</p>
 	</section>
 
