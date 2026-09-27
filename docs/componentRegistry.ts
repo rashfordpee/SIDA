@@ -576,7 +576,8 @@ meta['Tabs'] = m('Tabs', 'A tab bar for switching between peer sections.', 'navi
 	{ name: 'variant', type: "'underline'", required: false, default: "'underline'", description: 'The look (only underline today)' },
 	{ name: 'label', type: 'string', required: false, default: "'Sections'", description: 'Name announced to screen readers' },
 	{ name: 'activeIndicator', type: "'underline' | 'background'", required: false, default: "'underline'", description: 'How the active tab is marked' },
-	{ name: 'density', type: "'standard' | 'compact'", required: false, default: "'standard'", description: 'How tightly tabs are spaced' }]);
+	{ name: 'density', type: "'standard' | 'compact'", required: false, default: "'standard'", description: 'How tightly tabs are spaced' }],
+	{ origin: 'lab' });
 
 meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	'The form-field pattern stretched for longer writing: descriptions, notes, messages. Plain text in, plain text out — no rich-text editing.',
