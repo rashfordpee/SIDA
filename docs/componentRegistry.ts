@@ -350,7 +350,8 @@ meta['List'] = m('List', 'A scrollable list with selectable rows.', 'data',
 	{ name: 'getItemId', type: '(item) => string', required: true, description: 'Gives each row a stable id' },
 	{ name: 'selectedId', type: 'string | null', required: false, description: 'The highlighted row id' },
 	{ name: 'onSelect', type: '(item) => void', required: false, description: 'Runs when a row is picked' },
-	{ name: 'row', type: 'Snippet<[item, active]>', required: false, description: 'Draws one row (gets the item + whether it is active)' }]);
+	{ name: 'row', type: 'Snippet<[item, active]>', required: false, description: 'Draws one row (gets the item + whether it is active)' }],
+	{ origin: 'lab' });
 
 meta['LoadingState'] = m('LoadingState', 'A spinner for whole pages and sections.', 'feedback',
 	'A centered spinner with optional text, in three sizes. For waits with no meaningful layout to preview.',
