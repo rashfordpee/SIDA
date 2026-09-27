@@ -222,7 +222,8 @@ meta['DisintegrationEffect'] = m('DisintegrationEffect', 'An item dissolving int
 	[{ name: 'trigger', type: 'boolean', required: false, description: 'Set true to dissolve' },
 	{ name: 'duration', type: 'number', required: false, default: '1000', description: 'How long it lasts (ms)' },
 	{ name: 'particleCount', type: "'subtle' | 'medium' | 'strong'", required: false, default: "'medium'", description: 'How many particles' },
-	{ name: 'children', type: 'Snippet', required: true, description: 'The content that dissolves' }]);
+	{ name: 'children', type: 'Snippet', required: true, description: 'The content that dissolves' }],
+	{ origin: 'lab' });
 
 meta['Drawer'] = m('Drawer', 'A panel that slides in from the edge.', 'overlays',
 	'A panel sliding in from the left, right, or bottom, with a title, a close button, and a dimmed backdrop. Bottom sheet on phones.',
