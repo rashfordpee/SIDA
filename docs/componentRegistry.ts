@@ -77,7 +77,8 @@ meta['AvatarGroup'] = m('AvatarGroup', 'Overlapping faces with a "+N" overflow.'
 	['One person - use Avatar'],
 	[{ name: 'members', type: 'AvatarMember[]', required: false, default: '[]', description: 'The people: { name, avatar? } each' },
 	{ name: 'max', type: 'number', required: false, default: '3', description: 'Faces shown before folding into +N' },
-	{ name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big each face is' }]);
+	{ name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big each face is' }],
+	{ origin: 'lab' });
 
 meta['BackNavigation'] = m('BackNavigation', 'A back button that names where it goes.', 'navigation',
 	'A back arrow paired with the parent page name, so users know their destination before tapping.',
