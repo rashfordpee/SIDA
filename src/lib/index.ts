@@ -41,7 +41,6 @@ export { default as PageError } from './sida/components/PageError.svelte';
 export { default as Pagination } from './sida/components/Pagination.svelte';
 export { default as Pill } from './sida/components/Pill.svelte';
 export { default as Progress } from './sida/components/Progress.svelte';
-export { default as DeterminateProgress } from './sida/components/DeterminateProgress.svelte';
 export { default as Radio } from './sida/components/Radio.svelte';
 export { default as ReviewSummary } from './sida/components/ReviewSummary.svelte';
 export { default as SearchField } from './sida/components/SearchField.svelte';

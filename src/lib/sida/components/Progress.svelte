@@ -1,0 +1,81 @@
+<script lang="ts">
+	import { tweened } from 'svelte/motion';
+	import { Check, Loader } from 'lucide-svelte';
+	import type { IconComponent } from '../config/types';
+
+	interface Props {
+		/** primary label, e.g. "Uploading records…" */
+		label?: string;
+		/** optional secondary line, e.g. "Processing 42 of 100 records" */
+		description?: string;
+		value?: number;
+		max?: number;
+		/** label shown when the value reaches max (defaults to 'Complete') */
+		completeLabel?: string;
+		showValue?: boolean;
+		/** accessible name for the progressbar; falls back to `label` */
+		ariaLabel?: string;
+		/** pending-state icon; swaps to Check when complete (defaults to Loader) */
+		icon?: IconComponent;
+		class?: string;
+	}
+
+	let {
+		label = '',
+		description = '',
+		value = $bindable(0),
+		max = 100,
+		completeLabel = 'Complete',
+		showValue = true,
+		ariaLabel = '',
+		icon: Icon = Loader,
+		class: klass = ''
+	}: Props = $props();
+
+	const display = tweened(0, { duration: 300 });
+	$effect(() => {
+		display.set(value);
+	});
+
+	const pct = $derived(max === 0 ? 0 : Math.max(0, Math.min(100, Math.round((value / max) * 100))));
+	const done = $derived(value >= max);
+</script>
+
+<div class="flex w-full flex-col gap-2 {klass}">
+	<div class="flex items-center gap-3">
+		<span
+			aria-hidden="true"
+			class="flex size-8 shrink-0 items-center justify-center rounded-full {done ? 'bg-success text-white' : 'bg-accent-subtle text-accent-text'}"
+		>
+			{#if done}
+				<Check class="size-4" aria-hidden="true" />
+			{:else}
+				<Icon class="size-4" aria-hidden="true" />
+			{/if}
+		</span>
+		<div class="min-w-0 flex-1">
+			<div class="flex items-center justify-between gap-3">
+				<span class="truncate text-sm font-medium text-ink">{done ? completeLabel : label}</span>
+				{#if showValue}
+					<span class="text-sm font-semibold tabular-nums text-ink-secondary">{Math.round($display)}%</span>
+				{/if}
+			</div>
+			{#if description}
+				<p class="mt-0.5 text-xs text-ink-tertiary">{description}</p>
+			{/if}
+			<div
+				class="mt-1.5 h-1.5 w-full overflow-hidden rounded-[var(--sida-radius-xs)] bg-elevated"
+				role="progressbar"
+				aria-valuenow={value}
+				aria-valuemin="0"
+				aria-valuemax={max}
+				aria-label={ariaLabel || label || 'Progress'}
+			>
+				<div
+					class="h-full rounded-[var(--sida-radius-xs)] {done ? 'bg-success' : 'bg-accent'} transition-[width] duration-200 ease-standard"
+					style:width="{pct}%"
+				></div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -2,7 +2,7 @@
 	import { fade } from 'svelte/transition';
 	import { ArrowUp, Plus, Upload } from 'lucide-svelte';
 	import Menu from './Menu.svelte';
-	import DeterminateProgress from './DeterminateProgress.svelte';
+	import Progress from './Progress.svelte';
 	import { toasts } from '$lib/sida/foundation/toasts';
 
 	/** file payload emitted once fully read (kind captured from File.type/name) */
@@ -157,7 +157,7 @@
 		<div class="flex flex-col gap-2 px-2 pb-2" role="status" aria-label="Reading files">
 			{#each uploads as upload (upload.uid)}
 				<div transition:fade={{ duration: 150 }}>
-					<DeterminateProgress
+					<Progress
 						label="Reading {upload.name}…"
 						value={upload.loaded}
 						max={upload.total}

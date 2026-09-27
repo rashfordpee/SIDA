@@ -586,7 +586,7 @@ export const candidates: CandidateMeta[] = [
 		states: '0%, intermediate (35%/70%), complete/success, disabled/indeterminate not applicable.',
 		responsive: 'Full width of its container; readout stays beside the bar at 320px.',
 		a11y: 'role=progressbar with aria-valuenow/min/max, live percentage text.',
-		note: 'Not another spinner — a measurable progress bar. The ID range 02–05 is retired; 06 is the next stable id.'
+		note: 'Not another spinner — a measurable progress bar. The ID range 02–05 is retired; 06 is the next stable id. Promoted result evolved into the production Progress component (merged with the Progress bar; pending icon configurable, swaps to a check when complete).'
 	},
 	{
 		id: 'LOAD-07',

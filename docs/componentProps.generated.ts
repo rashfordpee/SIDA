@@ -687,64 +687,6 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		}
 	],
-	"DeterminateProgress": [
-		{
-			"name": "label",
-			"type": "string",
-			"required": false,
-			"default": "''",
-			"description": "primary label, e.g. \"Uploading records…\""
-		},
-		{
-			"name": "description",
-			"type": "string",
-			"required": false,
-			"default": "''",
-			"description": "optional secondary line, e.g. \"Processing 42 of 100 records\""
-		},
-		{
-			"name": "value",
-			"type": "number",
-			"required": false,
-			"default": "0",
-			"bindable": true,
-			"description": ""
-		},
-		{
-			"name": "max",
-			"type": "number",
-			"required": false,
-			"default": "100",
-			"description": ""
-		},
-		{
-			"name": "completeLabel",
-			"type": "string",
-			"required": false,
-			"default": "'Complete'",
-			"description": "label shown when the value reaches max (defaults to 'Complete')"
-		},
-		{
-			"name": "showValue",
-			"type": "boolean",
-			"required": false,
-			"default": "true",
-			"description": ""
-		},
-		{
-			"name": "ariaLabel",
-			"type": "string",
-			"required": false,
-			"default": "''",
-			"description": "accessible name for the progressbar; falls back to `label`"
-		},
-		{
-			"name": "class",
-			"type": "string",
-			"required": false,
-			"description": ""
-		}
-	],
 	"Dialog": [
 		{
 			"name": "open",
@@ -1859,6 +1801,20 @@ export const componentProps: Record<string, PropMeta[]> = {
 	],
 	"Progress": [
 		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "primary label, e.g. \"Uploading records…\""
+		},
+		{
+			"name": "description",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "optional secondary line, e.g. \"Processing 42 of 100 records\""
+		},
+		{
 			"name": "value",
 			"type": "number",
 			"required": false,
@@ -1874,11 +1830,11 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		},
 		{
-			"name": "label",
+			"name": "completeLabel",
 			"type": "string",
 			"required": false,
-			"default": "''",
-			"description": ""
+			"default": "'Complete'",
+			"description": "label shown when the value reaches max (defaults to 'Complete')"
 		},
 		{
 			"name": "showValue",
@@ -1888,11 +1844,17 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		},
 		{
-			"name": "completeLabel",
+			"name": "ariaLabel",
 			"type": "string",
 			"required": false,
-			"default": "'Upload complete'",
-			"description": "label shown when the value reaches max (defaults to 'Upload complete')"
+			"default": "''",
+			"description": "accessible name for the progressbar; falls back to `label`"
+		},
+		{
+			"name": "icon",
+			"type": "IconComponent",
+			"required": false,
+			"description": "pending-state icon; swaps to Check when complete (defaults to Loader)"
 		},
 		{
 			"name": "class",

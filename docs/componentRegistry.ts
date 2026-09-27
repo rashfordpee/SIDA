@@ -446,26 +446,19 @@ meta['Pill'] = m('Pill', 'A small colored badge: labels, counts, statuses.', 'fe
 	{ name: 'children', type: 'Snippet', required: false, description: 'The badge text' }],
 	{ origin: 'lab' });
 
-meta['Progress'] = m('Progress', 'A bar showing percent-complete.', 'feedback',
-	'A horizontal bar for tasks with a known end, with an optional percent label.',
-	['Completion percent of a known task', 'Upload or processing progress'],
-	['Unknown waits - use LoadingState', 'Step-by-step flows - use StepIndicator'],
-	[{ name: 'value', type: 'number', required: false, default: '0', description: 'How far along (same units as max)' },
-	{ name: 'max', type: 'number', required: false, default: '100', description: 'What counts as 100%' },
-	{ name: 'label', type: 'string', required: false, default: 'false', description: 'The name announced to screen readers' },
-	{ name: 'showValue', type: 'boolean', required: false, default: 'false', description: 'Prints the percent beside the bar' }]);
-
-meta['DeterminateProgress'] = m('DeterminateProgress', 'One task row with a live percent bar.', 'feedback',
-	'A full task row — status icon, label, optional detail line, live percent, and a filled bar. For work you can measure: uploads, downloads, import/export, processing N of M records.',
+meta['Progress'] = m('Progress', 'One task row with a live percent bar.', 'feedback',
+	'A full task row — status icon, label, optional detail line, live percent, and a filled bar. For work you can measure: uploads, downloads, import/export, processing N of M records. Merged from the LOAD-06 determinate specimen and the Progress bar; the pending icon is configurable and swaps to a check when complete. Approved from Lab candidate LOAD-06.',
 	['Uploads, downloads, import/export', 'Processing N of M records'],
 	['Unknown-length work - use YrkaWorking', 'Fetching content - use Skeleton'],
 	[{ name: 'label', type: 'string', required: false, description: 'The main label' },
 	{ name: 'description', type: 'string', required: false, description: 'The detail line, e.g. "Processing 42 of 100 records"' },
-	{ name: 'value', type: 'number', required: false, default: '0', description: 'How far along (two-way)' },
+	{ name: 'value', type: 'number', required: false, default: '0', description: 'How far along (same units as max)' },
 	{ name: 'max', type: 'number', required: false, default: '100', description: 'What counts as 100%' },
 	{ name: 'completeLabel', type: 'string', required: false, default: "'Complete'", description: 'The label once finished' },
-	{ name: 'showValue', type: 'boolean', required: false, default: 'true', description: 'Prints the live percent' },
-	{ name: 'ariaLabel', type: 'string', required: false, description: 'The name announced to screen readers' }], { origin: 'lab' });
+	{ name: 'showValue', type: 'boolean', required: false, default: 'true', description: 'Prints the live percent beside the bar' },
+	{ name: 'ariaLabel', type: 'string', required: false, description: 'The name announced to screen readers (falls back to label)' },
+	{ name: 'icon', type: 'IconComponent', required: false, default: 'Loader', description: 'The pending-state icon (swaps to a check when complete)' }],
+	{ origin: 'lab' });
 
 meta['Radio'] = m('Radio', 'Pick exactly one from a visible set.', 'selection',
 	'A group of options where only one can be active. All options stay visible — good for 2 to 5 choices.',
