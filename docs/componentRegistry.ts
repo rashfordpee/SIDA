@@ -121,7 +121,8 @@ meta['Card'] = m('Card', 'A content card: image, title, text, action.', 'surface
 	{ name: 'description', type: 'string', required: false, description: 'The card text' },
 	{ name: 'eyebrow', type: 'string', required: false, description: 'Small text above the title' },
 	{ name: 'actionLabel', type: 'string', required: false, description: 'The action button label' },
-	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }]);
+	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }],
+	{ origin: 'lab' });
 
 meta['Carousel'] = m('Carousel', 'Rotating peer visuals with top progress bars', 'motion',
 	'Carousel rotates three to six peer visuals with autoplay, drag/swipe, keyboard navigation and a segmented progress-bar row across the top of the frame. Derived from Lab candidate CAR-01. Position reads from the bars — thumbnail previews are intentionally not supported.',
