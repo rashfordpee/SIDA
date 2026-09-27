@@ -144,7 +144,8 @@ meta['CelebrationBurst'] = m('CelebrationBurst', 'Confetti for a moment worth ce
 	{ name: 'trigger', type: 'boolean', required: false, description: 'Set true to fire the burst' },
 	{ name: 'duration', type: 'number', required: false, default: '2000', description: 'How long it lasts (ms)' },
 	{ name: 'particleCount', type: "'subtle' | 'medium' | 'strong'", required: false, default: "'medium'", description: 'How many particles' },
-	{ name: 'onComplete', type: '() => void', required: false, description: 'Runs when the burst finishes' }]);
+	{ name: 'onComplete', type: '() => void', required: false, description: 'Runs when the burst finishes' }],
+	{ origin: 'lab' });
 
 meta['Checkbox'] = m('Checkbox', 'A checkbox: on or off.', 'selection',
 	'A standard checkbox with a visible label, optional helper text, and two sizes. The label is required — never a bare box.',
