@@ -421,7 +421,8 @@ meta['PageError'] = m('PageError', 'A full-page failure with a way forward.', 'f
 	{ name: 'primaryLabel', type: 'string', required: false, description: 'The main action label (usually Retry)' },
 	{ name: 'secondaryLabel', type: 'string', required: false, description: 'The second action label (usually Go back)' },
 	{ name: 'onPrimary', type: '() => void', required: false, description: 'Runs when the main action is pressed' },
-	{ name: 'onSecondary', type: '() => void', required: false, description: 'Runs when the second action is pressed' }]);
+	{ name: 'onSecondary', type: '() => void', required: false, description: 'Runs when the second action is pressed' }],
+	{ origin: 'lab' });
 
 meta['Pagination'] = m('Pagination', 'Page-by-page controls for long lists.', 'navigation',
 	'Back/forward controls plus page numbers. The parent owns the data slicing — Pagination only reports which page was picked.',
