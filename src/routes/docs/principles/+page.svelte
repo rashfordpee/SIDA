@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from '$lib/sida/components/Button.svelte';
+	import TwoActionsPair from './examples/TwoActionsPair.svelte';
 </script>
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
@@ -54,6 +55,9 @@
 			visible actions, everything else behind the overflow. Formatting toolbars and
 			docs galleries are the only exemption.
 		</p>
+		<div class="mt-4 max-w-2xl">
+			<TwoActionsPair />
+		</div>
 	</section>
 
 	<section id="delete" class="mb-12 scroll-mt-6">
