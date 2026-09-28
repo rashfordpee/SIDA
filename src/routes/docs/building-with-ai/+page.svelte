@@ -3,6 +3,7 @@
 	import Button from '$lib/sida/components/Button.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
+	import SpecBuilder from './SpecBuilder.svelte';
 
 	const TEMPLATE_HREF = '/product-spec-template.md';
 
@@ -106,6 +107,12 @@
 				{/snippet}
 				Download template
 			</Button>
+			<a
+				href="#spec-builder"
+				class="text-sm font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+			>
+				Or fill it out here
+			</a>
 		</div>
 		{#if copyFailed}
 			<p class="mt-3 max-w-2xl text-sm text-ink-secondary">
@@ -122,6 +129,18 @@
 				instead.
 			</p>
 		{/if}
+	</section>
+
+	<section id="spec-builder" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Fill out the spec here</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Prefer a form to a blank file? Fill in the landing content below, add a
+			shell only if you need one, then copy or download the assembled spec.
+			The output mirrors the template above, section for section.
+		</p>
+		<div class="mt-4 max-w-2xl">
+			<SpecBuilder />
+		</div>
 	</section>
 
 	<section id="agent-prompt" class="mb-12 scroll-mt-6">
