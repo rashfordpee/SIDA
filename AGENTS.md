@@ -1,7 +1,6 @@
 # AGENTS.md
 
-YOUreka SIDA — a mobile-first coded UX prototype: one shared shell hosting multiple products
-(PayIQue, ClinIQx) plus a **Component Lab** that audits candidate components.
+YOUreka SIDA — a mobile-first coded UX design system, shipped as a versioned package: one shared shell, one product per deployment (PayIQue, ClinIQx reference products) plus a **Component Lab** that audits candidate components.
 
 ## Commands
 
@@ -19,7 +18,7 @@ There is **no test framework and no linter**. `check` + `build` are the only gat
 - `mock/` — mock data (`payiqueMock.ts`, `cliniqxMock.ts`). Everything is mock; no backend/auth/AI.
 - `demo/` — this repo's reference products, never shipped. `demo/registry.ts` registers them through the public API exactly as a consumer would; it is the worked example and the scaffold proof.
 - **Landing auth is an intentional stub** (`src/lib/sida/landing/AuthRedirectModal.svelte`): "Get started"/"Sign in" intercept clicks on `/?launch=<product>` anchors, show an informational modal, and `continueToAuth` just navigates to the shell. There is deliberately no redirect-out, session, or return-callback — real sign-in is a proprietary YOUreka OS/Auth integration owned by the senior engineering team outside this codebase. This is a front-end handoff scaffold, NOT an incomplete feature to finish; do not attempt to build auth without the integration details.
-- Routes: shell `/`, landing `/landing/[product]/...` (demo multi-product hosting; real deployments serve landing at `/` with the shell at `/app`), admin `/admin/[[product]]` (flat single-resolve in real deployments), docs `/docs/*`, lab `/lab/components`, branded error boundary (`+error.svelte`, `NotFound`/`PageError`). Unknown slugs throw branded 404s — never silent redirects.
+- Routes: shell `/`, landing `/landing/[product]/...` (demo multi-product hosting; real deployments are one product per deployment — each product registers into the Shell and lives at its own URL, the switcher links between them), admin `/admin/[[product]]` (flat single-resolve in real deployments), docs `/docs/*`, lab `/lab/components`, branded error boundary (`+error.svelte`, `NotFound`/`PageError`). Unknown slugs throw branded 404s — never silent redirects.
 - **Component origin is explicit, never assumed.** Every `components/*.svelte` is either `origin: 'lab'` (derived from an approved Lab candidate) or `origin: 'organic'` (a primitive approved as-is, NOT Lab-derived). The docs registry (`docs/componentRegistry.ts`) records `origin` per component, and the record must be complete — no component ships without one. Any new component must declare its origin before promotion. The origin law covers components. Engines (e.g. `src/lib/sida/components/motion/engine.ts`) are committed with a stated scope but no origin verdict — they are not Lab candidates.
 
 ## Design system rules (do not violate)
@@ -34,6 +33,10 @@ There is **no test framework and no linter**. `check` + `build` are the only gat
 - **Progressive disclosure over dumping.** Lead with the essential content/action and hide advanced, raw, destructive or rarely-used options behind a disclosure, picker or secondary surface. Never fill a screen with every field, tag or explanation at once — coding agents must default to revealing detail on demand (and prefer a picker/one-click insert over asking non-technical authors to hand-write markup).
 - **Max two action buttons per group.** Never stack more than two CTA/action buttons together, horizontally or vertically — route extras through the library `Menu` (3-dot overflow trigger, `src/lib/sida/components/Menu.svelte`, Lab `OVL-03`). `role=toolbar` icon rows and docs demo galleries are exempt. Destructive actions live behind the overflow menu or a separate danger zone, never beside the primary CTA.
 - **Delete means confirm + disintegrate.** Every delete action opens a `ConfirmDialog` (typed `DELETE` word) and, where the deleted item animates out of a surviving list, plays `DisintegrationEffect` before removal.
+- **Conversation understands intent, structured workflows complete work.** The Command Centre composer is the front door; understood intents open structured workflows with steps, validation, and confirm-on-leave.
+- **Where non-developers write content, allowlist permitted tags and components; everything else is denied by default.** Never escape-and-render.
+- **Navigation targets, page references, and icons resolve through registries (`registerPage`, `pageRegistry`, `iconRegistry`).** Dangling references throw at startup — never render an empty page silently.
+- The Design Principles page (`src/routes/docs/principles/+page.svelte`) is the full principles list. The rules in this section are the same principles in agent-law form. When a principle is added or changed, update both in the same commit.
 
 ## Gotchas
 
