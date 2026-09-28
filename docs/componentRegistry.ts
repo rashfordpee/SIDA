@@ -353,7 +353,8 @@ meta['InlineError'] = m('InlineError', 'An error message right where things brok
 	{ name: 'actionLabel', type: 'string', required: false, default: "''", description: 'The action button label (often Retry)' },
 	{ name: 'surface', type: "'filled' | 'outlined'", required: false, default: "'filled'", description: 'Filled block or outlined box' },
 	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' },
-	{ name: 'onDismiss', type: '() => void', required: false, description: 'Runs when dismissed' }]);
+	{ name: 'onDismiss', type: '() => void', required: false, description: 'Runs when dismissed' }],
+	{ origin: 'organic' });
 
 meta['KeyValue'] = m('KeyValue', 'Label/value rows for detail screens.', 'data',
 	'A vertical stack of label/value pairs for detail views. Values can use monospace type and carry a copy button.',
