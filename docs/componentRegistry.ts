@@ -285,7 +285,8 @@ meta['Hyperlink'] = m('Hyperlink', 'A text link that lives inside sentences.', '
 	['Things that do stuff - use Button', 'Nav rail items - use NavItem'],
 	[{ name: 'href', type: 'string', required: true, description: 'Where it goes' },
 	{ name: 'external', type: 'boolean', required: false, default: 'false', description: 'Opens in a new tab' },
-	{ name: 'children', type: 'Snippet', required: true, description: 'The link text' }]);
+	{ name: 'children', type: 'Snippet', required: true, description: 'The link text' }],
+	{ origin: 'organic' });
 
 meta['IconButton'] = m('IconButton', 'A button that shows only an icon.', 'buttons',
 	'A button with no visible text — just an icon. Because sighted users get no label, the label prop (read by screen readers) is required. Always set it.',
