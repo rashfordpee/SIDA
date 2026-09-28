@@ -26,6 +26,8 @@ export interface FieldProps {
 	placeholder?: string;
 	helper?: string;
 	error?: string;
+	/** short explainer shown in an Info tooltip beside the label; unset = no visual change */
+	hint?: string;
 	optional?: boolean;
 	required?: boolean;
 	disabled?: boolean;

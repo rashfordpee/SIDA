@@ -50,6 +50,8 @@
 		{ value: 'wallet', label: 'YOUreka wallet' }
 	];
 
+	const hintText = 'We only use this for receipts — never shared.';
+
 	const kinds: Array<{ kind: FieldKind; label: string }> = [
 		{ kind: 'text', label: 'Email address' },
 		{ kind: 'textarea', label: 'Notes' },
@@ -79,6 +81,10 @@
 		<div class="mt-4 border-t border-line-subtle pt-3">
 			<PropBar label="State" options={stateOptions} value={mode} onchange={(v) => (mode = v as DemoState)} />
 		</div>
+		<div class="mt-4 border-t border-line-subtle pt-3">
+			<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Hint-populated twin</p>
+			<Field label="Email address" placeholder="you@example.com" hint={hintText} />
+		</div>
 	</div>
 
 	<button
@@ -101,21 +107,21 @@
 		<div class="flex flex-col gap-4">
 			{#each kinds as item (item.kind)}
 				{#if item.kind === 'select'}
-					<Field kind="select" label={item.label} options={channels} placeholder="Select…" />
+					<Field kind="select" label={item.label} options={channels} placeholder="Select…" hint={hintText} />
 				{:else if item.kind === 'combobox'}
-					<Field kind="combobox" label={item.label} options={recipients} placeholder="Search recipients…" />
+					<Field kind="combobox" label={item.label} options={recipients} placeholder="Search recipients…" hint={hintText} />
 				{:else if item.kind === 'textarea'}
-					<Field kind="textarea" label={item.label} placeholder="Add a note…" helper="Optional context for this record." />
+					<Field kind="textarea" label={item.label} placeholder="Add a note…" helper="Optional context for this record." hint={hintText} />
 				{:else if item.kind === 'pin'}
-					<Field kind="pin" label={item.label} required />
+					<Field kind="pin" label={item.label} required hint={hintText} />
 				{:else if item.kind === 'file'}
-					<Field kind="file" label={item.label} placeholder="Choose a file or drag it here" />
+					<Field kind="file" label={item.label} placeholder="Choose a file or drag it here" hint={hintText} />
 				{:else if item.kind === 'search'}
-					<Field kind="search" label={item.label} placeholder="Search transactions…" />
+					<Field kind="search" label={item.label} placeholder="Search transactions…" value="pending" hint={hintText} />
 				{:else if item.kind === 'password'}
-					<Field kind="password" label={item.label} placeholder="Enter your password" helper="At least 8 characters." />
+					<Field kind="password" label={item.label} placeholder="Enter your password" helper="At least 8 characters." hint={hintText} />
 				{:else}
-					<Field kind={item.kind} label={item.label} placeholder={item.kind === 'number' ? '0.00' : undefined} />
+					<Field kind={item.kind} label={item.label} placeholder={item.kind === 'number' ? '0.00' : undefined} hint={hintText} />
 				{/if}
 			{/each}
 		</div>

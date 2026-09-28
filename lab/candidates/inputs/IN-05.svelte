@@ -46,7 +46,7 @@
 		{/snippet}
 
 		<div class="grid gap-4 sm:grid-cols-2">
-			<LabField variant="external" label="Recovery email" bind:value={recoveryEmail} helper="Used to reset access if you are locked out." />
+			<LabField variant="external" label="Recovery email" bind:value={recoveryEmail} helper="Used to reset access if you are locked out." hint="Only used for account recovery — never for marketing." />
 			<LabField variant="external" label="Session timeout" kind="select" options={sessions} bind:value={sessionTimeout} helper="When inactive sessions are signed out automatically." />
 		</div>
 
