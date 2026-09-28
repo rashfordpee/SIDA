@@ -333,3 +333,13 @@ default after registering. Documented in `building-with-ai`.
 - Docs in same commit: building-with-ai Mount-the-CMS section +
   held-row rewrite (editor now package content; sign-in/storage ownership
   kept), spec-template boundary note, componentRegistry entries.
+- Broken-export heal (record): 886838f exported InfoNetBody and
+  parseInfoNetBody/ACTION_IDS from files absent from its own tree, so HEAD
+  was not clean-checkout-buildable from 886838f until the infonet closure
+  commit landed the four source files (InfoNetBody + parseInfoNetBody +
+  internal ActionButton/Callout). Gates stayed green throughout because
+  they run on the worktree, never on the commit — green gates alone are
+  not proof; the index-vs-ls-files cross-check is.
+- Motion engine scope (record): src/lib/sida/components/motion/engine.ts
+  (committed in deaf636, "+ motion engine") is out of scope of the origin
+  law — engines are not components and do not get an origin verdict.
