@@ -74,14 +74,14 @@
 	</section>
 
 	<section id="one-shell" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">5. One shell, products swap underneath</h2>
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">5. One shell, one product per deployment</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			There are no per-product shells. One composable
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
 			holds the navigation, the main content column, and InfoNET. A product
-			configuration — its navigation, hot actions, InfoNET content, and accent —
-			swaps in underneath the same components and the same discipline. A new product
-			is configuration plus registration, not a new interface. See <a href="/docs/shells" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">Shells</a>.
+			configuration registers into the Shell. Each product lives at its own URL;
+			the switcher links between them. A new product is configuration plus
+			registration plus a deployment, not a new interface. See <a href="/docs/shells" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent">Shells</a>.
 		</p>
 	</section>
 
@@ -145,6 +145,19 @@
 			the landing auth handoff) carry comments stating exactly what they are and
 			what they must not become. Nothing enters production undeclared, and nothing
 			looks finished while secretly incomplete.
+		</p>
+	</section>
+
+	<section id="lucide-icons" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">11. Icons are Lucide, never glyphs</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Every icon in the interface is imported from lucide-svelte. Never Unicode
+			arrows (→ ⟶ ← ⟵), emoji, ASCII stand-ins (-> &lt;- =>), CSS pseudo-content
+			(::before {'{ content: \'>\' }'}), or native browser markers like the &lt;details&gt;
+			disclosure triangle. Glyphs render inconsistently across platforms, don't
+			inherit color or theme, and can't be resized or styled to match the icon
+			system. If a component needs an icon, it imports one — even when a glyph
+			would be shorter to type.
 		</p>
 	</section>
 

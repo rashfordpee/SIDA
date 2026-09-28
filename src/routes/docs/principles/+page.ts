@@ -12,6 +12,7 @@ export const load: PageLoad = () => ({
 		{ id: 'canonical-ids', label: 'Canonical ids' },
 		{ id: 'touch-first', label: 'Touch-first' },
 		{ id: 'declared', label: 'Stubs are declared' },
+		{ id: 'lucide-icons', label: 'Lucide icons only' },
 		{ id: 'caveats', label: 'Honest caveats' }
 	]
 });
