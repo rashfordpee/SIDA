@@ -297,6 +297,19 @@ meta['IconButton'] = m('IconButton', 'A button that shows only an icon.', 'butto
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the button' },
 	{ name: 'children', type: 'Snippet', required: true, description: 'The icon to show' }]);
 
+meta['ImageEditor'] = m('ImageEditor', 'Crop and zoom a picked image before upload.', 'data-entry',
+	'A dialog with canvas preview, zoom slider, and drag-to-pan: avatar (1:1), banner (3:1), or free presets. Confirm returns the cropped blob and object URL. Deferred Lab review — organic approval here is not a permanent waiver.',
+	['Avatar and banner uploads', 'Any picked image that needs a crop before upload'],
+	['Viewing images - just render an img element'],
+	[{ name: 'source', type: 'string', required: true, description: 'Object URL of the picked file' },
+	{ name: 'open', type: 'boolean', required: false, default: 'true', description: 'Visibility (two-way)' },
+	{ name: 'preset', type: "'avatar' | 'banner' | 'free'", required: false, default: "'free'", description: 'Crop frame' },
+	{ name: 'fileType', type: 'string', required: false, default: "'image/jpeg'", description: 'Original MIME (PNG stays PNG, else JPEG)' },
+	{ name: 'title', type: 'string', required: false, default: "'Adjust image'", description: 'Dialog title override' },
+	{ name: 'onconfirm', type: '(result) => void', required: true, description: 'Fired with { blob, url } on confirm' },
+	{ name: 'oncancel', type: '() => void', required: false, description: 'Fired on cancel' }],
+	{ origin: 'organic' });
+
 meta['InfoNETCard'] = m('InfoNETCard', 'One card in the InfoNET feed.', 'data',
 	'A single feed item: kind label, headline, summary, and time. Tracks read/unread, and can show a deadline cue in place of the timestamp.',
 	['Items in the InfoNET feed and nothing else'],
