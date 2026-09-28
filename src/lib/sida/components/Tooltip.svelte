@@ -9,8 +9,10 @@
 		direction?: 'top' | 'bottom';
 		/** set false to suppress the tooltip (e.g. while a related menu is open) */
 		show?: boolean;
+	/** optional id on the tooltip element (e.g. for aria-describedby linkage) */
+		tooltipId?: string;
 	/** allow multi-line tooltip content (retained for API compat — content now always wraps) */
-	wrap?: boolean;
+		wrap?: boolean;
 		size?: 'sm' | 'md';
 		class?: string;
 		children: Snippet;
@@ -21,6 +23,7 @@
 		placement = 'center',
 		direction = 'top',
 		show = true,
+		tooltipId,
 		size = 'sm',
 		class: klass = '',
 		children
@@ -38,6 +41,7 @@
 	{#if show}
 		<span
 			role="tooltip"
+			id={tooltipId}
 			class="sida-tooltip pointer-events-none absolute z-50 max-w-[15rem] overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 {edge} {align}"
 		>
 			{content}

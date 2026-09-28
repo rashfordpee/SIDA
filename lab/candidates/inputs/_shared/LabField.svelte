@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Eye, EyeOff, Info, Search, Upload, X, ChevronDown, Check } from 'lucide-svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import type { FieldKind, FieldOption, FieldVariant } from './fieldTypes';
 
 	interface Props {
@@ -298,38 +299,33 @@
 
 <div class="w-full {klass}" bind:this={rootRef}>
 	{#if labelAbove}
-		{#if hint}
-			<div class="mb-2 flex items-center gap-1">
-				<label for={fieldId} class="block text-sm font-medium text-ink">
-					{label}
-					{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="font-normal text-ink-tertiary"> (optional)</span>{/if}
-				</label>
-				<span class="group relative inline-flex items-center">
-					<button
-						type="button"
-						aria-label="More info about {label}"
-						class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
-					>
-						<Info class="size-3.5" aria-hidden="true" />
-					</button>
-					<span
-						role="tooltip"
-						id="{fieldId}-hint"
-						class="sida-tooltip pointer-events-none absolute top-full left-1/2 z-50 mt-2 max-w-[15rem] -translate-x-1/2 overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse px-3 py-2 text-xs font-medium text-on-contrast break-words opacity-0 shadow-md transition group-hover:opacity-100 group-focus-visible:opacity-100"
-					>
-						{hint}
-					</span>
-				</span>
-			</div>
-		{:else}
-			<label for={fieldId} class="mb-2 block text-sm font-medium text-ink">
-				{label}
-				{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="font-normal text-ink-tertiary"> (optional)</span>{/if}
-			</label>
-		{/if}
+		<label for={fieldId} class="mb-2 block text-sm font-medium text-ink">
+			{label}
+			{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="font-normal text-ink-tertiary"> (optional)</span>{/if}
+		</label>
 	{/if}
 
 	<div class="relative">
+		{#if hint}
+			<!-- Layout B: above the field, right-aligned, outside the label.
+				Touch reveal waits on toggletip (OVL-04 promotion) — the trigger
+				hides on coarse pointers (no-hover) so no dead affordance ships. -->
+			<span
+				class="absolute right-0 bottom-full mb-1 no-hover:hidden {focused
+					? '[&_[role=tooltip]]:opacity-100'
+					: ''}"
+			>
+				<Tooltip content={hint} direction="bottom" placement="right" tooltipId="{fieldId}-hint">
+					<button
+						type="button"
+						aria-label="More information"
+						class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+					>
+						<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
+					</button>
+				</Tooltip>
+			</span>
+		{/if}
 		{#if isFloating}
 			<label
 				for={fieldId}
@@ -339,24 +335,6 @@
 			>
 				{label}
 				{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="text-ink-disabled"> (optional)</span>{/if}
-				{#if hint}
-					<span class="group pointer-events-auto relative inline-flex items-center align-middle">
-						<button
-							type="button"
-							aria-label="More info about {label}"
-							class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
-						>
-							<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
-						</button>
-						<span
-							role="tooltip"
-							id="{fieldId}-hint"
-							class="sida-tooltip pointer-events-none absolute top-full left-1/2 z-50 mt-2 max-w-[15rem] -translate-x-1/2 overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse px-3 py-2 text-xs font-medium text-on-contrast break-words opacity-0 shadow-md transition group-hover:opacity-100 group-focus-visible:opacity-100"
-						>
-							{hint}
-						</span>
-					</span>
-				{/if}
 			</label>
 		{/if}
 

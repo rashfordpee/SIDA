@@ -2610,11 +2610,16 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "set false to suppress the tooltip (e.g. while a related menu is open)"
 		},
 		{
+			"name": "tooltipId",
+			"type": "string",
+			"required": false,
+			"description": "optional id on the tooltip element (e.g. for aria-describedby linkage)"
+		},
+		{
 			"name": "wrap",
 			"type": "boolean",
 			"required": false,
-			"default": "false",
-			"description": "allow multi-line tooltip content"
+			"description": "allow multi-line tooltip content (retained for API compat — content now always wraps)"
 		},
 		{
 			"name": "size",
