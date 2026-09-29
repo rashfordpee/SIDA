@@ -83,58 +83,85 @@
 			.replace(/^-+|-+$/g, '');
 	}
 
-	function val(text: string, blank: string): string {
-		return text.trim().length > 0 ? text.trim() : `⟦${blank}⟧`;
+	/** Word-to-hex map. Mirrors demo/product-accents.css — update both when an
+		accent changes. (No TS source holds these hexes; the CSS file is the
+		only machine-readable truth, so a shared import is not possible.) */
+	const ACCENT_NAMES: Record<string, string> = {
+		teal: '#0E7C5B',
+		green: '#0d7c43',
+		blue: '#1479b6',
+		navy: '#003893',
+		rose: '#b62f5b',
+		payique: '#0d7c43',
+		cliniqx: '#1479b6',
+		unical: '#003893',
+		'1school': '#b62f5b'
+	};
+
+	function resolveAccent(raw: string): string | null {
+		const t = raw.trim();
+		if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(t)) return t;
+		return ACCENT_NAMES[t.toLowerCase()] ?? null;
 	}
+
+	const accentHex = $derived(resolveAccent(accent));
+	const accentWarning = $derived(
+		accent.trim() && !resolveAccent(accent)
+			? `Couldn't match "${accent.trim()}" to a hex — kept as written.`
+			: ''
+	);
+
+	const hasShell = $derived(
+		showShell &&
+			(navGroups.some((g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())) ||
+				hotActions.some((a) => a.label.trim() || a.command.trim()) ||
+				infonetSeeds.some((s) => s.title.trim() || s.body.trim()) ||
+				profileFields.some((f) => f.label.trim() || f.value.trim()))
+	);
 
 	const filename = $derived(`${slug.trim().length > 0 ? slugify(slug) : 'product'}.product.md`);
 
 	const markdown = $derived.by(() => {
 		const lines: string[] = [];
-		lines.push(`# ${val(name, 'Display name')} — product spec`, '');
-		lines.push(`Sections: ${showShell ? 'A + B' : 'B only'}`, '');
+		lines.push(`# ${name.trim() ? name.trim() : 'Product spec'}`, '');
+		lines.push(`Sections: ${hasShell ? 'A + B' : 'B only'}`, '');
 
-		if (showShell) {
+		if (hasShell) {
 			lines.push('## Part A — Product registration', '');
 			lines.push('### A1. Identity', '');
 			lines.push('| Field | Value |');
 			lines.push('|---|---|');
-			lines.push(`| \`id\` | \`${val(slugify(slug), 'lowercase-slug, e.g. my-product')}\` |`);
-			lines.push(`| \`name\` | \`${val(name, 'Display name, e.g. My Product')}\` |`);
-			lines.push(`| \`monogram\` | \`${val(monogram, 'Single letter, e.g. M')}\` |`);
-			lines.push(`| \`brand\` | \`${val(brand, 'e.g. My Product, a YOUreka product')}\` |`);
-			lines.push(`| \`tagline\` | \`${val('', 'One-line description of the product\u2019s focus')}\` |`);
-			lines.push(`| \`accentLabel\` | \`${val('', 'e.g. Teal accent — label for the presentation controls')}\` |`);
-			lines.push(`| \`members\` | \`${val('', 'number, 0 if unknown')}\` |`);
-			lines.push(`| \`logo\` | Lucide icon name: \`${val('', 'e.g. wallet')}\` |`);
+			const slugId = slugify(slug);
+			if (slugId) lines.push(`| \`id\` | \`${slugId}\` |`);
+			if (name.trim()) lines.push(`| \`name\` | \`${name.trim()}\` |`);
+			if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
+			if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 			lines.push('');
 			lines.push('### A2. Accent color preference', '');
-			lines.push(`- Preferred accent color (hex): \`${accent}\``);
-			lines.push(
-				`- Closest existing product accent: \`${val('', 'payique / cliniqx / unical / 1school')}\``
-			);
+			if (accent.trim()) lines.push(`- Preferred accent color: \`${accentHex ?? accent.trim()}\``);
 			lines.push('');
 			lines.push('### A3. Navigation', '');
 			const filledGroups = navGroups.filter(
 				(g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())
 			);
 			if (filledGroups.length === 0) {
-				lines.push('None — add at least one group before handing to the agent.', '');
+				lines.push('None', '');
 			} else {
 				filledGroups.forEach((g, gi) => {
 					lines.push(`Group ${gi + 1}:`);
-					lines.push(`  id:    ${val(slugify(g.label), 'e.g. main')}`);
-					lines.push(`  label: ${val(g.label, 'e.g. Main')}`);
+					const groupId = slugify(g.label);
+					if (groupId) lines.push(`  id:    ${groupId}`);
+					if (g.label.trim()) lines.push(`  label: ${g.label.trim()}`);
 					lines.push('  Items:');
 					const filledItems = g.items.filter((i) => i.label.trim() || i.pageId.trim());
 					if (filledItems.length === 0) {
-						lines.push('    - ⟦at least one item⟧');
+						lines.push('    - None');
 					}
 					for (const item of filledItems) {
-						lines.push(`    - id:    ${val(slugify(item.label), 'e.g. home')}`);
-						lines.push(`      label: ${val(item.label, 'e.g. Home')}`);
-						lines.push(`      icon:  ${val('', 'e.g. home')}`);
-						lines.push(`      pageId: ${item.pageId.trim() ? item.pageId.trim() : '⟦omit for agent-scaffolded views⟧'}`);
+						const itemId = slugify(item.label);
+						if (itemId) lines.push(`    - id:    ${itemId}`);
+						if (item.label.trim()) lines.push(`      label: ${item.label.trim()}`);
+						if (item.pageId.trim()) lines.push(`      pageId: ${item.pageId.trim()}`);
 					}
 					lines.push('');
 				});
@@ -145,10 +172,10 @@
 				lines.push('None', '');
 			} else {
 				for (const a of filledActions) {
-					lines.push(`- id:      ${val(slugify(a.label), 'e.g. send-money')}`);
-					lines.push(`  label:   ${val(a.label, 'e.g. Send money')}`);
-					lines.push(`  icon:    ${val('', 'e.g. send-horizontal')}`);
-					lines.push(`  command: ${val(a.command, 'e.g. make-payment')}`);
+					const actionId = slugify(a.label);
+					if (actionId) lines.push(`- id:      ${actionId}`);
+					if (a.label.trim()) lines.push(`  label:   ${a.label.trim()}`);
+					if (a.command.trim()) lines.push(`  command: ${a.command.trim()}`);
 				}
 				lines.push('');
 			}
@@ -158,11 +185,10 @@
 				lines.push('None', '');
 			} else {
 				for (const s of filledSeeds) {
-					lines.push(`- id:        ${val(slugify(s.title), 'e.g. welcome-01')}`);
-					lines.push(`  kind:      ${val('', 'news / notice / alert')}`);
-					lines.push(`  headline:  ${val(s.title, '…')}`);
-					lines.push(`  summary:   ${val(s.body, '…')}`);
-					lines.push(`  timestamp: ${val('', 'e.g. 2h ago')}`);
+					const seedId = slugify(s.title);
+					if (seedId) lines.push(`- id:        ${seedId}`);
+					if (s.title.trim()) lines.push(`  headline:  ${s.title.trim()}`);
+					if (s.body.trim()) lines.push(`  summary:   ${s.body.trim()}`);
 				}
 				lines.push('');
 			}
@@ -172,13 +198,13 @@
 				lines.push('None', '');
 			} else {
 				for (const f of filledProfile) {
-					lines.push(`- label: ${val(f.label, 'e.g. Account number')}`);
-					lines.push(`  value: ${val(f.value, 'e.g. 0123456789')}`);
+					if (f.label.trim()) lines.push(`- label: ${f.label.trim()}`);
+					if (f.value.trim()) lines.push(`  value: ${f.value.trim()}`);
 				}
 				lines.push('');
 			}
 			lines.push('### A7. Custom views', '');
-			lines.push('None — describe here only if A3 omits `pageId` anywhere.', '');
+			lines.push('None', '');
 			lines.push('---', '');
 		}
 
@@ -186,44 +212,43 @@
 		lines.push('### B1. Basics', '');
 		lines.push('| Field | Value |');
 		lines.push('|---|---|');
-		lines.push(`| \`product\` | \`${val(slugify(slug), 'same slug as A1 id')}\` |`);
-		lines.push(`| \`name\` | \`${val(name, 'display name')}\` |`);
-		lines.push(`| \`monogram\` | \`${val(monogram, 'single letter')}\` |`);
-		lines.push(`| \`brand\` | \`${val(brand, 'e.g. My Product, a YOUreka product')}\` |`);
-		lines.push(`| \`byline\` | \`${val(byline, 'e.g. by YOUreka')}\` |`);
-		lines.push(
-			`| \`accentClass\` | \`product-${val(slugify(slug), '<slug>')}\` (from the A2 hex ${accent}) |`
-		);
+		const slugId = slugify(slug);
+		if (slugId) lines.push(`| \`product\` | \`${slugId}\` |`);
+		if (name.trim()) lines.push(`| \`name\` | \`${name.trim()}\` |`);
+		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
+		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
+		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
+		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
 		lines.push('');
 		lines.push('### B2. Landing nav', '');
 		const includedPages = pages.filter((p) => p.included);
 		if (includedPages.length === 0) {
-			lines.push('No destinations — check at least one inner page below.', '');
+			lines.push('None', '');
 		} else {
 			for (const p of includedPages) {
 				lines.push(`- id: ${p.id}  label: ${p.title.trim() || p.label}`);
 			}
 			lines.push('');
 		}
-		lines.push('Sign-in button: label `Sign in`, variant `ghost`.');
-		lines.push('Get-started button: label `Get started`, variant `primary`.');
-		lines.push('');
 		lines.push('### B3. Hero', '');
 		lines.push('```text');
-		lines.push(`Title (one line): ${val(heroTitle, 'e.g. Payments, made simple.')}`);
-		lines.push(`Description (1–2 sentences): ${val(heroDesc, '…')}`);
-		lines.push(
-			`Primary CTA:   label ${val(cta1Label, '…')}  → ${val(cta1Href, '/app or a page path')}  (variant: primary)`
-		);
-		lines.push(
-			`Secondary CTA: label ${val(cta2Label || '…', '…')}  → ${val(cta2Href || '…', '…')}  (variant: secondary, or omit)`
-		);
+		if (heroTitle.trim()) lines.push(`Title (one line): ${heroTitle.trim()}`);
+		if (heroDesc.trim()) lines.push(`Description (1–2 sentences): ${heroDesc.trim()}`);
+		if (cta1Label.trim() && cta1Href.trim())
+			lines.push(
+				`Primary CTA:   label ${cta1Label.trim()}  → ${cta1Href.trim()}  (variant: primary)`
+			);
+		if (cta2Label.trim() && cta2Href.trim())
+			lines.push(
+				`Secondary CTA: label ${cta2Label.trim()}  → ${cta2Href.trim()}  (variant: secondary, or omit)`
+			);
 		lines.push('Media mode: image');
 		lines.push('```');
 		lines.push('');
-		lines.push(
-			`- \`image\`: describe the picture \`${val(heroImageKey, '…')}\` + alt text \`${val(heroImageAlt, '…')}\``
-		);
+		if (heroImageKey.trim() || heroImageAlt.trim())
+			lines.push(
+				`- \`image\`: describe the picture \`${heroImageKey.trim()}\` + alt text \`${heroImageAlt.trim()}\``
+			);
 		lines.push('- Mobile placement: media `after-copy`');
 		lines.push('');
 		lines.push('### B4. Trust strip', '');
@@ -232,7 +257,10 @@
 			lines.push('None', '');
 		} else {
 			for (const t of filledTrust) {
-				lines.push(`- value: ${val(t.value, 'e.g. 24,812 (or —)')}  label: ${val(t.label, 'e.g. Active users')}`);
+				if (!t.value.trim()) continue;
+				lines.push(
+					`- value: ${t.value.trim()}${t.label.trim() ? `  label: ${t.label.trim()}` : ''}`
+				);
 			}
 			lines.push('');
 		}
@@ -243,10 +271,7 @@
 			for (const p of includedPages) {
 				lines.push(`Page id:    ${p.id}`);
 				lines.push(`Label:      ${p.title.trim() || p.label}`);
-				lines.push(`Title:      ${val(p.title, `e.g. ${p.label} of ${name.trim() || 'My Product'}`)}`);
-				lines.push('Intro (1–2 sentences): ⟦…⟧');
-				lines.push('Body paragraphs: ⟦one per line…⟧');
-				lines.push(`Accordion (for FAQ): ${p.id === 'faq' ? 'yes' : 'no'}`);
+				if (p.title.trim()) lines.push(`Title:      ${p.title.trim()}`);
 				lines.push('');
 			}
 		}
@@ -256,12 +281,11 @@
 			.map((l) => l.trim())
 			.filter((l) => l.length > 0);
 		if (cols.length === 0) {
-			lines.push('None — add one column per line above.', '');
+			lines.push('None', '');
 		} else {
 			for (const c of cols) {
 				lines.push(`Column title: ${c}`);
-				lines.push('Links (label → target):');
-				lines.push('  - ⟦…⟧ → ⟦…⟧');
+				lines.push('Links: None');
 			}
 			lines.push('');
 		}
@@ -305,19 +329,11 @@
 				<FloatingInput label="Brand" bind:value={brand} placeholder="My Product, a YOUreka product" />
 				<FloatingInput label="Byline" bind:value={byline} placeholder="by YOUreka" />
 			</div>
-			<div class="flex flex-wrap items-end gap-3">
-				<div class="min-w-0 flex-1">
-					<FloatingInput label="Accent color (hex)" bind:value={accent} placeholder="#0E7C5B" />
-				</div>
-				<label class="flex min-h-11 items-center gap-2 text-sm text-ink-secondary">
-					<input
-						type="color"
-						bind:value={accent}
-						aria-label="Pick accent color"
-						class="size-11 cursor-pointer rounded-[var(--sida-radius-xs)] border border-line-default bg-panel p-1"
-					/>
-					Pick
-				</label>
+			<div>
+				<FloatingInput label="Accent color (name or hex)" bind:value={accent} placeholder="#0E7C5B" />
+				{#if accentWarning}
+					<p class="mt-1.5 text-xs leading-relaxed text-warning">{accentWarning}</p>
+				{/if}
 			</div>
 			<FloatingInput label="Hero title" bind:value={heroTitle} placeholder="Payments, made simple." />
 			<TextArea label="Hero description" bind:value={heroDesc} rows={3} placeholder="One or two sentences." />
@@ -490,7 +506,7 @@
 	<section aria-label="Assembled spec output">
 		<h3 class="mb-1 text-base font-semibold text-ink">Output</h3>
 		<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-			Sections: {showShell ? 'A + B' : 'B only'} · Filename: <code
+			Sections: {hasShell ? 'A + B' : 'B only'} · Filename: <code
 				class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{filename}</code
 			>
 		</p>
