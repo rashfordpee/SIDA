@@ -30,7 +30,11 @@
 	}: Props = $props();
 
 	const align = $derived(
-		placement === 'right' ? 'right-0' : placement === 'left' ? 'left-0' : 'left-1/2 -translate-x-1/2'
+		placement === 'right'
+			? 'right-0'
+			: placement === 'left'
+				? 'left-0'
+				: 'left-1/2 -translate-x-1/2'
 	);
 	const edge = $derived(direction === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2');
 	const sizeClass = $derived(size === 'sm' ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-sm');
@@ -42,7 +46,7 @@
 		<span
 			role="tooltip"
 			id={tooltipId}
-			class="sida-tooltip pointer-events-none absolute z-50 max-w-[15rem] overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 {edge} {align}"
+			class="sida-tooltip pointer-events-none absolute z-50 w-max max-w-[300px] overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 {edge} {align}"
 		>
 			{content}
 		</span>

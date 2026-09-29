@@ -76,15 +76,14 @@
 <div class="flex w-full flex-col gap-1.5 {klass}">
 	<div class="relative">
 		{#if hint}
-			<!-- Layout B: above the field, right-aligned, outside the label.
-				Touch reveal waits on toggletip (OVL-04 promotion) — the trigger
-				hides on coarse pointers (no-hover) so no dead affordance ships. -->
-			<span
-				class="absolute right-0 bottom-full mb-1 no-hover:hidden {focused
-					? '[&_[role=tooltip]]:opacity-100'
-					: ''}"
-			>
-				<Tooltip content={hint} direction="bottom" placement="right" tooltipId="{fieldId}-hint">
+			<!-- Layout B: below the field, right-aligned to the container edge,
+				outside the label. Touch reveal waits on toggletip (OVL-04
+				promotion) — the trigger hides on coarse pointers (no-hover)
+				so no dead affordance ships. Reveal is icon-bound only: the
+				Tooltip group wraps button + card, so field hover/focus never
+				shows it; screen readers get the hint via describedby. -->
+			<span class="absolute right-0 top-full mt-1 no-hover:hidden">
+				<Tooltip content={hint} direction="top" placement="right" tooltipId="{fieldId}-hint">
 					<button
 						type="button"
 						aria-label="More information"

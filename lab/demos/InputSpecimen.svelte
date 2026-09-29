@@ -67,7 +67,7 @@
 </script>
 
 <div class="flex w-full flex-col gap-4">
-	<div class="flex flex-col gap-1 rounded-[4px] border border-line-subtle bg-canvas p-4">
+	<div class="flex flex-col gap-1 rounded-[4px] border border-line-subtle bg-canvas p-4 pb-8">
 		<p class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Primary live specimen</p>
 		<Field
 			label="Email address"
@@ -104,7 +104,7 @@
 	</button>
 
 	{#if expanded}
-		<div class="flex flex-col gap-4">
+		<div class="flex flex-col gap-6 pb-8">
 			{#each kinds as item (item.kind)}
 				{#if item.kind === 'select'}
 					<Field kind="select" label={item.label} options={channels} placeholder="Select…" hint={hintText} />
