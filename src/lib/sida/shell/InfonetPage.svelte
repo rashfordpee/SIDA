@@ -185,7 +185,7 @@
 					{/each}
 				{:else}
 					<div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-						<p class="text-sm font-medium text-ink">Nothing in this channel.</p>
+						<p class="text-sm font-medium text-ink">No updates yet.</p>
 						<button type="button" onclick={() => (channel = 'all')} class="text-sm font-semibold text-accent-text hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Show all</button>
 					</div>
 				{/if}

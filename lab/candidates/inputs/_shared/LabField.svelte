@@ -305,8 +305,8 @@
 		</label>
 	{/if}
 
-	<div class="relative">
-		{#if hint}
+	<div class="relative {hint && !error && !helper ? 'mb-6' : ''}">
+		{#if hint && !error && !helper}
 			<!-- Layout B: below the field, right-aligned to the container edge,
 				outside the label. Touch reveal waits on toggletip (OVL-04
 				promotion) — the trigger hides on coarse pointers (no-hover)
@@ -554,9 +554,30 @@
 		{/if}
 	</div>
 
-	{#if error}
-		<p class="mt-1.5 text-xs font-medium text-danger" id="{fieldId}-error">{error}</p>
-	{:else if helper}
-		<p class="mt-1.5 text-xs text-ink-tertiary" id="{fieldId}-helper">{helper}</p>
+	{#if error || helper}
+		{#if hint}
+			<div class="mt-1.5 flex items-start justify-between gap-2">
+				{#if error}
+					<p class="text-xs font-medium text-danger" id="{fieldId}-error">{error}</p>
+				{:else}
+					<p class="text-xs text-ink-tertiary" id="{fieldId}-helper">{helper}</p>
+				{/if}
+				<span class="shrink-0 no-hover:hidden">
+					<Tooltip content={hint} direction="top" placement="right" tooltipId="{fieldId}-hint">
+						<button
+							type="button"
+							aria-label="More information"
+							class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+						>
+							<Info class="size-3" aria-hidden="true" />
+						</button>
+					</Tooltip>
+				</span>
+			</div>
+		{:else if error}
+			<p class="mt-1.5 text-xs font-medium text-danger" id="{fieldId}-error">{error}</p>
+		{:else}
+			<p class="mt-1.5 text-xs text-ink-tertiary" id="{fieldId}-helper">{helper}</p>
+		{/if}
 	{/if}
 </div>

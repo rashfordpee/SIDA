@@ -74,8 +74,8 @@
 </script>
 
 <div class="flex w-full flex-col gap-1.5 {klass}">
-	<div class="relative">
-		{#if hint}
+	<div class="relative {hint && !error && !helper && !(showCount && maxlength) ? 'mb-6' : ''}">
+		{#if hint && !error && !helper && !(showCount && maxlength)}
 			<!-- Layout B: below the field, right-aligned to the container edge,
 				outside the label. Touch reveal waits on toggletip (OVL-04
 				promotion) — the trigger hides on coarse pointers (no-hover)
@@ -143,8 +143,25 @@
 			{:else}
 				<span></span>
 			{/if}
-			{#if showCount && maxlength}
-				<p class="shrink-0 text-xs tabular-nums {overLimit ? 'font-medium text-danger' : 'text-ink-tertiary'}" id="{fieldId}-count">{count} / {maxlength}</p>
+			{#if showCount && maxlength || hint}
+				<span class="flex shrink-0 items-center gap-2">
+					{#if showCount && maxlength}
+						<p class="shrink-0 text-xs tabular-nums {overLimit ? 'font-medium text-danger' : 'text-ink-tertiary'}" id="{fieldId}-count">{count} / {maxlength}</p>
+					{/if}
+					{#if hint}
+						<span class="shrink-0 no-hover:hidden">
+							<Tooltip content={hint} direction="top" placement="right" tooltipId="{fieldId}-hint">
+								<button
+									type="button"
+									aria-label="More information"
+									class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+								>
+									<Info class="size-3" aria-hidden="true" />
+								</button>
+							</Tooltip>
+						</span>
+					{/if}
+				</span>
 			{/if}
 		</div>
 	{/if}
