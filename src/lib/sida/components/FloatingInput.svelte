@@ -87,7 +87,7 @@
 					<button
 						type="button"
 						aria-label="More information"
-						class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+						class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
 					>
 						<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
 					</button>
@@ -135,7 +135,7 @@
 	</div>
 
 	{#if error || helper || (showCount && maxlength)}
-		<div class="flex items-start justify-between gap-2">
+		<div class="flex {hint ? 'items-center' : 'items-start'} justify-between gap-2">
 			{#if error}
 				<p class="text-xs font-medium text-danger" id="{fieldId}-error">{error}</p>
 			{:else if helper}
@@ -154,7 +154,7 @@
 								<button
 									type="button"
 									aria-label="More information"
-									class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+									class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
 								>
 									<Info class="size-3" aria-hidden="true" />
 								</button>
