@@ -267,6 +267,7 @@ meta['FloatingInput'] = m('FloatingInput', 'A text field whose label floats up o
 	{ name: 'value', type: 'string', required: false, description: 'The field value (two-way)' },
 	{ name: 'emphasis', type: "'restrained' | 'strong'", required: false, default: "'restrained'", description: 'How much visual weight it carries' },
 	{ name: 'error', type: 'string', required: false, default: "''", description: 'Error message (empty means valid)' },
+	{ name: 'hint', type: 'string', required: false, description: 'Short explainer in an Info tooltip above the field' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }],
 	{ origin: 'lab' });
 
@@ -604,6 +605,7 @@ meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	{ name: 'placeholder', type: 'string', required: false, default: "''", description: 'Greyed-out hint text' },
 	{ name: 'rows', type: 'number', required: false, default: '4', description: 'How many lines tall it starts' },
 	{ name: 'error', type: 'string', required: false, default: "''", description: 'Error message (empty means valid)' },
+	{ name: 'hint', type: 'string', required: false, description: 'Short explainer in an Info tooltip above the field' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }], { origin: 'lab' });
 
 meta['Timer'] = m('Timer', 'A ticking time readout.', 'feedback',

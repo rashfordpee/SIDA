@@ -1020,6 +1020,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": ""
 		},
 		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "short explainer shown in an Info tooltip above the field; unset = no visual change"
+		},
+		{
 			"name": "required",
 			"type": "boolean",
 			"required": false,
@@ -2472,6 +2479,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "''",
 			"description": ""
+		},
+		{
+			"name": "hint",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "short explainer shown in an Info tooltip above the field; unset = no visual change"
 		},
 		{
 			"name": "disabled",

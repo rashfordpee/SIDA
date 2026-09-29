@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Info } from 'lucide-svelte';
+	import Tooltip from './Tooltip.svelte';
 	import { fieldSurfaceClass, fieldBorderClass, fieldFloatingLabelClass, fieldLabelTint } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
@@ -8,6 +10,8 @@
 		rows?: number;
 		error?: string;
 		helper?: string;
+		/** short explainer shown in an Info tooltip above the field; unset = no visual change */
+		hint?: string;
 		disabled?: boolean;
 		required?: boolean;
 		optional?: boolean;
@@ -29,6 +33,7 @@
 		rows = 3,
 		error = '',
 		helper = '',
+		hint = '',
 		disabled = false,
 		required = false,
 		optional = false,
@@ -49,7 +54,7 @@
 	const count = $derived((value ?? '').length);
 	const overLimit = $derived(maxlength !== undefined && count > maxlength);
 	const describedBy = $derived(
-		[error ? `${fieldId}-error` : null, helper ? `${fieldId}-helper` : null, showCount && maxlength ? `${fieldId}-count` : null]
+		[error ? `${fieldId}-error` : null, helper ? `${fieldId}-helper` : null, showCount && maxlength ? `${fieldId}-count` : null, hint ? `${fieldId}-hint` : null]
 			.filter(Boolean)
 			.join(' ') || undefined
 	);
@@ -57,6 +62,26 @@
 
 <div class="flex w-full flex-col gap-1.5 {klass}">
 	<div class="relative">
+		{#if hint}
+			<!-- Layout B: above the field, right-aligned, outside the label.
+				Touch reveal waits on toggletip (OVL-04 promotion) — the trigger
+				hides on coarse pointers (no-hover) so no dead affordance ships. -->
+			<span
+				class="absolute right-0 bottom-full mb-1 no-hover:hidden {focused
+					? '[&_[role=tooltip]]:opacity-100'
+					: ''}"
+			>
+				<Tooltip content={hint} direction="bottom" placement="right" tooltipId="{fieldId}-hint">
+					<button
+						type="button"
+						aria-label="More information"
+						class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+					>
+						<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
+					</button>
+				</Tooltip>
+			</span>
+		{/if}
 		<label
 			for={fieldId}
 			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-all duration-150 ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"

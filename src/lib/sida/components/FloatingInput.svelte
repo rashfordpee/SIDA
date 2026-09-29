@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { Info } from 'lucide-svelte';
+	import Tooltip from './Tooltip.svelte';
+
 	interface Props {
 		label: string;
 		value?: string;
@@ -7,6 +10,8 @@
 		type?: string;
 		helper?: string;
 		error?: string;
+		/** short explainer shown in an Info tooltip above the field; unset = no visual change */
+		hint?: string;
 		required?: boolean;
 		optional?: boolean;
 		disabled?: boolean;
@@ -29,6 +34,7 @@
 		type = 'text',
 		helper = '',
 		error = '',
+		hint = '',
 		required = false,
 		optional = false,
 		disabled = false,
@@ -57,7 +63,7 @@
 	);
 
 	const describedBy = $derived(
-		[error ? `${fieldId}-error` : null, helper ? `${fieldId}-helper` : null, showCount && maxlength ? `${fieldId}-count` : null]
+		[error ? `${fieldId}-error` : null, helper ? `${fieldId}-helper` : null, showCount && maxlength ? `${fieldId}-count` : null, hint ? `${fieldId}-hint` : null]
 			.filter(Boolean)
 			.join(' ') || undefined
 	);
@@ -69,6 +75,26 @@
 
 <div class="flex w-full flex-col gap-1.5 {klass}">
 	<div class="relative">
+		{#if hint}
+			<!-- Layout B: above the field, right-aligned, outside the label.
+				Touch reveal waits on toggletip (OVL-04 promotion) — the trigger
+				hides on coarse pointers (no-hover) so no dead affordance ships. -->
+			<span
+				class="absolute right-0 bottom-full mb-1 no-hover:hidden {focused
+					? '[&_[role=tooltip]]:opacity-100'
+					: ''}"
+			>
+				<Tooltip content={hint} direction="bottom" placement="right" tooltipId="{fieldId}-hint">
+					<button
+						type="button"
+						aria-label="More information"
+						class="-m-4 shrink-0 p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+					>
+						<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
+					</button>
+				</Tooltip>
+			</span>
+		{/if}
 		<label
 			for={fieldId}
 			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-all duration-150 ease-standard {floating
