@@ -80,36 +80,16 @@ Group 2:
 
 ### A4. Hot actions (may be empty — write `None` if so)
 
-Each: `id`, `label`, `icon` (registry name, enforced), `command` (non-empty
-string the command centre resolves, e.g. `make-payment`).
+Each: `id`, `label` (the shortcut text shown in the command centre).
+Commands are wired by the developer alongside `registerIntents` — authors
+provide labels only, never command strings.
 
 ```text
 - id:      ⟦e.g. send-money⟧
   label:   ⟦e.g. Send money⟧
-  icon:    ⟦e.g. send-horizontal⟧
-  command: ⟦e.g. make-payment⟧
 ```
 
-### A5. InfoNET seed items (may be empty — write `None` if so)
-
-Each: `id`, `kind` (exactly `news` | `notice` | `alert` — enforced),
-`headline`, `summary`, `timestamp` (all non-empty, enforced).
-Unread counts derive automatically — do not specify them.
-
-> Boundary note for the agent: these seeds are the consumer's InfoNET content.
-> The Content Editor UI (`InfoNetEditor`, `InfoNetAdminList`) ships in the
-> package and mounts at the host's own `/admin` routes — promise it as
-> installed, not copied. See "Mount the CMS" in *Building with AI*.
-
-```text
-- id:        ⟦e.g. welcome-01⟧
-  kind:      ⟦news / notice / alert⟧
-  headline:  ⟦…⟧
-  summary:   ⟦…⟧
-  timestamp: ⟦e.g. 2h ago⟧
-```
-
-### A6. Profile fields (optional — write `None` if so)
+### A5. Profile fields (optional — write `None` if so)
 
 Extra product-specific rows on the Profile page. Each: `label` (non-empty),
 `value` (string).
@@ -119,7 +99,7 @@ Extra product-specific rows on the Profile page. Each: `label` (non-empty),
   value: ⟦e.g. 0123456789⟧
 ```
 
-### A7. Custom views (only if A3 omits `pageId` anywhere)
+### A6. Custom views (only if A3 omits `pageId` anywhere)
 
 For each custom view: its nav `id`, a title, a one-paragraph description of what
 the page shows and does, and the key data it displays (mock data is fine —

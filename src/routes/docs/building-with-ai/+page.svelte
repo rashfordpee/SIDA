@@ -70,8 +70,11 @@
 				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part A — Registration (validated by code)</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					Identity (name, slug, monogram, brand, tagline, members, logo icon),
-					accent color preference, navigation groups and items, hot actions,
-					InfoNET seed items and optional profile fields. Every field maps 1:1 to
+					accent color preference, navigation groups and items, hot actions
+					(labels only — commands are wired by the developer alongside
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerIntents</code>,
+					never authored in the spec), and optional profile
+					fields. Every field maps 1:1 to
 					SIDA's product schema, and the agent runs
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">validateProduct</code>
 					on it — blanks and bad values fail loudly with the exact field named,

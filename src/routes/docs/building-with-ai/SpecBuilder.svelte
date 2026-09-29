@@ -16,11 +16,6 @@
 	}
 	interface HotAction {
 		label: string;
-		command: string;
-	}
-	interface InfoNetSeed {
-		title: string;
-		body: string;
 	}
 	interface ProfileField {
 		label: string;
@@ -66,8 +61,7 @@
 	// ── Section 2: Shell (Part A), behind a disclosure ──────────────────────
 	let showShell = $state(false);
 	let navGroups = $state<NavGroup[]>([{ label: '', items: [{ label: '', pageId: '' }] }]);
-	let hotActions = $state<HotAction[]>([{ label: '', command: '' }]);
-	let infonetSeeds = $state<InfoNetSeed[]>([{ title: '', body: '' }]);
+	let hotActions = $state<HotAction[]>([{ label: '' }]);
 	let profileFields = $state<ProfileField[]>([{ label: '', value: '' }]);
 
 	let copied = $state(false);
@@ -114,8 +108,7 @@
 	const hasShell = $derived(
 		showShell &&
 			(navGroups.some((g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())) ||
-				hotActions.some((a) => a.label.trim() || a.command.trim()) ||
-				infonetSeeds.some((s) => s.title.trim() || s.body.trim()) ||
+				hotActions.some((a) => a.label.trim()) ||
 				profileFields.some((f) => f.label.trim() || f.value.trim()))
 	);
 
@@ -167,7 +160,7 @@
 				});
 			}
 			lines.push('### A4. Hot actions', '');
-			const filledActions = hotActions.filter((a) => a.label.trim() || a.command.trim());
+			const filledActions = hotActions.filter((a) => a.label.trim());
 			if (filledActions.length === 0) {
 				lines.push('None', '');
 			} else {
@@ -175,24 +168,10 @@
 					const actionId = slugify(a.label);
 					if (actionId) lines.push(`- id:      ${actionId}`);
 					if (a.label.trim()) lines.push(`  label:   ${a.label.trim()}`);
-					if (a.command.trim()) lines.push(`  command: ${a.command.trim()}`);
 				}
 				lines.push('');
 			}
-			lines.push('### A5. InfoNET seed items', '');
-			const filledSeeds = infonetSeeds.filter((s) => s.title.trim() || s.body.trim());
-			if (filledSeeds.length === 0) {
-				lines.push('None', '');
-			} else {
-				for (const s of filledSeeds) {
-					const seedId = slugify(s.title);
-					if (seedId) lines.push(`- id:        ${seedId}`);
-					if (s.title.trim()) lines.push(`  headline:  ${s.title.trim()}`);
-					if (s.body.trim()) lines.push(`  summary:   ${s.body.trim()}`);
-				}
-				lines.push('');
-			}
-			lines.push('### A6. Profile fields', '');
+			lines.push('### A5. Profile fields', '');
 			const filledProfile = profileFields.filter((f) => f.label.trim() || f.value.trim());
 			if (filledProfile.length === 0) {
 				lines.push('None', '');
@@ -203,7 +182,7 @@
 				}
 				lines.push('');
 			}
-			lines.push('### A7. Custom views', '');
+			lines.push('### A6. Custom views', '');
 			lines.push('None', '');
 			lines.push('---', '');
 		}
@@ -234,11 +213,11 @@
 		lines.push('```text');
 		if (heroTitle.trim()) lines.push(`Title (one line): ${heroTitle.trim()}`);
 		if (heroDesc.trim()) lines.push(`Description (1–2 sentences): ${heroDesc.trim()}`);
-		if (cta1Label.trim() && cta1Href.trim())
+		if (cta1Label.trim())
 			lines.push(
 				`Primary CTA:   label ${cta1Label.trim()}  → ${cta1Href.trim()}  (variant: primary)`
 			);
-		if (cta2Label.trim() && cta2Href.trim())
+		if (cta2Label.trim())
 			lines.push(
 				`Secondary CTA: label ${cta2Label.trim()}  → ${cta2Href.trim()}  (variant: secondary, or omit)`
 			);
@@ -322,15 +301,47 @@
 		<div class="flex flex-col gap-4">
 			<FloatingInput label="Product name" bind:value={name} placeholder="My Product" />
 			<div class="grid gap-4 sm:grid-cols-2">
-				<FloatingInput label="Slug" bind:value={slug} placeholder="my-product" />
-				<FloatingInput label="Monogram" bind:value={monogram} placeholder="M" maxlength={2} showCount />
+				<FloatingInput
+					label="Slug"
+					bind:value={slug}
+					placeholder="my-product"
+					hint="The code name for your product. Lowercase, letters, numbers, and dashes only — no spaces or dots. Example: careflow."
+				/>
+				<FloatingInput
+					label="Monogram"
+					bind:value={monogram}
+					placeholder="M"
+					maxlength={2}
+					showCount
+					hint="1-2 letters shown in the product switcher circle."
+				/>
 			</div>
+			{#if slug.trim() && slugify(slug) !== slug.trim()}
+				<p class="-mt-2 text-xs leading-relaxed text-warning">
+					Will be used as "{slugify(slug)}" — sanitized to lowercase letters, numbers, and dashes.
+				</p>
+			{/if}
 			<div class="grid gap-4 sm:grid-cols-2">
-				<FloatingInput label="Brand" bind:value={brand} placeholder="My Product, a YOUreka product" />
-				<FloatingInput label="Byline" bind:value={byline} placeholder="by YOUreka" />
+				<FloatingInput
+					label="Brand"
+					bind:value={brand}
+					placeholder="My Product, a YOUreka product"
+					hint="How the product is described in copy. Example: Careflow, a YOUreka product."
+				/>
+				<FloatingInput
+					label="Byline"
+					bind:value={byline}
+					placeholder="by YOUreka"
+					hint="Small 'by' line under the product name."
+				/>
 			</div>
 			<div>
-				<FloatingInput label="Accent color (name or hex)" bind:value={accent} placeholder="#0E7C5B" />
+				<FloatingInput
+					label="Accent color (name or hex)"
+					bind:value={accent}
+					placeholder="#0E7C5B"
+					hint="The product's theme color. Enter a name (teal) or a hex (#0E7C5B)."
+				/>
 				{#if accentWarning}
 					<p class="mt-1.5 text-xs leading-relaxed text-warning">{accentWarning}</p>
 				{/if}
@@ -338,27 +349,68 @@
 			<FloatingInput label="Hero title" bind:value={heroTitle} placeholder="Payments, made simple." />
 			<TextArea label="Hero description" bind:value={heroDesc} rows={3} placeholder="One or two sentences." />
 			<div class="grid gap-4 sm:grid-cols-2">
-				<FloatingInput label="Hero image key" bind:value={heroImageKey} placeholder="acme-mobile-workspace-01" />
-				<FloatingInput label="Hero image alt" bind:value={heroImageAlt} placeholder="Describe the picture." />
+				<FloatingInput
+					label="Hero image key"
+					bind:value={heroImageKey}
+					placeholder="acme-mobile-workspace-01"
+					hint="A name your app maps to a real image later. Not a URL. Example: careflow-hero-01."
+				/>
+				<FloatingInput
+					label="Hero image alt"
+					bind:value={heroImageAlt}
+					placeholder="Describe the picture."
+					hint="Describe the image for screen readers."
+				/>
 			</div>
 			<div class="grid gap-4 sm:grid-cols-2">
 				<FloatingInput label="CTA 1 label" bind:value={cta1Label} placeholder="Get started" />
-				<FloatingInput label="CTA 1 href" bind:value={cta1Href} placeholder="/app or https://…" />
+				<FloatingInput
+					label="CTA 1 href"
+					bind:value={cta1Href}
+					placeholder="/app or https://…"
+					hint="Where the button goes. External URL or a path you've built."
+				/>
 			</div>
 			<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
+			{#if cta1Label.trim() && !cta1Href.trim()}
+				<p class="-mt-2 text-xs leading-relaxed text-warning">
+					Label without a destination — fill the href before handing to the agent.
+				</p>
+			{/if}
 			<div class="grid gap-4 sm:grid-cols-2">
-				<FloatingInput label="CTA 2 label (optional)" bind:value={cta2Label} placeholder="Contact us" optional />
-				<FloatingInput label="CTA 2 href (optional)" bind:value={cta2Href} placeholder="/contact" optional />
+				<FloatingInput label="CTA 2 label" bind:value={cta2Label} placeholder="Contact us" optional />
+				<FloatingInput
+					label="CTA 2 href"
+					bind:value={cta2Href}
+					placeholder="/contact"
+					optional
+					hint="Where the button goes. External URL or a path you've built."
+				/>
 			</div>
 			<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
+			{#if cta2Label.trim() && !cta2Href.trim()}
+				<p class="-mt-2 text-xs leading-relaxed text-warning">
+					Label without a destination — fill the href before handing to the agent.
+				</p>
+			{/if}
 			<div>
 				<p class="mb-2 text-sm font-medium text-ink">Trust-strip metrics (optional)</p>
 				<div class="flex flex-col gap-2">
 					{#each trustRows as row, i (i)}
 						<div class="flex items-center gap-2">
 							<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-								<FloatingInput label="Value" bind:value={row.value} placeholder="24,812 (or —)" />
-								<FloatingInput label="Label" bind:value={row.label} placeholder="Active users" />
+								<FloatingInput
+									label="Value"
+									bind:value={row.value}
+									placeholder="24,812 (or —)"
+									hint="The number. Example: 200 or 99.9%."
+								/>
+								<FloatingInput
+									label="Label"
+									bind:value={row.label}
+									placeholder="Active users"
+									hint="What the number means. Example: Registered Elderly."
+								/>
 							</div>
 							<IconButton label="Remove metric row" onclick={() => trustRows.splice(i, 1)}>
 								<X class="size-4" aria-hidden="true" />
@@ -410,7 +462,12 @@
 							<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3">
 								<div class="flex items-center gap-2">
 									<div class="min-w-0 flex-1">
-										<FloatingInput label="Group label" bind:value={group.label} placeholder="Main" />
+										<FloatingInput
+											label="Group label"
+											bind:value={group.label}
+											placeholder="Main"
+											hint="A heading for a cluster of nav items. Example: Care."
+										/>
 									</div>
 									<IconButton label="Remove nav group" onclick={() => navGroups.splice(gi, 1)}>
 										<X class="size-4" aria-hidden="true" />
@@ -419,8 +476,19 @@
 								{#each group.items as item, ii (ii)}
 									<div class="flex items-center gap-2">
 										<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-											<FloatingInput label="Item label" bind:value={item.label} placeholder="Home" />
-											<FloatingInput label="Page ID" bind:value={item.pageId} placeholder="Omit for new views" optional />
+											<FloatingInput
+												label="Item label"
+												bind:value={item.label}
+												placeholder="Home"
+												hint="One nav item the user clicks. Example: Appointments."
+											/>
+											<FloatingInput
+												label="Page ID"
+												bind:value={item.pageId}
+												placeholder="Omit for new views"
+												optional
+												hint="The code name of the page this item opens. Leave blank if the page isn't built yet — a placeholder renders until then."
+											/>
 										</div>
 										<IconButton label="Remove nav item" onclick={() => group.items.splice(ii, 1)}>
 											<X class="size-4" aria-hidden="true" />
@@ -444,9 +512,13 @@
 					<div class="flex flex-col gap-2">
 						{#each hotActions as action, i (i)}
 							<div class="flex items-center gap-2">
-								<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-									<FloatingInput label="Label" bind:value={action.label} placeholder="Send money" />
-									<FloatingInput label="Command" bind:value={action.command} placeholder="make-payment" />
+								<div class="min-w-0 flex-1">
+									<FloatingInput
+										label="Label"
+										bind:value={action.label}
+										placeholder="Send money"
+										hint="A shortcut shown in the command centre. Example: Make a payment."
+									/>
 								</div>
 								<IconButton label="Remove hot action" onclick={() => hotActions.splice(i, 1)}>
 									<X class="size-4" aria-hidden="true" />
@@ -454,29 +526,9 @@
 							</div>
 						{/each}
 					</div>
-					<Button variant="ghost" onclick={() => hotActions.push({ label: '', command: '' })} class="mt-2">
+					<Button variant="ghost" onclick={() => hotActions.push({ label: '' })} class="mt-2">
 						{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
 						Add hot action
-					</Button>
-				</div>
-				<div>
-					<p class="mb-2 text-sm font-medium text-ink">InfoNET seed items</p>
-					<div class="flex flex-col gap-2">
-						{#each infonetSeeds as seed, i (i)}
-							<div class="flex items-start gap-2">
-								<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-									<FloatingInput label="Headline" bind:value={seed.title} placeholder="Welcome" />
-									<FloatingInput label="Summary" bind:value={seed.body} placeholder="One-line summary." />
-								</div>
-								<IconButton label="Remove seed item" onclick={() => infonetSeeds.splice(i, 1)}>
-									<X class="size-4" aria-hidden="true" />
-								</IconButton>
-							</div>
-						{/each}
-					</div>
-					<Button variant="ghost" onclick={() => infonetSeeds.push({ title: '', body: '' })} class="mt-2">
-						{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
-						Add seed item
 					</Button>
 				</div>
 				<div>
