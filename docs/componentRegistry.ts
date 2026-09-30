@@ -271,6 +271,14 @@ meta['FloatingInput'] = m('FloatingInput', 'A text field whose label floats up o
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }],
 	{ origin: 'lab' });
 
+meta['HeroStage'] = m('HeroStage', 'The responsive landing-hero composition.', 'layout',
+	'Full-bleed media with overlaid copy below lg, framed two-column at lg. Accepted as-is in the 2026-09-26 landing consolidation (hero work split reviewably; no Lab candidate covers hero composition), so organic — not a Lab derivation.',
+	['Landing hero sections'],
+	['Product shell surfaces - use Shell'],
+	[{ name: 'media', type: 'Snippet', required: true, description: 'The hero media layer' },
+	{ name: 'copy', type: 'Snippet', required: true, description: 'The hero copy layer' }],
+	{ origin: 'organic' });
+
 meta['HotAction'] = m('HotAction', 'The big action button for the Command Centre.', 'buttons',
 	'A high-emphasis button for the single most important action on screen — sending a message or running a command. One per view.',
 	['The one main action: send, submit, run'],
