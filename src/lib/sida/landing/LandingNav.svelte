@@ -58,7 +58,7 @@
 					{content.nav.getStarted.label}
 				</Button>
 			</div>
-			<IconButton label="Open menu" class="lg:hidden" onclick={onmenu}>
+			<IconButton label="Open menu" class="lg:hidden -mr-3" onclick={onmenu}>
 				<Menu size={20} />
 			</IconButton>
 		</div>
