@@ -161,6 +161,16 @@
 		</p>
 	</section>
 
+	<section id="icon-text" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">12. Icon and text align by vertical center</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			When an icon sits next to text, their vertical centers align — not their
+			baselines. Use flex alignment (display:flex; align-items:center) on the
+			parent. Never vertical-align, never manual offsets, never baseline alignment.
+			Applies to every icon+text pair: pills, buttons, nav items, list rows, stat rows.
+		</p>
+	</section>
+
 	<section id="caveats" class="scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Validation status</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
