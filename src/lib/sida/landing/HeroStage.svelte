@@ -25,12 +25,12 @@
 			{@render media()}
 		</div>
 
-		<!-- vertical fade: clear at the top, a soft mid-stop so the copy emerges
-		     from the image, then opaque page canvas at the very bottom so the
-		     image has no rectangular edge -->
+		<!-- vertical fade: clear across the top so the image reads primary,
+		     fading to page canvas only near the bottom where the copy sits,
+		     so the image bleeds into the page with no rectangular edge -->
 		<div
 			aria-hidden="true"
-			class="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-b from-transparent via-canvas/65 via-55% to-canvas lg:hidden"
+			class="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-transparent via-60% to-canvas lg:hidden"
 		></div>
 
 		<!-- copy: overlaps the lower image on mobile, first grid column at lg -->
