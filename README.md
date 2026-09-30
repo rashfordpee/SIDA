@@ -1,8 +1,8 @@
-# YOUreka SIDA — Interactive Concept Prototype
+# YOUreka SIDA — Coded UX Design System
 
-System Interface Design Architecture. A mobile-first coded UX prototype demonstrating how one recognisable YOUreka interaction system can support multiple ecosystem products.
+System Interface Design Architecture. A mobile-first coded UX design system, shipped as a versioned package: one shared shell, one product per deployment.
 
-Two products run against a single shared shell:
+Two reference products (PayIQue, ClinIQx) prove the model — each registers into the Shell and lives at its own URL:
 
 - **PayIQue** — payments, requests, wallet, receipts (`product-payique`, green accent)
 - **ClinIQx** — appointments, patients, records, billing (`product-cliniqx`, cyan accent)
