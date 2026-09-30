@@ -25,7 +25,7 @@
 </script>
 
 <div
-	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-12"
+	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-12 lg:pb-16"
 >
 	<div class="{mediaFirst ? 'order-2 mt-8 lg:order-none lg:mt-0' : 'order-1 lg:order-none'}">
 		{#if slide}

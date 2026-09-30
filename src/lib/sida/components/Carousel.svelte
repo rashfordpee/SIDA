@@ -161,16 +161,20 @@
 			</div>
 		{/each}
 
-		<!-- segmented progress bars: one per slide, stretching across the top -->
+		<!-- dark scrim: holds the bar over any image content; invisible on dark images -->
 		{#if slides.length > 1}
+			<div
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-gradient-to-b from-black/30 to-transparent"
+			></div>
 			<div
 				aria-hidden="true"
 				class="pointer-events-none absolute inset-x-0 top-0 z-20 flex gap-1 p-2"
 			>
 				{#each slides as slide, i (slide.id)}
-					<div class="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-inverse/30">
+					<div class="h-0.5 min-w-0 flex-1 overflow-hidden rounded-full bg-inverse/30">
 						<div
-							class="h-full rounded-full bg-accent"
+							class="h-full rounded-full bg-white"
 							style:width={i < index ? '100%' : i === index ? `${Math.round(currentFill * 100)}%` : '0%'}
 						></div>
 					</div>

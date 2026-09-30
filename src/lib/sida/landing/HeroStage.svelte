@@ -18,7 +18,7 @@
 
 <section id="top" class="flex flex-1 flex-col">
 	<div
-		class="relative flex min-h-[70svh] w-full flex-col justify-end lg:m-auto lg:min-h-0 lg:max-w-[76rem] lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-12 lg:px-8 lg:pt-16 lg:pb-9 {klass}"
+		class="relative flex min-h-[70svh] w-full flex-col justify-end lg:m-auto lg:min-h-0 lg:max-w-[76rem] lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-12 lg:px-8 lg:pt-16 lg:pb-16 {klass}"
 	>
 		<!-- media: full-bleed background below lg, framed grid column at lg -->
 		<div class="absolute inset-0 lg:relative lg:inset-auto lg:order-2">
@@ -33,8 +33,9 @@
 			class="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-transparent via-60% to-canvas lg:hidden"
 		></div>
 
-		<!-- copy: overlaps the lower image on mobile, first grid column at lg -->
-		<div class="relative z-10 w-full px-gutter pt-10 pb-12 lg:order-1 lg:px-0 lg:pt-0 lg:pb-0">
+		<!-- copy: lower three-quarters on mobile (top quarter stays clean
+		     image), first grid column at lg, bottom-anchored -->
+		<div class="relative z-10 w-full px-gutter pt-[18svh] pb-12 lg:order-1 lg:px-0 lg:pt-0 lg:pb-0">
 			{@render copy()}
 		</div>
 	</div>
