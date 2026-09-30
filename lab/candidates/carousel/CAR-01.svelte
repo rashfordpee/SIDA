@@ -9,6 +9,7 @@
 	let { class: klass = '' }: Props = $props();
 
 	let intervalMs = $state(7000);
+	let barTone = $state<'accent' | 'white' | 'soft'>('accent');
 
 	const slides = $derived(carouselFixture.map((s) => ({ id: s.id })));
 	const captions = $derived(Object.fromEntries(carouselFixture.map((s) => [s.id, s])));
@@ -21,7 +22,7 @@
 </script>
 
 <div class="flex w-full flex-col gap-4 {klass}">
-	<Carousel {slides} {intervalMs} ariaLabel="Featured stories">
+	<Carousel {slides} {intervalMs} {barTone} ariaLabel="Featured stories">
 		{#snippet children(slide)}
 			{@const thumb = thumbs[slide.id]}
 			{#if thumb}
@@ -44,6 +45,18 @@
 	</p>
 
 	<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+		<div class="flex items-center gap-1.5" role="group" aria-label="Progress bar tone">
+			<span class="mr-1 text-xs font-medium text-ink-tertiary">Bar</span>
+			{#each [['accent', 'Accent'], ['white', 'White'], ['soft', 'Soft']] as [tone, label] (tone)}
+				<button
+					type="button"
+					onclick={() => (barTone = tone as 'accent' | 'white' | 'soft')}
+					class={stepButton(barTone === tone)}
+				>
+					{label}
+				</button>
+			{/each}
+		</div>
 		<div class="flex items-center gap-1.5" role="group" aria-label="Autoplay interval">
 			<span class="mr-1 text-xs font-medium text-ink-tertiary">Every</span>
 			{#each [4000, 7000, 12000] as ms (ms)}
