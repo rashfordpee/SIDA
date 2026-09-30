@@ -427,7 +427,7 @@
 				<p class="mb-2 text-sm font-medium text-ink">Inner pages</p>
 				<div class="flex flex-col gap-3">
 					{#each pages as page (page.id)}
-						<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3">
+						<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3 [--field-surface:var(--sida-surface-panel)]">
 							<Checkbox label={page.label} bind:checked={page.included} />
 							{#if page.included}
 								<FloatingInput label="Title override" bind:value={page.title} placeholder={`${page.label} of ${name.trim() || 'My Product'}`} optional />
@@ -459,7 +459,7 @@
 					<p class="mb-2 text-sm font-medium text-ink">Nav groups</p>
 					<div class="flex flex-col gap-3">
 						{#each navGroups as group, gi (gi)}
-							<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3">
+							<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3 [--field-surface:var(--sida-surface-panel)]">
 								<div class="flex items-center gap-2">
 									<div class="min-w-0 flex-1">
 										<FloatingInput

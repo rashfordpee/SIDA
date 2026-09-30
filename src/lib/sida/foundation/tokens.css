@@ -45,6 +45,11 @@
 	--sida-surface-overlay: rgba(17, 19, 23, 0.4);
 	--sida-surface-inverse: #17191d;
 
+	/* Floating-label patch surface. Containers hosting fields on a
+	 * non-canvas surface override this (e.g. panel cards set it to the
+	 * panel token); canvas fallback keeps unset containers identical. */
+	--field-surface: var(--sida-surface-canvas);
+
 	/* ---- Text ---- */
 	--sida-text-primary: #1a1c21;
 	--sida-text-secondary: #52565f;

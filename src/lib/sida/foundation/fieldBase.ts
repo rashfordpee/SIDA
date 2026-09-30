@@ -13,10 +13,12 @@ export function fieldBorderClass(error: string): string {
 	return error ? 'border-danger' : 'border-line-default focus:border-accent';
 }
 
-/** Floating-label position: floated above the field, or centred as placeholder. */
+/** Floating-label position: floated above the field, or centred as placeholder.
+ *  The floated patch reads --field-surface (container-provided, canvas
+ *  fallback) so it matches whatever surface the field sits on. */
 export function fieldFloatingLabelClass(floating: boolean): string {
 	return floating
-		? 'top-0 -translate-y-1/2 scale-[0.78] bg-canvas'
+		? 'top-0 -translate-y-1/2 scale-[0.78] bg-[var(--field-surface,var(--sida-surface-canvas))]'
 		: 'top-1/2 -translate-y-1/2 scale-100';
 }
 

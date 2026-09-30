@@ -97,7 +97,7 @@
 		<label
 			for={fieldId}
 			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-all duration-150 ease-standard {floating
-				? 'top-0 -translate-y-1/2 scale-[0.78] bg-canvas'
+				? 'top-0 -translate-y-1/2 scale-[0.78] bg-[var(--field-surface,var(--sida-surface-canvas))]'
 				: formatHint
 					? 'top-0 -translate-y-1/2 scale-[0.78] opacity-0'
 					: 'top-1/2 -translate-y-1/2 scale-100'} {labelTint}"
