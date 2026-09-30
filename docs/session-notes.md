@@ -345,3 +345,7 @@ default after registering. Documented in `building-with-ai`.
   law — engines are not components and do not get an origin verdict.
 - Accent name map lives in src/routes/docs/building-with-ai/SpecBuilder.svelte
   and mirrors demo/product-accents.css — update both when an accent changes.
+- Spec Part A/B flip (chronological order): Landing is now Part A (A1–A6),
+  Registration is now Part B (B1–B6). Landing-only emits "Sections: A only";
+  "Part B only" is invalid. Historical entries above still use the old
+  numbering — read them with the flip in mind.

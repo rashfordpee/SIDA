@@ -32,7 +32,7 @@
 		included: boolean;
 	}
 
-	// ── Section 1: Landing (Part B) ─────────────────────────────────────────
+	// ── Section 1: Landing (Part A) ─────────────────────────────────────────
 	let name = $state('');
 	let slug = $state('');
 	let monogram = $state('');
@@ -58,7 +58,7 @@
 		{ id: 'terms', label: 'Terms', title: '', included: false }
 	]);
 
-	// ── Section 2: Shell (Part A), behind a disclosure ──────────────────────
+	// ── Section 2: Shell (Part B), behind a disclosure ──────────────────────
 	let showShell = $state(false);
 	let navGroups = $state<NavGroup[]>([{ label: '', items: [{ label: '', pageId: '' }] }]);
 	let hotActions = $state<HotAction[]>([{ label: '' }]);
@@ -117,11 +117,92 @@
 	const markdown = $derived.by(() => {
 		const lines: string[] = [];
 		lines.push(`# ${name.trim() ? name.trim() : 'Product spec'}`, '');
-		lines.push(`Sections: ${hasShell ? 'A + B' : 'B only'}`, '');
+		lines.push(`Sections: ${hasShell ? 'A + B' : 'A only'}`, '');
 
+		lines.push('## Part A — Landing page content', '');
+		lines.push('### A1. Basics', '');
+		lines.push('| Field | Value |');
+		lines.push('|---|---|');
+		const slugId = slugify(slug);
+		if (slugId) lines.push(`| \`product\` | \`${slugId}\` |`);
+		if (name.trim()) lines.push(`| \`name\` | \`${name.trim()}\` |`);
+		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
+		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
+		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
+		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
+		lines.push('');
+		lines.push('### A2. Landing nav', '');
+		const includedPages = pages.filter((p) => p.included);
+		if (includedPages.length === 0) {
+			lines.push('None', '');
+		} else {
+			for (const p of includedPages) {
+				lines.push(`- id: ${p.id}  label: ${p.title.trim() || p.label}`);
+			}
+			lines.push('');
+		}
+		lines.push('### A3. Hero', '');
+		lines.push('```text');
+		if (heroTitle.trim()) lines.push(`Title (one line): ${heroTitle.trim()}`);
+		if (heroDesc.trim()) lines.push(`Description (1–2 sentences): ${heroDesc.trim()}`);
+		if (cta1Label.trim())
+			lines.push(
+				`Primary CTA:   label ${cta1Label.trim()}  → ${cta1Href.trim()}  (variant: primary)`
+			);
+		if (cta2Label.trim())
+			lines.push(
+				`Secondary CTA: label ${cta2Label.trim()}  → ${cta2Href.trim()}  (variant: secondary, or omit)`
+			);
+		lines.push('Media mode: image');
+		lines.push('```');
+		lines.push('');
+		if (heroImageKey.trim() || heroImageAlt.trim())
+			lines.push(
+				`- \`image\`: describe the picture \`${heroImageKey.trim()}\` + alt text \`${heroImageAlt.trim()}\``
+			);
+		lines.push('- Mobile placement: media `after-copy`');
+		lines.push('');
+		lines.push('### A4. Trust strip', '');
+		const filledTrust = trustRows.filter((t) => t.value.trim() || t.label.trim());
+		if (filledTrust.length === 0) {
+			lines.push('None', '');
+		} else {
+			for (const t of filledTrust) {
+				if (!t.value.trim()) continue;
+				lines.push(
+					`- value: ${t.value.trim()}${t.label.trim() ? `  label: ${t.label.trim()}` : ''}`
+				);
+			}
+			lines.push('');
+		}
+		lines.push('### A5. Inner pages', '');
+		if (includedPages.length === 0) {
+			lines.push('None', '');
+		} else {
+			for (const p of includedPages) {
+				lines.push(`Page id:    ${p.id}`);
+				lines.push(`Label:      ${p.title.trim() || p.label}`);
+				if (p.title.trim()) lines.push(`Title:      ${p.title.trim()}`);
+				lines.push('');
+			}
+		}
+		lines.push('### A6. Footer', '');
+		const cols = footerCols
+			.split('\n')
+			.map((l) => l.trim())
+			.filter((l) => l.length > 0);
+		if (cols.length === 0) {
+			lines.push('None', '');
+		} else {
+			for (const c of cols) {
+				lines.push(`Column title: ${c}`);
+				lines.push('Links: None');
+			}
+			lines.push('');
+		}
 		if (hasShell) {
-			lines.push('## Part A — Product registration', '');
-			lines.push('### A1. Identity', '');
+			lines.push('## Part B — Product registration', '');
+			lines.push('### B1. Identity', '');
 			lines.push('| Field | Value |');
 			lines.push('|---|---|');
 			const slugId = slugify(slug);
@@ -130,10 +211,10 @@
 			if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
 			if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 			lines.push('');
-			lines.push('### A2. Accent color preference', '');
+			lines.push('### B2. Accent color preference', '');
 			if (accent.trim()) lines.push(`- Preferred accent color: \`${accentHex ?? accent.trim()}\``);
 			lines.push('');
-			lines.push('### A3. Navigation', '');
+			lines.push('### B3. Navigation', '');
 			const filledGroups = navGroups.filter(
 				(g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())
 			);
@@ -159,7 +240,7 @@
 					lines.push('');
 				});
 			}
-			lines.push('### A4. Hot actions', '');
+			lines.push('### B4. Hot actions', '');
 			const filledActions = hotActions.filter((a) => a.label.trim());
 			if (filledActions.length === 0) {
 				lines.push('None', '');
@@ -171,7 +252,7 @@
 				}
 				lines.push('');
 			}
-			lines.push('### A5. Profile fields', '');
+			lines.push('### B5. Profile fields', '');
 			const filledProfile = profileFields.filter((f) => f.label.trim() || f.value.trim());
 			if (filledProfile.length === 0) {
 				lines.push('None', '');
@@ -182,92 +263,11 @@
 				}
 				lines.push('');
 			}
-			lines.push('### A6. Custom views', '');
+			lines.push('### B6. Custom views', '');
 			lines.push('None', '');
 			lines.push('---', '');
 		}
 
-		lines.push('## Part B — Landing page content', '');
-		lines.push('### B1. Basics', '');
-		lines.push('| Field | Value |');
-		lines.push('|---|---|');
-		const slugId = slugify(slug);
-		if (slugId) lines.push(`| \`product\` | \`${slugId}\` |`);
-		if (name.trim()) lines.push(`| \`name\` | \`${name.trim()}\` |`);
-		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
-		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
-		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
-		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
-		lines.push('');
-		lines.push('### B2. Landing nav', '');
-		const includedPages = pages.filter((p) => p.included);
-		if (includedPages.length === 0) {
-			lines.push('None', '');
-		} else {
-			for (const p of includedPages) {
-				lines.push(`- id: ${p.id}  label: ${p.title.trim() || p.label}`);
-			}
-			lines.push('');
-		}
-		lines.push('### B3. Hero', '');
-		lines.push('```text');
-		if (heroTitle.trim()) lines.push(`Title (one line): ${heroTitle.trim()}`);
-		if (heroDesc.trim()) lines.push(`Description (1–2 sentences): ${heroDesc.trim()}`);
-		if (cta1Label.trim())
-			lines.push(
-				`Primary CTA:   label ${cta1Label.trim()}  → ${cta1Href.trim()}  (variant: primary)`
-			);
-		if (cta2Label.trim())
-			lines.push(
-				`Secondary CTA: label ${cta2Label.trim()}  → ${cta2Href.trim()}  (variant: secondary, or omit)`
-			);
-		lines.push('Media mode: image');
-		lines.push('```');
-		lines.push('');
-		if (heroImageKey.trim() || heroImageAlt.trim())
-			lines.push(
-				`- \`image\`: describe the picture \`${heroImageKey.trim()}\` + alt text \`${heroImageAlt.trim()}\``
-			);
-		lines.push('- Mobile placement: media `after-copy`');
-		lines.push('');
-		lines.push('### B4. Trust strip', '');
-		const filledTrust = trustRows.filter((t) => t.value.trim() || t.label.trim());
-		if (filledTrust.length === 0) {
-			lines.push('None', '');
-		} else {
-			for (const t of filledTrust) {
-				if (!t.value.trim()) continue;
-				lines.push(
-					`- value: ${t.value.trim()}${t.label.trim() ? `  label: ${t.label.trim()}` : ''}`
-				);
-			}
-			lines.push('');
-		}
-		lines.push('### B5. Inner pages', '');
-		if (includedPages.length === 0) {
-			lines.push('None', '');
-		} else {
-			for (const p of includedPages) {
-				lines.push(`Page id:    ${p.id}`);
-				lines.push(`Label:      ${p.title.trim() || p.label}`);
-				if (p.title.trim()) lines.push(`Title:      ${p.title.trim()}`);
-				lines.push('');
-			}
-		}
-		lines.push('### B6. Footer', '');
-		const cols = footerCols
-			.split('\n')
-			.map((l) => l.trim())
-			.filter((l) => l.length > 0);
-		if (cols.length === 0) {
-			lines.push('None', '');
-		} else {
-			for (const c of cols) {
-				lines.push(`Column title: ${c}`);
-				lines.push('Links: None');
-			}
-			lines.push('');
-		}
 		return lines.join('\n');
 	});
 
@@ -296,7 +296,7 @@
 	<section aria-label="Landing content">
 		<h3 class="mb-1 text-base font-semibold text-ink">Landing</h3>
 		<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-			Part B of the spec. Always included — a landing-only site stops here.
+			Part A of the spec. Always included — a landing-only site stops here.
 		</p>
 		<div class="flex flex-col gap-4">
 			<FloatingInput label="Product name" bind:value={name} placeholder="My Product" />
@@ -449,7 +449,7 @@
 	<section aria-label="Shell registration">
 		<h3 class="mb-1 text-base font-semibold text-ink">Shell <span class="font-normal text-ink-tertiary">(optional)</span></h3>
 		<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-			Part A of the spec. Skip it for a landing-only site.
+			Part B of the spec. Skip it for a landing-only site.
 		</p>
 		{#if !showShell}
 			<Button variant="secondary" onclick={() => (showShell = true)}>Add a shell (optional)</Button>
@@ -558,7 +558,7 @@
 	<section aria-label="Assembled spec output">
 		<h3 class="mb-1 text-base font-semibold text-ink">Output</h3>
 		<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-			Sections: {hasShell ? 'A + B' : 'B only'} · Filename: <code
+			Sections: {hasShell ? 'A + B' : 'A only'} · Filename: <code
 				class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{filename}</code
 			>
 		</p>

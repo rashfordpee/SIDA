@@ -67,7 +67,18 @@
 		</p>
 		<div class="mt-4 flex max-w-2xl flex-col gap-4">
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part A — Registration (validated by code)</h3>
+				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part A — Landing content (words, not code)</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Landing nav, hero title and description, calls to action, media
+					descriptions with alt text, trust-strip metrics (use
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
+					until values are verified — never invent numbers), the standard inner
+					pages (About, Features, FAQ, Contact, Privacy, Terms) and footer
+					columns. Your job here is writing; the agent handles assets and wiring.
+				</p>
+			</div>
+			<div>
+				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part B — Registration (validated by code)</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					Identity (name, slug, monogram, brand, tagline, members, logo icon),
 					accent color preference, navigation groups and items, hot actions
@@ -79,17 +90,6 @@
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">validateProduct</code>
 					on it — blanks and bad values fail loudly with the exact field named,
 					so nothing slips through half-filled.
-				</p>
-			</div>
-			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Part B — Landing content (words, not code)</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					Landing nav, hero title and description, calls to action, media
-					descriptions with alt text, trust-strip metrics (use
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
-					until values are verified — never invent numbers), the standard inner
-					pages (About, Features, FAQ, Contact, Privacy, Terms) and footer
-					columns. Your job here is writing; the agent handles assets and wiring.
 				</p>
 			</div>
 		</div>
@@ -154,7 +154,7 @@
 			to the conversation and send this prompt as-is:
 		</p>
 		<CodeBlock
-			code={`I want to add a new product to my SIDA app. My filled-in product spec is attached: <product-slug>.product.md (replace with the real filename).\n\nUsing the SIDA component library docs (especially "Building with AI" and "Shells") and the registration API (defineProduct / registerProduct / validateProduct from '@rashfordpee/youreka-sida'):\n\n1. Scaffold my product from Part A of the spec and register it with defineProduct + registerProduct.\n2. Build the landing content from Part B of the spec, resolving hero media to real assets.\n3. Run validateProduct on the registration and fix every problem it reports — do not ship with validation errors.\n4. Reuse existing shell pieces (Shell, CommandCentre, InfonetPage, PageRenderer) and register your own pages with registerPage; flag anything the spec asks for that needs a brand-new page component.\n5. Give the product its accent scope and wire views per the "Building with AI" walkthrough (accent section, view-wiring recipe).\n6. Do not invent fields outside the spec. Ask me before adding anything I didn't describe.`}
+			code={`I want to add a new product to my SIDA app. My filled-in product spec is attached: <product-slug>.product.md (replace with the real filename).\n\nUsing the SIDA component library docs (especially "Building with AI" and "Shells") and the registration API (defineProduct / registerProduct / validateProduct from '@rashfordpee/youreka-sida'):\n\n1. Build the landing content from Part A of the spec, resolving hero media to real assets.\n2. Scaffold my product from Part B of the spec and register it with defineProduct + registerProduct.\n3. Run validateProduct on the registration and fix every problem it reports — do not ship with validation errors.\n4. Reuse existing shell pieces (Shell, CommandCentre, InfonetPage, PageRenderer) and register your own pages with registerPage; flag anything the spec asks for that needs a brand-new page component.\n5. Give the product its accent scope and wire views per the "Building with AI" walkthrough (accent section, view-wiring recipe).\n6. Do not invent fields outside the spec. Ask me before adding anything I didn't describe.`}
 			label="Copy agent prompt"
 			class="mt-3 max-w-2xl"
 		/>
@@ -199,12 +199,12 @@
 	<section id="registration" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the agent does</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			The agent turns Part A into a registration call. It checks that call with
+			The agent turns Part B into a registration call. It checks that call with
 			validation code before anything ships. Below is the shape it must produce.
 			The id shown is a placeholder — yours comes from the spec.
 		</p>
 		<CodeBlock
-			code={`import { defineProduct, registerProduct } from '@rashfordpee/youreka-sida';\n\nregisterProduct(\n  defineProduct({\n    id: 'my-product',\n    name: 'My Product',\n    /* ...every Part A field from your spec file... */\n  })\n);`}
+			code={`import { defineProduct, registerProduct } from '@rashfordpee/youreka-sida';\n\nregisterProduct(\n  defineProduct({\n    id: 'my-product',\n    name: 'My Product',\n    /* ...every Part B field from your spec file... */\n  })\n);`}
 			label="Copy registration snippet"
 			class="mt-3 max-w-2xl"
 		/>
@@ -226,7 +226,7 @@
 			throws immediately instead of rendering something wrong.
 		</p>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
-			Part B becomes landing content alongside it. When the agent hands the work
+			Part A becomes landing content alongside it. When the agent hands the work
 			back, your review checklist: every nav destination opens, every
 			validation passes, no invented content, and trust metrics show
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
