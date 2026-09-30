@@ -85,6 +85,14 @@
 			<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Hint-populated twin</p>
 			<Field label="Email address" placeholder="you@example.com" hint={hintText} />
 		</div>
+		<div class="mt-4 border-t border-line-subtle pt-3">
+			<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">
+				Panel surface (variable set)
+			</p>
+			<div class="rounded-[4px] border border-line-subtle bg-panel p-4 [--field-surface:var(--color-panel)]">
+				<Field label="Display name" placeholder="Ada Lovelace" value="Ada Lovelace" />
+			</div>
+		</div>
 	</div>
 
 	<button

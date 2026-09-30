@@ -115,13 +115,13 @@
 			: variant === 'floating-strong'
 				? {
 						control: 'border-line-default bg-canvas focus:border-accent',
-						float: 'bg-canvas',
+						float: 'bg-[var(--field-surface,var(--sida-surface-canvas))]',
 						label: 'text-ink-tertiary'
 					}
 				: variant === 'floating-restrained'
 					? {
 							control: 'border-line-default bg-canvas focus:border-accent',
-							float: 'bg-canvas',
+							float: 'bg-[var(--field-surface,var(--sida-surface-canvas))]',
 							label: 'text-ink-tertiary'
 						}
 					: {
