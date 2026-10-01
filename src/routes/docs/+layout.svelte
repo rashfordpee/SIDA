@@ -9,7 +9,7 @@
 	import DocsNav from './DocsNav.svelte';
 	import type { DocsGroup } from './DocsNav.svelte';
 
-	type TocSection = { id: string; label: string };
+	type TocSection = { id: string; label: string; tab?: string };
 
 	interface Props {
 		children: Snippet;
@@ -119,6 +119,18 @@
 						{#each toc as section (section.id)}
 							<a
 								href="#{section.id}"
+								onclick={
+									section.tab
+										? (e: MouseEvent) => {
+												e.preventDefault();
+												window.dispatchEvent(
+													new CustomEvent('docs:toc-go', {
+														detail: { id: section.id, tab: section.tab }
+													})
+												);
+											}
+										: undefined
+								}
 								class="rounded-[var(--sida-radius-xs)] px-2 py-1 text-xs text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 							>
 								{section.label}

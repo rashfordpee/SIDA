@@ -1,9 +1,47 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { onMount, tick } from 'svelte';
 	import { Copy, Check, Download } from 'lucide-svelte';
 	import Button from '$lib/sida/components/Button.svelte';
+	import SegmentedControl from '$lib/sida/components/SegmentedControl.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
 	import SpecBuilder from './SpecBuilder.svelte';
+
+	type View = 'authors' | 'developers';
+
+	let view = $state<View>(page.data.view === 'developers' ? 'developers' : 'authors');
+
+	function setView(next: View) {
+		view = next;
+		void goto(`?view=${next}`, { replaceState: true, noScroll: true, keepFocus: true });
+	}
+
+	async function scrollToSection(id: string) {
+		await tick();
+		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		history.replaceState(null, '', `?view=${view}#${id}`);
+	}
+
+	onMount(() => {
+		const onTocGo = (e: Event) => {
+			const { id, tab } = (e as CustomEvent<{ id: string; tab: View }>).detail;
+			if (tab !== view) view = tab;
+			void scrollToSection(id);
+		};
+		window.addEventListener('docs:toc-go', onTocGo);
+		// Deep link landing on a hidden tab: switch first, then scroll.
+		const hash = window.location.hash.slice(1);
+		const entry = (page.data.toc as Array<{ id: string; tab?: View }> | undefined)?.find(
+			(t) => t.id === hash && t.tab
+		);
+		if (hash && entry?.tab && entry.tab !== view) {
+			view = entry.tab;
+			void scrollToSection(hash);
+		}
+		return () => window.removeEventListener('docs:toc-go', onTocGo);
+	});
 
 	const TEMPLATE_HREF = '/product-spec-template.md';
 
@@ -57,6 +95,19 @@
 		</p>
 	</section>
 
+	<div class="mb-12 max-w-2xl">
+		<SegmentedControl
+			options={[
+				{ id: 'authors', label: 'Authors' },
+				{ id: 'developers', label: 'Developers' }
+			]}
+			value={view}
+			label="Choose your path"
+			onchange={(v) => setView(v as View)}
+		/>
+	</div>
+
+	{#if view === 'developers'}
 	<section id="template" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The product spec template</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
@@ -110,12 +161,13 @@
 				{/snippet}
 				Download template
 			</Button>
-			<a
-				href="#spec-builder"
+			<button
+				type="button"
+				onclick={() => setView('authors')}
 				class="text-sm font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				Or fill it out here
-			</a>
+			</button>
 		</div>
 		{#if copyFailed}
 			<p class="mt-3 max-w-2xl text-sm text-ink-secondary">
@@ -133,7 +185,9 @@
 			</p>
 		{/if}
 	</section>
+	{/if}
 
+	{#if view === 'authors'}
 	<section id="spec-builder" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Fill out the spec here</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
@@ -146,6 +200,15 @@
 		</div>
 	</section>
 
+	<section id="authors-next" class="mb-12 scroll-mt-6">
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			When the form is complete, copy or download the assembled spec and send it to your developer.
+			Their job is code and wiring from here.
+		</p>
+	</section>
+	{/if}
+
+	{#if view === 'developers'}
 	<section id="agent-prompt" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The agent prompt</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
@@ -389,4 +452,5 @@
 			image key to a real URL.
 		</p>
 	</section>
+	{/if}
 </div>
