@@ -53,6 +53,39 @@
 	// On-this-page sections come from each route's load() as plain data — no
 	// context, no child effects mutating parent state, no re-render churn.
 	const toc = $derived((page.data as { toc?: TocSection[] }).toc ?? []);
+
+	// Scroll-spy: highlight the topmost visible section. IntersectionObserver,
+	// never scroll listeners. The band keeps tall sections lit until their
+	// bottom passes through; sections in a hidden tab are absent from the DOM
+	// and can never highlight. Re-runs when the section list or tab (?view=)
+	// changes. Never scrolls — the docs:toc-go flow owns scrolling.
+	let activeId = $state<string>();
+	$effect(() => {
+		const ids = toc.map((t) => t.id);
+		void page.url.search;
+		activeId = undefined;
+		if (typeof IntersectionObserver === 'undefined') return;
+		const root = document.querySelector('#docs-scroller');
+		const io = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((e) => e.isIntersecting)
+					.map((e) => (e.target as HTMLElement).id);
+				if (visible.length > 0) {
+					visible.sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+					activeId = visible[0];
+				} else if (activeId && !document.getElementById(activeId)) {
+					activeId = undefined;
+				}
+			},
+			{ root, rootMargin: '-15% 0px -70% 0px' }
+		);
+		for (const id of ids) {
+			const el = document.getElementById(id);
+			if (el) io.observe(el);
+		}
+		return () => io.disconnect();
+	});
 </script>
 
 <svelte:head>
@@ -119,6 +152,7 @@
 						{#each toc as section (section.id)}
 							<a
 								href="#{section.id}"
+								aria-current={activeId === section.id ? 'location' : undefined}
 								onclick={
 									section.tab
 										? (e: MouseEvent) => {
@@ -131,7 +165,7 @@
 											}
 										: undefined
 								}
-								class="rounded-[var(--sida-radius-xs)] px-2 py-1 text-xs text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+								class="rounded-[var(--sida-radius-xs)] px-2 py-1 text-xs transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {activeId === section.id ? 'bg-elevated font-medium text-ink' : 'text-ink-tertiary'}"
 							>
 								{section.label}
 							</a>
