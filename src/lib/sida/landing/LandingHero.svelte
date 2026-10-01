@@ -22,11 +22,12 @@
 			<HeroCarousel
 				media={content.hero.media}
 				mobileMediaPosition={content.hero.mobileMediaPosition}
+				copyPosition={content.hero.copyPosition}
 			/>
 		</div>
 	</section>
 {:else}
-	<HeroStage>
+	<HeroStage copyPosition={content.hero.copyPosition}>
 		{#snippet media()}
 			<HeroMedia media={content.hero.media} />
 		{/snippet}

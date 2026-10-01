@@ -23,6 +23,7 @@ export const cliniqxContent: LandingContent = {
 		title: 'Care coordination, simplified.',
 		description:
 			'Book appointments, find patients, and manage records from one shared YOUreka command centre, so the whole care team always works from the same view of the day.',
+		copyPosition: 'lower',
 		primaryCta: { label: 'Get started', href: '/?launch=cliniqx', variant: 'primary' },
 		secondaryCta: { label: 'Contact us', href: `${base}/contact`, variant: 'secondary' },
 		media: {

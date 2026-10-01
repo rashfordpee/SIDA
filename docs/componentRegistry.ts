@@ -276,7 +276,8 @@ meta['HeroStage'] = m('HeroStage', 'The responsive landing-hero composition.', '
 	['Landing hero sections'],
 	['Product shell surfaces - use Shell'],
 	[{ name: 'media', type: 'Snippet', required: true, description: 'The hero media layer' },
-	{ name: 'copy', type: 'Snippet', required: true, description: 'The hero copy layer' }],
+	{ name: 'copy', type: 'Snippet', required: true, description: 'The hero copy layer' },
+	{ name: 'copyPosition', type: "'center' | 'lower'", required: false, default: "'center'", description: 'Vertical anchor of the copy block' }],
 	{ origin: 'organic' });
 
 meta['HotAction'] = m('HotAction', 'The big action button for the Command Centre.', 'buttons',

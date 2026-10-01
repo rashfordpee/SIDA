@@ -49,6 +49,9 @@ export interface HeroImage {
 
 export type MobileMediaPosition = 'after-copy' | 'before-copy';
 
+/** Vertical anchor of the hero copy block. Defaults to 'center'. */
+export type CopyPosition = 'center' | 'lower';
+
 export interface HeroSlide {
 	id: string;
 	heading: string;
@@ -117,6 +120,8 @@ export interface LandingContent {
 		media: HeroMedia;
 		/** Mobile media placement relative to hero copy. Defaults to 'after-copy'. */
 		mobileMediaPosition?: MobileMediaPosition;
+		/** Vertical anchor of the copy block. Defaults to 'center'. */
+		copyPosition?: CopyPosition;
 	};
 	/** Per-product proof layer rendered as a TrustStrip after the hero. */
 	trust?: { items: TrustItem[] };

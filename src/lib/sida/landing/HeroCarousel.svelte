@@ -1,14 +1,18 @@
 <script lang="ts">
-	import type { HeroMedia, MobileMediaPosition } from './content/types';
+	import type { HeroMedia, MobileMediaPosition, CopyPosition } from './content/types';
 	import Carousel from '$lib/sida/components/Carousel.svelte';
 	import HeroCopyRegion from './HeroCopyRegion.svelte';
 
 	interface Props {
 		media: HeroMedia;
 		mobileMediaPosition?: MobileMediaPosition;
+		/** vertical anchor of the copy column on desktop (mobile stacks) */
+		copyPosition?: CopyPosition;
 	}
 
-	let { media, mobileMediaPosition = 'after-copy' }: Props = $props();
+	let { media, mobileMediaPosition = 'after-copy', copyPosition = 'center' }: Props = $props();
+
+	const lower = $derived(copyPosition === 'lower');
 
 	const mediaFirst = $derived(mobileMediaPosition === 'before-copy');
 	const slides = $derived(media.slides ?? []);
@@ -25,7 +29,7 @@
 </script>
 
 <div
-	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-12 lg:pb-16"
+	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] {lower ? 'lg:items-end' : 'lg:items-center'} lg:gap-12 {lower ? 'lg:pb-16' : ''}"
 >
 	<div class="{mediaFirst ? 'order-2 mt-8 lg:order-none lg:mt-0' : 'order-1 lg:order-none'}">
 		{#if slide}
