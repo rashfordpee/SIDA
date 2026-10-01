@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, Trash2, X } from 'lucide-svelte';
+	import { CircleCheck, CircleX, Trash2 } from 'lucide-svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Menu from '$lib/sida/components/Menu.svelte';
@@ -8,7 +8,7 @@
 <div class="grid gap-4 md:grid-cols-2">
 	<div class="rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
 		<p class="flex items-center gap-2 text-sm font-semibold text-ink">
-			<Check class="size-4 text-success" aria-hidden="true" />
+			<CircleCheck class="size-4 text-success" aria-hidden="true" />
 			Do
 		</p>
 		<div class="mt-3 flex flex-wrap items-center gap-2">
@@ -26,7 +26,7 @@
 	</div>
 	<div class="rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
 		<p class="flex items-center gap-2 text-sm font-semibold text-ink">
-			<X class="size-4 text-danger" aria-hidden="true" />
+			<CircleX class="size-4 text-danger" aria-hidden="true" />
 			Don't
 		</p>
 		<div class="mt-3 flex flex-wrap items-center gap-2">
