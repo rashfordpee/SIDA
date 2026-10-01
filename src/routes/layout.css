@@ -9,6 +9,13 @@
 @import '../../demo/product-accents.css';
 
 @layer base {
+	/* Reserve the document scrollbar gutter everywhere: tall docs pages
+	 * scroll the document, and without a reserved gutter the viewport
+	 * width toggles per tab/route (layout shift). */
+	html {
+		scrollbar-gutter: stable;
+	}
+
 	button,
 	[role='button'] {
 		cursor: pointer;
