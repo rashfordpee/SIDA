@@ -56,6 +56,29 @@
 		</div>
 	</div>
 
+	<!-- edge flip: triggers flush to a bordered box — the bubble flips
+	     inward instead of spilling past the edge (watch for scrollbars) -->
+	<div class="w-full">
+		<p class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">
+			Edge flip — no spill past container edges
+		</p>
+		<div class="overflow-auto rounded-[4px] border border-line-subtle p-4">
+			<div class="flex items-center justify-between gap-4">
+				<LabTooltip placement="left" label="Flush left — flips right instead of spilling past the edge">
+					<button type="button" class={triggerClass}>Left edge</button>
+				</LabTooltip>
+				<LabTooltip placement="right" label="Flush right — flips left instead of spilling past the edge">
+					<button type="button" class={triggerClass}>Right edge</button>
+				</LabTooltip>
+			</div>
+			<div class="mt-16 flex justify-center">
+				<LabTooltip placement="bottom" label="Near the bottom — flips up instead of spilling past the edge">
+					<button type="button" class={triggerClass}>Bottom edge</button>
+				</LabTooltip>
+			</div>
+		</div>
+	</div>
+
 	<!-- toggletip: click to open, Escape / click-away to close -->
 	<div class="flex flex-col items-center gap-3">
 		<p class="text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Toggletip — a distinct pattern, stays open until dismissed</p>
