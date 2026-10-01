@@ -3,7 +3,11 @@
 	import Button from '$lib/sida/components/Button.svelte';
 	import Checkbox from '$lib/sida/components/Checkbox.svelte';
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';
+	import Hyperlink from '$lib/sida/components/Hyperlink.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
+	import Pill from '$lib/sida/components/Pill.svelte';
+	import Radio from '$lib/sida/components/Radio.svelte';
+	import Select from '$lib/sida/components/Select.svelte';
 	import StepIndicator from '$lib/sida/components/StepIndicator.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';
 
@@ -50,8 +54,67 @@
 	let brand = $state('');
 	let byline = $state('');
 
-	// ── Step 2: Accent (existing single field; redesigned in the next commit) ─
-	let accent = $state('#0E7C5B');
+	// ── Step 2: Accent (reuse or custom) ───────────────────────────────────────
+	type AccentMode = 'reuse' | 'custom';
+	let accentMode = $state<AccentMode>('reuse');
+	let reuseSlug = $state('payique');
+
+	const REUSE_OPTIONS = [
+		{ value: 'payique', label: 'PayIQue' },
+		{ value: 'cliniqx', label: 'ClinIQx' },
+		{ value: 'unical', label: 'UNICAL' },
+		{ value: '1school', label: '1School' }
+	];
+	const REUSE_NAMES: Record<string, string> = {
+		payique: 'PayIQue green',
+		cliniqx: 'ClinIQx blue',
+		unical: 'UNICAL navy',
+		'1school': '1School rose'
+	};
+
+	interface CustomTokens {
+		accent: string;
+		hover: string;
+		active: string;
+		subtle: string;
+		border: string;
+		text: string;
+		contrast: string;
+		subtle40: string;
+		darkSubtle: string;
+		darkBorder: string;
+		darkText: string;
+		darkSubtle40: string;
+	}
+	let custom = $state<CustomTokens>({
+		accent: '#0E7C5B',
+		hover: '',
+		active: '',
+		subtle: '',
+		border: '',
+		text: '',
+		contrast: '#ffffff',
+		subtle40: '',
+		darkSubtle: '',
+		darkBorder: '',
+		darkText: '',
+		darkSubtle40: ''
+	});
+
+	const TOKEN_FIELDS: Array<{ key: keyof CustomTokens; label: string; hint: string; placeholder: string }> = [
+		{ key: 'accent', label: 'Accent', hint: 'The main fill for accent buttons and highlights.', placeholder: '#0E7C5B' },
+		{ key: 'hover', label: 'Accent hover', hint: 'Color when the user hovers an accent-filled element.', placeholder: '' },
+		{ key: 'active', label: 'Accent active', hint: 'Color while an accent element is pressed.', placeholder: '' },
+		{ key: 'subtle', label: 'Accent subtle', hint: 'Pale tint behind accent text and badges.', placeholder: '' },
+		{ key: 'border', label: 'Accent border', hint: 'Mid tint for outlines on subtle surfaces.', placeholder: '' },
+		{ key: 'text', label: 'Accent text', hint: 'Readable text color on the pale tint.', placeholder: '' },
+		{ key: 'contrast', label: 'Accent contrast', hint: 'Text color on the solid accent fill.', placeholder: '#ffffff' },
+		{ key: 'subtle40', label: 'Accent subtle 40', hint: 'The pale tint at 40% opacity for washes.', placeholder: '' },
+		{ key: 'darkSubtle', label: 'Dark subtle', hint: 'Dark-mode replacement for the pale tint.', placeholder: '' },
+		{ key: 'darkBorder', label: 'Dark border', hint: 'Dark-mode replacement for the mid tint.', placeholder: '' },
+		{ key: 'darkText', label: 'Dark text', hint: 'Dark-mode bright text readable on dark tints.', placeholder: '' },
+		{ key: 'darkSubtle40', label: 'Dark subtle 40', hint: 'Dark-mode wash tint at 40% opacity.', placeholder: '' }
+	];
 
 	// ── Step 3: Hero (existing single hero; slides land in the next commit) ───
 	let heroTitle = $state('');
@@ -115,11 +178,36 @@
 		return ACCENT_NAMES[t.toLowerCase()] ?? null;
 	}
 
-	const accentHex = $derived(resolveAccent(accent));
+	/** Effective base accent: reuse scope hex, or the custom accent token. */
+	const effectiveAccent = $derived(
+		accentMode === 'reuse' ? (ACCENT_NAMES[reuseSlug] ?? '') : resolveAccent(custom.accent) ?? ''
+	);
 	const accentWarning = $derived(
-		accent.trim() && !resolveAccent(accent)
-			? `Couldn't match "${accent.trim()}" to a hex — kept as written.`
+		accentMode === 'custom' && custom.accent.trim() && !resolveAccent(custom.accent)
+			? `Couldn't match "${custom.accent.trim()}" to a hex — kept as written.`
 			: ''
+	);
+
+	/** Resolved value per custom token (hex passthrough or name map), else ''. */
+	function tokenHex(raw: string): string {
+		return resolveAccent(raw) ?? '';
+	}
+
+	/** Inline custom properties driving the live preview (light mode only). */
+	const previewStyle = $derived(
+		[
+			['--sida-product-accent', tokenHex(custom.accent)],
+			['--sida-product-accent-hover', tokenHex(custom.hover)],
+			['--sida-product-accent-active', tokenHex(custom.active)],
+			['--sida-product-accent-subtle', tokenHex(custom.subtle)],
+			['--sida-product-accent-border', tokenHex(custom.border)],
+			['--sida-product-accent-text', tokenHex(custom.text)],
+			['--sida-product-accent-contrast', tokenHex(custom.contrast)],
+			['--sida-product-accent-subtle-40', tokenHex(custom.subtle40)]
+		]
+			.filter(([, v]) => v !== '')
+			.map(([k, v]) => `${k}:${v}`)
+			.join(';')
 	);
 
 	const hasShell = $derived(
@@ -131,7 +219,7 @@
 
 	const stepValid = $derived.by(() => {
 		if (step === 1) return name.trim() !== '' && slug.trim() !== '' && monogram.trim() !== '';
-		if (step === 2) return accent.trim() !== '';
+		if (step === 2) return accentMode === 'reuse' || custom.accent.trim() !== '';
 		if (step === 3) return heroTitle.trim() !== '' && cta1Label.trim() !== '' && cta1Href.trim() !== '';
 		return true;
 	});
@@ -153,7 +241,37 @@
 		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
 		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
-		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
+		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${accentMode === 'reuse' ? reuseSlug : slugId}\` |`);
+		if (accentMode === 'custom') {
+			const lightRows: Array<[string, string]> = [
+				['--sida-product-accent', tokenHex(custom.accent)],
+				['--sida-product-accent-hover', tokenHex(custom.hover)],
+				['--sida-product-accent-active', tokenHex(custom.active)],
+				['--sida-product-accent-subtle', tokenHex(custom.subtle)],
+				['--sida-product-accent-border', tokenHex(custom.border)],
+				['--sida-product-accent-text', tokenHex(custom.text)],
+				['--sida-product-accent-contrast', tokenHex(custom.contrast)],
+				['--sida-product-accent-subtle-40', tokenHex(custom.subtle40)]
+			].filter(([, v]) => v !== '') as Array<[string, string]>;
+			const darkRows: Array<[string, string]> = [
+				['--sida-product-accent-subtle', tokenHex(custom.darkSubtle)],
+				['--sida-product-accent-border', tokenHex(custom.darkBorder)],
+				['--sida-product-accent-text', tokenHex(custom.darkText)],
+				['--sida-product-accent-subtle-40', tokenHex(custom.darkSubtle40)]
+			].filter(([, v]) => v !== '') as Array<[string, string]>;
+			if (lightRows.length > 0 || darkRows.length > 0) {
+				lines.push('', '```css');
+				lines.push(`.sida-product-${slugId || 'slug'} {`);
+				for (const [k, v] of lightRows) lines.push(`  ${k}: ${v};`);
+				lines.push('}');
+				if (darkRows.length > 0) {
+					lines.push(`.theme-dark.sida-product-${slugId || 'slug'} {`);
+					for (const [k, v] of darkRows) lines.push(`  ${k}: ${v};`);
+					lines.push('}');
+				}
+				lines.push('```', '');
+			}
+		}
 		lines.push('');
 		lines.push('### A2. Landing nav', '');
 		const includedPages = pages.filter((p) => p.included);
@@ -236,7 +354,13 @@
 			if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 			lines.push('');
 			lines.push('### B2. Accent color preference', '');
-			if (accent.trim()) lines.push(`- Preferred accent color: \`${accentHex ?? accent.trim()}\``);
+			if (accentMode === 'reuse') {
+				lines.push(
+					`- Preferred accent color: ${REUSE_NAMES[reuseSlug] ?? reuseSlug} (\`sida-product-${reuseSlug}\`, ${ACCENT_NAMES[reuseSlug] ?? ''})`
+				);
+			} else if (custom.accent.trim()) {
+				lines.push(`- Preferred accent color: \`${resolveAccent(custom.accent) ?? custom.accent.trim()}\``);
+			}
 			lines.push('');
 			lines.push('### B3. Navigation', '');
 			const filledGroups = navGroups.filter(
@@ -369,17 +493,44 @@
 		<section aria-label="Accent">
 			<h3 class="mb-1 text-base font-semibold text-ink">Accent</h3>
 			<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-				The product's theme color. Redesigned with reuse/custom modes in the next commit.
+				Reuse an existing accent scope, or define custom tokens for your product.
 			</p>
-			<div>
-				<FloatingInput
-					label="Accent color (name or hex)"
-					bind:value={accent}
-					placeholder="#0E7C5B"
-					hint="The product's theme color. Enter a name (teal) or a hex (#0E7C5B)."
+			<div class="flex flex-col gap-4">
+				<Radio
+					label="Accent source"
+					options={[
+						{ value: 'reuse', label: 'Reuse an existing accent' },
+						{ value: 'custom', label: 'Define a custom accent' }
+					]}
+					bind:value={accentMode}
 				/>
-				{#if accentWarning}
-					<p class="mt-1.5 text-xs leading-relaxed text-warning">{accentWarning}</p>
+				{#if accentMode === 'reuse'}
+					<Select label="Existing accent" options={REUSE_OPTIONS} bind:value={reuseSlug} />
+				{:else}
+					<div class="grid gap-4 sm:grid-cols-2">
+						{#each TOKEN_FIELDS as field (field.key)}
+							<FloatingInput
+								label={field.label}
+								bind:value={custom[field.key]}
+								placeholder={field.placeholder}
+								hint={field.hint}
+							/>
+						{/each}
+					</div>
+					{#if accentWarning}
+						<p class="-mt-2 text-xs leading-relaxed text-warning">{accentWarning}</p>
+					{/if}
+					<div>
+						<p class="mb-2 text-sm font-medium text-ink">Live preview (light mode)</p>
+						<div
+							class="flex flex-wrap items-center gap-3 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-4"
+							style={previewStyle}
+						>
+							<Button>Get started</Button>
+							<Hyperlink href="#">Learn more</Hyperlink>
+							<Pill tone="accent">New</Pill>
+						</div>
+					</div>
 				{/if}
 			</div>
 		</section>
