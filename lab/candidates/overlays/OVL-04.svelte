@@ -1,33 +1,13 @@
 <script lang="ts">
 	import { Info } from 'lucide-svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
+	import LabToggletip from './_shared/LabToggletip.svelte';
 
 	interface Props {
 		class?: string;
 	}
 
 	let { class: klass = '' }: Props = $props();
-
-	let open = $state(false);
-	let trigger = $state<HTMLButtonElement>();
-	let tipEl = $state<HTMLDivElement>();
-
-	function toggle() {
-		open = !open;
-	}
-	function close() {
-		open = false;
-		trigger?.focus();
-	}
-
-	$effect(() => {
-		if (!open) return;
-		function onClick(e: MouseEvent) {
-			if (!tipEl?.contains(e.target as Node) && !trigger?.contains(e.target as Node)) open = false;
-		}
-		window.addEventListener('mousedown', onClick);
-		return () => window.removeEventListener('mousedown', onClick);
-	});
 
 	const placements: Array<{ id: string; direction: 'top' | 'right' | 'bottom' | 'left'; label: string; text: string }> = [
 		{ id: 'top', direction: 'top', label: 'Top', text: 'Tooltip — appears above the trigger' },
@@ -79,34 +59,29 @@
 		</div>
 	</div>
 
-	<!-- toggletip: click to open, Escape / click-away to close -->
+	<!-- tooltip vs toggletip, side by side: hover triggers the tooltip,
+	     tap toggles the toggletip (touch answer — Tooltip hides on touch) -->
 	<div class="flex flex-col items-center gap-3">
-		<p class="text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Toggletip — a distinct pattern, stays open until dismissed</p>
-		<div class="relative inline-flex">
-			<button
-				type="button"
-				bind:this={trigger}
-				aria-expanded={open}
-				aria-label="Toggle help"
-				onclick={toggle}
-				onkeydown={(e) => {
-					if (e.key === 'Escape') close();
-				}}
-				class="inline-flex size-11 items-center justify-center rounded-[4px] border border-line-default bg-canvas text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+		<p class="text-xs font-semibold uppercase tracking-wide text-ink-tertiary">
+			Tooltip (hover) vs toggletip (tap) — distinct patterns, distinct dismissal
+		</p>
+		<div class="flex items-center gap-8">
+			<Tooltip content="Hover or keyboard focus reveals this hint">
+				<button
+					type="button"
+					aria-label="Show hint on hover"
+					class="inline-flex size-11 items-center justify-center rounded-[4px] border border-line-default bg-canvas text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				>
+					<Info class="size-4" aria-hidden="true" />
+				</button>
+			</Tooltip>
+			<LabToggletip
+				title="More about this field"
+				body="A toggletip: opens on tap, stays open until dismissed, and supports Escape to close."
+				label="Toggle help"
 			>
 				<Info class="size-4" aria-hidden="true" />
-			</button>
-			{#if open}
-				<div
-					bind:this={tipEl}
-					class="absolute bottom-full left-0 z-40 mb-2 max-w-[17rem] rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-3 shadow-md"
-				>
-					<p class="text-sm font-semibold text-ink">More about this field</p>
-					<p class="mt-1 text-sm leading-relaxed text-ink-secondary">
-						A toggletip: opens on click, stays open until dismissed, and supports Escape to close.
-					</p>
-				</div>
-			{/if}
+			</LabToggletip>
 		</div>
 	</div>
 </div>
