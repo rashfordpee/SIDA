@@ -97,7 +97,7 @@
 		<!-- Persistent full-height left navigation. Touches the header directly
 		     (no gap); its border-r + the header's border-b form the seamless
 		     Geist-style frame around the scrollable content area. -->
-		<aside class="hidden w-64 shrink-0 overflow-y-auto border-r border-line-subtle bg-panel lg:flex lg:flex-col" aria-label="Documentation navigation">
+		<aside class="hidden w-64 min-h-0 shrink-0 overflow-y-auto border-r border-line-subtle bg-panel lg:flex lg:flex-col" aria-label="Documentation navigation">
 			{#if hasResults}
 				<DocsNav groups={filteredGroups} currentHref={currentHref} />
 			{:else}
