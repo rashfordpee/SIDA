@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Info } from 'lucide-svelte';
-	import LabTooltip from './_shared/LabTooltip.svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 
 	interface Props {
 		class?: string;
@@ -29,11 +29,11 @@
 		return () => window.removeEventListener('mousedown', onClick);
 	});
 
-	const placements: Array<{ id: string; placement: 'top' | 'right' | 'bottom' | 'left'; label: string; text: string }> = [
-		{ id: 'top', placement: 'top', label: 'Top', text: 'Tooltip — appears above the trigger' },
-		{ id: 'right', placement: 'right', label: 'Right', text: 'Tooltip — appears beside the trigger' },
-		{ id: 'bottom', placement: 'bottom', label: 'Bottom', text: 'Tooltip — appears below the trigger' },
-		{ id: 'left', placement: 'left', label: 'Left', text: 'Tooltip — appears beside the trigger' }
+	const placements: Array<{ id: string; direction: 'top' | 'right' | 'bottom' | 'left'; label: string; text: string }> = [
+		{ id: 'top', direction: 'top', label: 'Top', text: 'Tooltip — appears above the trigger' },
+		{ id: 'right', direction: 'right', label: 'Right', text: 'Tooltip — appears beside the trigger' },
+		{ id: 'bottom', direction: 'bottom', label: 'Bottom', text: 'Tooltip — appears below the trigger' },
+		{ id: 'left', direction: 'left', label: 'Left', text: 'Tooltip — appears beside the trigger' }
 	];
 
 	const triggerClass =
@@ -46,11 +46,11 @@
 		<div class="grid w-full grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2">
 			{#each placements as p (p.id)}
 				<div class="flex justify-center">
-					<LabTooltip placement={p.placement} label={p.text}>
+					<Tooltip direction={p.direction} content={p.text}>
 						<button type="button" class={triggerClass}>
 							{p.label}
 						</button>
-					</LabTooltip>
+					</Tooltip>
 				</div>
 			{/each}
 		</div>
@@ -64,17 +64,17 @@
 		</p>
 		<div class="overflow-auto rounded-[4px] border border-line-subtle p-4">
 			<div class="flex items-center justify-between gap-4">
-				<LabTooltip placement="left" label="Flush left — flips right instead of spilling past the edge">
+				<Tooltip direction="left" content="Flush left — flips right instead of spilling past the edge">
 					<button type="button" class={triggerClass}>Left edge</button>
-				</LabTooltip>
-				<LabTooltip placement="right" label="Flush right — flips left instead of spilling past the edge">
+				</Tooltip>
+				<Tooltip direction="right" content="Flush right — flips left instead of spilling past the edge">
 					<button type="button" class={triggerClass}>Right edge</button>
-				</LabTooltip>
+				</Tooltip>
 			</div>
 			<div class="mt-16 flex justify-center">
-				<LabTooltip placement="bottom" label="Near the bottom — flips up instead of spilling past the edge">
+				<Tooltip direction="bottom" content="Near the bottom — flips up instead of spilling past the edge">
 					<button type="button" class={triggerClass}>Bottom edge</button>
-				</LabTooltip>
+				</Tooltip>
 			</div>
 		</div>
 	</div>

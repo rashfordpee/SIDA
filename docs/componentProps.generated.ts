@@ -2607,14 +2607,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'center' | 'right' | 'left'",
 			"required": false,
 			"default": "'center'",
-			"description": "horizontal alignment of the tooltip relative to the trigger"
+			"description": "horizontal alignment for top/bottom bubbles; forced center for side bubbles"
 		},
 		{
 			"name": "direction",
-			"type": "'top' | 'bottom'",
+			"type": "Direction",
 			"required": false,
 			"default": "'top'",
-			"description": "vertical side of the trigger the tooltip appears on"
+			"description": "side of the trigger the bubble appears on"
 		},
 		{
 			"name": "show",

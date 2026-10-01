@@ -646,7 +646,7 @@ meta['Tooltip'] = m('Tooltip', 'A small hint on hover or keyboard focus.', 'over
 	['Must-know information - it never appears on touch'],
 	[{ name: 'content', type: 'string', required: true, description: 'The hint text' },
 	{ name: 'placement', type: "'center' | 'right' | 'left'", required: false, default: "'center'", description: 'Side-to-side position' },
-	{ name: 'direction', type: "'top' | 'bottom'", required: false, default: "'top'", description: 'Whether it floats above or below' },
+	{ name: 'direction', type: "'top' | 'bottom' | 'left' | 'right'", required: false, default: "'top'", description: 'Which side of the trigger it floats on (flips inward near viewport edges)' },
 	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'sm'", description: 'How big: small or medium' },
 	{ name: 'children', type: 'Snippet', required: true, description: 'The control it attaches to' }]);
 
