@@ -4,7 +4,7 @@
 	import { onMount, tick } from 'svelte';
 	import { Copy, Check, Download } from 'lucide-svelte';
 	import Button from '$lib/sida/components/Button.svelte';
-	import SegmentedControl from '$lib/sida/components/SegmentedControl.svelte';
+	import Tabs from '$lib/sida/components/Tabs.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
 	import SpecBuilder from './SpecBuilder.svelte';
@@ -12,10 +12,30 @@
 	type View = 'authors' | 'developers';
 
 	let view = $state<View>(page.data.view === 'developers' ? 'developers' : 'authors');
+	let tabId = $state<string>(page.data.view === 'developers' ? 'developers' : 'authors');
+
+	// Tabs binds a plain string; the effect below promotes valid picks into
+	// the typed view state (and syncs the URL). Programmatic view changes
+	// (TOC navigation) write both states directly.
+	$effect(() => {
+		if ((tabId === 'authors' || tabId === 'developers') && tabId !== view) setView(tabId);
+	});
 
 	function setView(next: View) {
+		if (next === view) return;
+		// The two tabs differ hugely in height; swapping them clamps the
+		// docs scroller and the intro appears to jump. Preserve the offset
+		// so only the panel below the control changes.
+		const scroller = document.querySelector('main');
+		const top = scroller?.scrollTop ?? 0;
 		view = next;
+		tabId = next;
 		void goto(`?view=${next}`, { replaceState: true, noScroll: true, keepFocus: true });
+		requestAnimationFrame(() => {
+			void tick().then(() => {
+				if (scroller) scroller.scrollTop = Math.min(top, scroller.scrollHeight);
+			});
+		});
 	}
 
 	async function scrollToSection(id: string) {
@@ -27,7 +47,10 @@
 	onMount(() => {
 		const onTocGo = (e: Event) => {
 			const { id, tab } = (e as CustomEvent<{ id: string; tab: View }>).detail;
-			if (tab !== view) view = tab;
+			if (tab !== view) {
+				view = tab;
+				tabId = tab;
+			}
 			void scrollToSection(id);
 		};
 		window.addEventListener('docs:toc-go', onTocGo);
@@ -38,6 +61,7 @@
 		);
 		if (hash && entry?.tab && entry.tab !== view) {
 			view = entry.tab;
+			tabId = entry.tab;
 			void scrollToSection(hash);
 		}
 		return () => window.removeEventListener('docs:toc-go', onTocGo);
@@ -96,14 +120,14 @@
 	</section>
 
 	<div class="mb-12 max-w-2xl">
-		<SegmentedControl
-			options={[
-				{ id: 'authors', label: 'Authors' },
-				{ id: 'developers', label: 'Developers' }
+		<Tabs
+			items={[
+				{ id: 'authors', label: 'For Authors' },
+				{ id: 'developers', label: 'For Developers' }
 			]}
-			value={view}
+			bind:value={tabId}
 			label="Choose your path"
-			onchange={(v) => setView(v as View)}
+			idPrefix="building-with-ai"
 		/>
 	</div>
 
