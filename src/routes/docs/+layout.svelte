@@ -106,7 +106,7 @@
 		</aside>
 
 		<!-- Main scrollable content area -->
-		<main class="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+		<main id="docs-scroller" class="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
 			{@render children()}
 		</main>
 

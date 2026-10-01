@@ -26,7 +26,7 @@
 		// The two tabs differ hugely in height; swapping them clamps the
 		// docs scroller and the intro appears to jump. Preserve the offset
 		// so only the panel below the control changes.
-		const scroller = document.querySelector('main');
+		const scroller = document.querySelector('#docs-scroller');
 		const top = scroller?.scrollTop ?? 0;
 		view = next;
 		tabId = next;
