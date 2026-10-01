@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, Copy, Download, Plus, X } from 'lucide-svelte';
+	import { Check, ChevronDown, ChevronRight, Copy, Download, Plus, X } from 'lucide-svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import Checkbox from '$lib/sida/components/Checkbox.svelte';
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';
@@ -116,15 +116,35 @@
 		{ key: 'darkSubtle40', label: 'Dark subtle 40', hint: 'Dark-mode wash tint at 40% opacity.', placeholder: '' }
 	];
 
-	// ── Step 3: Hero (existing single hero; slides land in the next commit) ───
-	let heroTitle = $state('');
-	let heroDesc = $state('');
-	let heroImageKey = $state('');
-	let heroImageAlt = $state('');
-	let cta1Label = $state('');
-	let cta1Href = $state('');
-	let cta2Label = $state('');
-	let cta2Href = $state('');
+	// ── Step 3: Hero slides ─────────────────────────────────────────────────────
+	interface HeroSlide {
+		title: string;
+		description: string;
+		mediaType: 'image' | 'video';
+		imageKey: string;
+		imageAlt: string;
+		videoUrl: string;
+		cta1Label: string;
+		cta1Href: string;
+		cta2Label: string;
+		cta2Href: string;
+	}
+	function emptySlide(): HeroSlide {
+		return {
+			title: '',
+			description: '',
+			mediaType: 'image',
+			imageKey: '',
+			imageAlt: '',
+			videoUrl: '',
+			cta1Label: '',
+			cta1Href: '',
+			cta2Label: '',
+			cta2Href: ''
+		};
+	}
+	let slides = $state<HeroSlide[]>([emptySlide()]);
+	let openSlide = $state(0);
 
 	// ── Step 4: Pages ───────────────────────────────────────────────────────
 	let footerCols = $state('');
@@ -220,7 +240,11 @@
 	const stepValid = $derived.by(() => {
 		if (step === 1) return name.trim() !== '' && slug.trim() !== '' && monogram.trim() !== '';
 		if (step === 2) return accentMode === 'reuse' || custom.accent.trim() !== '';
-		if (step === 3) return heroTitle.trim() !== '' && cta1Label.trim() !== '' && cta1Href.trim() !== '';
+		if (step === 3)
+			return (
+				slides.length > 0 &&
+				slides.every((s) => s.title.trim() !== '' && s.cta1Label.trim() !== '' && s.cta1Href.trim() !== '')
+			);
 		return true;
 	});
 
@@ -284,24 +308,28 @@
 			lines.push('');
 		}
 		lines.push('### A3. Hero', '');
-		lines.push('```text');
-		if (heroTitle.trim()) lines.push(`Title (one line): ${heroTitle.trim()}`);
-		if (heroDesc.trim()) lines.push(`Description (1–2 sentences): ${heroDesc.trim()}`);
-		if (cta1Label.trim())
-			lines.push(
-				`Primary CTA:   label ${cta1Label.trim()}  → ${cta1Href.trim()}  (variant: primary)`
-			);
-		if (cta2Label.trim())
-			lines.push(
-				`Secondary CTA: label ${cta2Label.trim()}  → ${cta2Href.trim()}  (variant: secondary, or omit)`
-			);
-		lines.push('Media mode: image');
-		lines.push('```');
-		lines.push('');
-		if (heroImageKey.trim() || heroImageAlt.trim())
-			lines.push(
-				`- \`image\`: describe the picture \`${heroImageKey.trim()}\` + alt text \`${heroImageAlt.trim()}\``
-			);
+		const filledSlides = slides.filter(
+			(s) => s.title.trim() || s.description.trim() || s.cta1Label.trim()
+		);
+		if (filledSlides.length === 0) {
+			lines.push('None', '');
+		} else {
+			filledSlides.forEach((s, si) => {
+				lines.push(`Slide ${si + 1}:`);
+				if (s.title.trim()) lines.push(`  Title: ${s.title.trim()}`);
+				if (s.description.trim()) lines.push(`  Description: ${s.description.trim()}`);
+				lines.push(`  Media: ${s.mediaType}`);
+				if (s.mediaType === 'image') {
+					if (s.imageKey.trim() || s.imageAlt.trim())
+						lines.push(`  Image key / Alt: ${s.imageKey.trim()} / ${s.imageAlt.trim()}`);
+				} else if (s.videoUrl.trim()) {
+					lines.push(`  Video URL: ${s.videoUrl.trim()}`);
+				}
+				if (s.cta1Label.trim()) lines.push(`  CTA 1: ${s.cta1Label.trim()} → ${s.cta1Href.trim()}`);
+				if (s.cta2Label.trim()) lines.push(`  CTA 2: ${s.cta2Label.trim()} → ${s.cta2Href.trim()}`);
+			});
+			lines.push('');
+		}
 		lines.push('- Mobile placement: media `after-copy`');
 		lines.push('');
 		lines.push('### A4. Trust strip', '');
@@ -540,56 +568,118 @@
 		<section aria-label="Hero">
 			<h3 class="mb-1 text-base font-semibold text-ink">Hero</h3>
 			<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-				The public headline. Repeatable slides land in the next commit.
+				One card per slide. The slides are the carousel.
 			</p>
-			<div class="flex flex-col gap-4">
-				<FloatingInput label="Hero title" bind:value={heroTitle} placeholder="Payments, made simple." />
-				<TextArea label="Hero description" bind:value={heroDesc} rows={3} placeholder="One or two sentences." />
-				<div class="grid gap-4 sm:grid-cols-2">
-					<FloatingInput
-						label="Hero image key"
-						bind:value={heroImageKey}
-						placeholder="acme-mobile-workspace-01"
-						hint="A name your app maps to a real image later. Not a URL. Example: careflow-hero-01."
-					/>
-					<FloatingInput
-						label="Hero image alt"
-						bind:value={heroImageAlt}
-						placeholder="Describe the picture."
-						hint="Describe the image for screen readers."
-					/>
-				</div>
-				<div class="grid gap-4 sm:grid-cols-2">
-					<FloatingInput label="CTA 1 label" bind:value={cta1Label} placeholder="Get started" />
-					<FloatingInput
-						label="CTA 1 href"
-						bind:value={cta1Href}
-						placeholder="/app or https://…"
-						hint="Where the button goes. External URL or a path you've built."
-					/>
-				</div>
-				<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
-				{#if cta1Label.trim() && !cta1Href.trim()}
-					<p class="-mt-2 text-xs leading-relaxed text-warning">
-						Label without a destination — fill the href before handing to the agent.
-					</p>
-				{/if}
-				<div class="grid gap-4 sm:grid-cols-2">
-					<FloatingInput label="CTA 2 label" bind:value={cta2Label} placeholder="Contact us" optional />
-					<FloatingInput
-						label="CTA 2 href"
-						bind:value={cta2Href}
-						placeholder="/contact"
-						optional
-						hint="Where the button goes. External URL or a path you've built."
-					/>
-				</div>
-				<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
-				{#if cta2Label.trim() && !cta2Href.trim()}
-					<p class="-mt-2 text-xs leading-relaxed text-warning">
-						Label without a destination — fill the href before handing to the agent.
-					</p>
-				{/if}
+			<div class="flex flex-col gap-3">
+				{#each slides as slide, i (i)}
+					<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel">
+						<div class="flex items-center gap-2 p-2">
+							<button
+								type="button"
+								onclick={() => (openSlide = openSlide === i ? -1 : i)}
+								aria-expanded={openSlide === i}
+								class="flex min-w-0 flex-1 items-center gap-2 rounded-[var(--sida-radius-xs)] px-2 py-2 text-left transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+							>
+								{#if openSlide === i}
+									<ChevronDown class="size-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+								{:else}
+									<ChevronRight class="size-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+								{/if}
+								<span class="truncate text-sm font-semibold text-ink">
+									{slide.title.trim() ? slide.title.trim() : `Untitled slide ${i + 1}`}
+								</span>
+							</button>
+							<IconButton
+								label="Remove slide {i + 1}"
+								disabled={slides.length <= 1}
+								onclick={() => {
+									slides.splice(i, 1);
+									if (openSlide >= slides.length) openSlide = slides.length - 1;
+								}}
+							>
+								<X class="size-4" aria-hidden="true" />
+							</IconButton>
+						</div>
+						{#if openSlide === i}
+							<div class="flex flex-col gap-4 border-t border-line-subtle p-4">
+								<FloatingInput label="Title" bind:value={slide.title} placeholder="Payments, made simple." />
+								<TextArea
+									label="Description (optional)"
+									bind:value={slide.description}
+									rows={2}
+									placeholder="One or two sentences."
+									optional
+								/>
+								<Radio
+									label="Media type"
+									options={[
+										{ value: 'image', label: 'Image' },
+										{ value: 'video', label: 'Video' }
+									]}
+									bind:value={slide.mediaType}
+								/>
+								{#if slide.mediaType === 'image'}
+									<div class="grid gap-4 sm:grid-cols-2">
+										<FloatingInput
+											label="Image key"
+											bind:value={slide.imageKey}
+											placeholder="acme-mobile-workspace-01"
+											hint="A name your app maps to a real image later. Not a URL. Example: careflow-hero-01."
+										/>
+										<FloatingInput
+											label="Image alt"
+											bind:value={slide.imageAlt}
+											placeholder="Describe the picture."
+											hint="Describe the image for screen readers."
+										/>
+									</div>
+								{:else}
+									<FloatingInput
+										label="Video URL"
+										bind:value={slide.videoUrl}
+										placeholder="https://…"
+										hint="A YouTube or embed URL for the slide video."
+									/>
+								{/if}
+								<div class="grid gap-4 sm:grid-cols-2">
+									<FloatingInput label="CTA 1 label" bind:value={slide.cta1Label} placeholder="Get started" />
+									<FloatingInput
+										label="CTA 1 href"
+										bind:value={slide.cta1Href}
+										placeholder="/app or https://…"
+										hint="Where the button goes. External URL or a path you've built."
+									/>
+								</div>
+								<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
+								{#if slide.cta1Label.trim() && !slide.cta1Href.trim()}
+									<p class="-mt-2 text-xs leading-relaxed text-warning">
+										Label without a destination — fill the href before handing to the agent.
+									</p>
+								{/if}
+								<div class="grid gap-4 sm:grid-cols-2">
+									<FloatingInput label="CTA 2 label" bind:value={slide.cta2Label} placeholder="Contact us" optional />
+									<FloatingInput
+										label="CTA 2 href"
+										bind:value={slide.cta2Href}
+										placeholder="/contact"
+										optional
+										hint="Where the button goes. External URL or a path you've built."
+									/>
+								</div>
+								<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
+								{#if slide.cta2Label.trim() && !slide.cta2Href.trim()}
+									<p class="-mt-2 text-xs leading-relaxed text-warning">
+										Label without a destination — fill the href before handing to the agent.
+									</p>
+								{/if}
+							</div>
+						{/if}
+					</div>
+				{/each}
+				<Button variant="ghost" onclick={() => { slides.push(emptySlide()); openSlide = slides.length - 1; }} class="self-start">
+					{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
+					Add slide
+				</Button>
 			</div>
 		</section>
 	{/if}

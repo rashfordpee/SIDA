@@ -46,21 +46,22 @@ just confirm the labels. `/?launch=<slug>` is demo-only multi-product hosting.)
 
 ### A3. Hero
 
+Repeat per slide (the slides are the carousel — no separate carousel mode):
+
 ```text
-Title (one line): ⟦e.g. Payments, made simple.⟧
-Description (1–2 sentences): ⟦…⟧
-Primary CTA:   label ⟦…⟧  → ⟦/app or a page path⟧  (variant: primary)
-Secondary CTA: label ⟦…⟧  → ⟦…⟧  (variant: secondary, or omit)
-Media mode: ⟦image / video / carousel⟧
+Slide 1:
+  Title: ⟦e.g. Payments, made simple.⟧
+  Description: ⟦1–2 sentences, or omit⟧
+  Media: ⟦image / video⟧
+  Image key / Video URL: ⟦semantic image key (not a URL) or video URL⟧
+  Alt: ⟦alt text⟧
+  CTA 1: label ⟦…⟧ → href ⟦…⟧
+  CTA 2: label ⟦…⟧ → href ⟦…⟧ (or omit)
+Slide 2:
+  (copy the block above)
 ```
 
-- `image`: describe the picture `⟦…⟧` + alt text `⟦…⟧` (+ focal point, e.g. `center`, or omit).
-- `video`: describe the clip `⟦…⟧` + poster description `⟦…⟧` + alt text `⟦…⟧`.
-- `carousel`: repeat this block per slide (2–4 slides): slide `id`, `heading`,
-  `copy` (1–2 sentences), CTA (label → target), image description + alt text.
-- Mobile placement: media `⟦before-copy / after-copy⟧` (default: after-copy).
-
-(The agent resolves media to real assets — your job is words + alt text, not files.)
+(The agent resolves image keys to real assets — your job is words + alt text, not files. Mobile placement stays after-copy unless the agent has reason to change it.)
 
 ### A4. Trust strip (optional — write `None` to skip)
 
