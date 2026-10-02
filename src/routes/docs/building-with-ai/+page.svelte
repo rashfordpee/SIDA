@@ -185,14 +185,17 @@
 				{/snippet}
 				Download template
 			</Button>
+		</div>
+		<p class="mt-3 max-w-2xl text-sm text-ink-secondary">
+			Prefer a form?
 			<button
 				type="button"
 				onclick={() => setView('authors')}
-				class="text-sm font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				Or fill it out here
 			</button>
-		</div>
+		</p>
 		{#if copyFailed}
 			<p class="mt-3 max-w-2xl text-sm text-ink-secondary">
 				Copy didn't work in this browser — use
