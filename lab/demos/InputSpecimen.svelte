@@ -87,6 +87,18 @@
 		</div>
 		<div class="mt-4 border-t border-line-subtle pt-3">
 			<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">
+				Flip — scroll to the bottom, open the select, it opens upward
+			</p>
+			<div class="h-64 overflow-y-auto rounded-[4px] border border-line-subtle p-4">
+				<div class="flex h-48 items-center">
+					<p class="text-xs text-ink-tertiary">Scroll down — the select sits at the bottom with no room below.</p>
+				</div>
+				<Field kind="select" label="Payment channel" options={channels} placeholder="Select…" />
+				<div class="h-8"></div>
+			</div>
+		</div>
+		<div class="mt-4 border-t border-line-subtle pt-3">
+			<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">
 				Panel surface (variable set)
 			</p>
 			<div class="rounded-[4px] border border-line-subtle bg-panel p-4 [--field-surface:var(--color-panel)]">

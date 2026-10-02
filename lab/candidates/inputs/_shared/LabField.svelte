@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { Eye, EyeOff, Info, Search, Upload, X, ChevronDown, Check } from 'lucide-svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import type { FieldKind, FieldOption, FieldVariant } from './fieldTypes';
@@ -61,6 +62,9 @@
 	let comboButton = $state<HTMLButtonElement>();
 	let comboFilter = $state<HTMLInputElement>();
 	let selectOpen = $state(false);
+	let selectUp = $state(false);
+	let selectPositioned = $state(false);
+	let selectPanel = $state<HTMLElement>();
 	let selectActive = $state(0);
 	let selectButton = $state<HTMLButtonElement>();
 	let pinRefs: Array<HTMLInputElement | undefined> = [];
@@ -206,10 +210,44 @@
 	function openSelect() {
 		if (disabled) return;
 		selectOpen = true;
+		selectUp = false;
+		selectPositioned = false;
 		selectActive = Math.max(
 			0,
 			options.findIndex((o) => o.value === value)
 		);
+		void placeSelect();
+	}
+
+	/** Nearest scroll container above the trigger (fallback: viewport). */
+	function scrollAncestor(el: HTMLElement | undefined): HTMLElement | null {
+		let node = el?.parentElement ?? null;
+		while (node) {
+			const oy = getComputedStyle(node).overflowY;
+			if (oy === 'auto' || oy === 'scroll') return node;
+			node = node.parentElement;
+		}
+		return null;
+	}
+
+	async function placeSelect() {
+		await tick();
+		await new Promise((resolve) => requestAnimationFrame(resolve));
+		if (!selectOpen || !selectButton || !selectPanel) return;
+		const trigger = selectButton.getBoundingClientRect();
+		const panelH = selectPanel.offsetHeight;
+		const GAP = 4;
+		const scroller = scrollAncestor(selectButton);
+		const viewTop = scroller ? Math.max(scroller.getBoundingClientRect().top, 0) : 0;
+		const viewBottom = scroller
+			? Math.min(scroller.getBoundingClientRect().bottom, window.innerHeight)
+			: window.innerHeight;
+		const below = viewBottom - trigger.bottom - GAP;
+		const above = trigger.top - viewTop - GAP;
+		// Below wins when it fits; otherwise the roomier side wins and the
+		// list's own max-h scroll handles the rest. Never a silent gap.
+		selectUp = below < panelH && above >= below;
+		selectPositioned = true;
 	}
 	function closeSelect() {
 		selectOpen = false;
@@ -374,8 +412,9 @@
 						role="listbox"
 						id="{fieldId}-select"
 						tabindex="-1"
+						bind:this={selectPanel}
 						onkeydown={selectKeydown}
-						class="absolute left-0 right-0 z-40 mt-1 overflow-hidden rounded-[4px] border border-line-default bg-canvas shadow-md"
+						class="absolute left-0 right-0 z-40 overflow-hidden rounded-[4px] border border-line-default bg-canvas shadow-md {selectUp ? 'bottom-full mb-1' : 'mt-1'} {selectPositioned ? '' : 'invisible'}"
 					>
 						<ul class="max-h-60 overflow-y-auto py-1">
 							{#each options as opt, i (opt.value)}
