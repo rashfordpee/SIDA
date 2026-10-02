@@ -173,7 +173,7 @@
 	     is the library Menu (icon trigger, opens upward) with the
 	     attachment/input-sources menu — never a generic actions menu. -->
 	<div class="flex items-end gap-2 rounded-[var(--sida-radius-sm)] border border-line-default bg-panel p-2 transition-colors focus-within:border-accent">
-		<div class="min-w-0 shrink-0">
+		<div class="relative min-w-0 shrink-0">
 			{#if disabled}
 				<span
 					aria-hidden="true"
