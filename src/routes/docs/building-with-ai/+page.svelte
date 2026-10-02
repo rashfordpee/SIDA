@@ -221,8 +221,9 @@
 			Prefer a form to a blank file? Fill in the landing content below, add a
 			shell only if you need one, then copy or download the assembled spec.
 			The output mirrors the template above, section for section.
-			Your product's copy follows SIDA's structure rule. Keep sections shallow;
-			prefer lists to subheadings.
+			Your product's copy follows SIDA's structure rule. Structure: one heading
+			per idea (Principle 13), related content in a container (Principle 14).
+			Lists over prose. Whitespace over density.
 		</p>
 		<div class="mt-4 max-w-2xl">
 			<SpecBuilder />
