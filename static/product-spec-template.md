@@ -16,6 +16,11 @@ Landing comes first (chronological order): authors decide the public story befor
 
 ---
 
+> Copy you write into this spec follows the SIDA structure rule: one heading
+> per idea, lists over prose, no subheading for a single short paragraph.
+> The agent building your product follows the same rule when it writes your
+> landing copy, help text, and error messages.
+
 ## Part A — Landing page content
 
 ### A1. Basics
