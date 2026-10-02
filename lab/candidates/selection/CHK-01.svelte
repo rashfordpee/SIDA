@@ -82,7 +82,7 @@
 		' peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring)';
 </script>
 
-<fieldset class="min-w-0 {klass}" disabled={disabled}>
+<fieldset class="relative min-w-0 {klass}" disabled={disabled}>
 	<legend class="mb-3 text-sm font-medium text-ink">
 		{label}
 	</legend>

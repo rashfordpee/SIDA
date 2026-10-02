@@ -25,7 +25,7 @@
 	const groupId = crypto.randomUUID();
 </script>
 
-<fieldset class="min-w-0 {klass}" disabled={disabled}>
+<fieldset class="relative min-w-0 {klass}" disabled={disabled}>
 	<legend class="mb-3 text-sm font-medium text-ink">{label}</legend>
 	<div class="flex flex-col gap-2">
 		{#each options as opt (opt.value)}
