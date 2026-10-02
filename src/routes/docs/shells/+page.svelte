@@ -131,28 +131,28 @@
 
 	<section id="pieces" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Shell pieces</h2>
-		<div class="flex max-w-2xl flex-col gap-6">
+		<dl class="flex max-w-2xl flex-col gap-4">
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">CommandCentre</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">Your product's home screen: a centred composer plus hot-action chips when idle, the active thread with a bottom dock once chatting.</p>
+				<dt class="text-sm font-semibold text-ink">CommandCentre</dt>
+				<dd class="text-sm leading-relaxed text-ink-secondary">Your product's home screen: a centred composer plus hot-action chips when idle, the active thread with a bottom dock once chatting.</dd>
 			</div>
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">InfonetPage</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</p>
+				<dt class="text-sm font-semibold text-ink">InfonetPage</dt>
+				<dd class="text-sm leading-relaxed text-ink-secondary">The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</dd>
 			</div>
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">NotFound / PageError</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</p>
+				<dt class="text-sm font-semibold text-ink">NotFound / PageError</dt>
+				<dd class="text-sm leading-relaxed text-ink-secondary">The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</dd>
 			</div>
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">ModuleView</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">The fallback page for a view with no content yet, with a route back to the command centre.</p>
+				<dt class="text-sm font-semibold text-ink">ModuleView</dt>
+				<dd class="text-sm leading-relaxed text-ink-secondary">The fallback page for a view with no content yet, with a route back to the command centre.</dd>
 			</div>
 			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">ProfilePage</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">Profile and preferences tabs, including the theme and font-size controls.</p>
+				<dt class="text-sm font-semibold text-ink">ProfilePage</dt>
+				<dd class="text-sm leading-relaxed text-ink-secondary">Profile and preferences tabs, including the theme and font-size controls.</dd>
 			</div>
-		</div>
+		</dl>
 	</section>
 
 	<section id="scope" class="scroll-mt-6">
