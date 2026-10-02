@@ -46,7 +46,7 @@
 	);
 </script>
 
-<label class="inline-flex cursor-pointer items-start gap-3 {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
+<label class="relative inline-flex cursor-pointer items-start gap-3 {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
 	<input
 		{...rest}
 		type="checkbox"
