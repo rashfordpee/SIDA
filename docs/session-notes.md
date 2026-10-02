@@ -357,3 +357,5 @@ default after registering. Documented in `building-with-ai`.
   sr-only radio inputs, gradient block-read): hidden layout contributions
   surface as bugs elsewhere — when building components, ask "does this have
   a hidden layout footprint?"
+- Backlog: combobox shares Select's old downward-only dropdown pattern —
+  port the flip there too. Post-publish.
