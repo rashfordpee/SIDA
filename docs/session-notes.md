@@ -359,3 +359,10 @@ default after registering. Documented in `building-with-ai`.
   a hidden layout footprint?"
 - Backlog: combobox shares Select's old downward-only dropdown pattern —
   port the flip there too. Post-publish.
+- Supporting-content audit (Principle 13 restatement: below a major heading,
+  no subheadings — bullets): shells Regions + Shell pieces converted.
+  Remaining h3 users reviewed, left as-is: building-with-ai Part A/B
+  (deliberate contrast pair), docs installation steps 1-3 (rich step bodies
+  with code blocks), docs principles grid (cards), catalog when-to/avoid
+  (lists under contrast cards), SpecBuilder step heads (form sections, not
+  prose). Revisit if the rule tightens to cover contrast pairs.
