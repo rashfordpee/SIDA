@@ -50,11 +50,8 @@
 
 	<section id="regions" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Regions</h2>
-		<div class="flex max-w-2xl flex-col gap-6">
-			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Header — shared context bar</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					The top bar. It shows your product name, the product switcher, the
+		<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5">
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Header — shared context bar</strong> — The top bar. It shows your product name, the product switcher, the
 					light/dark toggle, and the profile entry. On mobile it also opens the
 					navigation drawer and shows the active chat title. The switcher lists
 					every registered product: internal ones switch SPA state, external
@@ -62,39 +59,21 @@
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>)
 					link out to their domain — and hides itself when one or fewer
 					internal products are registered. Override per mount with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.
-				</p>
-			</div>
-			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Left rail — product navigation</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					Your product's navigation, hosting
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Left rail — product navigation</strong> — Your product's navigation, hosting
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ProductNavigation</code>.
 					On desktop it is a rail you can expand (272px) or collapse (72px). On
-					mobile the same navigation becomes a left-side drawer.
-				</p>
-			</div>
-			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Centre mainframe</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					<strong class="font-semibold text-ink">Mainframe</strong> is SIDA's word for
-					the centre content column — the layout priority. This is where your views
+					mobile the same navigation becomes a left-side drawer.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Centre mainframe</strong> — The centre content column and the layout priority. This is where your views
 					render: command centre, workflows, InfoNET detail, profile, or a registered
 					page via
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">PageRenderer</code>.
-					Side panels yield to it, never the reverse.
-				</p>
-			</div>
-			<div>
-				<h3 class="mb-1.5 text-sm font-semibold text-ink">Right InfoNET panel</h3>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					A fixed 340px feed on desktop. It stays mounted while collapsing. This
+					Side panels yield to it, never the reverse.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Right InfoNET panel</strong> — A fixed 340px feed on desktop. It stays mounted while collapsing. This
 					means the centre column grows smoothly instead of jumping. Reopen it from
 					the draggable edge tabs. On mobile there is no side panel — InfoNET becomes
-					a full page instead.
-				</p>
-			</div>
-		</div>
+					a full page instead.</li>
+		</ul>
 	</section>
 
 	<section id="responsive" class="mb-12 scroll-mt-6">
