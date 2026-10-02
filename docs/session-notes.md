@@ -349,3 +349,11 @@ default after registering. Documented in `building-with-ai`.
   Registration is now Part B (B1–B6). Landing-only emits "Sections: A only";
   "Part B only" is invalid. Historical entries above still use the old
   numbering — read them with the flip in mind.
+- Post-publish audit: CandidateCard's overflow-hidden masks document-leak-class
+  bugs in Lab — CHK-01's identical sr-only pattern went unseen because the
+  stage clips it. Audit Lab candidates for behaviors that only look right
+  inside the stage. PRIORITY: post-publish.
+- Invisible-layout-footprint pattern (tooltip overflow, floating-label patch,
+  sr-only radio inputs, gradient block-read): hidden layout contributions
+  surface as bugs elsewhere — when building components, ask "does this have
+  a hidden layout footprint?"
