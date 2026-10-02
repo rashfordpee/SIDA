@@ -187,6 +187,12 @@
 			one sentence → subheading → one sentence.
 		</p>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Within a list, entries carry their explanation inline: '**Label** —
+			explanation' on one line. Bold-label-then-paragraph is reserved for entries
+			with multiple paragraphs of content. The bullet form is faster to read and
+			keeps a list reading as one list, not N mini-headings.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Applies to: docs pages, component descriptions, empty states, error
 			messages, help text, tooltips with multi-sentence content, marketing landing
 			copy, CMS-authored content, spec template prose, README sections. Any surface
