@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { ChevronDown, Check } from 'lucide-svelte';
 	import { fieldSurfaceClass, fieldBorderClass, fieldFloatingLabelClass, fieldLabelTint } from '$lib/sida/foundation/fieldBase';
 
@@ -45,6 +46,9 @@
 
 	let focused = $state(false);
 	let open = $state(false);
+	let openUp = $state(false);
+	let positioned = $state(false);
+	let panelEl = $state<HTMLElement>();
 	let active = $state(0);
 	let triggerEl = $state<HTMLButtonElement>();
 	let rootEl = $state<HTMLDivElement>();
@@ -56,7 +60,41 @@
 	function openSelect() {
 		if (disabled) return;
 		open = true;
+		openUp = false;
+		positioned = false;
 		active = Math.max(0, options.findIndex((o) => o.value === value));
+		void placePanel();
+	}
+
+	/** Nearest scroll container above the trigger (fallback: viewport). */
+	function scrollAncestor(el: HTMLElement | undefined): HTMLElement | null {
+		let node = el?.parentElement ?? null;
+		while (node) {
+			const oy = getComputedStyle(node).overflowY;
+			if (oy === 'auto' || oy === 'scroll') return node;
+			node = node.parentElement;
+		}
+		return null;
+	}
+
+	async function placePanel() {
+		await tick();
+		await new Promise((resolve) => requestAnimationFrame(resolve));
+		if (!open || !triggerEl || !panelEl) return;
+		const trigger = triggerEl.getBoundingClientRect();
+		const panelH = panelEl.offsetHeight;
+		const GAP = 4;
+		const scroller = scrollAncestor(triggerEl);
+		const viewTop = scroller ? Math.max(scroller.getBoundingClientRect().top, 0) : 0;
+		const viewBottom = scroller
+			? Math.min(scroller.getBoundingClientRect().bottom, window.innerHeight)
+			: window.innerHeight;
+		const below = viewBottom - trigger.bottom - GAP;
+		const above = trigger.top - viewTop - GAP;
+		// Below wins when it fits; otherwise the roomier side wins and the
+		// list's own max-h scroll handles the rest. Never a silent gap.
+		openUp = below < panelH && above >= below;
+		positioned = true;
 	}
 	function closeSelect() {
 		open = false;
@@ -137,8 +175,9 @@
 				role="listbox"
 				id="{fieldId}-listbox"
 				tabindex="-1"
+				bind:this={panelEl}
 				onkeydown={onKeydown}
-				class="absolute left-0 right-0 z-40 mt-1 overflow-hidden rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas shadow-md"
+				class="absolute left-0 right-0 z-40 overflow-hidden rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas shadow-md {openUp ? 'bottom-full mb-1' : 'mt-1'} {positioned ? '' : 'invisible'}"
 			>
 				<ul class="max-h-60 overflow-y-auto py-1">
 					{#each options as opt, i (opt.value)}
