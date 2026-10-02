@@ -14,6 +14,7 @@ export const load: PageLoad = () => ({
 		{ id: 'declared', label: 'Stubs are declared' },
 		{ id: 'lucide-icons', label: 'Lucide icons only' },
 		{ id: 'icon-text', label: 'Icon + text center' },
+		{ id: 'structure', label: 'Structure serves content' },
 		{ id: 'caveats', label: 'Honest caveats' }
 	]
 });

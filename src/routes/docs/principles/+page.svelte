@@ -171,6 +171,29 @@
 		</p>
 	</section>
 
+	<section id="structure" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">13. Structure serves content, not the reverse</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			One heading per idea. If a section needs multiple subheadings to explain
+			itself, it's probably two sections — or a list. Prefer bullets, steps, or
+			cards over another heading level. A heading is a promise the content beneath
+			it is a distinct topic; do not spend headings on restatements, examples, or
+			"what you should know" preambles.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Rule of thumb: after the first heading, at least one paragraph of substance
+			before any subheading appears. If a subheading would only contain one short
+			paragraph, inline it under the parent instead. Never: heading → subheading →
+			one sentence → subheading → one sentence.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Applies to: docs pages, component descriptions, empty states, error
+			messages, help text, tooltips with multi-sentence content, marketing landing
+			copy, CMS-authored content, spec template prose, README sections. Any surface
+			a human reads in SIDA or in a product built on SIDA.
+		</p>
+	</section>
+
 	<section id="caveats" class="scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Validation status</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
