@@ -131,28 +131,13 @@
 
 	<section id="pieces" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Shell pieces</h2>
-		<dl class="flex max-w-2xl flex-col gap-4">
-			<div>
-				<dt class="text-sm font-semibold text-ink">CommandCentre</dt>
-				<dd class="text-sm leading-relaxed text-ink-secondary">Your product's home screen: a centred composer plus hot-action chips when idle, the active thread with a bottom dock once chatting.</dd>
-			</div>
-			<div>
-				<dt class="text-sm font-semibold text-ink">InfonetPage</dt>
-				<dd class="text-sm leading-relaxed text-ink-secondary">The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</dd>
-			</div>
-			<div>
-				<dt class="text-sm font-semibold text-ink">NotFound / PageError</dt>
-				<dd class="text-sm leading-relaxed text-ink-secondary">The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</dd>
-			</div>
-			<div>
-				<dt class="text-sm font-semibold text-ink">ModuleView</dt>
-				<dd class="text-sm leading-relaxed text-ink-secondary">The fallback page for a view with no content yet, with a route back to the command centre.</dd>
-			</div>
-			<div>
-				<dt class="text-sm font-semibold text-ink">ProfilePage</dt>
-				<dd class="text-sm leading-relaxed text-ink-secondary">Profile and preferences tabs, including the theme and font-size controls.</dd>
-			</div>
-		</dl>
+		<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5">
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">CommandCentre</strong> — Your product's home screen: a centred composer plus hot-action chips when idle, the active thread with a bottom dock once chatting.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">InfonetPage</strong> — The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">NotFound / PageError</strong> — The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">ModuleView</strong> — The fallback page for a view with no content yet, with a route back to the command centre.</li>
+			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">ProfilePage</strong> — Profile and preferences tabs, including the theme and font-size controls.</li>
+		</ul>
 	</section>
 
 	<section id="scope" class="scroll-mt-6">
