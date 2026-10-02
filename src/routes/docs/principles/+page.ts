@@ -15,6 +15,7 @@ export const load: PageLoad = () => ({
 		{ id: 'lucide-icons', label: 'Lucide icons only' },
 		{ id: 'icon-text', label: 'Icon + text center' },
 		{ id: 'structure', label: 'Structure serves content' },
+		{ id: 'containers', label: 'Related content in containers' },
 		{ id: 'caveats', label: 'Honest caveats' }
 	]
 });

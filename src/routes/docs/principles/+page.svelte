@@ -194,6 +194,32 @@
 		</p>
 	</section>
 
+	<section id="containers" class="mb-12 scroll-mt-6">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">14. Related content lives in a container</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Content that belongs together sits inside a defined container — a card, a
+			panel, a section wrapper with padding. Content that doesn't belong together
+			sits in a different container, or in a different region of the page. Free-
+			hanging text with no container is a signal that grouping was never decided.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Containers follow the spacing rules: padding from the 4px ladder, radius
+			from the 4/8/full radius ladder, tokens only. Do not invent padding values
+			or radii.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Spacing is not a minimum to squeeze under. When items feel too close, add
+			space — 4px, 8px, 12px, the next step on the ladder — rather than accepting
+			crowding. Whitespace is part of the design, not a waste of it. Prefer more
+			space over more content density when the reader has to think.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Never: a page of text with no visual grouping. Never: a paragraph floating
+			between two unrelated sections. Never: content that would obviously belong
+			in a card sitting loose on the canvas.
+		</p>
+	</section>
+
 	<section id="caveats" class="scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Validation status</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
