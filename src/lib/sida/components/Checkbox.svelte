@@ -30,7 +30,7 @@
 	});
 
 	const checkSize = $derived(size === 'sm' ? 'size-3.5' : 'size-4');
-	const boxSize = $derived(size === 'sm' ? 'size-4 mt-0.5' : 'size-5 mt-1');
+	const boxSize = $derived(size === 'sm' ? 'size-4' : 'size-5');
 	const labelSize = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
 	const boxTint = $derived(
 		indeterminate
@@ -46,7 +46,7 @@
 	);
 </script>
 
-<label class="relative inline-flex cursor-pointer items-start gap-3 {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
+<label class="relative inline-flex cursor-pointer gap-3 {helper ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
 	<input
 		{...rest}
 		type="checkbox"
