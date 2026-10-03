@@ -34,6 +34,9 @@
 		label: string;
 		title: string;
 		included: boolean;
+		intro: string;
+		body: string;
+		accordion: boolean;
 	}
 
 	const STEPS = [
@@ -213,13 +216,14 @@
 	let footerCols = $state('');
 	let trustRows = $state<TrustRow[]>([{ value: '', label: '' }]);
 	let pages = $state<InnerPage[]>([
-		{ id: 'about', label: 'About', title: '', included: true },
-		{ id: 'features', label: 'Features', title: '', included: true },
-		{ id: 'faq', label: 'FAQ', title: '', included: true },
-		{ id: 'contact', label: 'Contact', title: '', included: false },
-		{ id: 'privacy', label: 'Privacy', title: '', included: false },
-		{ id: 'terms', label: 'Terms', title: '', included: false }
+		{ id: 'about', label: 'About', title: '', included: true, intro: '', body: '', accordion: false },
+		{ id: 'features', label: 'Features', title: '', included: true, intro: '', body: '', accordion: false },
+		{ id: 'faq', label: 'FAQ', title: '', included: true, intro: '', body: '', accordion: false },
+		{ id: 'contact', label: 'Contact', title: '', included: false, intro: '', body: '', accordion: false },
+		{ id: 'privacy', label: 'Privacy', title: '', included: false, intro: '', body: '', accordion: false },
+		{ id: 'terms', label: 'Terms', title: '', included: false, intro: '', body: '', accordion: false }
 	]);
+	let openPage = $state(0);
 
 	// ── Step 5: Shell (optional) ────────────────────────────────────────────
 	let showShell = $state(false);
@@ -416,6 +420,16 @@
 				lines.push(`Page id:    ${p.id}`);
 				lines.push(`Label:      ${p.title.trim() || p.label}`);
 				if (p.title.trim()) lines.push(`Title:      ${p.title.trim()}`);
+				if (p.intro.trim()) lines.push(`Intro (1–2 sentences): ${p.intro.trim()}`);
+				const bodyLines = p.body
+					.split('\n')
+					.map((l) => l.trim())
+					.filter((l) => l.length > 0);
+				if (bodyLines.length > 0) {
+					lines.push('Body paragraphs:');
+					for (const bl of bodyLines) lines.push(`  ${bl}`);
+				}
+				if (p.id === 'faq') lines.push(`Accordion: ${p.accordion ? 'yes' : 'no'}`);
 				lines.push('');
 			}
 		}
@@ -808,11 +822,59 @@
 				<div>
 					<p class="mb-2 text-sm font-medium text-ink">Inner pages</p>
 					<div class="flex flex-col gap-3">
-						{#each pages as page (page.id)}
-							<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3 [--field-surface:var(--sida-surface-panel)]">
-								<Checkbox label={page.label} bind:checked={page.included} />
-								{#if page.included}
-									<FloatingInput label="Title override" bind:value={page.title} placeholder={`${page.label} of ${name.trim() || 'My Product'}`} optional />
+						{#each pages as page, pi (page.id)}
+							<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel [--field-surface:var(--sida-surface-panel)]">
+								<div class="flex items-center gap-2 p-2">
+									<button
+										type="button"
+										onclick={() => (openPage = openPage === pi ? -1 : pi)}
+										aria-expanded={openPage === pi}
+										class="flex min-w-0 flex-1 items-center gap-2 rounded-[var(--sida-radius-xs)] px-2 py-2 text-left transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+									>
+										{#if openPage === pi}
+											<ChevronDown class="size-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+										{:else}
+											<ChevronRight class="size-4 shrink-0 text-ink-secondary" aria-hidden="true" />
+										{/if}
+										<span class="truncate text-sm font-semibold text-ink">
+											{page.title.trim() ? page.title.trim() : page.label}
+										</span>
+									</button>
+									<Checkbox label="Include {page.label}" bind:checked={page.included} />
+								</div>
+								{#if openPage === pi}
+									<div class="flex flex-col gap-4 border-t border-line-subtle p-4">
+										<FloatingInput
+											label="Page title"
+											bind:value={page.title}
+											placeholder={`${page.label} of ${name.trim() || 'My Product'}`}
+											optional
+											hint="Shown as the page heading and the nav label. Defaults to the page name."
+										/>
+										<TextArea
+											label="Intro (optional)"
+											bind:value={page.intro}
+											rows={2}
+											placeholder="One or two sentences."
+											optional
+											hint="Short opening line for the page."
+										/>
+										<TextArea
+											label="Body paragraphs (optional)"
+											bind:value={page.body}
+											rows={4}
+											placeholder="One paragraph per line."
+											optional
+											hint="Each line becomes one paragraph. Markdown: bullets, bold, links."
+										/>
+										{#if page.id === 'faq'}
+											<Checkbox
+												label="Accordion"
+												bind:checked={page.accordion}
+												helper="Each paragraph becomes a collapsible section."
+											/>
+										{/if}
+									</div>
 								{/if}
 							</div>
 						{/each}
