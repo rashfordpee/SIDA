@@ -357,6 +357,10 @@ default after registering. Documented in `building-with-ai`.
   sr-only radio inputs, gradient block-read): hidden layout contributions
   surface as bugs elsewhere — when building components, ask "does this have
   a hidden layout footprint?"
+- When adding an $effect that tracks previous state, always guard the write —
+  if the value hasn't changed, don't assign. Unguarded writes to tracked
+  state fire the effect on every run. The accent effect at SpecBuilder:162
+  shows the safe pattern (early return).
 - Backlog: combobox shares Select's old downward-only dropdown pattern —
   port the flip there too. Post-publish.
 - Supporting-content audit (Principle 13 restatement: below a major heading,

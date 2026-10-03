@@ -226,17 +226,22 @@
 	let prevFooterLabels = $state<string[]>([]);
 	$effect(() => {
 		const labels = footerLinks.map((l) => l.label);
+		const prev = prevFooterLabels;
+		let dirty = labels.length !== prev.length;
 		footerLinks.forEach((link, i) => {
-			if (labels[i] !== prevFooterLabels[i] && link.target.trim() === '') {
+			if (!dirty && labels[i] !== prev[i] && link.target.trim() === '') {
 				const key = link.label.trim().toLowerCase();
 				if (!key) return;
 				const hit = pages.find(
 					(p) => p.id === key || p.label.toLowerCase() === key || p.title.trim().toLowerCase() === key
 				);
-				if (hit) link.target = `/${hit.id}`;
+				if (hit) {
+					link.target = `/${hit.id}`;
+					dirty = true;
+				}
 			}
 		});
-		prevFooterLabels = labels;
+		if (dirty) prevFooterLabels = labels;
 	});
 	let trustRows = $state<TrustRow[]>([{ value: '', label: '' }]);
 	let pages = $state<InnerPage[]>([
