@@ -169,6 +169,13 @@
 			parent. Never vertical-align, never manual offsets, never baseline alignment.
 			Applies to every icon+text pair: pills, buttons, nav items, list rows, stat rows.
 		</p>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Except next to paragraphs. Icon + single line → vertical center. Icon +
+			multi-line paragraph → top-align with the first line. Correct for error
+			messages, toasts, callouts. Checkbox or labeled control → aligns with the
+			first line of its label. In a card header, checkbox, label text, and title
+			share one vertical center.
+		</p>
 	</section>
 
 	<section id="structure" class="mb-12 scroll-mt-6">
