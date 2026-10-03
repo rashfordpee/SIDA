@@ -9,6 +9,7 @@
 	import Radio from '$lib/sida/components/Radio.svelte';
 	import StepIndicator from '$lib/sida/components/StepIndicator.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';
+	import MarkdownField from './MarkdownField.svelte';
 
 	interface NavItem {
 		label: string;
@@ -866,16 +867,16 @@
 											optional
 											hint="Shown as the page heading and the nav label. Defaults to the page name."
 										/>
-										<TextArea
-											label="Intro (optional)"
+										<MarkdownField
+											label="Intro"
 											bind:value={page.intro}
 											rows={2}
 											placeholder="One or two sentences."
 											optional
 											hint="Short opening line for the page."
 										/>
-										<TextArea
-											label="Body paragraphs (optional)"
+										<MarkdownField
+											label="Body paragraphs"
 											bind:value={page.body}
 											rows={4}
 											placeholder="One paragraph per line."
