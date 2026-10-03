@@ -99,13 +99,13 @@ Accordion (for FAQ — questions as headings): ⟦yes / no⟧
 
 ### A6. Footer
 
-Repeat per column (2–4 columns):
+A flat row of links at the bottom of the landing. Brand line and copyright
+are added automatically — authors list links only. Write `None` for no links.
 
 ```text
-Column title: ⟦e.g. Product⟧
-Links (label → target):
-  - ⟦About⟧ → ⟦/about⟧ (landing lives at your domain root; sub-pages are top-level paths)
-  - ⟦…⟧ → ⟦…⟧
+Footer links:
+  - ⟦FAQ⟧ → ⟦/faq⟧
+  - ⟦Help Centre⟧ → ⟦https://help.example.com⟧
 ```
 
 ## Part B — Product registration
