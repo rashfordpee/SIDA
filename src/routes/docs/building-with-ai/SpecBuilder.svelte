@@ -229,7 +229,7 @@
 	let copied = $state(false);
 
 	const CTA_HINT =
-		"If this points at /?launch=<slug>, your product must be registered. For landing-only sites, use an external URL or a path you've built.";
+		'Where this button should take the user — an external URL (https://… or mailto:…), a page within your site (/about, /faq), or the shell path /app.';
 
 	function slugify(text: string): string {
 		return text
@@ -676,7 +676,7 @@
 							<div class="flex flex-col gap-4 border-t border-line-subtle p-4">
 								<FloatingInput label="Title" bind:value={slide.title} placeholder="Payments, made simple." />
 								<TextArea
-									label="Description (optional)"
+									label="Description"
 									bind:value={slide.description}
 									rows={2}
 									placeholder="One or two sentences."
@@ -719,7 +719,7 @@
 										label="CTA 1 href"
 										bind:value={slide.cta1Href}
 										placeholder="/app or https://…"
-										hint="Where the button goes. External URL or a path you've built."
+										hint="Where this button should take the user — an external URL (https://… or mailto:…), a page within your site (/about, /faq), or the shell path /app."
 									/>
 								</div>
 								<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
@@ -735,10 +735,9 @@
 										bind:value={slide.cta2Href}
 										placeholder="/contact"
 										optional
-										hint="Where the button goes. External URL or a path you've built."
+										hint="Where this button should take the user — an external URL (https://… or mailto:…), a page within your site (/about, /faq), or the shell path /app."
 									/>
 								</div>
-								<p class="-mt-2 text-xs leading-relaxed text-ink-tertiary">{CTA_HINT}</p>
 								{#if slide.cta2Label.trim() && !slide.cta2Href.trim()}
 									<p class="-mt-2 text-xs leading-relaxed text-warning">
 										Label without a destination — fill the href before handing to the agent.
