@@ -7,7 +7,6 @@
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import Radio from '$lib/sida/components/Radio.svelte';
-	import Select from '$lib/sida/components/Select.svelte';
 	import StepIndicator from '$lib/sida/components/StepIndicator.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';
 
@@ -54,23 +53,66 @@
 	let brand = $state('');
 	let byline = $state('');
 
-	// ── Step 2: Accent (reuse or custom) ───────────────────────────────────────
-	type AccentMode = 'reuse' | 'custom';
-	let accentMode = $state<AccentMode>('reuse');
-	let reuseSlug = $state('payique');
+	// ── Step 2: Accent (one base color, 11 derived tokens) ──────────────────────
+	type RGB = [number, number, number];
+	const WHITE: RGB = [255, 255, 255];
+	const BLACK: RGB = [0, 0, 0];
 
-	const REUSE_OPTIONS = [
-		{ value: 'payique', label: 'PayIQue' },
-		{ value: 'cliniqx', label: 'ClinIQx' },
-		{ value: 'unical', label: 'UNICAL' },
-		{ value: '1school', label: '1School' }
-	];
-	const REUSE_NAMES: Record<string, string> = {
-		payique: 'PayIQue green',
-		cliniqx: 'ClinIQx blue',
-		unical: 'UNICAL navy',
-		'1school': '1School rose'
-	};
+	function parseHex(hex: string): RGB | null {
+		const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+		if (!m) return null;
+		let h = m[1];
+		if (h.length === 3) h = h
+			.split('')
+			.map((c) => c + c)
+			.join('');
+		const n = parseInt(h, 16);
+		return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+	}
+
+	function toHex(r: number, g: number, b: number): string {
+		const c = (v: number) =>
+			Math.round(Math.max(0, Math.min(255, v)))
+				.toString(16)
+				.padStart(2, '0');
+		return `#${c(r)}${c(g)}${c(b)}`;
+	}
+
+	function mix(a: RGB, b: RGB, t: number): RGB {
+		return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+	}
+
+	function toRgba(c: RGB, alpha: number): string {
+		const [r, g, b] = c.map((v) => Math.round(Math.max(0, Math.min(255, v))));
+		return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+	}
+
+	function luminance(c: RGB): number {
+		const f = (v: number) => {
+			v /= 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+		};
+		return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+	}
+
+	/** Derive all 11 tokens from one base hex. Heuristics calibrated against
+		demo/product-accents.css; every field stays overridable. */
+	function deriveAll(baseHex: string): Omit<CustomTokens, 'accent'> {
+		const base = parseHex(baseHex) ?? [14, 124, 91];
+		return {
+			hover: toHex(...mix(base, BLACK, 0.12)),
+			active: toHex(...mix(base, BLACK, 0.25)),
+			subtle: toHex(...mix(base, WHITE, 0.85)),
+			border: toHex(...mix(base, WHITE, 0.45)),
+			text: toHex(...mix(base, BLACK, 0.5)),
+			contrast: luminance(base) > 0.35 ? '#1a1c21' : '#ffffff',
+			subtle40: toRgba(mix(base, WHITE, 0.85), 0.4),
+			darkSubtle: toHex(...mix(base, BLACK, 0.8)),
+			darkBorder: toHex(...mix(base, BLACK, 0.55)),
+			darkText: toHex(...mix(base, WHITE, 0.55)),
+			darkSubtle40: toRgba(mix(base, BLACK, 0.8), 0.4)
+		};
+	}
 
 	interface CustomTokens {
 		accent: string;
@@ -101,19 +143,39 @@
 		darkSubtle40: ''
 	});
 
+	// Tracks the last derived value written per token. A field counts as
+	// author-overridden when its content differs from the last write, so
+	// editing one token never resets the others on the next base change.
+	let written = $state<Record<string, string>>({});
+	let prevBase = $state('');
+	let showAdvanced = $state(false);
+
+	$effect(() => {
+		const hex = resolveAccent(custom.accent);
+		if (!hex || hex === prevBase) return;
+		prevBase = hex;
+		const derived = deriveAll(hex);
+		for (const key of Object.keys(derived) as (keyof typeof derived)[]) {
+			if ((custom[key] ?? '') === (written[key] ?? '')) {
+				custom[key] = derived[key];
+				written[key] = derived[key];
+			}
+		}
+	});
+
 	const TOKEN_FIELDS: Array<{ key: keyof CustomTokens; label: string; hint: string; placeholder: string }> = [
-		{ key: 'accent', label: 'Accent', hint: 'The main fill for accent buttons and highlights.', placeholder: '#0E7C5B' },
-		{ key: 'hover', label: 'Accent hover', hint: 'Color when the user hovers an accent-filled element.', placeholder: '' },
-		{ key: 'active', label: 'Accent active', hint: 'Color while an accent element is pressed.', placeholder: '' },
-		{ key: 'subtle', label: 'Accent subtle', hint: 'Pale tint behind accent text and badges.', placeholder: '' },
-		{ key: 'border', label: 'Accent border', hint: 'Mid tint for outlines on subtle surfaces.', placeholder: '' },
-		{ key: 'text', label: 'Accent text', hint: 'Readable text color on the pale tint.', placeholder: '' },
-		{ key: 'contrast', label: 'Accent contrast', hint: 'Text color on the solid accent fill.', placeholder: '#ffffff' },
-		{ key: 'subtle40', label: 'Accent subtle 40', hint: 'The pale tint at 40% opacity for washes.', placeholder: '' },
-		{ key: 'darkSubtle', label: 'Dark subtle', hint: 'Dark-mode replacement for the pale tint.', placeholder: '' },
-		{ key: 'darkBorder', label: 'Dark border', hint: 'Dark-mode replacement for the mid tint.', placeholder: '' },
-		{ key: 'darkText', label: 'Dark text', hint: 'Dark-mode bright text readable on dark tints.', placeholder: '' },
-		{ key: 'darkSubtle40', label: 'Dark subtle 40', hint: 'Dark-mode wash tint at 40% opacity.', placeholder: '' }
+		{ key: 'accent', label: 'Accent', hint: 'The brand color. Fills primary buttons, active links, and accent-bordered chips.', placeholder: '#0E7C5B' },
+		{ key: 'hover', label: 'Accent hover', hint: 'Slightly darker. Applied when hovering an accent-filled button or link.', placeholder: '' },
+		{ key: 'active', label: 'Accent active', hint: 'Darker still. Applied when pressing a button.', placeholder: '' },
+		{ key: 'subtle', label: 'Accent subtle', hint: 'Pale tint. Sits behind selected nav items and active list rows.', placeholder: '' },
+		{ key: 'border', label: 'Accent border', hint: 'Mid tint. Border on selected items and accent chips.', placeholder: '' },
+		{ key: 'text', label: 'Accent text', hint: 'Readable text color for text sitting on the subtle tint.', placeholder: '' },
+		{ key: 'contrast', label: 'Accent contrast', hint: 'Text color that sits on the accent. Keep #ffffff unless your accent is near-white.', placeholder: '#ffffff' },
+		{ key: 'subtle40', label: 'Accent subtle 40', hint: 'Same as accent subtle, at 40% opacity. Reserved for layered washes.', placeholder: '' },
+		{ key: 'darkSubtle', label: 'Dark subtle', hint: 'Same role as the light token, adjusted for dark surfaces (landings render dark).', placeholder: '' },
+		{ key: 'darkBorder', label: 'Dark border', hint: 'Same role as the light token, adjusted for dark surfaces (landings render dark).', placeholder: '' },
+		{ key: 'darkText', label: 'Dark text', hint: 'Same role as the light token, adjusted for dark surfaces (landings render dark).', placeholder: '' },
+		{ key: 'darkSubtle40', label: 'Dark subtle 40', hint: 'Same role as the light token, adjusted for dark surfaces (landings render dark).', placeholder: '' }
 	];
 
 	// ── Step 3: Hero slides ─────────────────────────────────────────────────────
@@ -198,12 +260,10 @@
 		return ACCENT_NAMES[t.toLowerCase()] ?? null;
 	}
 
-	/** Effective base accent: reuse scope hex, or the custom accent token. */
-	const effectiveAccent = $derived(
-		accentMode === 'reuse' ? (ACCENT_NAMES[reuseSlug] ?? '') : resolveAccent(custom.accent) ?? ''
-	);
+	/** Effective base accent hex (resolved name or raw hex), else ''. */
+	const effectiveAccent = $derived(resolveAccent(custom.accent) ?? '');
 	const accentWarning = $derived(
-		accentMode === 'custom' && custom.accent.trim() && !resolveAccent(custom.accent)
+		custom.accent.trim() && !resolveAccent(custom.accent)
 			? `Couldn't match "${custom.accent.trim()}" to a hex — kept as written.`
 			: ''
 	);
@@ -213,17 +273,19 @@
 		return resolveAccent(raw) ?? '';
 	}
 
-	/** Inline custom properties driving the live preview (light mode only). */
+	/** Inline custom properties driving the dark live preview (the mode
+		landings render). Base tokens apply directly; subtle/border/text take
+		the dark variants. */
 	const previewStyle = $derived(
 		[
 			['--sida-product-accent', tokenHex(custom.accent)],
 			['--sida-product-accent-hover', tokenHex(custom.hover)],
 			['--sida-product-accent-active', tokenHex(custom.active)],
-			['--sida-product-accent-subtle', tokenHex(custom.subtle)],
-			['--sida-product-accent-border', tokenHex(custom.border)],
-			['--sida-product-accent-text', tokenHex(custom.text)],
+			['--sida-product-accent-subtle', tokenHex(custom.darkSubtle)],
+			['--sida-product-accent-border', tokenHex(custom.darkBorder)],
+			['--sida-product-accent-text', tokenHex(custom.darkText)],
 			['--sida-product-accent-contrast', tokenHex(custom.contrast)],
-			['--sida-product-accent-subtle-40', tokenHex(custom.subtle40)]
+			['--sida-product-accent-subtle-40', tokenHex(custom.darkSubtle40)]
 		]
 			.filter(([, v]) => v !== '')
 			.map(([k, v]) => `${k}:${v}`)
@@ -239,7 +301,7 @@
 
 	const stepValid = $derived.by(() => {
 		if (step === 1) return name.trim() !== '' && slug.trim() !== '' && monogram.trim() !== '';
-		if (step === 2) return accentMode === 'reuse' || custom.accent.trim() !== '';
+		if (step === 2) return custom.accent.trim() !== '';
 		if (step === 3)
 			return (
 				slides.length > 0 &&
@@ -265,8 +327,8 @@
 		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
 		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
-		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${accentMode === 'reuse' ? reuseSlug : slugId}\` |`);
-		if (accentMode === 'custom') {
+		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
+		{
 			const lightRows: Array<[string, string]> = [
 				['--sida-product-accent', tokenHex(custom.accent)],
 				['--sida-product-accent-hover', tokenHex(custom.hover)],
@@ -382,12 +444,10 @@
 			if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 			lines.push('');
 			lines.push('### B2. Accent color preference', '');
-			if (accentMode === 'reuse') {
+			if (custom.accent.trim()) {
 				lines.push(
-					`- Preferred accent color: ${REUSE_NAMES[reuseSlug] ?? reuseSlug} (\`sida-product-${reuseSlug}\`, ${ACCENT_NAMES[reuseSlug] ?? ''})`
+					`- Preferred accent color: ${name.trim() || 'Product'} (\`${resolveAccent(custom.accent) ?? custom.accent.trim()}\`)`
 				);
-			} else if (custom.accent.trim()) {
-				lines.push(`- Preferred accent color: \`${resolveAccent(custom.accent) ?? custom.accent.trim()}\``);
 			}
 			lines.push('');
 			lines.push('### B3. Navigation', '');
@@ -521,45 +581,57 @@
 		<section aria-label="Accent">
 			<h3 class="mb-1 text-base font-semibold text-ink">Accent</h3>
 			<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-				Reuse an existing accent scope, or define custom tokens for your product.
+				Pick one brand color. The other eleven tokens derive automatically —
+				tune them under Advanced only if you want.
 			</p>
 			<div class="flex flex-col gap-4">
-				<Radio
-					label="Accent source"
-					options={[
-						{ value: 'reuse', label: 'Reuse an existing accent' },
-						{ value: 'custom', label: 'Define a custom accent' }
-					]}
-					bind:value={accentMode}
+				<FloatingInput
+					label="Accent color"
+					bind:value={custom.accent}
+					placeholder="#0E7C5B"
+					hint="The brand color. Fills primary buttons, active links, and accent-bordered chips."
 				/>
-				{#if accentMode === 'reuse'}
-					<Select label="Existing accent" options={REUSE_OPTIONS} bind:value={reuseSlug} />
-				{:else}
+				{#if accentWarning}
+					<p class="-mt-2 text-xs leading-relaxed text-warning">{accentWarning}</p>
+				{/if}
+				<div>
+					<Button variant="secondary" onclick={() => (showAdvanced = !showAdvanced)}>
+						{showAdvanced ? 'Hide advanced tokens' : 'Advanced: tune derived tokens'}
+					</Button>
+				</div>
+				{#if showAdvanced}
 					<div class="grid gap-4 sm:grid-cols-2">
 						{#each TOKEN_FIELDS as field (field.key)}
-							<FloatingInput
-								label={field.label}
-								bind:value={custom[field.key]}
-								placeholder={field.placeholder}
-								hint={field.hint}
-							/>
+							{#if field.key !== 'accent'}
+								<FloatingInput
+									label={field.label}
+									bind:value={custom[field.key]}
+									placeholder={field.placeholder}
+									hint={field.hint}
+								/>
+							{/if}
 						{/each}
 					</div>
-					{#if accentWarning}
-						<p class="-mt-2 text-xs leading-relaxed text-warning">{accentWarning}</p>
-					{/if}
-					<div>
-						<p class="mb-2 text-sm font-medium text-ink">Live preview (light mode)</p>
-						<div
-							class="flex flex-wrap items-center gap-3 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-4"
-							style={previewStyle}
-						>
-							<Button>Get started</Button>
-							<Hyperlink href="#">Learn more</Hyperlink>
-							<Pill tone="accent">New</Pill>
-						</div>
-					</div>
 				{/if}
+				<div>
+					<p class="mb-2 text-sm font-medium text-ink">Preview (dark, as landings render)</p>
+					<div
+						class="theme-dark flex flex-wrap items-center gap-3 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-4"
+						style={previewStyle}
+					>
+						<Button>Get started</Button>
+						<span class="bg-accent-subtle px-2 py-1 text-sm font-medium text-accent-text">
+							<Hyperlink href="#">Learn more</Hyperlink>
+						</span>
+						<Pill tone="accent" class="border border-accent-border">New</Pill>
+						<span
+							class="rounded-[var(--sida-radius-xs)] px-2 py-1 text-xs text-ink-secondary"
+							style="background-color: var(--sida-product-accent-subtle-40)"
+						>
+							Early access
+						</span>
+					</div>
+				</div>
 			</div>
 		</section>
 	{/if}
