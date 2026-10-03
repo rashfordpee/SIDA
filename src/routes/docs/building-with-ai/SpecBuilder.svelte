@@ -29,6 +29,14 @@
 		value: string;
 		label: string;
 	}
+	interface FooterLink {
+		label: string;
+		target: string;
+	}
+	interface FooterColumn {
+		title: string;
+		links: FooterLink[];
+	}
 	interface InnerPage {
 		id: string;
 		label: string;
@@ -213,7 +221,7 @@
 	let openSlide = $state(0);
 
 	// ── Step 4: Pages ───────────────────────────────────────────────────────
-	let footerCols = $state('');
+	let footerCols = $state<FooterColumn[]>([{ title: '', links: [{ label: '', target: '' }] }]);
 	let trustRows = $state<TrustRow[]>([{ value: '', label: '' }]);
 	let pages = $state<InnerPage[]>([
 		{ id: 'about', label: 'About', title: '', included: true, intro: '', body: '', accordion: false },
@@ -434,16 +442,23 @@
 			}
 		}
 		lines.push('### A6. Footer', '');
-		const cols = footerCols
-			.split('\n')
-			.map((l) => l.trim())
-			.filter((l) => l.length > 0);
-		if (cols.length === 0) {
+		const filledCols = footerCols.filter(
+			(c) => c.title.trim() || c.links.some((l) => l.label.trim() || l.target.trim())
+		);
+		if (filledCols.length === 0) {
 			lines.push('None', '');
 		} else {
-			for (const c of cols) {
-				lines.push(`Column title: ${c}`);
-				lines.push('Links: None');
+			for (const c of filledCols) {
+				if (c.title.trim()) lines.push(`Column title: ${c.title.trim()}`);
+				const filledLinks = c.links.filter((l) => l.label.trim() || l.target.trim());
+				if (filledLinks.length === 0) {
+					lines.push('Links: None');
+				} else {
+					lines.push('Links:');
+					for (const l of filledLinks) {
+						if (l.label.trim()) lines.push(`  - ${l.label.trim()} → ${l.target.trim()}`);
+					}
+				}
 			}
 			lines.push('');
 		}
@@ -880,13 +895,50 @@
 						{/each}
 					</div>
 				</div>
-				<TextArea
-					label="Footer columns"
-					bind:value={footerCols}
-					rows={3}
-					placeholder="One column title per line."
-					helper="One column per line."
-				/>
+			<div>
+					<p class="mb-2 text-sm font-medium text-ink">Footer columns</p>
+					<div class="flex flex-col gap-3">
+						{#each footerCols as col, ci (ci)}
+							<div class="flex flex-col gap-2 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3 [--field-surface:var(--sida-surface-panel)]">
+								<div class="flex items-center gap-2">
+									<div class="min-w-0 flex-1">
+										<FloatingInput label="Column title" bind:value={col.title} placeholder="Product" />
+									</div>
+									<IconButton label="Remove footer column" onclick={() => footerCols.splice(ci, 1)}>
+										<X class="size-4" aria-hidden="true" />
+									</IconButton>
+								</div>
+								{#each col.links as link, li (li)}
+									<div class="flex items-center gap-2">
+										<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+											<FloatingInput label="Link label" bind:value={link.label} placeholder="About" />
+											<FloatingInput label="Link target" bind:value={link.target} placeholder="/about" />
+										</div>
+										<IconButton label="Remove footer link" onclick={() => col.links.splice(li, 1)}>
+											<X class="size-4" aria-hidden="true" />
+										</IconButton>
+									</div>
+								{/each}
+								<Button
+									variant="ghost"
+									onclick={() => col.links.push({ label: '', target: '' })}
+									class="self-start"
+								>
+									{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
+									Add link
+								</Button>
+							</div>
+						{/each}
+					</div>
+					<Button
+						variant="ghost"
+						onclick={() => footerCols.push({ title: '', links: [{ label: '', target: '' }] })}
+						class="mt-2"
+					>
+						{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
+						Add column
+					</Button>
+				</div>
 			</div>
 		</section>
 	{/if}
