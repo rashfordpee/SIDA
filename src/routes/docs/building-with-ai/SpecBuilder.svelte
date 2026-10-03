@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, ChevronDown, ChevronRight, Copy, Download, Plus, X } from 'lucide-svelte';
+	import { Check, ChevronDown, ChevronRight, Copy, Download, Plus, Settings, X } from 'lucide-svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import Checkbox from '$lib/sida/components/Checkbox.svelte';
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';
@@ -149,6 +149,7 @@
 	let written = $state<Record<string, string>>({});
 	let prevBase = $state('');
 	let showAdvanced = $state(false);
+	const advancedId = crypto.randomUUID();
 
 	$effect(() => {
 		const hex = resolveAccent(custom.accent);
@@ -595,26 +596,24 @@
 					<p class="-mt-2 text-xs leading-relaxed text-warning">{accentWarning}</p>
 				{/if}
 				<div>
-					<Button variant="secondary" onclick={() => (showAdvanced = !showAdvanced)}>
-						{showAdvanced ? 'Hide advanced tokens' : 'Advanced: tune derived tokens'}
-					</Button>
-				</div>
-				{#if showAdvanced}
-					<div class="grid gap-4 sm:grid-cols-2">
-						{#each TOKEN_FIELDS as field (field.key)}
-							{#if field.key !== 'accent'}
-								<FloatingInput
-									label={field.label}
-									bind:value={custom[field.key]}
-									placeholder={field.placeholder}
-									hint={field.hint}
-								/>
+					<div class="mb-2 flex items-center justify-between gap-2">
+						<p class="text-sm font-medium text-ink">Preview (dark, as landings render)</p>
+						<IconButton
+							label={showAdvanced ? 'Hide advanced tokens' : 'Show advanced tokens'}
+							aria-expanded={showAdvanced}
+							aria-controls={advancedId}
+							onclick={() => (showAdvanced = !showAdvanced)}
+							onkeydown={(e: KeyboardEvent) => {
+								if (e.key === 'Escape') showAdvanced = false;
+							}}
+						>
+							{#if showAdvanced}
+								<X class="size-4" aria-hidden="true" />
+							{:else}
+								<Settings class="size-4" aria-hidden="true" />
 							{/if}
-						{/each}
+						</IconButton>
 					</div>
-				{/if}
-				<div>
-					<p class="mb-2 text-sm font-medium text-ink">Preview (dark, as landings render)</p>
 					<div
 						class="theme-dark flex flex-wrap items-center gap-3 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-4"
 						style={previewStyle}
@@ -631,6 +630,20 @@
 							Early access
 						</span>
 					</div>
+					{#if showAdvanced}
+						<div id={advancedId} class="mt-3 grid gap-4 sm:grid-cols-2">
+							{#each TOKEN_FIELDS as field (field.key)}
+								{#if field.key !== 'accent'}
+									<FloatingInput
+										label={field.label}
+										bind:value={custom[field.key]}
+										placeholder={field.placeholder}
+										hint={field.hint}
+									/>
+								{/if}
+							{/each}
+						</div>
+					{/if}
 				</div>
 			</div>
 		</section>
