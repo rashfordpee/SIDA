@@ -941,13 +941,10 @@
 		<section aria-label="Shell registration">
 			<h3 class="mb-1 text-base font-semibold text-ink">Shell <span class="font-normal text-ink-tertiary">(optional)</span></h3>
 			<p class="mb-4 text-sm leading-relaxed text-ink-secondary">
-				Part B of the spec. Skip it for a landing-only site.
+				Add this only if your product has a transactional app behind the landing.
 			</p>
 			{#if !showShell}
 				<Button variant="secondary" onclick={() => (showShell = true)}>Add a shell to this product</Button>
-				<p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-					Landing-only product. Continue to finish.
-				</p>
 			{:else}
 				<div class="flex flex-col gap-6">
 					<div>
