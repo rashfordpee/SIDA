@@ -149,7 +149,7 @@
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">—</code>
 					until values are verified — never invent numbers), the standard inner
 					pages (About, Features, FAQ, Contact, Privacy, Terms) and footer
-					columns. Your job here is writing; the agent handles assets and wiring.
+					links. Your job here is writing; the agent handles assets and wiring.
 				</p>
 			</div>
 			<div>
@@ -306,7 +306,9 @@
 			zero pages, and zero landing content. Register pages
 			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerPage</code>)
 			before products, because product validation rejects nav items whose
-			pageId is not yet registered; register landing content with
+			pageId is not yet registered — the developer assigns pageIds when
+			registering pages with registerPage;
+			the form never asks the author for them; register landing content with
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerLandingContent</code>.
 			This repo's demo wires all four reference products this way in
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/registry.ts</code>
