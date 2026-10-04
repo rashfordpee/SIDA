@@ -39,6 +39,7 @@ There is **no test framework and no linter**. `check` + `build` are the only gat
 - **Conversation understands intent, structured workflows complete work.** The Command Centre composer is the front door; understood intents open structured workflows with steps, validation, and confirm-on-leave.
 - **Where non-developers write content, allowlist permitted tags and components; everything else is denied by default.** Never escape-and-render.
 - **Navigation targets, page references, and icons resolve through registries (`registerPage`, `pageRegistry`, `iconRegistry`).** Dangling references throw at startup — never render an empty page silently.
+- **The switcher model: one product per deployment.** External products link to their own domain; internal mode is demo-only for multi-product hosting. Do not describe the switcher as swapping products under one shell — that is the old model. Products register into a shared shell; they do not swap underneath it.
 - The Design Principles page (`src/routes/docs/principles/+page.svelte`) is the full principles list. The rules in this section are the same principles in agent-law form. When a principle is added or changed, update both in the same commit.
 
 ## Gotchas
