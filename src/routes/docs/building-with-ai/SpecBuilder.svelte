@@ -33,6 +33,8 @@
 	interface FooterLink {
 		label: string;
 		target: string;
+		/** last auto-written target (never emitted) — manual edits diverge from it */
+		auto: string;
 	}
 	interface InnerPage {
 		id: string;
@@ -218,7 +220,7 @@
 	let openSlide = $state(0);
 
 	// ── Step 4: Pages ───────────────────────────────────────────────────────
-	let footerLinks = $state<FooterLink[]>([{ label: '', target: '' }]);
+	let footerLinks = $state<FooterLink[]>([{ label: '', target: '', auto: '' }]);
 
 	/** Auto-fill a link target from the inner pages (About → /about). Only
 		fills blank targets, so an author-typed target is never overwritten.
@@ -229,17 +231,19 @@
 		const prev = prevFooterLabels;
 		let dirty = labels.length !== prev.length;
 		footerLinks.forEach((link, i) => {
-			if (!dirty && labels[i] !== prev[i] && link.target.trim() === '') {
-				const key = link.label.trim().toLowerCase();
-				if (!key) return;
-				const hit = pages.find(
-					(p) => p.id === key || p.label.toLowerCase() === key || p.title.trim().toLowerCase() === key
-				);
-				if (hit) {
-					link.target = `/${hit.id}`;
-					dirty = true;
-				}
-			}
+			if (dirty || labels[i] === prev[i]) return;
+			const key = link.label.trim().toLowerCase();
+			const hit = key
+				? pages.find(
+						(p) => p.id === key || p.label.toLowerCase() === key || p.title.trim().toLowerCase() === key
+					)
+				: undefined;
+			const auto = hit ? `/${hit.id}` : '';
+			// Write only blank or auto-filled targets — a manual edit
+			// diverges from auto and is never overwritten.
+			if (link.target.trim() === '' || link.target === link.auto) link.target = auto;
+			link.auto = auto;
+			dirty = true;
 		});
 		if (dirty) prevFooterLabels = labels;
 	});
@@ -926,7 +930,7 @@
 					</div>
 					<Button
 						variant="ghost"
-						onclick={() => footerLinks.push({ label: '', target: '' })}
+						onclick={() => footerLinks.push({ label: '', target: '', auto: '' })}
 						class="mt-2"
 					>
 						{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
