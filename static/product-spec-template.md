@@ -149,8 +149,8 @@ Valid icon names include: `home`, `credit-card`, `send-horizontal`,
 the agent extends the registry.)
 
 Valid `pageId` values today: `transactions`, `appointments`, `patients`,
-`governance`. Omit `pageId` for views the agent should scaffold as new, and
-describe each custom view under B6.
+`governance`. Omit `pageId` for views the agent should scaffold as new
+(the shell falls back to a ModuleView placeholder).
 
 ```text
 Group 1:
@@ -185,25 +185,13 @@ provide labels only, never command strings.
 
 ### B5. Profile fields (optional — write `None` if so)
 
-Extra product-specific rows on the Profile page. Each: `label` (non-empty),
-`value` (string).
+Labels shown on the Profile page (Blood group, Genotype). Values are filled
+at runtime by authentication — authors supply labels only.
 
 ```text
-- label: ⟦e.g. Account number⟧
-  value: ⟦e.g. 0123456789⟧
-```
-
-### B6. Custom views (only if B3 omits `pageId` anywhere)
-
-For each custom view: its nav `id`, a title, a one-paragraph description of what
-the page shows and does, and the key data it displays (mock data is fine —
-SIDA is a front-end scaffold; the agent will note where real data plugs in).
-
-```text
-View id: ⟦must match the nav item id in B3⟧
-Title:   ⟦…⟧
-What it shows: ⟦…⟧
-Key data: ⟦…⟧
+Profile fields:
+  - ⟦Blood group⟧
+  - ⟦Genotype⟧
 ```
 
 ---

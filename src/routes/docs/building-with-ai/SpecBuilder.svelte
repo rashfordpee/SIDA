@@ -13,7 +13,6 @@
 
 	interface NavItem {
 		label: string;
-		pageId: string;
 	}
 	interface NavGroup {
 		label: string;
@@ -24,7 +23,6 @@
 	}
 	interface ProfileField {
 		label: string;
-		value: string;
 	}
 	interface TrustRow {
 		value: string;
@@ -260,9 +258,30 @@
 
 	// ── Step 5: Shell (optional) ────────────────────────────────────────────
 	let showShell = $state(false);
-	let navGroups = $state<NavGroup[]>([{ label: '', items: [{ label: '', pageId: '' }] }]);
+	let confirmHideShell = $state(false);
+
+	function shellHasContent(): boolean {
+		return (
+			navGroups.some((g) => g.label.trim() || g.items.some((i) => i.label.trim())) ||
+			hotActions.some((a) => a.label.trim()) ||
+			profileFields.some((f) => f.label.trim())
+		);
+	}
+
+	function requestHideShell() {
+		if (shellHasContent() && !confirmHideShell) {
+			confirmHideShell = true;
+			return;
+		}
+		navGroups = [{ label: '', items: [{ label: '' }] }];
+		hotActions = [{ label: '' }];
+		profileFields = [{ label: '' }];
+		showShell = false;
+		confirmHideShell = false;
+	}
+	let navGroups = $state<NavGroup[]>([{ label: '', items: [{ label: '' }] }]);
 	let hotActions = $state<HotAction[]>([{ label: '' }]);
-	let profileFields = $state<ProfileField[]>([{ label: '', value: '' }]);
+	let profileFields = $state<ProfileField[]>([{ label: '' }]);
 
 	let copied = $state(false);
 
@@ -336,9 +355,9 @@
 
 	const hasShell = $derived(
 		showShell &&
-			(navGroups.some((g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())) ||
+			(navGroups.some((g) => g.label.trim() || g.items.some((i) => i.label.trim())) ||
 				hotActions.some((a) => a.label.trim()) ||
-				profileFields.some((f) => f.label.trim() || f.value.trim()))
+				profileFields.some((f) => f.label.trim()))
 	);
 
 	const stepValid = $derived.by(() => {
@@ -501,7 +520,7 @@
 			lines.push('');
 			lines.push('### B3. Navigation', '');
 			const filledGroups = navGroups.filter(
-				(g) => g.label.trim() || g.items.some((i) => i.label.trim() || i.pageId.trim())
+				(g) => g.label.trim() || g.items.some((i) => i.label.trim())
 			);
 			if (filledGroups.length === 0) {
 				lines.push('None', '');
@@ -512,7 +531,7 @@
 					if (groupId) lines.push(`  id:    ${groupId}`);
 					if (g.label.trim()) lines.push(`  label: ${g.label.trim()}`);
 					lines.push('  Items:');
-					const filledItems = g.items.filter((i) => i.label.trim() || i.pageId.trim());
+					const filledItems = g.items.filter((i) => i.label.trim());
 					if (filledItems.length === 0) {
 						lines.push('    - None');
 					}
@@ -520,7 +539,6 @@
 						const itemId = slugify(item.label);
 						if (itemId) lines.push(`    - id:    ${itemId}`);
 						if (item.label.trim()) lines.push(`      label: ${item.label.trim()}`);
-						if (item.pageId.trim()) lines.push(`      pageId: ${item.pageId.trim()}`);
 					}
 					lines.push('');
 				});
@@ -538,18 +556,16 @@
 				lines.push('');
 			}
 			lines.push('### B5. Profile fields', '');
-			const filledProfile = profileFields.filter((f) => f.label.trim() || f.value.trim());
+			const filledProfile = profileFields.filter((f) => f.label.trim());
 			if (filledProfile.length === 0) {
-				lines.push('None', '');
+				lines.push('Profile fields: None', '');
 			} else {
+				lines.push('Profile fields:');
 				for (const f of filledProfile) {
-					if (f.label.trim()) lines.push(`- label: ${f.label.trim()}`);
-					if (f.value.trim()) lines.push(`  value: ${f.value.trim()}`);
+					lines.push(`  - ${f.label.trim()}`);
 				}
 				lines.push('');
 			}
-			lines.push('### B6. Custom views', '');
-			lines.push('None', '');
 			lines.push('---', '');
 		}
 		return lines.join('\n');
@@ -954,7 +970,24 @@
 			{#if !showShell}
 				<Button variant="secondary" onclick={() => (showShell = true)}>Add a shell to this product</Button>
 			{:else}
-				<div class="flex flex-col gap-6">
+				{#if !confirmHideShell}
+					<div class="flex flex-wrap items-center gap-2">
+						<Button variant="ghost" onclick={requestHideShell}>Hide shell</Button>
+					</div>
+				{/if}
+				{#if confirmHideShell}
+					<div class="mt-2 flex max-w-2xl flex-wrap items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-default bg-panel p-3">
+						<p class="text-sm text-ink">Hiding will clear the shell fields. Continue?</p>
+						<Button variant="secondary" onclick={requestHideShell}>Continue</Button>
+						<Button
+							variant="ghost"
+							onclick={() => (confirmHideShell = false)}
+						>
+							Keep editing
+						</Button>
+					</div>
+				{/if}
+				<div class="mt-4 flex flex-col gap-6">
 					<div>
 						<p class="mb-2 text-sm font-medium text-ink">Nav groups</p>
 						<div class="flex flex-col gap-3">
@@ -975,19 +1008,12 @@
 									</div>
 									{#each group.items as item, ii (ii)}
 										<div class="flex items-center gap-2">
-											<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+											<div class="min-w-0 flex-1">
 												<FloatingInput
 													label="Item label"
 													bind:value={item.label}
 													placeholder="Home"
 													hint="One nav item the user clicks. Example: Appointments."
-												/>
-												<FloatingInput
-													label="Page ID"
-													bind:value={item.pageId}
-													placeholder="Omit for new views"
-													optional
-													hint="The code name of the page this item opens. Leave blank if the page isn't built yet — a placeholder renders until then."
 												/>
 											</div>
 											<IconButton label="Remove nav item" onclick={() => group.items.splice(ii, 1)}>
@@ -995,14 +1021,14 @@
 											</IconButton>
 										</div>
 									{/each}
-									<Button variant="ghost" onclick={() => group.items.push({ label: '', pageId: '' })} class="self-start">
+									<Button variant="ghost" onclick={() => group.items.push({ label: '' })} class="self-start">
 										{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
 										Add item
 									</Button>
 								</div>
 							{/each}
 						</div>
-						<Button variant="ghost" onclick={() => navGroups.push({ label: '', items: [{ label: '', pageId: '' }] })} class="mt-2">
+						<Button variant="ghost" 						onclick={() => navGroups.push({ label: '', items: [{ label: '' }] })} class="mt-2">
 							{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
 							Add group
 						</Button>
@@ -1036,9 +1062,13 @@
 						<div class="flex flex-col gap-2">
 							{#each profileFields as field, i (i)}
 								<div class="flex items-center gap-2">
-									<div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-										<FloatingInput label="Label" bind:value={field.label} placeholder="Account number" />
-										<FloatingInput label="Value" bind:value={field.value} placeholder="0123456789" />
+									<div class="min-w-0 flex-1">
+										<FloatingInput
+											label="Label"
+											bind:value={field.label}
+											placeholder="Blood group"
+											hint="Fields shown on the profile page. Values are filled at runtime by authentication."
+										/>
 									</div>
 									<IconButton label="Remove profile field" onclick={() => profileFields.splice(i, 1)}>
 										<X class="size-4" aria-hidden="true" />
@@ -1046,7 +1076,7 @@
 								</div>
 							{/each}
 						</div>
-						<Button variant="ghost" onclick={() => profileFields.push({ label: '', value: '' })} class="mt-2">
+						<Button variant="ghost" onclick={() => profileFields.push({ label: '' })} class="mt-2">
 							{#snippet startIcon()}<Plus class="size-4" aria-hidden="true" />{/snippet}
 							Add profile field
 						</Button>
