@@ -20,7 +20,7 @@ npm run build      # production build
 
 ## The concept
 
-SIDA provides **one recognisable YOUreka experience across products.** Product configuration — navigation, hot actions, InfoNET, command suggestions, accent — swaps under the same shell, the same components, and the same interaction discipline. There is one shell, not one shell per product.
+SIDA provides **one recognisable YOUreka experience across products.** Product configuration — navigation, hot actions, InfoNET, command suggestions, accent — registers into the same shell, the same components, and the same interaction discipline. One shared shell, one product per deployment — each product lives at its own URL.
 
 ## The spatial doctrine
 

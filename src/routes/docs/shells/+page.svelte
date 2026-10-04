@@ -53,11 +53,11 @@
 		<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5">
 			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Header — shared context bar</strong> — The top bar. It shows your product name, the product switcher, the
 					light/dark toggle, and the profile entry. On mobile it also opens the
-					navigation drawer and shows the active chat title. The switcher lists
-					every registered product: internal ones switch SPA state, external
-					ones (marked with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>)
-					link out to their domain — and hides itself when one or fewer
+				navigation drawer and shows the active chat title. The switcher lists
+				every registered product: external ones link out to their domain;
+				internal ones (demo multi-product hosting) switch SPA state. External entries are marked with
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>
+					— and the switcher hides itself when one or fewer
 					internal products are registered. Override per mount with
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.</li>
 			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Left rail — product navigation</strong> — Your product's navigation, hosting
