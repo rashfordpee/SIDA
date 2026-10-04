@@ -308,6 +308,10 @@
 
 	/** Resolved value per custom token (hex passthrough or name map), else ''. */
 	function tokenHex(raw: string): string {
+		const t = raw.trim();
+		// Computed rgba()/rgb() values (derivation output) pass through —
+		// safe by construction, never user HTML.
+		if (/^rgba?\([^)]*\)$/i.test(t)) return t;
 		return resolveAccent(raw) ?? '';
 	}
 
