@@ -40,11 +40,10 @@ export function validateProduct(config: ProductConfig): string[] {
 	if (!nonEmpty(config.id)) at('id', 'must be a non-empty string');
 	if (!nonEmpty(config.name)) at('name', 'must be a non-empty string');
 	if (!nonEmpty(config.monogram)) at('monogram', 'must be a non-empty string');
-	if (!nonEmpty(config.accentLabel)) at('accentLabel', 'must be a non-empty string');
 	if (!nonEmpty(config.brand)) at('brand', 'must be a non-empty string');
 	if (!nonEmpty(config.tagline)) at('tagline', 'must be a non-empty string');
-	if (typeof config.members !== 'number' || config.members < 0)
-		at('members', 'must be a number >= 0');
+	if (config.members !== undefined && (typeof config.members !== 'number' || config.members < 0))
+		at('members', 'must be a number >= 0 when provided');
 	if (!config.logo) at('logo', 'must be a lucide-svelte icon component');
 	if (config.externalUrl !== undefined) {
 		let url: URL | null = null;

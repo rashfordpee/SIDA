@@ -55,13 +55,14 @@ export interface ProductConfig {
 	id: ProductId;
 	name: string;
 	monogram: string;
-	/** accent role label for the presentation controls */
-	accentLabel: string;
+	/** accent role label for the presentation controls (optional, unrendered) */
+	accentLabel?: string;
 	/** community/ecosystem sub-brand, e.g. PayIQue by YOUreka */
 	brand: string;
 	/** one-line description of the product's focus for switch/card surfaces */
 	tagline: string;
-	members: number;
+	/** member count (optional, unrendered — kept for future surfaces) */
+	members?: number;
 	logo: IconComponent;
 	/** Deployed URL of this product when it lives on its own domain/site
 	 *  (the real deployment model: one product per domain). Absent = internal
