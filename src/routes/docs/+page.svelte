@@ -53,29 +53,85 @@
 
 	<!-- Installation -->
 	<section id="installation" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Installation</h2>
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Installation (into a SvelteKit project)</h2>
 
 		<div class="flex flex-col gap-6">
+			<div class="flex flex-col gap-3">
+				<h3 class="text-sm font-semibold text-ink">0. Create a SvelteKit project</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					SIDA installs into an existing SvelteKit app. If you don't have one yet,
+					create it first:
+				</p>
+				<CodeBlock
+					code={`npx sv create my-product\ncd my-product`}
+					prefix="$"
+					label="Copy project scaffold commands"
+				/>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Answer the prompts (SvelteKit, TypeScript, no extras needed). You now
+					have a project with a package.json, a src/ directory, and a dev server.
+					Then continue below.
+				</p>
+			</div>
+
 			<div class="flex flex-col gap-3">
 				<h3 class="text-sm font-semibold text-ink">1. Configure the GitHub Packages registry</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					SIDA lives on GitHub Packages, not the public npm registry. That means npm
-					needs a login entry before it can find the package. Add this to your
-					project's
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">.npmrc</code>
-					(or
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.npmrc</code>):
+					needs a login entry before it can find the package. Get the token in place:
+				</p>
+				<p class="text-sm font-semibold text-ink">For local development</p>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Put your token directly in <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.npmrc</code>
+					(your home directory, not the project):
 				</p>
 				<CodeBlock
-					code={`@rashfordpee:registry=https://npm.pkg.github.com/\n//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
-					label="Copy .npmrc registry config"
+					code={`@rashfordpee:registry=https://npm.pkg.github.com/\n//npm.pkg.github.com/:_authToken=ghp_YOUR_TOKEN`}
+					label="Copy local .npmrc registry config"
 				/>
-				<p class="text-sm leading-relaxed text-ink-tertiary">
-					Set <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
-					to a GitHub personal access token with the
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Replace <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ghp_YOUR_TOKEN</code>
+					with a personal access token that has
 					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">read:packages</code>
-					permission. Or log in once with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">npm login --scope=@rashfordpee --registry=https://npm.pkg.github.com</code>.
+					scope (add
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">write:packages</code>
+					if you will publish). Every dev uses their own token — never share one.
+					The token must be a <em>classic</em> token (starts with
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ghp_</code>) —
+					fine-grained tokens (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">github_pat_</code>)
+					do not work with GitHub Packages for npm.
+				</p>
+				<p class="text-sm font-semibold text-ink">For CI / build servers</p>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Reference the token as an environment variable so it isn't committed:
+				</p>
+				<CodeBlock
+					code={`//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
+					label="Copy CI .npmrc registry config"
+				/>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Set <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
+					in your CI provider's environment settings (Vercel, GitHub Actions, etc.).
+					Setting it in your terminal:
+				</p>
+				<CodeBlock
+					code={`export GITHUB_TOKEN=ghp_YOUR_TOKEN`}
+					prefix="$"
+					label="Copy token export command"
+				/>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					That sets it for the current terminal session only. To set it
+					permanently, add the same line to your shell profile
+					(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.bashrc</code> or
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.zshrc</code>).
+					New terminals will pick it up automatically. For CI providers, add
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
+					to the project's environment variables in the provider's dashboard —
+					not in a shell.
+				</p>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					The token grants npm permission. It does NOT grant access to the package
+					— the package owner adds you as a collaborator separately.
 				</p>
 			</div>
 

@@ -92,7 +92,8 @@
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The fastest way to add a product to SIDA is with an AI coding agent. You
 			describe your product by filling in one template file; the agent reads it
-			and builds everything.
+			and builds everything. This walkthrough assumes a SvelteKit project —
+			<a href="/docs#installation" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">see Installation to create one</a>.
 		</p>
 		<div class="mt-2 flex flex-wrap items-center gap-2">
 			<Button href="/docs" variant="secondary">Back to Overview</Button>
