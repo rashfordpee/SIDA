@@ -119,8 +119,6 @@ Footer links:
 | `monogram` | `⟦Single letter, e.g. M⟧` | Non-empty string. Shown where space is tight. |
 | `brand` | `⟦e.g. My Product, a YOUreka product⟧` | Non-empty string. |
 | `tagline` | `⟦One-line description of the product's focus⟧` | Non-empty string. |
-| `accentLabel` | `⟦e.g. Teal accent — label for the presentation controls⟧` | Non-empty string. Note: this is a *label*, not a color (see B2). |
-| `members` | `⟦number, 0 if unknown⟧` | Number ≥ 0. |
 | `logo` | Lucide icon name: `⟦e.g. wallet⟧` | Must be a real lucide-svelte icon — the agent maps the name to an import. |
 
 ### B2. Accent color preference
