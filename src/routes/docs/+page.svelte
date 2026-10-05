@@ -71,16 +71,17 @@
 					Answer the prompts (SvelteKit, TypeScript, no extras needed). You now
 					have a project with a package.json, a src/ directory, and a dev server.
 					SIDA currently requires SvelteKit 2.x. If sv create installed 3.x,
-					pin 2.x before continuing:
+					downgrade both Kit and adapter-auto together before continuing:
 				</p>
 				<CodeBlock
-					code={`npm install @sveltejs/kit@2 --save-exact`}
+					code={`npm install @sveltejs/kit@2 @sveltejs/adapter-auto@6 --save-exact`}
 					prefix="$"
 					label="Copy SvelteKit 2 pin command"
 				/>
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					SIDA's Kit 3 support is in progress; this note will be removed when
-					the migration ships. Then continue below.
+					Both are needed — downgrading Kit alone leaves adapter-auto 8 stranded
+					on Kit 3, and npm rejects the install. SIDA's Kit 3 support is in
+					progress; this note will be removed when the migration ships. Then continue below.
 				</p>
 			</div>
 
