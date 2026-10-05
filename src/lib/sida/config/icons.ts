@@ -65,3 +65,8 @@ export const iconRegistry: Record<string, IconComponent> = {
 export function iconFor(name: string): IconComponent {
 	return iconRegistry[name] ?? House;
 }
+
+/** Sorted registry names for author-facing pickers (form dropdowns). */
+export function iconNames(): string[] {
+	return Object.keys(iconRegistry).sort();
+}

@@ -5,6 +5,8 @@
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';
 	import Hyperlink from '$lib/sida/components/Hyperlink.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
+	import Select from '$lib/sida/components/Select.svelte';
+	import { iconNames } from '$lib/sida/config/icons';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import Radio from '$lib/sida/components/Radio.svelte';
 	import StepIndicator from '$lib/sida/components/StepIndicator.svelte';
@@ -60,6 +62,8 @@
 	let monogram = $state('');
 	let brand = $state('');
 	let byline = $state('');
+	let tagline = $state('');
+	let logo = $state('');
 
 	// ── Step 2: Accent (one base color, 11 derived tokens) ──────────────────────
 	type RGB = [number, number, number];
@@ -361,7 +365,7 @@
 	);
 
 	const stepValid = $derived.by(() => {
-		if (step === 1) return name.trim() !== '' && slug.trim() !== '' && monogram.trim() !== '';
+		if (step === 1) return name.trim() !== '' && slug.trim() !== '' && monogram.trim() !== '' && tagline.trim() !== '' && logo.trim() !== '';
 		if (step === 2) return custom.accent.trim() !== '';
 		if (step === 3)
 			return (
@@ -388,6 +392,8 @@
 		if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
 		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
 		if (byline.trim()) lines.push(`| \`byline\` | \`${byline.trim()}\` |`);
+		if (tagline.trim()) lines.push(`| \`tagline\` | \`${tagline.trim()}\` |`);
+		if (logo.trim()) lines.push(`| \`logo\` | \`${logo.trim()}\` |`);
 		if (slugId) lines.push(`| \`accentClass\` | \`sida-product-${slugId}\` |`);
 		{
 			const lightRows: Array<[string, string]> = [
@@ -509,9 +515,11 @@
 			if (slugId) lines.push(`| \`id\` | \`${slugId}\` |`);
 			if (name.trim()) lines.push(`| \`name\` | \`${name.trim()}\` |`);
 			if (monogram.trim()) lines.push(`| \`monogram\` | \`${monogram.trim()}\` |`);
-			if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
-			lines.push('');
-			lines.push('### B2. Accent color preference', '');
+		if (brand.trim()) lines.push(`| \`brand\` | \`${brand.trim()}\` |`);
+		if (tagline.trim()) lines.push(`| \`tagline\` | \`${tagline.trim()}\` |`);
+		if (logo.trim()) lines.push(`| \`logo\` | \`${logo.trim()}\` |`);
+		lines.push('');
+		lines.push('### B2. Accent color preference', '');
 			if (custom.accent.trim()) {
 				lines.push(
 					`- Preferred accent color: ${name.trim() || 'Product'} (\`${resolveAccent(custom.accent) ?? custom.accent.trim()}\`)`
@@ -636,6 +644,21 @@
 						bind:value={byline}
 						placeholder="by YOUreka"
 						hint="Small 'by' line under the product name."
+					/>
+				</div>
+				<div class="grid gap-4 sm:grid-cols-2">
+					<FloatingInput
+						label="Tagline"
+						bind:value={tagline}
+						placeholder="Clinic appointments and care coordination."
+						hint="One short sentence describing what the product does. Shown as a subtitle in the product switcher inside the app. Example: 'Clinic appointments and care coordination.'"
+					/>
+					<Select
+						label="Logo"
+						options={iconNames().map((n) => ({ value: n, label: n }))}
+						bind:value={logo}
+						placeholder="Pick an icon"
+						hint="The icon representing your product in the nav rail and header. Pick from the SIDA icon registry."
 					/>
 				</div>
 			</div>
