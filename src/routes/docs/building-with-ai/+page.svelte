@@ -412,6 +412,35 @@
 			query is demo-only for multi-product hosting — a single-product
 			deployment renders its one registered product with no launch param.
 		</p>
+		<h3 class="mb-1.5 mt-6 text-sm font-semibold text-ink">Environment variable setup</h3>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			In CI and on build servers, reference the token as an environment
+			variable so it isn't committed:
+		</p>
+		<CodeBlock
+			code={`//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
+			label="Copy CI .npmrc registry config"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Set <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
+			in your CI provider's environment settings (Vercel, GitHub Actions, etc.).
+			To set it for a local terminal session:
+		</p>
+		<CodeBlock
+			code={`export GITHUB_TOKEN=ghp_YOUR_TOKEN`}
+			prefix="$"
+			label="Copy token export command"
+			class="mt-3 max-w-2xl"
+		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			For a permanent local setup, add that line to your shell profile
+			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.bashrc</code> or
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.zshrc</code>).
+			New terminals pick it up automatically. For CI, add
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
+			to the project's environment variables in the provider's dashboard — not in a shell.
+		</p>
 	</section>
 
 	<section id="landing" class="mb-12 scroll-mt-6">

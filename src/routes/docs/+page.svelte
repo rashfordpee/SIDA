@@ -101,37 +101,18 @@
 					fine-grained tokens (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">github_pat_</code>)
 					do not work with GitHub Packages for npm.
 				</p>
-				<p class="text-sm font-semibold text-ink">For CI / build servers</p>
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					Reference the token as an environment variable so it isn't committed:
-				</p>
-				<CodeBlock
-					code={`//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
-					label="Copy CI .npmrc registry config"
-				/>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					Set <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
-					in your CI provider's environment settings (Vercel, GitHub Actions, etc.).
-					Setting it in your terminal:
-				</p>
-				<CodeBlock
-					code={`export GITHUB_TOKEN=ghp_YOUR_TOKEN`}
-					prefix="$"
-					label="Copy token export command"
-				/>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					That sets it for the current terminal session only. To set it
-					permanently, add the same line to your shell profile
-					(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.bashrc</code> or
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.zshrc</code>).
-					New terminals will pick it up automatically. For CI providers, add
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
-					to the project's environment variables in the provider's dashboard —
-					not in a shell.
+					If <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.npmrc</code>
+					doesn't exist yet: open a terminal and run <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">nano ~/.npmrc</code>,
+					paste the two lines above, save with Ctrl+O, Enter, Ctrl+X.
 				</p>
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					The token grants npm permission. It does NOT grant access to the package
 					— the package owner adds you as a collaborator separately.
+				</p>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					Deploying to CI or a build server? See the environment-variable setup in
+					<a href="/docs/building-with-ai?view=developers#deployment" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Deployment</a>.
 				</p>
 			</div>
 
