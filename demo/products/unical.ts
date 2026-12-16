@@ -42,6 +42,22 @@ export const unicalConfig: ProductConfig = {
 	name: 'UNICAL IDID',
 	monogram: 'U',
 	accentLabel: 'Royal blue accent',
+	accent: {
+		accent: '#003893',
+		accentHover: '#003077',
+		accentActive: '#002a68',
+		accentSubtle: '#e0e7f2',
+		accentBorder: '#adbfdc',
+		accentText: '#003580',
+		accentContrast: '#ffffff',
+		accentSubtle40: 'rgba(224, 231, 242, 0.4)',
+		dark: {
+			subtle: '#12264a',
+			border: '#1e3d70',
+			text: '#85a4de',
+			subtle40: 'rgba(18, 38, 74, 0.4)'
+		}
+	},
 	brand: 'UNICAL IDID, a YOUreka product',
 	tagline: 'University of Calabar digital identity',
 	members: 0,

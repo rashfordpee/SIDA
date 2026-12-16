@@ -110,6 +110,22 @@ export const payiqueConfig: ProductConfig = {
 	name: 'PayIQue',
 	monogram: 'P',
 	accentLabel: 'Green accent',
+	accent: {
+		accent: '#0d7c43',
+		accentHover: '#0b6b3a',
+		accentActive: '#095b31',
+		accentSubtle: '#e4f5ec',
+		accentBorder: '#a9ddc0',
+		accentText: '#0c7742',
+		accentContrast: '#ffffff',
+		accentSubtle40: 'rgba(228, 245, 236, 0.4)',
+		dark: {
+			subtle: '#11331f',
+			border: '#1f5a38',
+			text: '#5fd38f',
+			subtle40: 'rgba(17, 51, 31, 0.4)'
+		}
+	},
 	brand: 'PayIQue, a YOUreka product',
 	tagline: 'Payments and financial services',
 	members: 12840,

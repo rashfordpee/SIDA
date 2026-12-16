@@ -1,6 +1,6 @@
 // YOUreka SIDA — public package API.
 // Official components, shell surfaces, landing components, foundation
-// utilities, and configuration types that consumers import from 'youreka-sida'.
+// utilities, and configuration types that consumers import from 'sida-design-system'.
 // Internal modules, demo pages, and private state are intentionally NOT exported.
 
 // ── Components ────────────────────────────────────────────────────────────
@@ -94,6 +94,8 @@ export { toasts } from './sida/foundation/toasts';
 export type { Toast as ToastData, ToastTone, ToastVariant } from './sida/foundation/toasts';
 export { sidaSettings, sidaMember, sidaScopes, resetMember, resetSettings } from './sida/foundation/stores';
 export type { SidaSettings, SidaMember, ThemeId, FontSizeId } from './sida/foundation/stores';
+export { SIDA_THEME_INIT_SCRIPT } from './sida/foundation/themeInit';
+export { applyProductAccent } from './sida/foundation/productAccent';
 
 // ── Configuration API ─────────────────────────────────────────────────────
 // NOTE: the package ships zero product-specific data — the `products`
@@ -103,6 +105,7 @@ export { getProduct, products, productsVersion } from './sida/config';
 export type {
 	ProductId,
 	ProductConfig,
+	ProductAccentTokens,
 	NavGroup,
 	NavItem as ProductNavItem,
 	HotAction as ProductHotAction,

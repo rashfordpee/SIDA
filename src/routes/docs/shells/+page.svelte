@@ -91,20 +91,17 @@
 	<section id="usage" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Usage</h2>
 		<CodeBlock
-			code={`import { Shell, Toast } from '@rashfordpee/youreka-sida';\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} />\n  {:else if def}\n    <PageRenderer page={def} />\n  {/if}\n</Shell>\n<Toast />`}
+			code={`import { Shell, Toast } from 'sida-design-system';\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} />\n  {:else if def}\n    <PageRenderer page={def} />\n  {/if}\n</Shell>\n<Toast />`}
 			label="Copy Shell usage snippet"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
 			Styling is not optional: import
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@rashfordpee/youreka-sida/styles.css</code>
-			after Tailwind v4 in your CSS, plus
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@fontsource-variable/ibm-plex-sans</code>
-			at your app entry — otherwise components render unstyled. Tailwind only
-			generates utilities it can see, so point it at the package as well:
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@source '../../node_modules/@rashfordpee/youreka-sida/dist';</code>
-			Without that line, utilities used only inside library components — including
-			every responsive variant, so the shell never reaches its desktop layout — are
-			missing from your build.
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">tailwindcss</code>
+			then
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/styles.css</code>
+			in your app CSS — otherwise components render unstyled. The SIDA
+			import carries the tokens, the component base layer, the typeface,
+			and the component scan, so there is nothing else to configure.
 		</p>
 	</section>
 

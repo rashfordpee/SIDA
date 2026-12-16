@@ -53,7 +53,7 @@
 	<!-- Import -->
 	<section id="import" class="mb-10 scroll-mt-6">
 		<h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Import</h2>
-		<CodeBlock code={`import { ${comp.name} } from '@rashfordpee/youreka-sida';`} label={`Copy import for ${comp.name}`} />
+		<CodeBlock code={`import { ${comp.name} } from 'sida-design-system';`} label={`Copy import for ${comp.name}`} />
 	</section>
 
 	<!-- Guidelines -->

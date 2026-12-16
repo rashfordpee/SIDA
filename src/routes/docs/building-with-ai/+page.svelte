@@ -248,7 +248,7 @@
 			to the conversation and send this prompt as-is:
 		</p>
 		<CodeBlock
-			code={`I want to add a new product to my SIDA app. My filled-in product spec is attached: <product-slug>.product.md (replace with the real filename).\n\nUsing the SIDA component library docs (especially "Building with AI" and "Shells") and the registration API (defineProduct / registerProduct / validateProduct from '@rashfordpee/youreka-sida'):\n\n1. Build the landing content from Part A of the spec, resolving hero media to real assets.\n2. Scaffold my product from Part B of the spec and register it with defineProduct + registerProduct.\n3. Run validateProduct on the registration and fix every problem it reports — do not ship with validation errors.\n4. Reuse existing shell pieces (Shell, CommandCentre, InfonetPage, PageRenderer) and register your own pages with registerPage; flag anything the spec asks for that needs a brand-new page component.\n5. Give the product its accent scope and wire views per the "Building with AI" walkthrough (accent section, view-wiring recipe).\n6. Do not invent fields outside the spec. Ask me before adding anything I didn't describe.\n7. When you're done, give me a handoff report with three sections: a. What you built — files created, components wired, registrations made. One line per item. b. What you couldn't do without me — be specific: hero image keys that need real assets (list each key + what it should show, based on its alt text); external URLs I need to provide; auth flows that need backend wiring; anything the spec asked for that requires a component that doesn't exist yet. Do not invent values for these. List them as open items. c. What I need to test manually — flows to click through: every landing CTA destination; every nav item in the shell; the profile page and its fields; the admin CMS at /admin/<slug>. One line per check. Keep it short. Bullets, not paragraphs. Empty sections: write "None".`}
+			code={`I want to add a new product to my SIDA app. My filled-in product spec is attached: <product-slug>.product.md (replace with the real filename).\n\nUsing the SIDA component library docs (especially "Building with AI" and "Shells") and the registration API (defineProduct / registerProduct / validateProduct from 'sida-design-system'):\n\n1. Build the landing content from Part A of the spec, resolving hero media to real assets.\n2. Scaffold my product from Part B of the spec and register it with defineProduct + registerProduct.\n3. Run validateProduct on the registration and fix every problem it reports — do not ship with validation errors.\n4. Reuse existing shell pieces (Shell, CommandCentre, InfonetPage, PageRenderer) and register your own pages with registerPage; flag anything the spec asks for that needs a brand-new page component.\n5. Give the product its accent field and wire views per the "Building with AI" walkthrough (accent section, view-wiring recipe).\n6. Do not invent fields outside the spec. Ask me before adding anything I didn't describe.\n7. When you're done, give me a handoff report with three sections: a. What you built — files created, components wired, registrations made. One line per item. b. What you couldn't do without me — be specific: hero image keys that need real assets (list each key + what it should show, based on its alt text); external URLs I need to provide; auth flows that need backend wiring; anything the spec asked for that requires a component that doesn't exist yet. Do not invent values for these. List them as open items. c. What I need to test manually — flows to click through: every landing CTA destination; every nav item in the shell; the profile page and its fields; the admin CMS at /admin/<slug>. One line per check. Keep it short. Bullets, not paragraphs. Empty sections: write "None".`}
 			label="Copy agent prompt"
 			class="mt-3 max-w-2xl"
 		/>
@@ -257,32 +257,30 @@
 	<section id="accent" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Give your product its accent</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			SIDA has no "accent color" field — the visual accent is a small block of CSS
-			you author, named
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">.sida-product-&lt;slug&gt;</code>.
-			Take the hex from your spec template and fill in this block in your app CSS,
-			right after the SIDA styles import:
+			The visual accent is an
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">accent</code>
+			field on your product registration — 8 tokens for light mode and 4
+			overrides for dark mode. Take the hex from your spec template and
+			fill in the family around it:
 		</p>
 		<CodeBlock
-			code={`.sida-product-<slug> {\n  --sida-product-accent: <hex>;\n  --sida-product-accent-hover: <darker>;\n  --sida-product-accent-active: <darkest>;\n  --sida-product-accent-subtle: <pale tint>;\n  --sida-product-accent-border: <mid tint>;\n  --sida-product-accent-text: <readable-on-pale>;\n  --sida-product-accent-contrast: #ffffff;\n  --sida-product-accent-subtle-40: <pale tint at 40%>;\n}\n.theme-dark.sida-product-<slug> {\n  --sida-product-accent-subtle: <dark-surface tint>;\n  --sida-product-accent-border: <dark mid tint>;\n  --sida-product-accent-text: <bright readable-on-dark>;\n  --sida-product-accent-subtle-40: <dark tint at 40%>;\n}`}
-			label="Copy accent scope template"
+			code={`registerProduct(\n  defineProduct({\n    id: 'my-product',\n    /* ... */\n    accent: {\n      accent: '<hex>',\n      accentHover: '<darker>',\n      accentActive: '<darkest>',\n      accentSubtle: '<pale tint>',\n      accentBorder: '<mid tint>',\n      accentText: '<readable-on-pale>',\n      accentContrast: '#ffffff',\n      accentSubtle40: '<pale tint at 40%>',\n      dark: {\n        subtle: '<dark-surface tint>',\n        border: '<dark mid tint>',\n        text: '<bright readable-on-dark>',\n        subtle40: '<dark tint at 40%>'\n      }\n    }\n  })\n);`}
+			label="Copy accent field template"
 			class="mt-3 max-w-2xl"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			That is 8 tokens for light mode and 4 overrides for dark mode — the main,
-			hover, and pressed colors stay the same in the dark. Set your landing
-			content's
+			The shell applies the field to the
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<html>'}</code>
+			custom properties whenever your product is active — no accent CSS
+			to author. Set your landing content's
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">accentClass</code>
 			to
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-&lt;slug&gt;</code>
-			and the shell picks it up automatically. Two rules of thumb: keep the
+			and the landing picks it up automatically. Two rules of thumb: keep the
 			text-on-tint pairs readable (dark text on the pale tint, bright text on the
 			dark tint), and if your hex sits close to an existing product accent, reuse
-			that scope instead of adding a near-duplicate. The package ships this
-			pattern only — no real product's color values. This repo's four reference
-			accents live in the demo stylesheet
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">demo/product-accents.css</code>),
-			outside the published package. The
+			that scope instead of adding a near-duplicate. Registration validation
+			rejects an incomplete field. The
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-*</code>
 			prefix is reserved and collision-proof: the shell sweeps every scope
 			with that prefix on each switch, so a newly registered product's
@@ -298,7 +296,7 @@
 			The id shown is a placeholder — yours comes from the spec.
 		</p>
 		<CodeBlock
-			code={`import { defineProduct, registerProduct } from '@rashfordpee/youreka-sida';\n\nregisterProduct(\n  defineProduct({\n    id: 'my-product',\n    name: 'My Product',\n    /* ...every Part B field from your spec file... */\n  })\n);`}
+			code={`import { defineProduct, registerProduct } from 'sida-design-system';\n\nregisterProduct(\n  defineProduct({\n    id: 'my-product',\n    name: 'My Product',\n    /* ...every Part B field from your spec file... */\n  })\n);`}
 			label="Copy registration snippet"
 			class="mt-3 max-w-2xl"
 		/>
@@ -340,7 +338,7 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>:
 		</p>
 		<CodeBlock
-			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage, appState, activeProduct, closeWorkflow, backFromInfoNet, backFromInfoNetDetail, goToInfoNetDetail, resolve } from '@rashfordpee/youreka-sida';\n\nconst product = $derived($activeProduct);\nconst view = $derived($appState.view);\nconst workflow = $derived($appState.workflow);\n\nfunction handleCommand(raw: string) {\n  const result = resolve(raw, product);\n  if (result.kind === 'workflow' && result.workflow) {\n    appState.update((s) => ({ ...s, workflow: result.workflow }));\n  } else if (result.kind === 'view' && result.view) {\n    appState.update((s) => ({ ...s, view: result.view, workflow: null }));\n  }\n  return result;\n}\n\n<Shell>\n  {#if workflow}\n    <!-- your workflow component, onclose={closeWorkflow} -->\n  {:else if view === 'home'}\n    <CommandCentre onresolve={handleCommand} />\n  {:else if view === 'infonet'}\n    <InfonetPage\n      defaultChannel={$appState.infonetChannel}\n      itemId={$appState.infonetItem}\n      oncommand={(command) => handleCommand(command)}\n      onback={backFromInfoNet}\n      onopenitem={(id, channel) => goToInfoNetDetail(id, channel)}\n      onbacklist={backFromInfoNetDetail}\n    />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
+			code={`import { Shell, CommandCentre, InfonetPage, ModuleView, ProfilePage, appState, activeProduct, closeWorkflow, backFromInfoNet, backFromInfoNetDetail, goToInfoNetDetail, resolve } from 'sida-design-system';\n\nconst product = $derived($activeProduct);\nconst view = $derived($appState.view);\nconst workflow = $derived($appState.workflow);\n\nfunction handleCommand(raw: string) {\n  const result = resolve(raw, product);\n  if (result.kind === 'workflow' && result.workflow) {\n    appState.update((s) => ({ ...s, workflow: result.workflow }));\n  } else if (result.kind === 'view' && result.view) {\n    appState.update((s) => ({ ...s, view: result.view, workflow: null }));\n  }\n  return result;\n}\n\n<Shell>\n  {#if workflow}\n    <!-- your workflow component, onclose={closeWorkflow} -->\n  {:else if view === 'home'}\n    <CommandCentre onresolve={handleCommand} />\n  {:else if view === 'infonet'}\n    <InfonetPage\n      defaultChannel={$appState.infonetChannel}\n      itemId={$appState.infonetItem}\n      oncommand={(command) => handleCommand(command)}\n      onback={backFromInfoNet}\n      onopenitem={(id, channel) => goToInfoNetDetail(id, channel)}\n      onbacklist={backFromInfoNetDetail}\n    />\n  {:else if view === 'profile'}\n    <ProfilePage />\n  {:else}\n    <ModuleView title={titleFor(view)} description={blurbFor(view)} />\n  {/if}\n</Shell>`}
 			label="Copy view-wiring recipe"
 			class="mt-3 max-w-2xl"
 		/>
@@ -367,7 +365,7 @@
 			first render:
 		</p>
 		<CodeBlock
-			code={`import { registerIntents, registerGlobalCommands } from '@rashfordpee/youreka-sida';\n\nregisterIntents('my-product', {\n  viewOverride: 'schedule',\n  slashes: [{ token: 'schedule', label: 'Schedule and visits', menu: 'scheduling' }],\n  hashes: [{ token: 'visits', label: 'Visits', direct: 'Show upcoming visits' }],\n  menus: { scheduling: { title: 'Scheduling', items: [{ id: 'book', label: 'Book a visit', command: 'Book a visit' }] } }\n});\n\n// Exact free-text matches available in every product scope:\nregisterGlobalCommands({ 'book a visit': { kind: 'view', view: 'schedule' } });`}
+			code={`import { registerIntents, registerGlobalCommands } from 'sida-design-system';\n\nregisterIntents('my-product', {\n  viewOverride: 'schedule',\n  slashes: [{ token: 'schedule', label: 'Schedule and visits', menu: 'scheduling' }],\n  hashes: [{ token: 'visits', label: 'Visits', direct: 'Show upcoming visits' }],\n  menus: { scheduling: { title: 'Scheduling', items: [{ id: 'book', label: 'Book a visit', command: 'Book a visit' }] } }\n});\n\n// Exact free-text matches available in every product scope:\nregisterGlobalCommands({ 'book a visit': { kind: 'view', view: 'schedule' } });`}
 			label="Copy intents registration"
 			class="mt-3 max-w-2xl"
 		/>
@@ -412,34 +410,11 @@
 			query is demo-only for multi-product hosting — a single-product
 			deployment renders its one registered product with no launch param.
 		</p>
-		<h3 class="mb-1.5 mt-6 text-sm font-semibold text-ink">Environment variable setup</h3>
-		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			In CI and on build servers, reference the token as an environment
-			variable so it isn't committed:
-		</p>
-		<CodeBlock
-			code={`//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
-			label="Copy CI .npmrc registry config"
-			class="mt-3 max-w-2xl"
-		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			Set <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
-			in your CI provider's environment settings (Vercel, GitHub Actions, etc.).
-			To set it for a local terminal session:
-		</p>
-		<CodeBlock
-			code={`export GITHUB_TOKEN=ghp_YOUR_TOKEN`}
-			prefix="$"
-			label="Copy token export command"
-			class="mt-3 max-w-2xl"
-		/>
-		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			For a permanent local setup, add that line to your shell profile
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.bashrc</code> or
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.zshrc</code>).
-			New terminals pick it up automatically. For CI, add
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">GITHUB_TOKEN</code>
-			to the project's environment variables in the provider's dashboard — not in a shell.
+			SIDA installs from the public npm registry, so deployment needs no
+			registry credentials — the same
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">npm install sida-design-system</code>
+			runs on CI and build servers untouched.
 		</p>
 	</section>
 
@@ -471,7 +446,7 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">/admin/&lt;slug&gt;</code>.
 		</p>
 		<CodeBlock
-			code={`import { getLandingContent } from '@rashfordpee/youreka-sida';\nimport { resolveContentImages } from './resolveHeroImages';\n\n// HeroImage.src values are semantic keys, not URLs. Resolve them with YOUR\n// key→URL map (asset pipeline / CMS); unknown keys pass through, so raw\n// URLs work as an escape hatch.\nconst IMAGE_URLS: Record<string, string> = {\n  'acme-mobile-workspace-01': acmeMobile\n};\n\nexport const load = () => {\n  const content = getLandingContent('acme');\n  if (!content) throw error(404, 'No landing for product "acme"');\n  return { content: resolveContentImages(content, IMAGE_URLS) };\n};`}
+			code={`import { getLandingContent } from 'sida-design-system';\nimport { resolveContentImages } from './resolveHeroImages';\n\n// HeroImage.src values are semantic keys, not URLs. Resolve them with YOUR\n// key→URL map (asset pipeline / CMS); unknown keys pass through, so raw\n// URLs work as an escape hatch.\nconst IMAGE_URLS: Record<string, string> = {\n  'acme-mobile-workspace-01': acmeMobile\n};\n\nexport const load = () => {\n  const content = getLandingContent('acme');\n  if (!content) throw error(404, 'No landing for product "acme"');\n  return { content: resolveContentImages(content, IMAGE_URLS) };\n};`}
 			label="Copy landing load + resolver contract"
 			class="mt-3 max-w-2xl"
 		/>

@@ -42,6 +42,22 @@ export const oneSchoolConfig: ProductConfig = {
 	name: '1School',
 	monogram: '1',
 	accentLabel: 'Rose accent',
+	accent: {
+		accent: '#b62f5b',
+		accentHover: '#9e2a50',
+		accentActive: '#862344',
+		accentSubtle: '#f9e9ef',
+		accentBorder: '#e6b4c7',
+		accentText: '#a52a52',
+		accentContrast: '#ffffff',
+		accentSubtle40: 'rgba(249, 233, 239, 0.4)',
+		dark: {
+			subtle: '#3a1424',
+			border: '#6b2a45',
+			text: '#f08cb0',
+			subtle40: 'rgba(58, 20, 36, 0.4)'
+		}
+	},
 	brand: '1School, a YOUreka product',
 	tagline: 'School, in one place',
 	members: 0,

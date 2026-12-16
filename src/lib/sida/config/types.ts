@@ -57,6 +57,12 @@ export interface ProductConfig {
 	monogram: string;
 	/** accent role label for the presentation controls (optional, unrendered) */
 	accentLabel?: string;
+	/** Runtime brand accent — the supported alternative to authoring a
+	 * `.sida-product-<slug>` CSS scope by hand. When present, the shell
+	 * sets these tokens as custom properties on `<html>` whenever this
+	 * product is active (light values always, `dark` overrides under the
+	 * dark theme), so no accent CSS is needed. */
+	accent?: ProductAccentTokens;
 	/** community/ecosystem sub-brand, e.g. PayIQue by YOUreka */
 	brand: string;
 	/** one-line description of the product's focus for switch/card surfaces */
@@ -84,6 +90,27 @@ export interface ProductConfig {
 export interface ProfileField {
 	label: string;
 	value: string;
+}
+
+/** Runtime product accent: 8 light tokens + 4 dark overrides — the same
+ * shape as the `.sida-product-<slug>` CSS template in the docs. Every
+ * value is a CSS color (any format); the shell writes them to the
+ * `--sida-product-*` custom properties on `<html>`. */
+export interface ProductAccentTokens {
+	accent: string;
+	accentHover: string;
+	accentActive: string;
+	accentSubtle: string;
+	accentBorder: string;
+	accentText: string;
+	accentContrast: string;
+	accentSubtle40: string;
+	dark?: {
+		subtle: string;
+		border: string;
+		text: string;
+		subtle40: string;
+	};
 }
 
 /** helper: count InfoNet items by kind and imply read/unread */

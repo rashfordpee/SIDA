@@ -110,6 +110,22 @@ export const cliniqxConfig: ProductConfig = {
 	name: 'ClinIQx',
 	monogram: 'C',
 	accentLabel: 'Cyan accent',
+	accent: {
+		accent: '#1479b6',
+		accentHover: '#126fa7',
+		accentActive: '#0e5c8b',
+		accentSubtle: '#e3f2fb',
+		accentBorder: '#a8d4ee',
+		accentText: '#12639c',
+		accentContrast: '#ffffff',
+		accentSubtle40: 'rgba(227, 242, 251, 0.4)',
+		dark: {
+			subtle: '#10293a',
+			border: '#1b5575',
+			text: '#62bdf0',
+			subtle40: 'rgba(16, 41, 58, 0.4)'
+		}
+	},
 	brand: 'ClinIQx, a YOUreka product',
 	tagline: 'Health and clinical services',
 	members: 3560,

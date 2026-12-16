@@ -86,55 +86,56 @@
 			</div>
 
 			<div class="flex flex-col gap-3">
-				<h3 class="text-sm font-semibold text-ink">1. Configure the GitHub Packages registry</h3>
+				<h3 class="text-sm font-semibold text-ink">1. Install</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					SIDA lives on GitHub Packages, not the public npm registry. That means npm
-					needs a login entry before it can find the package. Get the token in place:
+					SIDA ships on the public npm registry — no token, no registry config:
 				</p>
-				<p class="text-sm font-semibold text-ink">For local development</p>
+				<CodeBlock code="npm install sida-design-system" prefix="$" label="Copy install command" />
+			</div>
+
+			<div class="flex flex-col gap-3">
+				<h3 class="text-sm font-semibold text-ink">2. Wire the stylesheet</h3>
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					Put your token directly in <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.npmrc</code>
-					(your home directory, not the project):
+					In your app CSS, import Tailwind first, then SIDA. That is the
+					whole CSS setup — the SIDA import carries the tokens, the
+					Tailwind bridge, the component base layer, the typeface, and
+					the component scan:
 				</p>
 				<CodeBlock
-					code={`@rashfordpee:registry=https://npm.pkg.github.com/\n//npm.pkg.github.com/:_authToken=ghp_YOUR_TOKEN`}
-					label="Copy local .npmrc registry config"
+					code={`@import 'tailwindcss';\n@import 'sida-design-system/styles.css';`}
+					label="Copy stylesheet setup"
+				/>
+			</div>
+
+			<div class="flex flex-col gap-3">
+				<h3 class="text-sm font-semibold text-ink">3. Seed the theme before first paint</h3>
+				<p class="text-sm leading-relaxed text-ink-secondary">
+					SIDA persists theme, product, and font size, and the scopes
+					must land on
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<html>'}</code>
+					before first paint — otherwise the app flashes the wrong
+					theme on reload. Paste this script into your
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">app.html</code>
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<head>'}</code>,
+					before
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">%sveltekit.head%</code>:
+				</p>
+				<CodeBlock
+					code={`<script>\n\ttry {\n\t\tvar s = JSON.parse(localStorage.getItem('sida:settings') || '{}');\n\t\tvar root = document.documentElement;\n\t\troot.classList.add('theme-' + (s.theme || 'light'));\n\t\tif (s.product) root.classList.add('sida-product-' + s.product);\n\t\troot.classList.add('font-size-' + (s.fontSize || 'default'));\n\t\troot.classList.add('sida-preload');\n\t} catch (e) {\n\t\t/* storage unavailable — SSR defaults stand */\n\t}\n<\/script>`}
+					label="Copy theme seeder script"
 				/>
 				<p class="text-sm leading-relaxed text-ink-secondary">
-					Replace <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ghp_YOUR_TOKEN</code>
-					with a personal access token that has
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">read:packages</code>
-					scope (add
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">write:packages</code>
-					if you will publish). Every dev uses their own token — never share one.
-					The token must be a <em>classic</em> token (starts with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ghp_</code>) —
-					fine-grained tokens (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">github_pat_</code>)
-					do not work with GitHub Packages for npm.
-				</p>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					If <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">~/.npmrc</code>
-					doesn't exist yet: open a terminal and run <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">nano ~/.npmrc</code>,
-					paste the two lines above, save with Ctrl+O, Enter, Ctrl+X.
-				</p>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					The token grants npm permission. It does NOT grant access to the package
-					— the package owner adds you as a collaborator separately.
-				</p>
-				<p class="text-sm leading-relaxed text-ink-secondary">
-					Deploying to CI or a build server? See the environment-variable setup in
-					<a href="/docs/building-with-ai?view=developers#deployment" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">Deployment</a>.
+					The identical script ships in the package as
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">SIDA_THEME_INIT_SCRIPT</code>
+					— render that constant if you generate
+					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">app.html</code>
+					programmatically.
 				</p>
 			</div>
 
 			<div class="flex flex-col gap-3">
-				<h3 class="text-sm font-semibold text-ink">2. Install</h3>
-				<CodeBlock code="npm install @rashfordpee/youreka-sida" prefix="$" label="Copy install command" />
-			</div>
-
-			<div class="flex flex-col gap-3">
-				<h3 class="text-sm font-semibold text-ink">3. Import</h3>
-				<CodeBlock code={`import { Button, Progress, Shell, toasts } from '@rashfordpee/youreka-sida';`} label="Copy import snippet" />
+				<h3 class="text-sm font-semibold text-ink">4. Import</h3>
+				<CodeBlock code={`import { Button, Progress, Shell, toasts } from 'sida-design-system';`} label="Copy import snippet" />
 				<p class="text-sm leading-relaxed text-ink-secondary">
 					The package root exports everything: all
 					components, the shell pieces
@@ -155,9 +156,10 @@
 
 		<p class="mt-6 text-sm leading-relaxed text-ink-tertiary">
 			SIDA needs Svelte 5 — runes mode is forced on. Peer dependencies are
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">svelte ^5.56</code>
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">svelte ^5.56</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@sveltejs/kit ^2.63</code>,
 			and
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@sveltejs/kit ^2.63</code>.
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">tailwindcss ^4</code>.
 			Styling is token-driven: style utilities point at SIDA design tokens — named
 			values for colors, spacing and radii — so components follow the active theme
 			and product accent automatically.

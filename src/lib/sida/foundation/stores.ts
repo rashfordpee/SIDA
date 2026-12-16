@@ -1,5 +1,7 @@
 import { derived, writable, type Writable } from 'svelte/store';
 import type { ProductId } from '$lib/sida/config/types';
+import { products } from '$lib/sida/config';
+import { applyProductAccent } from '$lib/sida/foundation/productAccent';
 
 export type ThemeId = 'light' | 'dark';
 export type FontSizeId = 'default' | 'large' | 'larger';
@@ -115,6 +117,11 @@ if (typeof window !== 'undefined') {
 		// Empty product (pre-registration) adds no scope — the accent falls
 		// back to the package's neutral :root default until activation.
 		if (settings.product) root.classList.add(`sida-product-${settings.product}`);
+		// Runtime accent (ProductConfig `accent`): inline custom properties
+		// beat the class-scope CSS, so a registered accent needs no
+		// hand-authored `.sida-product-<slug>` block. Cleared whenever the
+		// product has no accent, so colors never leak across switches.
+		applyProductAccent(products[settings.product]?.accent, settings.theme);
 		root.classList.remove(...FONT_SIZE_CLASSES);
 		root.classList.add(`font-size-${settings.fontSize}`);
 	});

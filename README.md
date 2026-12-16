@@ -9,7 +9,47 @@ Two reference products (PayIQue, ClinIQx) prove the model — each registers int
 
 > **Fresh clean-room build.** This workspace was intentionally empty. Nothing was imported, migrated, or borrowed from any previous SIDA / Cedar / SvelteKit / Carbon experiment. The prototype starts from this specification only.
 
-## Getting started
+## Install (consumers)
+
+SIDA ships on the public npm registry as `sida-design-system` — no token, no registry config:
+
+```sh
+npm install sida-design-system
+```
+
+In your app CSS, import Tailwind first, then SIDA (that is the whole CSS setup):
+
+```css
+@import 'tailwindcss';
+@import 'sida-design-system/styles.css';
+```
+
+Seed the persisted theme before first paint in `app.html` (render `SIDA_THEME_INIT_SCRIPT` from the package root if you generate `app.html` programmatically):
+
+```html
+<script>
+	try {
+		var s = JSON.parse(localStorage.getItem('sida:settings') || '{}');
+		var root = document.documentElement;
+		root.classList.add('theme-' + (s.theme || 'light'));
+		if (s.product) root.classList.add('sida-product-' + s.product);
+		root.classList.add('font-size-' + (s.fontSize || 'default'));
+		root.classList.add('sida-preload');
+	} catch (e) {
+		/* storage unavailable — SSR defaults stand */
+	}
+</script>
+```
+
+Then import from the package root:
+
+```js
+import { Button, Shell, toasts } from 'sida-design-system';
+```
+
+Requires Svelte 5, SvelteKit 2, and Tailwind v4 (peer dependencies). The full quickstart lives in the docs (`/docs#installation`).
+
+## Develop this repo
 
 ```sh
 npm install
@@ -17,6 +57,8 @@ npm run dev        # SvelteKit dev server
 npm run check      # svelte-check (types + a11y)
 npm run build      # production build
 ```
+
+Releases publish to npm on version tags (`v*`) via GitHub Actions; see `.github/workflows/publish.yml`.
 
 ## The concept
 
@@ -58,4 +100,4 @@ This is an interactive UX concept, a design-engineering exploration and a reusab
 
 - **No** Vue, Carbon Components, Carbon Icons or other UI frameworks.
 - **No** gradients, invented purple branding, or hard-coded visual values.
-- Not yet a production design system, a finished product, or an enterprise framework.
+- Shipped as the versioned `sida-design-system` package; the demo products are reference integrations, not production deployments.

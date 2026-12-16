@@ -9,15 +9,28 @@
  * Consumer setup (order matters):
  *   1. In your own CSS, import Tailwind first:
  *        @import 'tailwindcss';
- *   2. Then import this file (tokens + Tailwind bridge):
- *        @import '@rashfordpee/youreka-sida/styles.css';
- *   3. Once, at your app entry, load the typeface (shipped as a dependency):
- *        import '@fontsource-variable/ibm-plex-sans';
+ *   2. Then import this file:
+ *        @import 'sida-design-system/styles.css';
+ *
+ * That is the whole CSS setup. This file carries everything else:
+ * tokens, the Tailwind bridge, the component base layer (hover/touch
+ * variants, tooltip hiding, form resets), the IBM Plex Sans Variable
+ * typeface (shipped as a dependency), and the `@source` scan below so
+ * Tailwind also generates utilities used only inside library components.
  *
  * Theme / product re-maps apply via scope classes on <html>
  * (`theme-dark`, `sida-product-<id>`) — see `sidaSettings` in the
  * package root. Fonts beyond IBM Plex Sans Variable are not bundled.
  */
 
+@import '@fontsource-variable/ibm-plex-sans';
 @import './sida/foundation/tokens.css';
 @import './sida/foundation/theme.css';
+@import './sida/foundation/base.css';
+
+/* Let Tailwind v4 scan the packaged components. Resolved relative to this
+ * file, so it points at `src/lib/sida` here and `dist/sida` packaged.
+ * Without it, utilities used only inside library .svelte files — including
+ * every responsive variant, so the shell never reaches its desktop layout —
+ * are missing from the consumer build. */
+@source './sida';

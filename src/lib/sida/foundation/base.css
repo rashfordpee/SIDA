@@ -1,0 +1,94 @@
+/*
+ * SIDA component base layer.
+ *
+ * Rules every SIDA component needs from the host app, shipped in the
+ * package so consumers never copy them by hand. Imported by
+ * `sida-design-system/styles.css` (after Tailwind v4). Demo-only document
+ * chrome — scrollbar gutter, restrained scrollbars, the `dark:` variant —
+ * stays in this repo's `src/routes/layout.css` and is not a component
+ * requirement.
+ */
+
+@layer base {
+	button,
+	[role='button'] {
+		cursor: pointer;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+
+	/* Hide the native number input stepper; amounts use custom controls or none. */
+	input[type='number'] {
+		appearance: textfield;
+		-moz-appearance: textfield;
+	}
+
+	input[type='number']::-webkit-outer-spin-button,
+	input[type='number']::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	/* Hide the native search clear button — SearchField renders its own
+	 * labelled clear control, so the browser's built-in would duplicate it. */
+	input[type='search']::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		display: none;
+	}
+
+	/* Long words, links and IDs stay inside their container. Labels and
+	 * badges opt out with `whitespace-nowrap` (plus truncation) so they
+	 * never wrap — `nowrap` takes precedence where both apply. */
+	:where(p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4, a) {
+		overflow-wrap: break-word;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Hover states are desktop-only. On coarse-pointer (touch) devices the
+ * sticky-hover behaviour differs per platform (iOS keeps the hover
+ * applied until you tap elsewhere; Android flashes it transiently), so
+ * all hover utilities are gated behind `@media (hover: hover)`.
+ * Focus (keyboard) is unaffected: it uses :focus-visible separately.  *
+ * ------------------------------------------------------------------ */
+@custom-variant hover {
+	&:hover {
+		@media (hover: hover) {
+			@slot;
+		}
+	}
+}
+
+@custom-variant group-hover {
+	&:is(:where(.group):hover *) {
+		@media (hover: hover) {
+			@slot;
+		}
+	}
+}
+
+/* Touch fallback: `no-hover:` applies only where hover is impossible, so
+ * hover-revealed controls (paired with `group-hover:` / `group-focus-within:`
+ * plus `focus-visible:`) stay reachable on touch instead of stranded at
+ * `opacity-0`. The hover-gated variants above never fire there by design. */
+@custom-variant no-hover {
+	@media (hover: none) {
+		@slot;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom tooltips are a desktop hover affordance. Coarse-pointer
+ * devices cannot hover (and would otherwise pop them on tap-focus);
+ * hide them entirely so mobile never shows hover labels.             *
+ * ------------------------------------------------------------------ */
+@media (hover: none) {
+	.sida-tooltip {
+		display: none;
+	}
+}

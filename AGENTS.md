@@ -5,7 +5,7 @@ YOUreka SIDA — a mobile-first coded UX design system, shipped as a versioned p
 ## Commands
 
 - `npm run dev` — dev server
-- `npm run check` — the verification gate: `svelte-check` (types + a11y) plus the scope-ownership guard (`scripts/guard-scope-ownership.mjs`). Must end **0 errors / 0 warnings**.
+- `npm run check` — the verification gate: `svelte-check` (types + a11y) plus the repo guards (`scripts/guard-*.mjs`: scope ownership, positioned ancestors, theme-init sync). Must end **0 errors / 0 warnings**.
 - `npm run build` — production build (run after `check` to confirm the bundler is clean)
 - `npm run preview` — serve the built app
 

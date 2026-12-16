@@ -11,7 +11,7 @@ import type { InfoNetKind, ProductConfig } from './types';
  * is keyed on open string records, so consumers add products through THIS
  * module (plus `registerPage`, `registerIntents`, `registerLandingContent`):
  *
- *   import { defineProduct, registerProduct } from 'youreka-sida';
+ *   import { defineProduct, registerProduct } from 'sida-design-system';
  *   registerProduct(defineProduct({ id: 'my-product', ... }));
  *
  * `defineProduct` validates the shape and throws on the first blocking
@@ -45,6 +45,34 @@ export function validateProduct(config: ProductConfig): string[] {
 	if (config.members !== undefined && (typeof config.members !== 'number' || config.members < 0))
 		at('members', 'must be a number >= 0 when provided');
 	if (!config.logo) at('logo', 'must be a lucide-svelte icon component');
+	if (config.accent !== undefined) {
+		if (typeof config.accent !== 'object' || config.accent === null) {
+			at('accent', 'must be an object when provided');
+		} else {
+			for (const key of [
+				'accent',
+				'accentHover',
+				'accentActive',
+				'accentSubtle',
+				'accentBorder',
+				'accentText',
+				'accentContrast',
+				'accentSubtle40'
+			] as const) {
+				if (!nonEmpty(config.accent[key])) at(`accent.${key}`, 'must be a non-empty string');
+			}
+			if (config.accent.dark !== undefined) {
+				if (typeof config.accent.dark !== 'object' || config.accent.dark === null) {
+					at('accent.dark', 'must be an object when provided');
+				} else {
+					for (const key of ['subtle', 'border', 'text', 'subtle40'] as const) {
+						if (!nonEmpty(config.accent.dark[key])) at(`accent.dark.${key}`, 'must be a non-empty string');
+					}
+				}
+			}
+		}
+	}
+
 	if (config.externalUrl !== undefined) {
 		let url: URL | null = null;
 		try {

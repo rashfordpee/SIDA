@@ -3,7 +3,7 @@
  * Maps Tailwind namespaces to SIDA semantic tokens so utilities like
  * `bg-canvas` or `text-ink-secondary` resolve against `tokens.css`. Because
  * these use `inline`, the utilities transparently follow theme / product
- * switches (scoped on <html> — see sida/foundation/stores.ts). Consumers import this via `youreka-sida/styles.css`
+ * switches (scoped on <html> — see sida/foundation/stores.ts). Consumers import this via `sida-design-system/styles.css`
  * AFTER their own `@import 'tailwindcss'` — see that file's comment block. */
 
 @theme inline {
