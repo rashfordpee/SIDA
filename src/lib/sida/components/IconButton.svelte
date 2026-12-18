@@ -54,7 +54,6 @@
 	{...rest}
 	type="button"
 	aria-label={label}
-	title={label}
 	{disabled}
 	class="{base} {sizeClass} {variantClass} {klass}"
 >

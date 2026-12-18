@@ -37,7 +37,7 @@
 	type="button"
 	onclick={onclick}
 	disabled={disabled}
-	title={collapsed ? label : undefined}
+	aria-label={collapsed ? label : undefined}
 	aria-current={active ? 'page' : undefined}
 	class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition {
 		disabled ? 'pointer-events-none opacity-40' :
