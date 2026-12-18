@@ -42,9 +42,7 @@
 	const activeClass = $derived(
 		activeIndicator === 'background'
 			? 'bg-accent-subtle font-semibold text-accent-text'
-			: density === 'compact'
-				? 'shadow-[inset_0_-1.5px_0_0_var(--sida-product-accent-text)] font-semibold text-ink'
-				: 'shadow-[inset_0_-2px_0_0_var(--sida-product-accent-text)] font-semibold text-ink'
+			: 'font-semibold text-ink'
 	);
 
 	const tabClass = $derived(density === 'compact' ? 'px-2.5 py-2 text-[13px]' : 'px-3 py-2.5 text-sm');
@@ -80,8 +78,8 @@
 	Anatomy: the outer element owns the subtle full-width bottom divider; the
 	inner scroll row carries the tabs so a narrow viewport can scroll the row
 	itself without moving the divider. Only the active tab draws the stronger
-	accent underline (a 2px inset box-shadow, because the SIDA base resets
-	border-color to the default line and border utilities can't tint it).
+	accent underline as an absolute span at the bottom edge (2px standard,
+	1.5px compact).
 	Inactive tabs stay quiet; hover is a restrained text emphasis only;
 	focus-visible uses the standard SIDA ring. The tab row's own scrollbar is
 	hidden — accessible scrolling remains via touch, trackpad and the
@@ -110,9 +108,15 @@
 				disabled={item.disabled}
 				bind:this={tabRefs[i]}
 				onclick={() => select(item.id)}
-				class="flex shrink-0 items-center font-medium transition duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {tabClass} {active ? activeClass : 'text-ink-tertiary hover:text-ink'}"
+				class="relative flex shrink-0 items-center font-medium transition duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {tabClass} {active ? activeClass : 'text-ink-tertiary hover:text-ink'}"
 			>
 				<span class="whitespace-nowrap">{item.label}</span>
+				{#if active && activeIndicator === 'underline'}
+					<span
+						aria-hidden="true"
+						class="pointer-events-none absolute inset-x-0 bottom-0 {density === 'compact' ? 'h-[1.5px]' : 'h-[2px]'} bg-(--sida-product-accent-text)"
+					></span>
+				{/if}
 			</button>
 		{/each}
 	</div>
