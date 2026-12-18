@@ -49,9 +49,9 @@
 				/>
 				<span
 					aria-hidden="true"
-					class="relative flex size-5 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] border transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring) {isChecked ? 'border-transparent bg-accent' : 'border-line-strong bg-elevated'}"
+					class="relative flex size-5 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] border transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--sida-focus-ring) {isChecked ? 'border-accent bg-canvas' : 'border-line-strong bg-canvas'}"
 				>
-					<span class="size-2.5 rounded-[calc(var(--sida-radius-xs)/2)] bg-accent-contrast opacity-0 transition group-has-[:checked]:opacity-100"></span>
+					<span class="size-2.5 rounded-[calc(var(--sida-radius-xs)/2)] bg-accent opacity-0 transition group-has-[:checked]:opacity-100"></span>
 				</span>
 				<span class="flex flex-col">
 					<span class="text-sm text-ink">{opt.label}</span>
