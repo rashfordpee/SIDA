@@ -115,7 +115,7 @@
 {#if shown}
 	<div class="fixed inset-0 z-50 flex items-end justify-center pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] pl-4 pr-4 sm:items-center sm:p-5">
 		<div
-			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-200 {reveal ? 'opacity-100' : 'opacity-0'}"
+			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-base {reveal ? 'opacity-100' : 'opacity-0'}"
 			onclick={close}
 			aria-hidden="true"
 		></div>
@@ -126,7 +126,7 @@
 			aria-modal="true"
 			aria-labelledby={titleId}
 			aria-describedby={descId}
-			class="relative flex max-h-full w-full max-w-md flex-col rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-all duration-200 ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
+			class="relative flex max-h-full w-full max-w-md flex-col rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-[transform,opacity] duration-base ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
 		>
 			<header class="flex items-start gap-3 border-b border-line-subtle px-5 py-4">
 				<div class="min-w-0 flex-1">

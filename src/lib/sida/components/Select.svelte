@@ -154,7 +154,7 @@
 	<div class="relative">
 		<label
 			for={fieldId}
-			class="pointer-events-none absolute left-4 z-10 max-w-[calc(100%-2rem)] origin-[0] truncate px-1 text-sm leading-none transition-all duration-150 ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
+			class="pointer-events-none absolute left-4 z-10 max-w-[calc(100%-2rem)] origin-[0] truncate px-1 text-sm leading-none transition-[top,transform,background-color,color] duration-fast ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
 		>
 			{label}
 			{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="text-ink-disabled"> (optional)</span>{/if}

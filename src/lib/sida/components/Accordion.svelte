@@ -38,14 +38,14 @@
 				<ChevronDown
 					size={16}
 					aria-hidden="true"
-					class="shrink-0 text-ink-tertiary transition-transform duration-200 ease-standard motion-reduce:transition-none {expanded ? 'rotate-180' : ''}"
+					class="shrink-0 text-ink-tertiary transition-transform duration-base ease-standard motion-reduce:transition-none {expanded ? 'rotate-180' : ''}"
 				/>
 			</button>
 			<div
 				id={`faq-panel-${i}`}
 				role="region"
 				aria-labelledby={`faq-trigger-${i}`}
-				class="grid transition-[grid-template-rows] duration-200 ease-standard motion-reduce:transition-none {expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}"
+				class="grid transition-[grid-template-rows] duration-base ease-standard motion-reduce:transition-none {expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}"
 			>
 				<div class="overflow-hidden">
 					<div class="space-y-3 px-4 pb-4">

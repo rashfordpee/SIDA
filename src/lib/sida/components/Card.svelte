@@ -67,7 +67,7 @@
 					src={image}
 					{alt}
 					loading="lazy"
-					class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+					class="h-full w-full object-cover transition duration-slow group-hover:scale-[1.02]"
 				/>
 			{/if}
 		</div>
@@ -100,7 +100,7 @@
 	<article
 		class="group flex w-full flex-col overflow-hidden border border-line-subtle bg-canvas shadow-sm transition hover:shadow-md {radius === '8' ? 'rounded-[var(--sida-radius-sm)]' : 'rounded-[var(--sida-radius-xs)]'} {klass}"
 	>
-		<div class="aspect-[16/9] overflow-hidden bg-panel transition duration-300 group-hover:scale-[1.02]">
+		<div class="aspect-[16/9] overflow-hidden bg-panel transition duration-slow group-hover:scale-[1.02]">
 			{#if image}
 				<div class="relative h-full w-full overflow-hidden">
 					<img

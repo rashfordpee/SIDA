@@ -76,8 +76,12 @@
 
 	/* motion */
 	--ease-standard: var(--sida-ease-standard);
+	--ease-out: var(--sida-ease-out);
 	--ease-emphasized: var(--sida-ease-emphasized);
 	--ease-decelerate: var(--sida-ease-decelerate);
+	--transition-duration-fast: var(--sida-duration-fast);
+	--transition-duration-base: var(--sida-duration-base);
+	--transition-duration-slow: var(--sida-duration-slow);
 	--duration-fast: var(--sida-duration-fast);
 	--duration-base: var(--sida-duration-base);
 	--duration-slow: var(--sida-duration-slow);

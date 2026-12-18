@@ -76,7 +76,7 @@
 				aria-label={ariaLabel || label || 'Progress'}
 			>
 				<div
-					class="h-full rounded-[var(--sida-radius-xs)] {done ? 'bg-success' : 'bg-accent'} transition-[width] duration-200 ease-standard"
+					class="h-full rounded-[var(--sida-radius-xs)] {done ? 'bg-success' : 'bg-accent'} transition-[width] duration-base ease-standard"
 					style:width="{pct}%"
 				></div>
 			</div>

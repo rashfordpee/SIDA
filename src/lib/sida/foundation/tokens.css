@@ -116,6 +116,7 @@
 	--sida-duration-base: 200ms;
 	--sida-duration-slow: 320ms;
 	--sida-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--sida-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--sida-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.1);
 	--sida-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
 
@@ -294,6 +295,12 @@ textarea:focus-visible {
 .font-size-larger  { font-size: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
+	:root {
+		--sida-duration-fast: 0ms;
+		--sida-duration-base: 0ms;
+		--sida-duration-slow: 0ms;
+	}
+
 	*,
 	*::before,
 	*::after {

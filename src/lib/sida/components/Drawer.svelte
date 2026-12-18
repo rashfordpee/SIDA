@@ -133,7 +133,7 @@
 
 {#if shown}
 	<div
-		class="fixed inset-0 z-40 bg-(--sida-surface-overlay) transition-opacity duration-200 {reveal ? 'opacity-100' : 'opacity-0'}"
+		class="fixed inset-0 z-40 bg-(--sida-surface-overlay) transition-opacity duration-base {reveal ? 'opacity-100' : 'opacity-0'}"
 		onclick={close}
 		aria-hidden="true"
 	></div>
@@ -143,7 +143,7 @@
 		role="dialog"
 		aria-modal="true"
 		aria-label={title}
-		class="fixed z-50 flex flex-col bg-panel pt-[env(safe-area-inset-top)] shadow-lg transition-transform duration-200 ease-standard {positionClass} {slideIn} {klass}"
+		class="fixed z-50 flex flex-col bg-panel pt-[env(safe-area-inset-top)] shadow-lg transition-transform duration-base ease-standard {positionClass} {slideIn} {klass}"
 	>
 		<header class="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
 			<h2 class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>

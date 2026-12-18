@@ -46,7 +46,7 @@
 		aria-label={ariaLabel}
 	>
 		<div
-			class="h-full rounded-full bg-accent transition-[width] duration-300 ease-standard"
+			class="h-full rounded-full bg-accent transition-[width] duration-slow ease-standard"
 			style="width: {pct}%"
 		></div>
 	</div>

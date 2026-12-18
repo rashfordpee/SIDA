@@ -555,7 +555,7 @@
 						<ChevronRight
 							size={14}
 							aria-hidden="true"
-							class="shrink-0 transition-transform duration-150 {showHelp ? 'rotate-90' : ''}"
+							class="shrink-0 transition-transform duration-fast {showHelp ? 'rotate-90' : ''}"
 						/>
 						What can I insert?
 					</summary>

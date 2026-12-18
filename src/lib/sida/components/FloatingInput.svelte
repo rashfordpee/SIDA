@@ -150,7 +150,7 @@
 		{/if}
 		<label
 			for={fieldId}
-			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-all duration-150 ease-standard {floating
+			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,background-color,color] duration-fast ease-standard {floating
 				? 'top-0 -translate-y-1/2 scale-[0.78] bg-[var(--field-surface,var(--sida-surface-canvas))]'
 				: formatHint
 					? 'top-0 -translate-y-1/2 scale-[0.78] opacity-0'
@@ -180,7 +180,7 @@
 			oninput={handleInput}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
-			class="h-14 w-full rounded-[var(--sida-radius-xs)] border bg-canvas text-[16px] text-ink transition duration-150 ease-standard placeholder:text-ink-tertiary hover:border-line-strong focus:outline-none disabled:pointer-events-none disabled:opacity-50 {padL} {padR} {error
+			class="h-14 w-full rounded-[var(--sida-radius-xs)] border bg-canvas text-[16px] text-ink transition duration-fast ease-standard placeholder:text-ink-tertiary hover:border-line-strong focus:outline-none disabled:pointer-events-none disabled:opacity-50 {padL} {padR} {error
 				? 'border-danger'
 				: focused
 					? 'border-accent'

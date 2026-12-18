@@ -154,7 +154,7 @@
 		{#each slides as slide, i (slide.id)}
 			<div
 				aria-hidden={i !== index}
-				class="absolute inset-0 transition-opacity duration-300 {i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}"
+				class="absolute inset-0 transition-opacity duration-slow {i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}"
 				style:transform={i === index && dragging ? `translateX(${dragX * 0.25}px)` : undefined}
 				style:transition={i === index && dragging ? 'none' : undefined}
 			>

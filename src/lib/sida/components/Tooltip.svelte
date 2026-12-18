@@ -127,7 +127,7 @@
 			role="tooltip"
 			id={tooltipId}
 			bind:this={tipEl}
-			class="sida-tooltip pointer-events-none absolute z-50 w-max max-w-[300px] overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md transition-opacity duration-150 {positioned ? 'opacity-100' : 'opacity-0'} {edgeClass()}"
+			class="sida-tooltip pointer-events-none absolute z-50 w-max max-w-[300px] overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md transition-opacity duration-fast {positioned ? 'opacity-100' : 'opacity-0'} {edgeClass()}"
 		>
 			{content}
 			<span aria-hidden="true" class="absolute {caretClass()}"></span>

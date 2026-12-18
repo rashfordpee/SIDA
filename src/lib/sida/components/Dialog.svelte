@@ -114,7 +114,7 @@
 {#if shown}
 	<div class="fixed inset-0 z-50 flex items-end justify-center pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] pl-4 pr-4 sm:items-center sm:p-5">
 		<div
-			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-200 {reveal ? 'opacity-100' : 'opacity-0'}"
+			class="absolute inset-0 bg-(--sida-surface-overlay) transition-opacity duration-base {reveal ? 'opacity-100' : 'opacity-0'}"
 			onclick={() => {
 				if (dismissOnOverlayTap) close();
 			}}
@@ -126,7 +126,7 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label={title}
-			class="relative flex max-h-[min(90dvh,44rem)] w-full {widthClass} flex-col overflow-hidden rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-all duration-200 ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
+			class="relative flex max-h-[min(90dvh,44rem)] w-full {widthClass} flex-col overflow-hidden rounded-[var(--sida-radius-sm)] bg-panel shadow-lg transition-[transform,opacity] duration-base ease-standard {reveal ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'} {klass}"
 		>
 			<header class="flex items-center gap-3 border-b border-line-subtle px-5 py-4">
 				<h2 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">{title}</h2>

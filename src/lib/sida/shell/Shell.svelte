@@ -60,7 +60,7 @@
 
 		<!-- left: product navigation rail -->
 		<div
-			class="shrink-0 border-r border-line-subtle bg-panel transition-[width] duration-200 ease-standard"
+			class="shrink-0 border-r border-line-subtle bg-panel transition-[width] duration-base ease-standard"
 			class:w-[var(--sida-nav-expanded)]={navExpanded}
 			class:w-[var(--sida-nav-collapsed)]={!navExpanded}
 		>
@@ -81,7 +81,7 @@
 		     (no lateral drift of the detail content); it re-animates smoothly
 		     when the workspace exits back to the mainframe. -->
 		<div
-			class="shrink-0 overflow-hidden border-l {isInfoNet ? '' : 'transition-[width] duration-200 ease-standard motion-reduce:transition-none'} {infoNetExpanded && !isInfoNet ? 'w-[340px] border-line-subtle' : 'w-0 border-l-0'}"
+			class="shrink-0 overflow-hidden border-l {isInfoNet ? '' : 'transition-[width] duration-base ease-standard motion-reduce:transition-none'} {infoNetExpanded && !isInfoNet ? 'w-[340px] border-line-subtle' : 'w-0 border-l-0'}"
 			inert={!infoNetExpanded || isInfoNet}
 			aria-hidden={!infoNetExpanded || isInfoNet}
 		>
