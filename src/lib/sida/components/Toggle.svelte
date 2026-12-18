@@ -28,14 +28,14 @@
 	aria-label={label || undefined}
 	disabled={disabled}
 	onclick={() => (checked = !checked)}
-	class="group inline-flex items-center gap-3 {disabled ? 'cursor-not-allowed' : 'cursor-pointer'} {klass}"
+	class="group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 {disabled ? 'cursor-not-allowed' : 'cursor-pointer'} {klass}"
 >
 	<span
 		aria-hidden="true"
-		class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 ease-standard group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-(--sida-focus-ring) {checked ? 'border-accent bg-accent' : 'border-line-strong bg-elevated'} {disabled ? 'opacity-50' : ''}"
+		class="relative inline-flex h-6 w-9 shrink-0 items-center rounded-[var(--sida-radius-xs)] border transition-colors duration-200 ease-standard group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-(--sida-focus-ring) {checked ? 'border-accent bg-accent' : 'border-line-strong bg-elevated'} {disabled ? 'opacity-50' : ''}"
 	>
 		<span
-			class="absolute size-4 rounded-full bg-white shadow-sm transition-transform duration-200 ease-standard {checked ? 'translate-x-[calc(2.75rem_-_1rem_-_4px)]' : 'translate-x-[2px]'}"
+			class="absolute size-4 rounded-[calc(var(--sida-radius-xs)/2)] bg-white shadow-sm transition-transform duration-200 ease-standard {checked ? 'translate-x-[calc(var(--sida-space-9)_-_var(--sida-space-4)_-_4px)]' : 'translate-x-[2px]'}"
 		></span>
 	</span>
 	{#if label}
