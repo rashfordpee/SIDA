@@ -717,6 +717,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Runs when cancelled"
 		},
 		{
+			"name": "footerAlign",
+			"type": "'end' | 'center'",
+			"required": false,
+			"default": "'end'",
+			"description": "Footer button alignment on wide screens: end (default, right-aligned) or center"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,

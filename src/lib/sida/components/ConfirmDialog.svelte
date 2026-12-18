@@ -21,6 +21,8 @@
 		onConfirm?: () => void;
 		/** Runs when cancelled */
 		onCancel?: () => void;
+		/** Footer button alignment on wide screens: end (default, right-aligned) or center */
+		footerAlign?: 'end' | 'center';
 		/** Extra classes on the root element. */
 		class?: string;
 	}
@@ -35,6 +37,7 @@
 		cancelLabel = 'Cancel',
 		onConfirm,
 		onCancel,
+		footerAlign = 'end',
 		class: klass = ''
 	}: Props = $props();
 
@@ -161,7 +164,7 @@
 				</label>
 			</div>
 
-			<footer class="flex flex-col-reverse gap-2 border-t border-line-subtle px-5 py-4 sm:flex-row sm:justify-end">
+			<footer class="flex flex-col-reverse gap-2 border-t border-line-subtle px-5 py-4 sm:flex-row {footerAlign === 'center' ? 'sm:justify-center' : 'sm:justify-end'}">
 				<button
 					type="button"
 					onclick={close}
