@@ -42,7 +42,7 @@
 		bind:value
 		{placeholder}
 		{disabled}
-		class="{fieldSurfaceClass} {fieldBorderClass('')} min-h-11 pl-11 pr-11"
+		class="{fieldSurfaceClass} {fieldBorderClass('')} min-h-11 min-w-0 truncate pl-11 pr-11 placeholder:text-ellipsis"
 	/>
 	{#if value}
 		<button
