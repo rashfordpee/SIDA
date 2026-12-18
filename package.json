@@ -1,7 +1,7 @@
 {
 	"name": "sida-design-system",
 	"private": false,
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"type": "module",
 	"description": "SIDA — a mobile-first coded UX design system for Svelte 5 + SvelteKit: accessible components, a composable product shell, and design tokens.",
 	"license": "MIT",
@@ -13,8 +13,17 @@
 	"bugs": {
 		"url": "https://github.com/rashfordpee/SIDA/issues"
 	},
-	"keywords": ["svelte", "sveltekit", "design-system", "components", "tailwindcss", "accessible"],
-	"sideEffects": ["**/*.css"],
+	"keywords": [
+		"svelte",
+		"sveltekit",
+		"design-system",
+		"components",
+		"tailwindcss",
+		"accessible"
+	],
+	"sideEffects": [
+		"**/*.css"
+	],
 	"svelte": "./dist/index.js",
 	"engines": {
 		"node": ">=20.0.0"
