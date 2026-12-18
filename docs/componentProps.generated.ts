@@ -1026,11 +1026,18 @@ export const componentProps: Record<string, PropMeta[]> = {
 		},
 		{
 			"name": "value",
-			"type": "string",
+			"type": "string | number | null",
 			"required": false,
 			"default": "''",
 			"bindable": true,
-			"description": "The field value (two-way)"
+			"description": "The field value (two-way). Widened to string | number | null; string consumers are unchanged."
+		},
+		{
+			"name": "numeric",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Treat the value as a number: uses a number input and stores numbers, with empty input as null (never 0)"
 		},
 		{
 			"name": "emphasis",
@@ -1051,7 +1058,25 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'text'",
-			"description": "HTML input type (defaults to 'text')"
+			"description": "HTML input type (defaults to 'text'; numeric mode forces 'number')"
+		},
+		{
+			"name": "step",
+			"type": "string",
+			"required": false,
+			"description": "HTML step attribute for number and date inputs"
+		},
+		{
+			"name": "autocomplete",
+			"type": "string",
+			"required": false,
+			"description": "HTML autocomplete hint for the inner input"
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"required": false,
+			"description": "HTML name attribute for the inner input"
 		},
 		{
 			"name": "helper",

@@ -1,18 +1,27 @@
 <script lang="ts">
+	import type { FullAutoFill } from 'svelte/elements';
 	import { Info } from 'lucide-svelte';
 	import Tooltip from './Tooltip.svelte';
 
 	interface Props {
 		/** The floating label text */
 		label: string;
-		/** The field value (two-way) */
-		value?: string;
+		/** The field value (two-way). Widened to string | number | null; string consumers are unchanged. */
+		value?: string | number | null;
+		/** Treat the value as a number: uses a number input and stores numbers, with empty input as null (never 0) */
+		numeric?: boolean;
 		/** How much visual weight it carries */
 		emphasis?: 'restrained' | 'strong';
 		/** Greyed-out hint shown while the field is empty and unfocused */
 		placeholder?: string;
-		/** HTML input type (defaults to 'text') */
+		/** HTML input type (defaults to 'text'; numeric mode forces 'number') */
 		type?: string;
+		/** HTML step attribute for number and date inputs */
+		step?: string;
+		/** HTML autocomplete hint for the inner input */
+		autocomplete?: string;
+		/** HTML name attribute for the inner input */
+		name?: string;
 		/** Helper text shown below the field when there is no error */
 		helper?: string;
 		/** Error message (empty means valid) */
@@ -42,9 +51,13 @@
 	let {
 		label,
 		value = $bindable(''),
+		numeric = false,
 		emphasis = 'restrained',
 		placeholder = '',
 		type = 'text',
+		step,
+		autocomplete,
+		name,
 		helper = '',
 		error = '',
 		hint = '',
@@ -63,13 +76,41 @@
 
 	let focused = $state(false);
 
-	const hasValue = $derived(!!value);
+	// Numeric mode mirrors the raw text while editing, while the public value
+	// stays numeric (empty -> null, never 0). External value changes resync.
+	let text = $state(value === null || value === undefined ? '' : String(value));
+	let lastValue = value;
+	$effect(() => {
+		if (!numeric) return;
+		if (value !== lastValue) {
+			text = value === null || value === undefined ? '' : String(value);
+			lastValue = value;
+		}
+	});
+
+	const inputType = $derived(numeric ? 'number' : type);
+	const hasValue = $derived(value !== null && value !== undefined && String(value) !== '');
 	const floating = $derived(focused || hasValue);
 	// Number/date fields keep a format hint ("0.00", "MM/DD/YY") as the idle
 	// placeholder; the floating label hides until focus/value instead of
 	// colliding with the hint. Mirrors the LabField formatHint behaviour.
-	const formatHint = $derived(type === 'number' || type === 'date');
+	const formatHint = $derived(inputType === 'number' || inputType === 'date');
 	const shownPlaceholder = $derived(formatHint ? placeholder : '');
+	const inputValue = $derived(numeric ? text : value === null || value === undefined ? '' : String(value));
+
+	function handleInput(event: Event) {
+		const raw = (event.currentTarget as HTMLInputElement).value;
+		if (!numeric) {
+			value = raw;
+			return;
+		}
+		text = raw;
+		const trimmed = raw.trim();
+		const parsed = trimmed === '' ? null : Number(trimmed);
+		const coerced = parsed !== null && Number.isFinite(parsed) ? parsed : null;
+		value = coerced;
+		lastValue = coerced;
+	}
 
 	const labelTint = $derived(
 		focused ? 'text-accent' : emphasis === 'strong' && floating ? 'text-accent' : 'text-ink-tertiary'
@@ -80,7 +121,7 @@
 			.filter(Boolean)
 			.join(' ') || undefined
 	);
-	const count = $derived((value ?? '').length);
+	const count = $derived(String(value ?? '').length);
 	const overLimit = $derived(maxlength !== undefined && count > maxlength);
 	const padL = $derived(prefix ? 'pl-11' : 'pl-4');
 	const padR = $derived(suffix ? 'pr-11' : 'pr-4');
@@ -125,14 +166,18 @@
 
 		<input
 			id={fieldId}
-			type={type}
-			bind:value
+			type={inputType}
+			value={inputValue}
 			placeholder={shownPlaceholder}
 			{disabled}
+			{step}
+			autocomplete={autocomplete as FullAutoFill | undefined}
+			{name}
 			maxlength={maxlength}
 			min={min}
 			aria-invalid={error || overLimit ? 'true' : undefined}
 			aria-describedby={describedBy}
+			oninput={handleInput}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
 			class="h-14 w-full rounded-[var(--sida-radius-xs)] border bg-canvas text-[16px] text-ink transition duration-150 ease-standard placeholder:text-ink-tertiary hover:border-line-strong focus:outline-none disabled:pointer-events-none disabled:opacity-50 {padL} {padR} {error
