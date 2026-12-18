@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, Info, TriangleAlert, CircleAlert, X } from 'lucide-svelte';
+	import { Check, Info, TriangleAlert, CircleAlert, X } from '@lucide/svelte';
 	import { toasts, type ToastTone } from '$lib/sida/foundation/toasts';
 
 	const tones: Record<ToastTone, { bar: string; text: string; Icon: typeof Check }> = {

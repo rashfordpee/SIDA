@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { ArrowUp, Plus, Upload } from 'lucide-svelte';
+	import { ArrowUp, Plus, Upload } from '@lucide/svelte';
 	import Menu from './Menu.svelte';
 	import Progress from './Progress.svelte';
 	import { toasts } from '$lib/sida/foundation/toasts';

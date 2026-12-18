@@ -1,9 +1,9 @@
-import type { IconProps } from 'lucide-svelte';
+import type { LucideProps } from '@lucide/svelte';
 import type { Component } from 'svelte';
 
 export type CtaVariant = 'primary' | 'secondary' | 'ghost' | 'subtle' | 'danger';
 
-export type LucideIcon = Component<IconProps>;
+export type LucideIcon = Component<LucideProps>;
 
 export interface LandingCTA {
 	label: string;

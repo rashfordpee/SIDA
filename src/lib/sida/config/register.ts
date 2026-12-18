@@ -44,7 +44,7 @@ export function validateProduct(config: ProductConfig): string[] {
 	if (!nonEmpty(config.tagline)) at('tagline', 'must be a non-empty string');
 	if (config.members !== undefined && (typeof config.members !== 'number' || config.members < 0))
 		at('members', 'must be a number >= 0 when provided');
-	if (!config.logo) at('logo', 'must be a lucide-svelte icon component');
+	if (!config.logo) at('logo', 'must be a @lucide/svelte icon component');
 	if (config.accent !== undefined) {
 		if (typeof config.accent !== 'object' || config.accent === null) {
 			at('accent', 'must be an object when provided');

@@ -151,7 +151,7 @@
 	<section id="lucide-icons" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">11. Icons are Lucide, never glyphs</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			Every icon in the interface is imported from lucide-svelte. Never Unicode
+			Every icon in the interface is imported from @lucide/svelte. Never Unicode
 			arrows (→ ⟶ ← ⟵), emoji, ASCII stand-ins (-> &lt;- =>), CSS pseudo-content
 			(::before {'{ content: \'>\' }'}), or native browser markers like the &lt;details&gt;
 			disclosure triangle. Glyphs render inconsistently across platforms, don't

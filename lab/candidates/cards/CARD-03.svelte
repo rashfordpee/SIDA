@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronRight, ArrowUpRight } from 'lucide-svelte';
+	import { ChevronRight, ArrowUpRight } from '@lucide/svelte';
 	import { cardFixture } from './_shared/cardFixture';
 
 	interface Props {

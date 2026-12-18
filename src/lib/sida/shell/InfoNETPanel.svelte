@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PanelRightClose } from 'lucide-svelte';
+	import { PanelRightClose } from '@lucide/svelte';
 	import { activeProduct, appState, goToInfoNetDetail, isInfoNetItemRead } from './appstate';
 	import { sidaSettings } from '$lib/sida/foundation/stores';
 	import { customerEntries, infonetEntries } from '$lib/sida/infonet/infonetStore';

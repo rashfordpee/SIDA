@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X, Copy, Check, Trash2 } from 'lucide-svelte';
+	import { X, Copy, Check, Trash2 } from '@lucide/svelte';
 	import { fade, slide } from 'svelte/transition';
 	import { labSelection, removeSelection, clearSelection } from '../foundation/selection';
 	import { families, candidateById } from '../registry';

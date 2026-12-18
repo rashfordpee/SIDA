@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronRight, ArrowUpRight } from 'lucide-svelte';
+	import { ChevronRight, ArrowUpRight } from '@lucide/svelte';
 	import PropBar from '../_shared/PropBar.svelte';
 	import { cardFixture } from './_shared/cardFixture';
 	import MediaFrame from './_shared/MediaFrame.svelte';

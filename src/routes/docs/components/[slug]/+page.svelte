@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleCheck, CircleX } from 'lucide-svelte';
+	import { CircleCheck, CircleX } from '@lucide/svelte';
 	import type { ComponentDoc } from '$docs/componentRegistry';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import Table from '$lib/sida/components/Table.svelte';

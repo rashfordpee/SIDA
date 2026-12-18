@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
-	import { Copy, Check, Download } from 'lucide-svelte';
+	import { Copy, Check, Download } from '@lucide/svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import Tabs from '$lib/sida/components/Tabs.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';

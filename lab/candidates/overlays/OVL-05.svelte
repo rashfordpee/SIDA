@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X, TriangleAlert, Trash2 } from 'lucide-svelte';
+	import { X, TriangleAlert, Trash2 } from '@lucide/svelte';
 
 	interface Props {
 		title?: string;

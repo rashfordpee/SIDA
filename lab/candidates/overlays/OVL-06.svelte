@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X, Check, ArrowLeft, CreditCard } from 'lucide-svelte';
+	import { X, Check, ArrowLeft, CreditCard } from '@lucide/svelte';
 
 	interface Props {
 		title?: string;

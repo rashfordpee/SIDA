@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Pencil, Plus, Trash2 } from 'lucide-svelte';
+	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
 	import Tabs from '$lib/sida/components/Tabs.svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';

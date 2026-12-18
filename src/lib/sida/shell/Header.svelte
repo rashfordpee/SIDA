@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Menu, Sun, Moon } from 'lucide-svelte';
+	import { Menu, Sun, Moon } from '@lucide/svelte';
 	import { activeProduct, appState, goToView } from './appstate';
 	import { sidaSettings, sidaMember } from '$lib/sida/foundation/stores';
 	import ProductSwitcher from './ProductSwitcher.svelte';

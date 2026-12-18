@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDown } from 'lucide-svelte';
+	import { ChevronDown } from '@lucide/svelte';
 	import type { CandidateMeta, LabStageSpec, LabViewport } from '../foundation/types';
 	import { labSettings } from '../foundation/labSettings';
 	import { labUi, clearFocus } from '../foundation/labUi';

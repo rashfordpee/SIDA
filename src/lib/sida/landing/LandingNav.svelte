@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Menu } from 'lucide-svelte';
+	import { Menu } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import type { LandingContent } from './content/types';
 	import Button from '$lib/sida/components/Button.svelte';

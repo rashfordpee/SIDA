@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Check, Minus } from 'lucide-svelte';
+	import { Check, Minus } from '@lucide/svelte';
 
 	interface Props {
 		/** The label beside the box; optional when children supplies rich label content */

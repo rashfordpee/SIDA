@@ -1,4 +1,4 @@
-import { FingerprintPattern } from 'lucide-svelte';
+import { FingerprintPattern } from '@lucide/svelte';
 import type { ProductConfig, NavGroup, InfoNetItem } from '$lib/sida/config/types';
 
 export const unicalNav: NavGroup[] = [

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Search, X, ArrowLeft, SlidersHorizontal, ChevronDown } from 'lucide-svelte';
+	import { Search, X, ArrowLeft, SlidersHorizontal, ChevronDown } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { labSettings, labScopes } from '../foundation/labSettings';
 	import { labUi, openFamily, focusCandidate } from '../foundation/labUi';

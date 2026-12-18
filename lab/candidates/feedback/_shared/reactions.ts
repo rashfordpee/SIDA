@@ -1,4 +1,4 @@
-import { ThumbsUp, Heart, PartyPopper, HandHeart, Lightbulb, Laugh } from 'lucide-svelte';
+import { ThumbsUp, Heart, PartyPopper, HandHeart, Lightbulb, Laugh } from '@lucide/svelte';
 
 export interface Reaction {
 	id: string;

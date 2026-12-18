@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ZoomIn, ZoomOut } from 'lucide-svelte';
+	import { ZoomIn, ZoomOut } from '@lucide/svelte';
 	import Button from './Button.svelte';
 	import Dialog from './Dialog.svelte';
 	import IconButton from './IconButton.svelte';

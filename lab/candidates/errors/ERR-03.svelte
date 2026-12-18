@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleAlert, RotateCcw } from 'lucide-svelte';
+	import { CircleAlert, RotateCcw } from '@lucide/svelte';
 
 	interface Props {
 		class?: string;

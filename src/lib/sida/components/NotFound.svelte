@@ -1,6 +1,6 @@
 <script lang="ts">
 	import notFoundElement from '../assets/404.svg';
-	import { ArrowLeft } from 'lucide-svelte';
+	import { ArrowLeft } from '@lucide/svelte';
 
 	interface Props {
 		/** The heading */

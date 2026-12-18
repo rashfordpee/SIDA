@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X } from 'lucide-svelte';
+	import { X } from '@lucide/svelte';
 	import { labToastTones, type LabToastTone } from './_shared/tones';
 
 	interface Props {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Inbox } from 'lucide-svelte';
+	import { Inbox } from '@lucide/svelte';
 
 	interface Props {
 		title?: string;

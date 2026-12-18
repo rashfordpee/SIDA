@@ -1,4 +1,5 @@
-import type { SvelteComponent } from 'svelte';
+import type { Component } from 'svelte';
+import type { LucideProps } from '@lucide/svelte';
 
 /**
  * Product identity is a plain string slug. The package ships zero products;
@@ -8,8 +9,8 @@ import type { SvelteComponent } from 'svelte';
  */
 export type ProductId = string;
 
-/** Component class reference (lucide-svelte style). */
-export type IconComponent = new (...args: any[]) => SvelteComponent;
+/** Svelte 5 function component reference for Lucide icons. */
+export type IconComponent = Component<LucideProps>;
 
 export interface NavGroup {
 	id: string;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
-	import { ChevronDown, ChevronUp } from 'lucide-svelte';
+	import { ChevronDown, ChevronUp } from '@lucide/svelte';
 	import PropBar from '../candidates/_shared/PropBar.svelte';
 	import type { FieldKind, FieldOption } from '../candidates/inputs/_shared/fieldTypes';
 

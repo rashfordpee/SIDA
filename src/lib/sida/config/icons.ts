@@ -30,7 +30,7 @@ import {
 	FingerprintPattern,
 	UserCheck,
 	ArrowRight
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 
 export const iconRegistry: Record<string, IconComponent> = {
 	home: House,

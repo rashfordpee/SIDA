@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Ellipsis, EllipsisVertical, User, FileText, Trash2, Settings } from 'lucide-svelte';
+	import { Ellipsis, EllipsisVertical, User, FileText, Trash2, Settings } from '@lucide/svelte';
 
 	interface MenuItem {
 		id: string;

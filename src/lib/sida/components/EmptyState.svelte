@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Inbox, SearchX } from 'lucide-svelte';
+	import { Inbox, SearchX } from '@lucide/svelte';
 
 	type EmptyVariant = 'standard' | 'compact' | 'search';
 

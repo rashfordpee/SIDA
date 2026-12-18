@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Blocks, Menu } from 'lucide-svelte';
+	import { Blocks, Menu } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { getComponentsByCategory } from '$docs/componentRegistry';
 	import Drawer from '$lib/sida/components/Drawer.svelte';

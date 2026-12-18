@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Copy, Check } from 'lucide-svelte';
+	import { Copy, Check } from '@lucide/svelte';
 	import { middleTruncate } from '../foundation/format';
 
 	export interface KeyValueRow {

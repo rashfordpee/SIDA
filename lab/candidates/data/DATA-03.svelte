@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronLeft, ChevronRight, RefreshCw, Inbox } from 'lucide-svelte';
+	import { ChevronLeft, ChevronRight, RefreshCw, Inbox } from '@lucide/svelte';
 	import { payiqueTransactions } from '$mock/payiqueMock';
 	import { formatNaira } from '$lib/sida/foundation/format';
 	import Skeleton from '../loading/_shared/Skeleton.svelte';

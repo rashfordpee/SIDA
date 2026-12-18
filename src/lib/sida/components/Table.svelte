@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, EllipsisVertical } from 'lucide-svelte';
+	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, EllipsisVertical } from '@lucide/svelte';
 	import Menu, { type MenuItem } from './Menu.svelte';
 
 	export interface TableColumn {

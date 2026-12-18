@@ -66,7 +66,7 @@ So changing the heading font means editing `tokens.css` body + `layout.css --fon
 2. **Svelte 5 runes forced** — `$state`/`$derived`/`$props`/`$effect` + snippets; no Svelte 4 syntax.
 3. **Origin is explicit** — every component is `origin: 'lab'` or `'organic'`; nothing enters production without a declared origin; Lab candidate ids are stable.
 4. **Lab is isolated** — `labSettings` never touches production `sidaSettings`.
-5. **Icons** from `lucide-svelte`; ids via `crypto.randomUUID()`.
+5. **Icons** from `@lucide/svelte`; ids via `crypto.randomUUID()`.
 6. **A11y/touch** — targets ≥44px; hover gated behind `@media (hover:hover)`; `prefers-reduced-motion` honored.
 7. **Scope** — internal modules/demo pages/private state intentionally not exported.
 8. **Auth is an intentional stub** — don't build it without the proprietary integration details.

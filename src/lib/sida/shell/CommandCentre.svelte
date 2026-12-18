@@ -3,7 +3,7 @@
 	import CommandComposer from '$lib/sida/components/CommandComposer.svelte';
 	import HotAction from '$lib/sida/components/HotAction.svelte';
 	import YrkaWorking from '$lib/sida/components/YrkaWorking.svelte';
-	import { CornerDownLeft, FileText, ArrowDown } from 'lucide-svelte';
+	import { CornerDownLeft, FileText, ArrowDown } from '@lucide/svelte';
 	import { activeProduct } from './appstate';
 	import { sidaMemberFirstName } from '$lib/sida/foundation/stores';
 	import { iconFor } from '$lib/sida/config/icons';

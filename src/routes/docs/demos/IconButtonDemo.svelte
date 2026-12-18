@@ -1,6 +1,6 @@
 <script lang="ts">
 	import IconButton from '$lib/sida/components/IconButton.svelte';
-	import { ExternalLink } from 'lucide-svelte';
+	import { ExternalLink } from '@lucide/svelte';
 </script>
 
 <div class="flex items-center gap-2">

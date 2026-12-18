@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleAlert, RefreshCw, X } from 'lucide-svelte';
+	import { CircleAlert, RefreshCw, X } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
 
 	interface Props {

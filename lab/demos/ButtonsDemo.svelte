@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Search, Plus, ChevronDown } from 'lucide-svelte';
+	import { Search, Plus, ChevronDown } from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
 	interface Props {

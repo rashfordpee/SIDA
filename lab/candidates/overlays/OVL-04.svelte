@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Info } from 'lucide-svelte';
+	import { Info } from '@lucide/svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import LabToggletip from './_shared/LabToggletip.svelte';
 

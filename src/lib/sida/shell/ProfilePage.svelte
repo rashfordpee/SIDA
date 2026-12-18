@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
 	import { goto } from '$app/navigation';
-	import { Camera, LogOut } from 'lucide-svelte';
+	import { Camera, LogOut } from '@lucide/svelte';
 	import Tabs from '$lib/sida/components/Tabs.svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
 	import Button from '$lib/sida/components/Button.svelte';

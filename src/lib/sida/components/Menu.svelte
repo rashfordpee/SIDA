@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, tick } from 'svelte';
-	import { Ellipsis } from 'lucide-svelte';
+	import { Ellipsis } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
 	import { resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
 

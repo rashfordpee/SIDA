@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDown, Pin, MailOpen, Pencil, Files, Trash2 } from 'lucide-svelte';
+	import { ChevronDown, Pin, MailOpen, Pencil, Files, Trash2 } from '@lucide/svelte';
 	import Menu from '$lib/sida/components/Menu.svelte';
 	import ConfirmDialog from '$lib/sida/components/ConfirmDialog.svelte';
 	import { toasts } from '$lib/sida/foundation/toasts';

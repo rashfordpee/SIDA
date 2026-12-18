@@ -1,6 +1,6 @@
 <script lang="ts">
 	import MarkdownIt from 'markdown-it';
-	import { Bold, Italic, Link, List, ListOrdered } from 'lucide-svelte';
+	import { Bold, Italic, Link, List, ListOrdered } from '@lucide/svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 

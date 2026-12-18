@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { FullAutoFill } from 'svelte/elements';
-	import { Info } from 'lucide-svelte';
+	import { Info } from '@lucide/svelte';
 	import Tooltip from './Tooltip.svelte';
 
 	interface Props {

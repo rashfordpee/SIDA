@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Star } from 'lucide-svelte';
+	import { Star } from '@lucide/svelte';
 	import { payBeneficiaries } from '$mock/payiqueMock';
 
 	interface Props {

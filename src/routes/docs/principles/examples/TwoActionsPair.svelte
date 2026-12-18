@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleCheck, CircleX, Trash2 } from 'lucide-svelte';
+	import { CircleCheck, CircleX, Trash2 } from '@lucide/svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Menu from '$lib/sida/components/Menu.svelte';

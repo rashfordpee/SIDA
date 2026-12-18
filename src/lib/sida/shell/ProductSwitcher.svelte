@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, LayoutGrid } from 'lucide-svelte';
+	import { Check, LayoutGrid } from '@lucide/svelte';
 	import { activeProduct, switchProduct } from './appstate';
 	import { products, productsVersion } from '$lib/sida/config';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';

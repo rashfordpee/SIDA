@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X, TriangleAlert } from 'lucide-svelte';
+	import { X, TriangleAlert } from '@lucide/svelte';
 	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {

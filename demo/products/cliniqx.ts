@@ -1,4 +1,4 @@
-import { HeartPulse } from 'lucide-svelte';
+import { HeartPulse } from '@lucide/svelte';
 import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '$lib/sida/config/types';
 
 export const cliniqxNav: NavGroup[] = [

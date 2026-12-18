@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowLeft, RotateCcw, WifiOff } from 'lucide-svelte';
+	import { ArrowLeft, RotateCcw, WifiOff } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
 
 	interface Props {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tweened } from 'svelte/motion';
-	import { Check, Loader } from 'lucide-svelte';
+	import { Check, Loader } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
 
 	interface Props {

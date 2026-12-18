@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X, Check } from 'lucide-svelte';
+	import { X, Check } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 
 	interface Props {

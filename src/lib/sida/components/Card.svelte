@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronRight, ArrowUpRight } from 'lucide-svelte';
+	import { ChevronRight, ArrowUpRight } from '@lucide/svelte';
 
 	interface Props {
 		/** Stacked or side-by-side */

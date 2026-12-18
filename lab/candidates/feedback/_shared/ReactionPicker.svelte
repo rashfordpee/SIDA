@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ThumbsUp } from 'lucide-svelte';
+	import { ThumbsUp } from '@lucide/svelte';
 	import { reactions, type Reaction } from './reactions';
 
 	interface Props {

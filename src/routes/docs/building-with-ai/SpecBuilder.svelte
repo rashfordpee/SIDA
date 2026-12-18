@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, ChevronDown, ChevronRight, Copy, Download, Plus, Settings, X } from 'lucide-svelte';
+	import { Check, ChevronDown, ChevronRight, Copy, Download, Plus, Settings, X } from '@lucide/svelte';
 	import Button from '$lib/sida/components/Button.svelte';
 	import Checkbox from '$lib/sida/components/Checkbox.svelte';
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';

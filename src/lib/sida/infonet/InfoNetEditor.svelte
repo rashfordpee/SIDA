@@ -14,7 +14,7 @@
 		Strikethrough,
 		StickyNote,
 		Trash2
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import FloatingInput from '$lib/sida/components/FloatingInput.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { BookOpen, Bot, Compass, LayoutDashboard } from 'lucide-svelte';
+	import { BookOpen, Bot, Compass, LayoutDashboard } from '@lucide/svelte';
 	import NavItem from '$lib/sida/components/NavItem.svelte';
 	import type { Category, ComponentDoc } from '$docs/componentRegistry';
 

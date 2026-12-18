@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, CalendarCheck } from 'lucide-svelte';
+	import { ArrowRight, CalendarCheck } from '@lucide/svelte';
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import Select from '$lib/sida/components/Select.svelte';
 	import TextArea from '$lib/sida/components/TextArea.svelte';

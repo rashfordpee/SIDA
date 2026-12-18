@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleAlert, RefreshCw, X } from 'lucide-svelte';
+	import { CircleAlert, RefreshCw, X } from '@lucide/svelte';
 
 	interface Props {
 		title?: string;

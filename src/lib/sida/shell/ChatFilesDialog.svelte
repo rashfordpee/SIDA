@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FileText, Download } from 'lucide-svelte';
+	import { FileText, Download } from '@lucide/svelte';
 	import Dialog from '$lib/sida/components/Dialog.svelte';
 	import Drawer from '$lib/sida/components/Drawer.svelte';
 	import Tabs from '$lib/sida/components/Tabs.svelte';

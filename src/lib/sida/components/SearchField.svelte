@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Search, X } from 'lucide-svelte';
+	import { Search, X } from '@lucide/svelte';
 	import { fieldSurfaceClass, fieldBorderClass } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {

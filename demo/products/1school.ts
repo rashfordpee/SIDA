@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-svelte';
+import { GraduationCap } from '@lucide/svelte';
 import type { ProductConfig, NavGroup, InfoNetItem } from '$lib/sida/config/types';
 
 export const oneSchoolNav: NavGroup[] = [

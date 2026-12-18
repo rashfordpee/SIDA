@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { X } from 'lucide-svelte';
+	import { X } from '@lucide/svelte';
 	import Button from './Button.svelte';
 	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 

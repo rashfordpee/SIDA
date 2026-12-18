@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SearchX } from 'lucide-svelte';
+	import { SearchX } from '@lucide/svelte';
 
 	interface Props {
 		query?: string;

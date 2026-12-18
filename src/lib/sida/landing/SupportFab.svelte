@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MessageCircle, X } from 'lucide-svelte';
+	import { MessageCircle, X } from '@lucide/svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Avatar from './_shared/LabAvatar.svelte';
 	import EntityRow from './_shared/EntityRow.svelte';
-	import { ChevronRight } from 'lucide-svelte';
+	import { ChevronRight } from '@lucide/svelte';
 
 	interface Member {
 		name: string;

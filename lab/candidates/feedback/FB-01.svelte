@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MessageCircle, Share2, Bookmark } from 'lucide-svelte';
+	import { MessageCircle, Share2, Bookmark } from '@lucide/svelte';
 	import ReactionPicker from './_shared/ReactionPicker.svelte';
 
 	let comments = $state(5);

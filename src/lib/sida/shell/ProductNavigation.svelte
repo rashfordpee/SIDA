@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Plus, PanelLeftClose, PanelLeftOpen, LogOut, ChevronDown, ChevronRight, Pin } from 'lucide-svelte';
+	import { Plus, PanelLeftClose, PanelLeftOpen, LogOut, ChevronDown, ChevronRight, Pin } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
 	import { activeProduct, appState, goToView, isNavBadgeVisible } from './appstate';
 	import { newChat, unloadChat, loadChat } from './conversation';

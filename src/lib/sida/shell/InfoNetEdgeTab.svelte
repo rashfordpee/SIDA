@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Newspaper } from 'lucide-svelte';
+	import { Newspaper } from '@lucide/svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';
 
 	interface Props {

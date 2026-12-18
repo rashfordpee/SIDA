@@ -1,4 +1,4 @@
-import { Check, Info, TriangleAlert, CircleAlert } from 'lucide-svelte';
+import { Check, Info, TriangleAlert, CircleAlert } from '@lucide/svelte';
 
 export type LabToastTone = 'success' | 'information' | 'warning' | 'danger' | 'neutral';
 

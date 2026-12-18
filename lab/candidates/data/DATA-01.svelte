@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, Search, ReceiptText, Trash2 } from 'lucide-svelte';
+	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, Search, ReceiptText, Trash2 } from '@lucide/svelte';
 	import { payiqueTransactions } from '$mock/payiqueMock';
 	import { formatNaira } from '$lib/sida/foundation/format';
 	import Table, { type TableColumn } from '$lib/sida/components/Table.svelte';

@@ -1,4 +1,4 @@
-import { WandSparkles } from 'lucide-svelte';
+import { WandSparkles } from '@lucide/svelte';
 import type { ProductConfig, NavGroup, HotAction, InfoNetItem } from '$lib/sida/config/types';
 
 export const payiqueNav: NavGroup[] = [

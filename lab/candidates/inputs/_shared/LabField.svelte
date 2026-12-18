@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { Eye, EyeOff, Info, Search, Upload, X, ChevronDown, Check } from 'lucide-svelte';
+	import { Eye, EyeOff, Info, Search, Upload, X, ChevronDown, Check } from '@lucide/svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import type { FieldKind, FieldOption, FieldVariant } from './fieldTypes';
 
