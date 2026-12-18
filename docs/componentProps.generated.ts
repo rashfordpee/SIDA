@@ -384,7 +384,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "HTMLElement | null",
 			"required": false,
 			"default": "null",
-			"description": "the profile/avatar element to celebrate around"
+			"description": "The element to celebrate around; null fires a viewport-centered burst with no target highlight"
 		},
 		{
 			"name": "trigger",

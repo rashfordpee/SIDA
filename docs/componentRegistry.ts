@@ -142,10 +142,10 @@ meta['Carousel'] = m('Carousel', 'Rotating peer visuals with top progress bars',
 	{ origin: 'lab' });
 
 meta['CelebrationBurst'] = m('CelebrationBurst', 'Confetti for a moment worth celebrating.', 'motion',
-	'A burst of particles for milestones and wins. One-shot, self-cleaning, and still for reduced-motion users.',
+	'A burst of particles for milestones and wins — around a target element or from the centre of the viewport when no target is set. One-shot, self-cleaning, and still for reduced-motion users.',
 	['Milestone moments', 'Celebrating a completed win'],
 	['Routine feedback - use Toast', 'Anything that must work with motion off - it goes still'],
-	[{ name: 'target', type: 'HTMLElement | null', required: false, description: 'Where the burst starts from' },
+	[{ name: 'target', type: 'HTMLElement | null', required: false, description: 'Element to celebrate around; null fires a viewport-centered burst with no highlight' },
 	{ name: 'trigger', type: 'boolean', required: false, description: 'Set true to fire the burst' },
 	{ name: 'duration', type: 'number', required: false, default: '2000', description: 'How long it lasts (ms)' },
 	{ name: 'particleCount', type: "'subtle' | 'medium' | 'strong'", required: false, default: "'medium'", description: 'How many particles' },

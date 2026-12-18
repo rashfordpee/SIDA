@@ -2,7 +2,7 @@
 	import { balloonRise, confetti, derivePalette, type Intensity } from './motion/engine';
 
 	interface Props {
-		/** the profile/avatar element to celebrate around */
+		/** The element to celebrate around; null fires a viewport-centered burst with no target highlight */
 		target?: HTMLElement | null;
 		/** when true, fires the celebration after `delay` */
 		trigger?: boolean;
@@ -142,21 +142,26 @@
 
 		const timer = setTimeout(() => {
 			let colors: string[];
+			let rect: { left: number; top: number; width: number; height: number };
 			if (target) {
 				const el = target;
-				const rect = el.getBoundingClientRect();
+				const bounds = el.getBoundingClientRect();
+				rect = { left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height };
 				colors = palette && palette.length > 0 ? palette : derivePalette(el);
 				el.classList.add('sida-celebration-highlight');
-				if (!reduced) {
-					cleanupConfetti = confetti({
-						rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
-						palette: colors,
-						count: counts[effectiveIntensity],
-						duration
-					});
-				}
 			} else {
+				// No target: burst from the centre of the viewport.
+				rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
 				colors = palette && palette.length > 0 ? palette : fallbackPalette();
+			}
+
+			if (!reduced) {
+				cleanupConfetti = confetti({
+					rect,
+					palette: colors,
+					count: counts[effectiveIntensity],
+					duration
+				});
 			}
 
 			if (anniversary) {
