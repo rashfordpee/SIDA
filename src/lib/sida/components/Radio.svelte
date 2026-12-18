@@ -7,10 +7,15 @@
 	}
 
 	interface Props {
+		/** The group label */
 		label: string;
+		/** The choices: { value, label, helper?, disabled? } */
 		options: Option[];
+		/** The picked value (two-way) */
 		value?: string;
+		/** Disables every option */
 		disabled?: boolean;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

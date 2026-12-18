@@ -2,9 +2,13 @@
 	import { ChevronLeft, ChevronRight } from 'lucide-svelte';
 
 	interface Props {
+		/** How many items in total */
 		total?: number;
+		/** How many items each page holds */
 		perPage?: number;
+		/** The current page (two-way) */
 		page?: number;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

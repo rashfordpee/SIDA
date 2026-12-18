@@ -15,15 +15,23 @@
 	}
 
 	interface Props {
+		/** Greyed-out hint text */
 		placeholder?: string;
+		/** The text (two-way) */
 		value?: string;
+		/** Disables the box */
 		disabled?: boolean;
+		/** Shows a sending state */
 		submitting?: boolean;
+		/** Maximum textarea height before it scrolls, in pixels */
 		maxHeight?: number;
+		/** Accessible label for the attachment button */
 		attachmentLabel?: string;
+		/** Runs with the text on send */
 		onsubmit?: (value: string) => void;
 		/** fired with fully-read files (real read progress shown inline meanwhile) */
 		onFiles?: (files: PickedFile[]) => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

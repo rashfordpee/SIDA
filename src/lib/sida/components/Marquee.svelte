@@ -13,6 +13,7 @@
 		direction?: MarqueeDirection;
 		/** accessible name for the ticker region */
 		ariaLabel?: string;
+		/** Extra classes on the wrapper */
 		class?: string;
 	}
 

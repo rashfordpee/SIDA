@@ -4,10 +4,15 @@
 	}
 
 	interface Props {
+		/** The steps: { label } */
 		steps: Step[];
+		/** Which step is active, counting from 0 */
 		current: number;
+		/** The label on finished steps */
 		completeLabel?: string;
+		/** Accessible name for the progressbar */
 		ariaLabel?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

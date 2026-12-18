@@ -1,7 +1,10 @@
 <script lang="ts">
 	interface Props {
+		/** The text beside the spinner */
 		label?: string;
+		/** Spinner size */
 		size?: 'sm' | 'md' | 'lg';
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

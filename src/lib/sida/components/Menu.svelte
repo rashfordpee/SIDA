@@ -12,9 +12,11 @@
 	}
 
 	interface Props {
+		/** The actions: { id, label?, icon?, danger?, disabled?, separator? } */
 		items: MenuItem[];
 		/** visible label for the trigger button (empty = icon-only overflow trigger) */
 		triggerLabel?: string;
+		/** The trigger icon */
 		triggerIcon?: IconComponent;
 		/** 'default' = bordered button; 'icon' = round icon-only button (composer/chat triggers) */
 		triggerVariant?: 'default' | 'icon';
@@ -26,6 +28,7 @@
 		menuLabel?: string;
 		/** fired with the selected item's id */
 		onSelect?: (id: string) => void;
+		/** Extra classes on the wrapper */
 		class?: string;
 	}
 

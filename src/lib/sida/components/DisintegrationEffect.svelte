@@ -5,7 +5,9 @@
 	interface Props {
 		/** when true, the wrapped item disintegrates */
 		trigger?: boolean;
+		/** How long it lasts (ms) */
 		duration?: number;
+		/** Particle intensity: subtle, medium, or strong */
 		intensity?: Intensity;
 		/** override particle count independently of the intensity setting */
 		particleCount?: 'subtle' | 'medium' | 'strong';
@@ -13,8 +15,11 @@
 		palette?: string[];
 		/** force reduced motion on/off; null = respect `prefers-reduced-motion` */
 		reducedMotion?: boolean | null;
+		/** Runs when the disintegration finishes */
 		onComplete?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
+		/** The content that dissolves */
 		children?: Snippet;
 	}
 

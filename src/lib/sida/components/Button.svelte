@@ -2,16 +2,27 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		/** The label text */
 		children?: Snippet;
+		/** Icon before the label */
 		startIcon?: Snippet;
+		/** Icon after the label */
 		endIcon?: Snippet;
+		/** Which look: primary, secondary, ghost, danger, or subtle */
 		variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'subtle';
+		/** How big: small, medium, or large */
 		size?: 'small' | 'medium' | 'large';
+		/** Stretches to fill its container */
 		block?: boolean;
+		/** Shows a spinner and blocks clicks while busy */
 		loading?: boolean;
+		/** Disables the button */
 		disabled?: boolean;
+		/** The HTML button type */
 		type?: 'button' | 'submit' | 'reset';
+		/** Set this to make it a link (same styling) */
 		href?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 		[key: string]: unknown;
 	}

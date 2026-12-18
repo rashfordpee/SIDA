@@ -6,6 +6,7 @@
 	}
 
 	interface Props {
+		/** The choices: { id, label, disabled? } */
 		options: Option[];
 		/** currently selected option id (bindable) */
 		value: string;
@@ -13,6 +14,7 @@
 		label?: string;
 		/** fired when the selection changes with the new value */
 		onchange?: (value: string) => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

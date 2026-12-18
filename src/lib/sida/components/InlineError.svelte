@@ -2,12 +2,19 @@
 	import { CircleAlert, RefreshCw, X } from 'lucide-svelte';
 
 	interface Props {
+		/** The error heading */
 		title?: string;
+		/** What happened, plainly */
 		description?: string;
+		/** The action button label (often Retry) */
 		actionLabel?: string;
+		/** Filled block or outlined box */
 		surface?: 'filled' | 'outlined';
+		/** Runs when the action is pressed */
 		onAction?: () => void;
+		/** Runs when dismissed */
 		onDismiss?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

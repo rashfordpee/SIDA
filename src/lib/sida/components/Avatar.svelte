@@ -9,9 +9,13 @@
 	interface Props {
 		/** resolved signed-in member profile (shared identity source) */
 		profile: MemberProfile;
+		/** How big: extra-small to large */
 		size?: 'xs' | 'sm' | 'md' | 'lg';
+		/** Circle or rounded square */
 		shape?: 'circle' | 'square';
+		/** Text shown when the member has no name or usable initials (defaults to '?') */
 		fallbackChar?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

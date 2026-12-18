@@ -60,7 +60,8 @@ meta['Accordion'] = m('Accordion', 'Stacked sections that open one at a time.', 
 	'A vertical stack of headers that expand to reveal content: FAQs, help pages, grouped settings. One section open at a time keeps pages calm.',
 	['FAQ lists and help content', 'Settings grouped into collapsible sections'],
 	['A single section - just show the content directly'],
-	[{ name: 'items', type: 'ContentSection[]', required: true, description: 'The sections: { heading, body } each' }]);
+	[{ name: 'items', type: 'ContentSection[]', required: true, description: 'The sections: { heading, body } each' }],
+	{ origin: 'organic' });
 
 meta['Avatar'] = m('Avatar', 'A person in a circle: photo or initials.', 'identity',
 	'Shows a profile photo, or initials when there is no photo. Four sizes, circle or square. Never renders empty.',
@@ -110,7 +111,8 @@ meta['Button'] = m('Button', 'The button. Use it for actions and navigation.', '
 	{ name: 'type', type: "'button' | 'submit' | 'reset'", required: false, default: "'button'", description: 'The HTML button type' },
 	{ name: 'startIcon', type: 'Snippet', required: false, description: 'Icon before the label' },
 	{ name: 'endIcon', type: 'Snippet', required: false, description: 'Icon after the label' },
-	{ name: 'children', type: 'Snippet', required: false, description: 'The label text' }]);
+	{ name: 'children', type: 'Snippet', required: false, description: 'The label text' }],
+	{ origin: 'lab' });
 
 meta['Card'] = m('Card', 'A content card: image, title, text, action.', 'surfaces',
 	'A bordered surface for one content item: optional image, small eyebrow line, title, description, and one action button. Stacks vertically, lies flat side-by-side on wider frames.',
@@ -157,7 +159,8 @@ meta['Checkbox'] = m('Checkbox', 'A checkbox: on or off.', 'selection',
 	{ name: 'checked', type: 'boolean', required: false, description: 'Whether it is checked (two-way)' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the checkbox' },
 	{ name: 'helper', type: 'string', required: false, default: "''", description: 'Helper text below the label' },
-	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }]);
+	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }],
+	{ origin: 'lab' });
 
 meta['Chip'] = m('Chip', 'A small tag or filter pill.', 'selection',
 	'A small label for tags, categories, or active filters. Can be toggled on and off, and can carry a remove button.',
@@ -178,7 +181,8 @@ meta['CommandComposer'] = m('CommandComposer', 'The chat-style message box with 
 	{ name: 'value', type: 'string', required: false, default: "''", description: 'The text (two-way)' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the box' },
 	{ name: 'submitting', type: 'boolean', required: false, default: 'false', description: 'Shows a sending state' },
-	{ name: 'onsubmit', type: '(value: string) => void', required: false, description: 'Runs with the text on send' }]);
+	{ name: 'onsubmit', type: '(value: string) => void', required: false, description: 'Runs with the text on send' }],
+	{ origin: 'organic' });
 
 meta['ConfirmDialog'] = m('ConfirmDialog', 'A ready-made "are you sure?" dialog.', 'overlays',
 	'A Dialog pre-built for confirmations: title, description, warning note, and a confirm button that stays locked until the user types the confirm word.',
@@ -202,7 +206,8 @@ meta['ContextControl'] = m('ContextControl', 'A compact switcher for the active 
 	[{ name: 'label', type: 'string', required: true, description: 'The current context name' },
 	{ name: 'extra', type: 'string', required: false, description: 'Smaller secondary text' },
 	{ name: 'icon', type: 'Snippet', required: false, description: 'Icon before the label' },
-	{ name: 'onclick', type: '() => void', required: false, description: 'Runs when tapped' }]);
+	{ name: 'onclick', type: '() => void', required: false, description: 'Runs when tapped' }],
+	{ origin: 'organic' });
 
 meta['Dialog'] = m('Dialog', 'A modal box for focused tasks.', 'overlays',
 	'A centered overlay with a title, a scrollable body, and an optional button footer. Traps keyboard focus inside and closes on Escape. Bottom sheet on phones.',
@@ -213,7 +218,8 @@ meta['Dialog'] = m('Dialog', 'A modal box for focused tasks.', 'overlays',
 	{ name: 'children', type: 'Snippet', required: true, description: 'The body content' },
 	{ name: 'actions', type: 'Snippet', required: false, description: 'The footer button slot' },
 	{ name: 'onclose', type: '() => void', required: false, description: 'Runs when the dialog asks to close' },
-	{ name: 'width', type: "'sm' | 'md' | 'lg' | 'full'", required: false, default: "'md'", description: 'How wide: small, medium, large, or full' }]);
+	{ name: 'width', type: "'sm' | 'md' | 'lg' | 'full'", required: false, default: "'md'", description: 'How wide: small, medium, large, or full' }],
+	{ origin: 'lab' });
 
 meta['DisintegrationEffect'] = m('DisintegrationEffect', 'An item dissolving into particles on delete.', 'motion',
 	'Wraps content and dissolves it into particles when triggered — the visual half of "delete means confirm + disintegrate". Still for reduced-motion users.',
@@ -234,7 +240,8 @@ meta['Drawer'] = m('Drawer', 'A panel that slides in from the edge.', 'overlays'
 	{ name: 'title', type: 'string', required: false, default: "''", description: 'The drawer title' },
 	{ name: 'onclose', type: '() => void', required: false, description: 'Runs when it asks to close' },
 	{ name: 'position', type: "'left' | 'right' | 'bottom'", required: false, default: "'left'", description: 'Which edge it slides from' },
-	{ name: 'width', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How wide: small, medium, or large' }]);
+	{ name: 'width', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How wide: small, medium, or large' }],
+	{ origin: 'lab' });
 
 meta['EmptyState'] = m('EmptyState', 'A friendly placeholder for "nothing here yet".', 'feedback',
 	'A centered message for empty screens: title, explanation, and one action that fixes it. Comes in standard, compact, and search flavors.',
@@ -247,7 +254,8 @@ meta['EmptyState'] = m('EmptyState', 'A friendly placeholder for "nothing here y
 	{ name: 'variant', type: "'standard' | 'compact' | 'search'", required: false, default: "'standard'", description: 'Which layout: standard, compact, or search' },
 	{ name: 'query', type: 'string', required: false, default: "''", description: 'The search text (search flavor echoes it)' },
 	{ name: 'actionLabel', type: 'string', required: false, default: "''", description: 'The action button label' },
-	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }]);
+	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }],
+	{ origin: 'lab' });
 
 meta['EntityRow'] = m('EntityRow', 'One row: avatar, name, and an action.', 'data',
 	'A single horizontal row for one thing with a face: avatar on the left, name and secondary text in the middle, optional action on the right.',
@@ -287,7 +295,8 @@ meta['HotAction'] = m('HotAction', 'The big action button for the Command Centre
 	[{ name: 'label', type: 'string', required: true, description: 'The label text' },
 	{ name: 'icon', type: 'Snippet', required: false, description: 'Icon shown beside the label' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the button' },
-	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }]);
+	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }],
+	{ origin: 'organic' });
 
 meta['Hyperlink'] = m('Hyperlink', 'A text link that lives inside sentences.', 'navigation',
 	'An inline link with consistent SIDA styling. Works for same-app routes and external URLs.',
@@ -305,7 +314,8 @@ meta['IconButton'] = m('IconButton', 'A button that shows only an icon.', 'butto
 	[{ name: 'label', type: 'string', required: true, description: 'The accessible label (required — there is no visible text)' },
 	{ name: 'variant', type: "'default' | 'subtle' | 'danger' | 'accent'", required: false, default: "'default'", description: 'Which look' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the button' },
-	{ name: 'children', type: 'Snippet', required: true, description: 'The icon to show' }]);
+	{ name: 'children', type: 'Snippet', required: true, description: 'The icon to show' }],
+	{ origin: 'organic' });
 
 meta['ImageEditor'] = m('ImageEditor', 'Crop and zoom a picked image before upload.', 'data-entry',
 	'A dialog with canvas preview, zoom slider, and drag-to-pan: avatar (1:1), banner (3:1), or free presets. Confirm returns the cropped blob and object URL. Deferred Lab review — organic approval here is not a permanent waiver.',
@@ -329,7 +339,8 @@ meta['InfoNETCard'] = m('InfoNETCard', 'One card in the InfoNET feed.', 'data',
 	{ name: 'timestamp', type: 'string', required: true, description: 'Time text (replaced by the deadline cue when set)' },
 	{ name: 'summary', type: 'string', required: false, description: 'One-line preview text' },
 	{ name: 'read', type: 'boolean', required: false, default: 'false', description: 'Whether it already looks read' },
-	{ name: 'onaction', type: '() => void', required: false, description: 'Runs when the card action is pressed' }]);
+	{ name: 'onaction', type: '() => void', required: false, description: 'Runs when the card action is pressed' }],
+	{ origin: 'organic' });
 
 meta['InfoNetEditor'] = m('InfoNetEditor', 'Create/edit form for one InfoNET item.', 'data',
 	'Kind, headline, summary, MDX-lite body with toolbar, deadline, image upload with crop, live preview, delete with typed confirm. Props-driven: onSave/onDelete/onCancel/onViewInInfoNet carry navigation.',
@@ -389,7 +400,8 @@ meta['LoadingState'] = m('LoadingState', 'A spinner for whole pages and sections
 	['Whole pages or sections loading', 'Waiting on data with nothing to preview'],
 	['Previewable layouts - use Skeleton', 'Inline waits - use the Button loading state'],
 	[{ name: 'label', type: 'string', required: false, default: "'Loading...'", description: 'The text beside the spinner' },
-	{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Spinner size' }]);
+	{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Spinner size' }],
+	{ origin: 'organic' });
 
 meta['Marquee'] = m('Marquee', 'A slow ambient announcement ticker.', 'motion',
 	'Supplementary items drifting on a seamless loop. Pauses on hover, focus, or demand, and goes fully static for reduced-motion users. Approved from Lab candidate MARQ-01. Never for critical or tappable content.',
@@ -426,7 +438,8 @@ meta['NavItem'] = m('NavItem', 'One row in the sidebar navigation.', 'navigation
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the row' },
 	{ name: 'badge', type: 'string', required: false, default: "''", description: 'Count or label chip on the row' },
 	{ name: 'collapsed', type: 'boolean', required: false, default: 'false', description: 'Icon-only mode for narrow rails' },
-	{ name: 'onclick', type: '() => void', required: false, description: 'Runs when tapped' }]);
+	{ name: 'onclick', type: '() => void', required: false, description: 'Runs when tapped' }],
+	{ origin: 'organic' });
 
 meta['NotFound'] = m('NotFound', 'The 404 page.', 'feedback',
 	'A centered dead-end message with an optional way back. For routes and resources that are gone.',
@@ -435,7 +448,8 @@ meta['NotFound'] = m('NotFound', 'The 404 page.', 'feedback',
 	[{ name: 'title', type: 'string', required: false, default: "'Page not found'", description: 'The heading' },
 	{ name: 'description', type: 'string', required: false, default: "''", description: 'The explanation' },
 	{ name: 'actionLabel', type: 'string', required: false, default: "''", description: 'The action button label' },
-	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }]);
+	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' }],
+	{ origin: 'lab' });
 
 meta['PageError'] = m('PageError', 'A full-page failure with a way forward.', 'feedback',
 	'A centered page for when everything failed: icon, explanation, and up to two actions (primary + secondary).',
@@ -458,6 +472,10 @@ meta['Pagination'] = m('Pagination', 'Page-by-page controls for long lists.', 'n
 	{ name: 'page', type: 'number', required: false, description: 'The current page (two-way)' }],
 	{ origin: 'lab' });
 
+// PILL-02 ("Semantic status pill") covers both Pill and Status: Pill is the
+// shared pill primitive implementing the status treatment, and Status is the
+// named status/label wrapper built directly on Pill. One shared Lab source,
+// not two independent claims — both are lab-derived.
 meta['Pill'] = m('Pill', 'A small colored badge: labels, counts, statuses.', 'feedback',
 	'One badge component for labels, unread counts, and inline statuses. Six tones, four sizes, subtle or solid fills — and it centres its own contents, so text-plus-pill rows align by eye.',
 	['Unread and notification counts', 'Status words next to text'],
@@ -501,7 +519,8 @@ meta['ReviewSummary'] = m('ReviewSummary', 'A check-before-you-submit summary.',
 	['Read-only metadata - use KeyValue', 'The editable form itself - use FloatingInput/Select directly'],
 	[{ name: 'title', type: 'string', required: false, description: 'The section title' },
 	{ name: 'fields', type: 'Field[]', required: true, description: 'The rows: { label, value, onedit? }' },
-	{ name: 'editLabel', type: 'string', required: false, default: "'Edit'", description: 'The edit button label' }]);
+	{ name: 'editLabel', type: 'string', required: false, default: "'Edit'", description: 'The edit button label' }],
+	{ origin: 'organic' });
 
 meta['SearchField'] = m('SearchField', 'A search box with icon and clear button.', 'forms',
 	'A text input built for search: leading magnifier icon, clear button, and a real label for screen readers.',
@@ -558,13 +577,16 @@ meta['Slider'] = m('Slider', 'Drag to pick a number in a range.', 'selection',
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the slider' }],
 	{ origin: 'lab' });
 
+// PILL-02 shared source: Status's status/label/size props match the candidate
+// directly; Pill is the underlying primitive (see the note above Pill).
 meta['Status'] = m('Status', 'A colored word saying how something stands.', 'feedback',
 	'A small badge pairing a color with a word: success, warning, danger, information, or neutral. The word always carries the meaning — color never works alone.',
 	['Record states in lists and tables', 'Inline state words next to content'],
 	['Letting users change the state - use Toggle or SegmentedControl'],
 	[{ name: 'status', type: "'success' | 'warning' | 'danger' | 'information' | 'neutral'", required: true, description: 'Which state it shows' },
 	{ name: 'label', type: 'string', required: true, description: 'The state word' },
-	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }]);
+	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }],
+	{ origin: 'lab' });
 
 meta['StepIndicator'] = m('StepIndicator', 'Numbered steps showing where you are.', 'feedback',
 	'A horizontal row of labelled steps with the current one marked. For processes with a fixed order.',
@@ -572,7 +594,8 @@ meta['StepIndicator'] = m('StepIndicator', 'Numbered steps showing where you are
 	['A single percent bar - use Progress', 'Steps in any order - use Tabs'],
 	[{ name: 'steps', type: 'Step[]', required: true, description: 'The steps: { label }' },
 	{ name: 'current', type: 'number', required: true, description: 'Which step is active, counting from 0' },
-	{ name: 'completeLabel', type: 'string', required: false, default: "'Complete'", description: 'The label on finished steps' }]);
+	{ name: 'completeLabel', type: 'string', required: false, default: "'Complete'", description: 'The label on finished steps' }],
+	{ origin: 'lab' });
 
 meta['Table'] = m('Table', 'A data table: columns, selection, expandable rows.', 'data',
 	'A bordered table with headers and rows. Add checkboxes, expandable detail rows, and fully custom cells. Wide tables scroll sideways instead of squeezing.',
@@ -628,7 +651,8 @@ meta['Toast'] = m('Toast', 'A brief popup that dismisses itself.', 'feedback',
 	'Small notifications driven by a store, not by markup: call toasts.push({ title, tone }) from anywhere and it appears, then leaves on its own.',
 	['Confirming something just worked', 'Short feedback that blocks nothing'],
 	['Errors needing action - use Dialog or InlineError'],
-	[{ name: '(store)', type: 'toasts store', required: false, description: 'There are no component props — trigger with toasts.push().' }]);
+	[{ name: '(store)', type: 'toasts store', required: false, description: 'There are no component props — trigger with toasts.push().' }],
+	{ origin: 'lab' });
 
 meta['Toggle'] = m('Toggle', 'An on/off switch. Flipping it applies immediately.', 'selection',
 	'A switch-style control for yes/no values. Flipping it takes effect right away — there is no submit step.',
@@ -648,7 +672,8 @@ meta['Tooltip'] = m('Tooltip', 'A small hint on hover or keyboard focus.', 'over
 	{ name: 'placement', type: "'center' | 'right' | 'left'", required: false, default: "'center'", description: 'Side-to-side position' },
 	{ name: 'direction', type: "'top' | 'bottom' | 'left' | 'right'", required: false, default: "'top'", description: 'Which side of the trigger it floats on (flips inward near viewport edges)' },
 	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'sm'", description: 'How big: small or medium' },
-	{ name: 'children', type: 'Snippet', required: true, description: 'The control it attaches to' }]);
+	{ name: 'children', type: 'Snippet', required: true, description: 'The control it attaches to' }],
+	{ origin: 'lab' });
 
 meta['YrkaWorking'] = m('YrkaWorking', 'A "working on it" animation for AI waits.', 'motion',
 	'An animated thinking indicator for the Command Centre while the system processes. For unknown-length waits with no layout to preview.',
@@ -688,6 +713,10 @@ export async function getComponent(id: string): Promise<Component | undefined> {
 // docs table is never blank and can never drift from reality.
 for (const [id, props] of Object.entries(componentProps)) {
 	if (!meta[id]) continue;
+	// Store-driven components (Toast) have no Props interface, so the
+	// extractor emits []. Keep their handwritten/synthetic registry rows
+	// instead of overwriting them with an empty list.
+	if (props.length === 0) continue;
 	const handwritten = new Map(meta[id].props.map((p) => [p.name, p]));
 	meta[id].props = props.map((p) => {
 		const prev = handwritten.get(p.name);

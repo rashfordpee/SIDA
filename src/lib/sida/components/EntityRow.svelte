@@ -6,8 +6,11 @@
 		name: string;
 		/** secondary metadata line (role · org · identifier) */
 		meta?: string;
+		/** Leading avatar or icon */
 		avatar?: Snippet;
+		/** Trailing action slot */
 		action?: Snippet;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

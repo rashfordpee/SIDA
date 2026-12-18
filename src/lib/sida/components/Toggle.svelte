@@ -1,9 +1,14 @@
 <script lang="ts">
 	interface Props {
+		/** The visible label */
 		label?: string;
+		/** Whether it is on (two-way) */
 		checked?: boolean;
+		/** Disables the toggle */
 		disabled?: boolean;
+		/** Smaller text under the label */
 		helper?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

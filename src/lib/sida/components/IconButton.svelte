@@ -2,11 +2,17 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		/** The icon to show */
 		children: Snippet;
+		/** The accessible label (required — there is no visible text) */
 		label: string;
+		/** Which look */
 		variant?: 'default' | 'subtle' | 'danger' | 'accent';
+		/** Button size: small, medium, or large */
 		size?: 'small' | 'medium' | 'large';
+		/** Disables the button */
 		disabled?: boolean;
+		/** Extra classes on the root element. */
 		class?: string;
 		[key: string]: unknown;
 	}

@@ -3,11 +3,17 @@
 	import { ArrowLeft } from 'lucide-svelte';
 
 	interface Props {
+		/** The heading */
 		title?: string;
+		/** The explanation */
 		description?: string;
+		/** The action button label */
 		actionLabel?: string;
+		/** Runs when the action is pressed */
 		onAction?: () => void;
+		/** Illustration image URL (defaults to the bundled 404 asset) */
 		imageSrc?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

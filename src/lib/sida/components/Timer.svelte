@@ -1,6 +1,8 @@
 <script lang="ts">
 	interface Props {
+		/** How big: small, medium, or large */
 		size?: 'sm' | 'md' | 'lg';
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

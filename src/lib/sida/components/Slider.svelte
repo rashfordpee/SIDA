@@ -1,13 +1,22 @@
 <script lang="ts">
 	interface Props {
+		/** The field label */
 		label?: string;
+		/** The current number (two-way) */
 		value?: number;
+		/** Lowest allowed number */
 		min?: number;
+		/** Highest allowed number */
 		max?: number;
+		/** How much each nudge moves */
 		step?: number;
+		/** Unit shown beside the number */
 		unit?: string;
+		/** Disables the slider */
 		disabled?: boolean;
+		/** Helper text shown below the slider */
 		helper?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

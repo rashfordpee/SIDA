@@ -3,11 +3,17 @@
 	import { fieldSurfaceClass, fieldBorderClass } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
+		/** The accessible label */
 		label?: string;
+		/** The search text (two-way) */
 		value?: string;
+		/** Greyed-out hint text */
 		placeholder?: string;
+		/** Disables the field */
 		disabled?: boolean;
+		/** Extra classes on the root element. */
 		class?: string;
+		/** Runs when the search is submitted */
 		onSearch?: (value: string) => void;
 		[key: string]: unknown;
 	}

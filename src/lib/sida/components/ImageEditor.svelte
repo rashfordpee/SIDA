@@ -18,7 +18,9 @@
 		fileType?: string;
 		/** title override for the dialog */
 		title?: string;
+		/** Fired with { blob, url } on confirm */
 		onconfirm: (result: { blob: Blob; url: string }) => void;
+		/** Fired on cancel */
 		oncancel?: () => void;
 	}
 

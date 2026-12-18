@@ -4,15 +4,23 @@
 	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {
+		/** Whether it is visible (two-way) */
 		open: boolean;
+		/** The body content */
 		children: Snippet;
+		/** The drawer title */
 		title?: string;
+		/** Runs when it asks to close */
 		onclose?: () => void;
+		/** Which edge it slides from */
 		position?: 'left' | 'right' | 'bottom';
+		/** How wide: small, medium, or large */
 		width?: 'sm' | 'md' | 'lg';
+		/** Accessible label for the close button */
 		closeLabel?: string;
 		/** classes applied to the scrollable body (defaults to p-4) */
 		bodyClass?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

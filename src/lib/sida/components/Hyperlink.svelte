@@ -2,9 +2,13 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		/** Where it goes */
 		href: string;
+		/** The link text */
 		children: Snippet;
+		/** Runs when the link is activated */
 		onclick?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

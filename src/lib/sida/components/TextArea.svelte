@@ -4,17 +4,27 @@
 	import { fieldSurfaceClass, fieldBorderClass, fieldFloatingLabelClass, fieldLabelTint } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
+		/** The visible field label */
 		label: string;
+		/** The field value (two-way) */
 		value?: string;
+		/** Greyed-out hint text */
 		placeholder?: string;
+		/** How many lines tall it starts */
 		rows?: number;
+		/** Error message (empty means valid) */
 		error?: string;
+		/** Helper text shown below the field when there is no error */
 		helper?: string;
 		/** short explainer shown in an Info tooltip above the field; unset = no visual change */
 		hint?: string;
+		/** Disables the field */
 		disabled?: boolean;
+		/** Marks the field as required with an asterisk */
 		required?: boolean;
+		/** Marks the field as optional when not required */
 		optional?: boolean;
+		/** Field size: small or medium */
 		size?: 'sm' | 'md';
 		/** recommended limit: enforced while typing + shown as a live counter */
 		maxlength?: number;
@@ -22,6 +32,7 @@
 		showCount?: boolean;
 		/** bindable handle to the inner <textarea> (e.g. to insert at the caret) */
 		element?: HTMLTextAreaElement;
+		/** Extra classes on the root element. */
 		class?: string;
 		[key: string]: unknown;
 	}

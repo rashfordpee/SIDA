@@ -39,7 +39,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && node scripts/guard-scope-ownership.mjs && node scripts/guard-positioned-ancestors.mjs && node scripts/guard-theme-init-sync.mjs",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && node scripts/guard-scope-ownership.mjs && node scripts/guard-positioned-ancestors.mjs && node scripts/guard-theme-init-sync.mjs && node scripts/guard-component-metadata.mjs",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"prepack": "npm run package",
 		"prepublishOnly": "npm run check",

@@ -13,19 +13,25 @@
 	export type SortDirection = 'asc' | 'desc';
 
 	interface Props {
+		/** The columns: { id, label, align? } */
 		columns: TableColumn[];
+		/** The row data */
 		rows?: Record<string, unknown>[];
 		/** stable id for each row (keys the each block and drives selection) */
 		getRowId: (row: Record<string, unknown>) => string;
 		/** custom cell content (status pill, formatted value, etc.); default renders the raw value */
 		cell?: Snippet<[row: Record<string, unknown>, column: TableColumn]>;
+		/** Shows row checkboxes */
 		selectable?: boolean;
+		/** Checked row ids (two-way) */
 		selected?: string[];
 		/** currently sorted column id and direction (bindable; parent owns the actual row sorting) */
 		sort?: { column: string; direction: SortDirection } | null;
 		/** human label per row, used for the select checkbox aria-label (e.g. "Select {name}") */
 		getRowLabel?: (row: Record<string, unknown>) => string;
+		/** Rows open a detail row */
 		expandable?: boolean;
+		/** The open row id (two-way) */
 		expandedId?: string | null;
 		/** expanded-row content */
 		detail?: Snippet<[row: Record<string, unknown>]>;
@@ -41,10 +47,12 @@
 		onRowAction?: (row: Record<string, unknown>, id: string) => void;
 		/** base accessible name for row menus (row label appended when known) */
 		rowActionsLabel?: string;
+		/** Text when there are no rows */
 		emptyText?: string;
 		/** minimum width for the <table> (e.g. "40rem"); the table stays a table
 		 *  and scrolls horizontally instead of squeezing its columns */
 		minWidth?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

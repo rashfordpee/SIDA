@@ -4,9 +4,13 @@
 	type StatusKind = 'success' | 'warning' | 'danger' | 'information' | 'neutral';
 
 	interface Props {
+		/** Which state it shows */
 		status: StatusKind;
+		/** The state word */
 		label: string;
+		/** How big: small or medium */
 		size?: 'sm' | 'md';
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

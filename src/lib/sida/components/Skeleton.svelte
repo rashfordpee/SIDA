@@ -4,7 +4,9 @@
 	export type DataVariant = 'table' | 'list' | 'profile' | 'dashboard';
 
 	interface Props {
+		/** Which shape: text, card, or data */
 		variant?: SkeletonVariant;
+		/** Still, pulsing, or shimmering */
 		motion?: SkeletonMotion;
 		/** number of paragraph lines (variant="text") */
 		lines?: number;
@@ -12,6 +14,7 @@
 		rows?: number;
 		/** sub-layout for variant="data" */
 		dataVariant?: DataVariant;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

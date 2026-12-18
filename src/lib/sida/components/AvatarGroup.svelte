@@ -7,10 +7,13 @@
 	}
 
 	interface Props {
+		/** The people: { name, avatar? } each */
 		members?: AvatarMember[];
 		/** maximum number of avatars to show before collapsing into an overflow count */
 		max?: number;
+		/** How big each face is */
 		size?: 'xs' | 'sm' | 'md' | 'lg';
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

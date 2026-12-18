@@ -5,16 +5,24 @@
 	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {
+		/** Whether it is visible (two-way) */
 		open: boolean;
+		/** The dialog title */
 		title: string;
+		/** The body content */
 		children: Snippet;
+		/** The footer button slot */
 		actions?: Snippet;
+		/** Runs when the dialog asks to close */
 		onclose?: () => void;
+		/** How wide: small, medium, large, or full */
 		width?: 'sm' | 'md' | 'lg' | 'full';
+		/** Accessible label for the close button */
 		closeLabel?: string;
 		/** tapping the backdrop closes (default). Set false when closing would
 		 *  discard in-progress work (e.g. the image editor). Escape/X still close. */
 		dismissOnOverlayTap?: boolean;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

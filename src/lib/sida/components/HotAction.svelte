@@ -2,11 +2,17 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		/** The label text */
 		label: string;
+		/** Icon shown beside the label */
 		icon?: Snippet;
+		/** Disables the button */
 		disabled?: boolean;
+		/** How big: small or medium */
 		size?: 'sm' | 'md';
+		/** Runs when the action button is clicked */
 		onclick?: (e: MouseEvent) => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

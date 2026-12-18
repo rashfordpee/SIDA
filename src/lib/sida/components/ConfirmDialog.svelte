@@ -3,17 +3,25 @@
 	import { lockScroll, unlockScroll } from '$lib/sida/foundation/scrollLock';
 
 	interface Props {
+		/** Whether it is visible (two-way) */
 		open?: boolean;
+		/** The dialog title */
 		title?: string;
+		/** What is about to happen */
 		description?: string;
 		/** danger callout body (empty = hidden) */
 		dangerNote?: string;
 		/** word the user must type exactly to enable the confirm button */
 		confirmWord?: string;
+		/** The confirm button label */
 		confirmLabel?: string;
+		/** The cancel button label */
 		cancelLabel?: string;
+		/** Runs when confirmed */
 		onConfirm?: () => void;
+		/** Runs when cancelled */
 		onCancel?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

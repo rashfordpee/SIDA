@@ -6,9 +6,13 @@
 	export type PillRadius = 'full' | 'sm';
 
 	interface Props {
+		/** Which color meaning */
 		tone?: PillTone;
+		/** How big: extra-small to large */
 		size?: PillSize;
+		/** Tinted background or solid fill */
 		variant?: PillVariant;
+		/** How heavy the text is */
 		weight?: PillWeight;
 		/** corner shape: 'full' (pill, PILL-01 count badge) or 'sm' (4px, PILL-02 status) */
 		radius?: PillRadius;
@@ -16,7 +20,9 @@
 		count?: number;
 		/** cap for the count badge (default 99 → "99+") */
 		max?: number;
+		/** Extra classes on the root element. */
 		class?: string;
+		/** The badge text */
 		children?: import('svelte').Snippet;
 	}
 

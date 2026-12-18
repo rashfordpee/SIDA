@@ -7,7 +7,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "items",
 			"type": "ContentSection[]",
 			"required": true,
-			"description": ""
+			"description": "The sections: { heading, body } each"
 		}
 	],
 	"Avatar": [
@@ -22,27 +22,27 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'xs' | 'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: extra-small to large"
 		},
 		{
 			"name": "shape",
 			"type": "'circle' | 'square'",
 			"required": false,
 			"default": "'circle'",
-			"description": ""
+			"description": "Circle or rounded square"
 		},
 		{
 			"name": "fallbackChar",
 			"type": "string",
 			"required": false,
 			"default": "'?'",
-			"description": ""
+			"description": "Text shown when the member has no name or usable initials (defaults to '?')"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"AvatarGroup": [
@@ -51,7 +51,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "AvatarMember[]",
 			"required": false,
 			"default": "[]",
-			"description": ""
+			"description": "The people: { name, avatar? } each"
 		},
 		{
 			"name": "max",
@@ -65,13 +65,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'xs' | 'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'sm'",
-			"description": ""
+			"description": "How big each face is"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"BackNavigation": [
@@ -86,25 +86,25 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "icon",
 			"type": "IconComponent",
 			"required": false,
-			"description": ""
+			"description": "Icon shown before the label (defaults to ArrowLeft)"
 		},
 		{
 			"name": "label",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "The button label"
 		},
 		{
 			"name": "onclick",
 			"type": "() => void",
 			"required": true,
-			"description": ""
+			"description": "Runs when tapped"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Breadcrumb": [
@@ -113,7 +113,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "Crumb[]",
 			"required": false,
 			"default": "[]",
-			"description": ""
+			"description": "The crumbs: { label, current? }"
 		},
 		{
 			"name": "onNavigate",
@@ -125,7 +125,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Button": [
@@ -133,74 +133,74 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "children",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "The label text"
 		},
 		{
 			"name": "startIcon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Icon before the label"
 		},
 		{
 			"name": "endIcon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Icon after the label"
 		},
 		{
 			"name": "variant",
 			"type": "'primary' | 'secondary' | 'ghost' | 'danger' | 'subtle'",
 			"required": false,
 			"default": "'primary'",
-			"description": ""
+			"description": "Which look: primary, secondary, ghost, danger, or subtle"
 		},
 		{
 			"name": "size",
 			"type": "'small' | 'medium' | 'large'",
 			"required": false,
 			"default": "'medium'",
-			"description": ""
+			"description": "How big: small, medium, or large"
 		},
 		{
 			"name": "block",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Stretches to fill its container"
 		},
 		{
 			"name": "loading",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Shows a spinner and blocks clicks while busy"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the button"
 		},
 		{
 			"name": "type",
 			"type": "'button' | 'submit' | 'reset'",
 			"required": false,
 			"default": "'button'",
-			"description": ""
+			"description": "The HTML button type"
 		},
 		{
 			"name": "href",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Set this to make it a link (same styling)"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Card": [
@@ -209,56 +209,56 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'vertical' | 'horizontal'",
 			"required": false,
 			"default": "'vertical'",
-			"description": ""
+			"description": "Stacked or side-by-side"
 		},
 		{
 			"name": "image",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The image URL"
 		},
 		{
 			"name": "alt",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Alt text for the card image"
 		},
 		{
 			"name": "eyebrow",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Small text above the title"
 		},
 		{
 			"name": "title",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The card title"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The card text"
 		},
 		{
 			"name": "meta",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Small meta line shown beside the action"
 		},
 		{
 			"name": "actionLabel",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The action button label"
 		},
 		{
 			"name": "external",
@@ -293,7 +293,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "number",
 			"required": false,
 			"default": "50",
-			"description": ""
+			"description": "Vertical focal point of the image, 0–100 (defaults to 50)"
 		},
 		{
 			"name": "imageZoom",
@@ -313,16 +313,64 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "onAction",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the action is pressed"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
-	"Carousel": [],
+	"Carousel": [
+		{
+			"name": "slides",
+			"type": "T[]",
+			"required": true,
+			"description": "peer visuals to rotate (three to six); position reads from the top bars"
+		},
+		{
+			"name": "intervalMs",
+			"type": "number",
+			"required": false,
+			"default": "7000",
+			"description": "autoplay interval in milliseconds"
+		},
+		{
+			"name": "aspect",
+			"type": "string",
+			"required": false,
+			"default": "'aspect-[16/10]'",
+			"description": "frame shape"
+		},
+		{
+			"name": "ariaLabel",
+			"type": "string",
+			"required": false,
+			"default": "'Carousel'",
+			"description": "accessible name for the carousel region"
+		},
+		{
+			"name": "index",
+			"type": "number",
+			"required": false,
+			"default": "0",
+			"bindable": true,
+			"description": "current slide (bindable so hosts can sync adjacent content)"
+		},
+		{
+			"name": "children",
+			"type": "Snippet<[slide: T, index: number]>",
+			"required": true,
+			"description": "slide content; the frame positions it absolutely"
+		},
+		{
+			"name": "class",
+			"type": "string",
+			"required": false,
+			"description": "Extra classes on the wrapper"
+		}
+	],
 	"CelebrationBurst": [
 		{
 			"name": "target",
@@ -343,21 +391,21 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "number",
 			"required": false,
 			"default": "0",
-			"description": ""
+			"description": "Delay before the burst starts, in milliseconds"
 		},
 		{
 			"name": "duration",
 			"type": "number",
 			"required": false,
 			"default": "2200",
-			"description": ""
+			"description": "How long it lasts (ms)"
 		},
 		{
 			"name": "intensity",
 			"type": "Intensity",
 			"required": false,
 			"default": "'subtle'",
-			"description": ""
+			"description": "Burst intensity: subtle, medium, or strong"
 		},
 		{
 			"name": "particleCount",
@@ -369,7 +417,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "palette",
 			"type": "string[]",
 			"required": false,
-			"description": ""
+			"description": "Custom particle colours (defaults to the theme-derived palette)"
 		},
 		{
 			"name": "reducedMotion",
@@ -408,7 +456,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "onComplete",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the burst finishes"
 		}
 	],
 	"Checkbox": [
@@ -416,14 +464,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The label beside the box"
 		},
 		{
 			"name": "checked",
 			"type": "boolean",
 			"required": false,
 			"bindable": true,
-			"description": ""
+			"description": "Whether it is checked (two-way)"
 		},
 		{
 			"name": "indeterminate",
@@ -437,27 +485,27 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the checkbox"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Helper text below the label"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: small or medium"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Chip": [
@@ -465,7 +513,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The text inside"
 		},
 		{
 			"name": "variant",
@@ -480,21 +528,21 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "false",
 			"bindable": true,
-			"description": ""
+			"description": "Whether it looks toggled on"
 		},
 		{
 			"name": "tone",
 			"type": "'neutral' | 'accent'",
 			"required": false,
 			"default": "'neutral'",
-			"description": ""
+			"description": "Visual tone: neutral or accent"
 		},
 		{
 			"name": "removable",
 			"type": "boolean",
 			"required": false,
 			"default": "true",
-			"description": ""
+			"description": "Shows a small remove button"
 		},
 		{
 			"name": "onremove",
@@ -506,7 +554,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"CommandComposer": [
@@ -515,48 +563,48 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Type your command'",
-			"description": ""
+			"description": "Greyed-out hint text"
 		},
 		{
 			"name": "value",
 			"type": "string",
 			"required": false,
 			"bindable": true,
-			"description": ""
+			"description": "The text (two-way)"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the box"
 		},
 		{
 			"name": "submitting",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Shows a sending state"
 		},
 		{
 			"name": "maxHeight",
 			"type": "number",
 			"required": false,
 			"default": "128",
-			"description": ""
+			"description": "Maximum textarea height before it scrolls, in pixels"
 		},
 		{
 			"name": "attachmentLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Add attachment'",
-			"description": ""
+			"description": "Accessible label for the attachment button"
 		},
 		{
 			"name": "onsubmit",
 			"type": "(value: string) => void",
 			"required": false,
-			"description": ""
+			"description": "Runs with the text on send"
 		},
 		{
 			"name": "onFiles",
@@ -568,7 +616,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"ConfirmDialog": [
@@ -578,21 +626,21 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "false",
 			"bindable": true,
-			"description": ""
+			"description": "Whether it is visible (two-way)"
 		},
 		{
 			"name": "title",
 			"type": "string",
 			"required": false,
 			"default": "'Delete record'",
-			"description": ""
+			"description": "The dialog title"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "'This permanently removes the record and its audit trail from this workspace.'",
-			"description": ""
+			"description": "What is about to happen"
 		},
 		{
 			"name": "dangerNote",
@@ -613,32 +661,32 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Delete permanently'",
-			"description": ""
+			"description": "The confirm button label"
 		},
 		{
 			"name": "cancelLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Cancel'",
-			"description": ""
+			"description": "The cancel button label"
 		},
 		{
 			"name": "onConfirm",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when confirmed"
 		},
 		{
 			"name": "onCancel",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when cancelled"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"ContextControl": [
@@ -646,45 +694,45 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The current context name"
 		},
 		{
 			"name": "extra",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Smaller secondary text"
 		},
 		{
 			"name": "icon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Icon before the label"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "Control size: small or medium"
 		},
 		{
 			"name": "chevronIcon",
 			"type": "IconComponent",
 			"required": false,
-			"description": ""
+			"description": "Icon shown after the label (defaults to ChevronDown)"
 		},
 		{
 			"name": "onclick",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when tapped"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Dialog": [
@@ -693,45 +741,45 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": true,
 			"bindable": true,
-			"description": ""
+			"description": "Whether it is visible (two-way)"
 		},
 		{
 			"name": "title",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The dialog title"
 		},
 		{
 			"name": "children",
 			"type": "Snippet",
 			"required": true,
-			"description": ""
+			"description": "The body content"
 		},
 		{
 			"name": "actions",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "The footer button slot"
 		},
 		{
 			"name": "onclose",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the dialog asks to close"
 		},
 		{
 			"name": "width",
 			"type": "'sm' | 'md' | 'lg' | 'full'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How wide: small, medium, large, or full"
 		},
 		{
 			"name": "closeLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Close dialog'",
-			"description": ""
+			"description": "Accessible label for the close button"
 		},
 		{
 			"name": "dismissOnOverlayTap",
@@ -744,7 +792,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"DisintegrationEffect": [
@@ -760,14 +808,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "number",
 			"required": false,
 			"default": "600",
-			"description": ""
+			"description": "How long it lasts (ms)"
 		},
 		{
 			"name": "intensity",
 			"type": "Intensity",
 			"required": false,
 			"default": "'medium'",
-			"description": ""
+			"description": "Particle intensity: subtle, medium, or strong"
 		},
 		{
 			"name": "particleCount",
@@ -792,19 +840,19 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "onComplete",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the disintegration finishes"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		},
 		{
 			"name": "children",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "The content that dissolves"
 		}
 	],
 	"Drawer": [
@@ -813,46 +861,46 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": true,
 			"bindable": true,
-			"description": ""
+			"description": "Whether it is visible (two-way)"
 		},
 		{
 			"name": "children",
 			"type": "Snippet",
 			"required": true,
-			"description": ""
+			"description": "The body content"
 		},
 		{
 			"name": "title",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The drawer title"
 		},
 		{
 			"name": "onclose",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when it asks to close"
 		},
 		{
 			"name": "position",
 			"type": "'left' | 'right' | 'bottom'",
 			"required": false,
 			"default": "'left'",
-			"description": ""
+			"description": "Which edge it slides from"
 		},
 		{
 			"name": "width",
 			"type": "'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How wide: small, medium, or large"
 		},
 		{
 			"name": "closeLabel",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Accessible label for the close button"
 		},
 		{
 			"name": "bodyClass",
@@ -865,7 +913,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"EmptyState": [
@@ -874,40 +922,40 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The heading"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The explanation"
 		},
 		{
 			"name": "icon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Custom icon (a sensible default otherwise)"
 		},
 		{
 			"name": "action",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Custom action (overrides the button below)"
 		},
 		{
 			"name": "iconTone",
 			"type": "'accent' | 'neutral'",
 			"required": false,
 			"default": "'accent'",
-			"description": ""
+			"description": "Icon container tone: accent or neutral"
 		},
 		{
 			"name": "variant",
 			"type": "EmptyVariant",
 			"required": false,
 			"default": "'standard'",
-			"description": ""
+			"description": "Which layout: standard, compact, or search"
 		},
 		{
 			"name": "query",
@@ -933,7 +981,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"EntityRow": [
@@ -954,19 +1002,19 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "avatar",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Leading avatar or icon"
 		},
 		{
 			"name": "action",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Trailing action slot"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"FloatingInput": [
@@ -974,7 +1022,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The floating label text"
 		},
 		{
 			"name": "value",
@@ -982,42 +1030,42 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "''",
 			"bindable": true,
-			"description": ""
+			"description": "The field value (two-way)"
 		},
 		{
 			"name": "emphasis",
 			"type": "'restrained' | 'strong'",
 			"required": false,
 			"default": "'restrained'",
-			"description": ""
+			"description": "How much visual weight it carries"
 		},
 		{
 			"name": "placeholder",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Greyed-out hint shown while the field is empty and unfocused"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": false,
 			"default": "'text'",
-			"description": ""
+			"description": "HTML input type (defaults to 'text')"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Helper text shown below the field when there is no error"
 		},
 		{
 			"name": "error",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Error message (empty means valid)"
 		},
 		{
 			"name": "hint",
@@ -1031,35 +1079,35 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as required with an asterisk"
 		},
 		{
 			"name": "optional",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as optional when not required"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the field"
 		},
 		{
 			"name": "prefix",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Short text shown before the value inside the field"
 		},
 		{
 			"name": "suffix",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Short text shown after the value inside the field"
 		},
 		{
 			"name": "maxlength",
@@ -1084,7 +1132,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"HotAction": [
@@ -1092,39 +1140,39 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The label text"
 		},
 		{
 			"name": "icon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Icon shown beside the label"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the button"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: small or medium"
 		},
 		{
 			"name": "onclick",
 			"type": "(e: MouseEvent) => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the action button is clicked"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Hyperlink": [
@@ -1132,25 +1180,25 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "href",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "Where it goes"
 		},
 		{
 			"name": "children",
 			"type": "Snippet",
 			"required": true,
-			"description": ""
+			"description": "The link text"
 		},
 		{
 			"name": "onclick",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the link is activated"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"IconButton": [
@@ -1158,40 +1206,40 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "children",
 			"type": "Snippet",
 			"required": true,
-			"description": ""
+			"description": "The icon to show"
 		},
 		{
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The accessible label (required — there is no visible text)"
 		},
 		{
 			"name": "variant",
 			"type": "'default' | 'subtle' | 'danger' | 'accent'",
 			"required": false,
 			"default": "'default'",
-			"description": ""
+			"description": "Which look"
 		},
 		{
 			"name": "size",
 			"type": "'small' | 'medium' | 'large'",
 			"required": false,
 			"default": "'medium'",
-			"description": ""
+			"description": "Button size: small, medium, or large"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the button"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"ImageEditor": [
@@ -1234,13 +1282,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "onconfirm",
 			"type": "(result: { blob: Blob; url: string }) => void",
 			"required": true,
-			"description": ""
+			"description": "Fired with { blob, url } on confirm"
 		},
 		{
 			"name": "oncancel",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Fired on cancel"
 		}
 	],
 	"InfoNETCard": [
@@ -1248,26 +1296,26 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "kind",
 			"type": "InfoNetKind",
 			"required": true,
-			"description": ""
+			"description": "Which kind of item it is"
 		},
 		{
 			"name": "headline",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The card headline"
 		},
 		{
 			"name": "summary",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "One-line preview text"
 		},
 		{
 			"name": "timestamp",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "Time text (replaced by the deadline cue when set)"
 		},
 		{
 			"name": "deadlineText",
@@ -1281,47 +1329,47 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'accent' | 'warning'",
 			"required": false,
 			"default": "'accent'",
-			"description": ""
+			"description": "Tone of the deadline cue: accent or warning"
 		},
 		{
 			"name": "read",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Whether it already looks read"
 		},
 		{
 			"name": "kindLabels",
 			"type": "Partial<Record<InfoNetKind, string>>",
 			"required": false,
 			"default": "{}",
-			"description": ""
+			"description": "Override labels for the InfoNET kinds"
 		},
 		{
 			"name": "unreadDot",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Shows an unread dot when the card is unread"
 		},
 		{
 			"name": "actionLabel",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Label for the inline card action"
 		},
 		{
 			"name": "action",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Custom inline action snippet (overrides actionLabel)"
 		},
 		{
 			"name": "onaction",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the card action is pressed"
 		},
 		{
 			"name": "onclick",
@@ -1333,7 +1381,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"InlineError": [
@@ -1342,46 +1390,46 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'This section could not be loaded'",
-			"description": ""
+			"description": "The error heading"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "'The latest activity failed to sync. Your saved work is safe — you can retry, or continue with what is shown.'",
-			"description": ""
+			"description": "What happened, plainly"
 		},
 		{
 			"name": "actionLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Retry'",
-			"description": ""
+			"description": "The action button label (often Retry)"
 		},
 		{
 			"name": "surface",
 			"type": "'filled' | 'outlined'",
 			"required": false,
 			"default": "'filled'",
-			"description": ""
+			"description": "Filled block or outlined box"
 		},
 		{
 			"name": "onAction",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the action is pressed"
 		},
 		{
 			"name": "onDismiss",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when dismissed"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"KeyValue": [
@@ -1389,13 +1437,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "rows",
 			"type": "KeyValueRow[]",
 			"required": true,
-			"description": ""
+			"description": "The rows: { label, value, mono?, copyable? }"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"List": [
@@ -1404,7 +1452,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "Record<string, unknown>[]",
 			"required": false,
 			"default": "[]",
-			"description": ""
+			"description": "The row data"
 		},
 		{
 			"name": "getItemId",
@@ -1418,7 +1466,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "null",
 			"bindable": true,
-			"description": ""
+			"description": "The highlighted row id"
 		},
 		{
 			"name": "onSelect",
@@ -1437,13 +1485,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Options'",
-			"description": ""
+			"description": "Accessible label for the list region"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"LoadingState": [
@@ -1452,20 +1500,20 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Loading…'",
-			"description": ""
+			"description": "The text beside the spinner"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "Spinner size"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Marquee": [
@@ -1500,7 +1548,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the wrapper"
 		}
 	],
 	"Menu": [
@@ -1508,7 +1556,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "items",
 			"type": "MenuItem[]",
 			"required": true,
-			"description": ""
+			"description": "The actions: { id, label?, icon?, danger?, disabled?, separator? }"
 		},
 		{
 			"name": "triggerLabel",
@@ -1521,7 +1569,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "triggerIcon",
 			"type": "IconComponent",
 			"required": false,
-			"description": ""
+			"description": "The trigger icon"
 		},
 		{
 			"name": "triggerVariant",
@@ -1561,7 +1609,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the wrapper"
 		}
 	],
 	"NavItem": [
@@ -1569,53 +1617,53 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The row label"
 		},
 		{
 			"name": "icon",
 			"type": "Snippet",
 			"required": false,
-			"description": ""
+			"description": "Icon before the label"
 		},
 		{
 			"name": "active",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Whether it looks like the current page"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the row"
 		},
 		{
 			"name": "badge",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Count or label chip on the row"
 		},
 		{
 			"name": "collapsed",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Icon-only mode for narrow rails"
 		},
 		{
 			"name": "onclick",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when tapped"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"NotFound": [
@@ -1624,40 +1672,40 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Page not found'",
-			"description": ""
+			"description": "The heading"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "'The page you’re looking for doesn’t exist or has moved.'",
-			"description": ""
+			"description": "The explanation"
 		},
 		{
 			"name": "actionLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Back to home'",
-			"description": ""
+			"description": "The action button label"
 		},
 		{
 			"name": "onAction",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the action is pressed"
 		},
 		{
 			"name": "imageSrc",
 			"type": "string",
 			"required": false,
 			"default": "notFoundElement",
-			"description": ""
+			"description": "Illustration image URL (defaults to the bundled 404 asset)"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"PageError": [
@@ -1666,52 +1714,52 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'This page could not be loaded'",
-			"description": ""
+			"description": "The heading"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
 			"default": "'We couldn’t reach the records for this section. Check your connection and try again — nothing on this page has changed.'",
-			"description": ""
+			"description": "What happened, plainly"
 		},
 		{
 			"name": "primaryLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Reload page'",
-			"description": ""
+			"description": "The main action label (usually Retry)"
 		},
 		{
 			"name": "secondaryLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Back to home'",
-			"description": ""
+			"description": "The second action label (usually Go back)"
 		},
 		{
 			"name": "onPrimary",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the main action is pressed"
 		},
 		{
 			"name": "onSecondary",
 			"type": "() => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the second action is pressed"
 		},
 		{
 			"name": "icon",
 			"type": "IconComponent",
 			"required": false,
-			"description": ""
+			"description": "Icon shown above the message (defaults to WifiOff)"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Pagination": [
@@ -1720,14 +1768,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "number",
 			"required": false,
 			"default": "0",
-			"description": ""
+			"description": "How many items in total"
 		},
 		{
 			"name": "perPage",
 			"type": "number",
 			"required": false,
 			"default": "10",
-			"description": ""
+			"description": "How many items each page holds"
 		},
 		{
 			"name": "page",
@@ -1735,13 +1783,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "1",
 			"bindable": true,
-			"description": ""
+			"description": "The current page (two-way)"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Pill": [
@@ -1750,28 +1798,28 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "PillTone",
 			"required": false,
 			"default": "'neutral'",
-			"description": ""
+			"description": "Which color meaning"
 		},
 		{
 			"name": "size",
 			"type": "PillSize",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: extra-small to large"
 		},
 		{
 			"name": "variant",
 			"type": "PillVariant",
 			"required": false,
 			"default": "'subtle'",
-			"description": ""
+			"description": "Tinted background or solid fill"
 		},
 		{
 			"name": "weight",
 			"type": "PillWeight",
 			"required": false,
 			"default": "'medium'",
-			"description": ""
+			"description": "How heavy the text is"
 		},
 		{
 			"name": "radius",
@@ -1797,13 +1845,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		},
 		{
 			"name": "children",
 			"type": "import('svelte').Snippet",
 			"required": false,
-			"description": ""
+			"description": "The badge text"
 		}
 	],
 	"Progress": [
@@ -1827,14 +1875,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "0",
 			"bindable": true,
-			"description": ""
+			"description": "How far along (same units as max)"
 		},
 		{
 			"name": "max",
 			"type": "number",
 			"required": false,
 			"default": "100",
-			"description": ""
+			"description": "What counts as 100%"
 		},
 		{
 			"name": "completeLabel",
@@ -1848,7 +1896,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "true",
-			"description": ""
+			"description": "Prints the live percent beside the bar"
 		},
 		{
 			"name": "ariaLabel",
@@ -1867,7 +1915,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Radio": [
@@ -1875,13 +1923,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The group label"
 		},
 		{
 			"name": "options",
 			"type": "Option[]",
 			"required": true,
-			"description": ""
+			"description": "The choices: { value, label, helper?, disabled? }"
 		},
 		{
 			"name": "value",
@@ -1889,20 +1937,20 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "''",
 			"bindable": true,
-			"description": ""
+			"description": "The picked value (two-way)"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables every option"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"ReviewSummary": [
@@ -1911,32 +1959,32 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The section title"
 		},
 		{
 			"name": "fields",
 			"type": "Field[]",
 			"required": true,
-			"description": ""
+			"description": "The rows: { label, value, onedit? }"
 		},
 		{
 			"name": "editLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Edit'",
-			"description": ""
+			"description": "The edit button label"
 		},
 		{
 			"name": "editIcon",
 			"type": "IconComponent",
 			"required": false,
-			"description": ""
+			"description": "Icon shown on each edit button (defaults to Pencil)"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"SearchField": [
@@ -1945,40 +1993,40 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'Search'",
-			"description": ""
+			"description": "The accessible label"
 		},
 		{
 			"name": "value",
 			"type": "string",
 			"required": false,
 			"bindable": true,
-			"description": ""
+			"description": "The search text (two-way)"
 		},
 		{
 			"name": "placeholder",
 			"type": "string",
 			"required": false,
 			"default": "'Search…'",
-			"description": ""
+			"description": "Greyed-out hint text"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the field"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		},
 		{
 			"name": "onSearch",
 			"type": "(value: string) => void",
 			"required": false,
-			"description": ""
+			"description": "Runs when the search is submitted"
 		}
 	],
 	"SegmentedControl": [
@@ -1986,7 +2034,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "options",
 			"type": "Option[]",
 			"required": true,
-			"description": ""
+			"description": "The choices: { id, label, disabled? }"
 		},
 		{
 			"name": "value",
@@ -2012,7 +2060,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Select": [
@@ -2020,75 +2068,75 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The visible field label"
 		},
 		{
 			"name": "options",
 			"type": "Option[]",
 			"required": true,
-			"description": ""
+			"description": "The choices: { value, label, disabled? }"
 		},
 		{
 			"name": "value",
 			"type": "string",
 			"required": false,
 			"bindable": true,
-			"description": ""
+			"description": "The picked value (two-way)"
 		},
 		{
 			"name": "placeholder",
 			"type": "string",
 			"required": false,
 			"default": "'Select…'",
-			"description": ""
+			"description": "Greyed-out hint text"
 		},
 		{
 			"name": "error",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Error message (empty means valid)"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Helper text shown below the field when there is no error"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the dropdown"
 		},
 		{
 			"name": "required",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as required with an asterisk"
 		},
 		{
 			"name": "optional",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as optional when not required"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "Field size: small or medium"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		},
 		{
 			"name": "onchange",
@@ -2103,14 +2151,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "SkeletonVariant",
 			"required": false,
 			"default": "'text'",
-			"description": ""
+			"description": "Which shape: text, card, or data"
 		},
 		{
 			"name": "motion",
 			"type": "SkeletonMotion",
 			"required": false,
 			"default": "'pulse'",
-			"description": ""
+			"description": "Still, pulsing, or shimmering"
 		},
 		{
 			"name": "lines",
@@ -2137,7 +2185,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Slider": [
@@ -2146,7 +2194,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The field label"
 		},
 		{
 			"name": "value",
@@ -2154,55 +2202,55 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "0",
 			"bindable": true,
-			"description": ""
+			"description": "The current number (two-way)"
 		},
 		{
 			"name": "min",
 			"type": "number",
 			"required": false,
 			"default": "0",
-			"description": ""
+			"description": "Lowest allowed number"
 		},
 		{
 			"name": "max",
 			"type": "number",
 			"required": false,
 			"default": "100",
-			"description": ""
+			"description": "Highest allowed number"
 		},
 		{
 			"name": "step",
 			"type": "number",
 			"required": false,
 			"default": "1",
-			"description": ""
+			"description": "How much each nudge moves"
 		},
 		{
 			"name": "unit",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Unit shown beside the number"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the slider"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Helper text shown below the slider"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Status": [
@@ -2210,26 +2258,26 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "status",
 			"type": "StatusKind",
 			"required": true,
-			"description": ""
+			"description": "Which state it shows"
 		},
 		{
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The state word"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: small or medium"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"StepIndicator": [
@@ -2237,33 +2285,33 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "steps",
 			"type": "Step[]",
 			"required": true,
-			"description": ""
+			"description": "The steps: { label }"
 		},
 		{
 			"name": "current",
 			"type": "number",
 			"required": true,
-			"description": ""
+			"description": "Which step is active, counting from 0"
 		},
 		{
 			"name": "completeLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Complete'",
-			"description": ""
+			"description": "The label on finished steps"
 		},
 		{
 			"name": "ariaLabel",
 			"type": "string",
 			"required": false,
 			"default": "'Step progress'",
-			"description": ""
+			"description": "Accessible name for the progressbar"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Table": [
@@ -2271,14 +2319,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "columns",
 			"type": "TableColumn[]",
 			"required": true,
-			"description": ""
+			"description": "The columns: { id, label, align? }"
 		},
 		{
 			"name": "rows",
 			"type": "Record<string, unknown>[]",
 			"required": false,
 			"default": "[]",
-			"description": ""
+			"description": "The row data"
 		},
 		{
 			"name": "getRowId",
@@ -2297,7 +2345,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Shows row checkboxes"
 		},
 		{
 			"name": "selected",
@@ -2305,7 +2353,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "[]",
 			"bindable": true,
-			"description": ""
+			"description": "Checked row ids (two-way)"
 		},
 		{
 			"name": "sort",
@@ -2326,7 +2374,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Rows open a detail row"
 		},
 		{
 			"name": "expandedId",
@@ -2334,7 +2382,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "null",
 			"bindable": true,
-			"description": ""
+			"description": "The open row id (two-way)"
 		},
 		{
 			"name": "detail",
@@ -2366,7 +2414,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "'No rows to show'",
-			"description": ""
+			"description": "Text when there are no rows"
 		},
 		{
 			"name": "minWidth",
@@ -2379,7 +2427,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Tabs": [
@@ -2387,7 +2435,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "items",
 			"type": "TabItem[]",
 			"required": true,
-			"description": ""
+			"description": "The tabs: { id, label, disabled? }"
 		},
 		{
 			"name": "value",
@@ -2435,7 +2483,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"TextArea": [
@@ -2443,42 +2491,42 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "label",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The visible field label"
 		},
 		{
 			"name": "value",
 			"type": "string",
 			"required": false,
 			"bindable": true,
-			"description": ""
+			"description": "The field value (two-way)"
 		},
 		{
 			"name": "placeholder",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Greyed-out hint text"
 		},
 		{
 			"name": "rows",
 			"type": "number",
 			"required": false,
 			"default": "3",
-			"description": ""
+			"description": "How many lines tall it starts"
 		},
 		{
 			"name": "error",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Error message (empty means valid)"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Helper text shown below the field when there is no error"
 		},
 		{
 			"name": "hint",
@@ -2492,28 +2540,28 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the field"
 		},
 		{
 			"name": "required",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as required with an asterisk"
 		},
 		{
 			"name": "optional",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Marks the field as optional when not required"
 		},
 		{
 			"name": "size",
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "Field size: small or medium"
 		},
 		{
 			"name": "maxlength",
@@ -2539,7 +2587,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Timer": [
@@ -2548,13 +2596,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'md'",
-			"description": ""
+			"description": "How big: small, medium, or large"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Toast": [],
@@ -2564,7 +2612,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "The visible label"
 		},
 		{
 			"name": "checked",
@@ -2572,27 +2620,27 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"required": false,
 			"default": "false",
 			"bindable": true,
-			"description": ""
+			"description": "Whether it is on (two-way)"
 		},
 		{
 			"name": "disabled",
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": ""
+			"description": "Disables the toggle"
 		},
 		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": ""
+			"description": "Smaller text under the label"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	],
 	"Tooltip": [
@@ -2600,7 +2648,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "content",
 			"type": "string",
 			"required": true,
-			"description": ""
+			"description": "The hint text"
 		},
 		{
 			"name": "placement",
@@ -2640,19 +2688,19 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'sm' | 'md'",
 			"required": false,
 			"default": "'sm'",
-			"description": ""
+			"description": "How big: small or medium"
 		},
 		{
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		},
 		{
 			"name": "children",
 			"type": "Snippet",
 			"required": true,
-			"description": ""
+			"description": "The control it attaches to"
 		}
 	],
 	"YrkaWorking": [
@@ -2660,7 +2708,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "class",
 			"type": "string",
 			"required": false,
-			"description": ""
+			"description": "Extra classes on the root element."
 		}
 	]
 };

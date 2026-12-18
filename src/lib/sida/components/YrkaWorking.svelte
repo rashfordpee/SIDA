@@ -1,5 +1,6 @@
 <script lang="ts">
 	interface Props {
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

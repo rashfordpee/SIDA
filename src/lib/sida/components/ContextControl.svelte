@@ -4,12 +4,19 @@
 	import type { IconComponent } from '../config/types';
 
 	interface Props {
+		/** The current context name */
 		label: string;
+		/** Smaller secondary text */
 		extra?: string;
+		/** Icon before the label */
 		icon?: Snippet;
+		/** Control size: small or medium */
 		size?: 'sm' | 'md';
+		/** Icon shown after the label (defaults to ChevronDown) */
 		chevronIcon?: IconComponent;
+		/** Runs when tapped */
 		onclick?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

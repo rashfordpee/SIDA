@@ -10,16 +10,27 @@
 	}
 
 	interface Props {
+		/** The visible field label */
 		label: string;
+		/** The choices: { value, label, disabled? } */
 		options: Option[];
+		/** The picked value (two-way) */
 		value?: string;
+		/** Greyed-out hint text */
 		placeholder?: string;
+		/** Error message (empty means valid) */
 		error?: string;
+		/** Helper text shown below the field when there is no error */
 		helper?: string;
+		/** Disables the dropdown */
 		disabled?: boolean;
+		/** Marks the field as required with an asterisk */
 		required?: boolean;
+		/** Marks the field as optional when not required */
 		optional?: boolean;
+		/** Field size: small or medium */
 		size?: 'sm' | 'md';
+		/** Extra classes on the root element. */
 		class?: string;
 		/** fired with the newly selected value */
 		onchange?: (value: string) => void;

@@ -2,13 +2,21 @@
 	import { ChevronRight, ArrowUpRight } from 'lucide-svelte';
 
 	interface Props {
+		/** Stacked or side-by-side */
 		variant?: 'vertical' | 'horizontal';
+		/** The image URL */
 		image?: string;
+		/** Alt text for the card image */
 		alt?: string;
+		/** Small text above the title */
 		eyebrow?: string;
+		/** The card title */
 		title?: string;
+		/** The card text */
 		description?: string;
+		/** Small meta line shown beside the action */
 		meta?: string;
+		/** The action button label */
 		actionLabel?: string;
 		/** external/new-context destination uses an up-right arrow; internal nav uses a chevron */
 		external?: boolean;
@@ -18,12 +26,15 @@
 		density?: 'standard' | 'compact';
 		/** vertical only: focal point as a percentage of the image, 0–100 each */
 		imageFocusX?: number;
+		/** Vertical focal point of the image, 0–100 (defaults to 50) */
 		imageFocusY?: number;
 		/** vertical only: crop zoom, 1–3 */
 		imageZoom?: number;
 		/** vertical + standard density only: small pill above the title (empty = hidden) */
 		badgeLabel?: string;
+		/** Runs when the action is pressed */
 		onAction?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

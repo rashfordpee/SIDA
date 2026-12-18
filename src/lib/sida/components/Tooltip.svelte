@@ -5,6 +5,7 @@
 	type Direction = 'top' | 'bottom' | 'left' | 'right';
 
 	interface Props {
+		/** The hint text */
 		content: string;
 		/** horizontal alignment for top/bottom bubbles; forced center for side bubbles */
 		placement?: 'center' | 'right' | 'left';
@@ -16,8 +17,11 @@
 		tooltipId?: string;
 		/** allow multi-line tooltip content (retained for API compat — content now always wraps) */
 		wrap?: boolean;
+		/** How big: small or medium */
 		size?: 'sm' | 'md';
+		/** Extra classes on the root element. */
 		class?: string;
+		/** The control it attaches to */
 		children: Snippet;
 	}
 

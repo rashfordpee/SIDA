@@ -5,21 +5,33 @@
 	export type InfoNetKind = 'news' | 'notice' | 'alert';
 
 	interface Props {
+		/** Which kind of item it is */
 		kind: InfoNetKind;
+		/** The card headline */
 		headline: string;
+		/** One-line preview text */
 		summary?: string;
+		/** Time text (replaced by the deadline cue when set) */
 		timestamp: string;
 		/** deadline cue text (from formatDeadline) — replaces the timestamp slot when set */
 		deadlineText?: string;
+		/** Tone of the deadline cue: accent or warning */
 		deadlineTone?: 'accent' | 'warning';
+		/** Whether it already looks read */
 		read?: boolean;
+		/** Override labels for the InfoNET kinds */
 		kindLabels?: Partial<Record<InfoNetKind, string>>;
+		/** Shows an unread dot when the card is unread */
 		unreadDot?: boolean;
+		/** Label for the inline card action */
 		actionLabel?: string;
+		/** Custom inline action snippet (overrides actionLabel) */
 		action?: Snippet;
+		/** Runs when the card action is pressed */
 		onaction?: () => void;
 		/** makes the whole card a keyboard-accessible action (used by the desktop panel) */
 		onclick?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

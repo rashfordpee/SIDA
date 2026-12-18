@@ -8,15 +8,19 @@
 		label?: string;
 		/** optional secondary line, e.g. "Processing 42 of 100 records" */
 		description?: string;
+		/** How far along (same units as max) */
 		value?: number;
+		/** What counts as 100% */
 		max?: number;
 		/** label shown when the value reaches max (defaults to 'Complete') */
 		completeLabel?: string;
+		/** Prints the live percent beside the bar */
 		showValue?: boolean;
 		/** accessible name for the progressbar; falls back to `label` */
 		ariaLabel?: string;
 		/** pending-state icon; swaps to Check when complete (defaults to Loader) */
 		icon?: IconComponent;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

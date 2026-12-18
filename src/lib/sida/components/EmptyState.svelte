@@ -5,11 +5,17 @@
 	type EmptyVariant = 'standard' | 'compact' | 'search';
 
 	interface Props {
+		/** The heading */
 		title?: string;
+		/** The explanation */
 		description?: string;
+		/** Custom icon (a sensible default otherwise) */
 		icon?: Snippet;
+		/** Custom action (overrides the button below) */
 		action?: Snippet;
+		/** Icon container tone: accent or neutral */
 		iconTone?: 'accent' | 'neutral';
+		/** Which layout: standard, compact, or search */
 		variant?: EmptyVariant;
 		/** the query that produced no results (variant="search") */
 		query?: string;
@@ -17,6 +23,7 @@
 		actionLabel?: string;
 		/** fired when the compact/search action button is clicked */
 		onAction?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

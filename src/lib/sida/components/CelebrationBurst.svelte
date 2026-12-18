@@ -6,11 +6,15 @@
 		target?: HTMLElement | null;
 		/** when true, fires the celebration after `delay` */
 		trigger?: boolean;
+		/** Delay before the burst starts, in milliseconds */
 		delay?: number;
+		/** How long it lasts (ms) */
 		duration?: number;
+		/** Burst intensity: subtle, medium, or strong */
 		intensity?: Intensity;
 		/** override particle count independently of the intensity-driven confetti/balloon mix */
 		particleCount?: 'subtle' | 'medium' | 'strong';
+		/** Custom particle colours (defaults to the theme-derived palette) */
 		palette?: string[];
 		/** force reduced motion on/off; null = respect `prefers-reduced-motion` */
 		reducedMotion?: boolean | null;
@@ -22,6 +26,7 @@
 		memberFor?: string;
 		/** optional avatar image for the banner; absent = initials fallback */
 		avatarSrc?: string | null;
+		/** Runs when the burst finishes */
 		onComplete?: () => void;
 	}
 

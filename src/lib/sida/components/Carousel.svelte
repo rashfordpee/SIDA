@@ -20,6 +20,7 @@
 		index?: number;
 		/** slide content; the frame positions it absolutely */
 		children: Snippet<[slide: T, index: number]>;
+		/** Extra classes on the wrapper */
 		class?: string;
 	}
 

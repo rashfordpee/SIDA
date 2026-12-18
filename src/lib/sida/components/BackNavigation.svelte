@@ -5,9 +5,13 @@
 	interface Props {
 		/** stable parent destination name (e.g. 'Home'); null renders a bare "Back" for contextual screens */
 		parent?: string | null;
+		/** Icon shown before the label (defaults to ArrowLeft) */
 		icon?: IconComponent;
+		/** The button label */
 		label?: string;
+		/** Runs when tapped */
 		onclick: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

@@ -5,9 +5,11 @@
 	}
 
 	interface Props {
+		/** The crumbs: { label, current? } */
 		trail?: Crumb[];
 		/** fired with the index of a non-current crumb when clicked */
 		onNavigate?: (index: number) => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

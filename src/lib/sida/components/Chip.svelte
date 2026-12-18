@@ -2,14 +2,19 @@
 	import { X } from 'lucide-svelte';
 
 	interface Props {
+		/** The text inside */
 		label: string;
 		/** tag = removable label on an item; chip = selectable filter condition */
 		variant?: 'tag' | 'chip';
+		/** Whether it looks toggled on */
 		selected?: boolean;
+		/** Visual tone: neutral or accent */
 		tone?: 'neutral' | 'accent';
+		/** Shows a small remove button */
 		removable?: boolean;
 		/** fired when a tag is removed (only relevant for `variant="tag"`) */
 		onremove?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

@@ -6,6 +6,7 @@
 	}
 
 	interface Props {
+		/** The tabs: { id, label, disabled? } */
 		items: TabItem[];
 		/** active tab id (bindable) */
 		value?: string;
@@ -19,6 +20,7 @@
 		activeIndicator?: 'underline' | 'background';
 		/** density — standard spacing or a tighter compact treatment */
 		density?: 'standard' | 'compact';
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

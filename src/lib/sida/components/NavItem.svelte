@@ -3,13 +3,21 @@
 	import Pill from './Pill.svelte';
 
 	interface Props {
+		/** The row label */
 		label: string;
+		/** Icon before the label */
 		icon?: Snippet;
+		/** Whether it looks like the current page */
 		active?: boolean;
+		/** Disables the row */
 		disabled?: boolean;
+		/** Count or label chip on the row */
 		badge?: string;
+		/** Icon-only mode for narrow rails */
 		collapsed?: boolean;
+		/** Runs when tapped */
 		onclick?: () => void;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

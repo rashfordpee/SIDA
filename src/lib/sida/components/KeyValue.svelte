@@ -12,7 +12,9 @@
 	}
 
 	interface Props {
+		/** The rows: { label, value, mono?, copyable? } */
 		rows: KeyValueRow[];
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

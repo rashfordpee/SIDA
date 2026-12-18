@@ -9,8 +9,13 @@ const COMPONENTS_DIR = 'src/lib/sida/components';
 const OUT_FILE = 'docs/componentProps.generated.ts';
 
 function scriptContent(code) {
-	const m = code.match(/<script[^>]*>([\s\S]*?)<\/script>/);
-	return m ? m[1] : '';
+	// Svelte components can carry a `<script module>` block plus the instance
+	// script (e.g. Carousel exports CarouselSlide from module and declares
+	// Props/$props in the instance script). Read every script block so the
+	// Props interface is never skipped.
+	return [...code.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
+		.map((m) => m[1])
+		.join('\n');
 }
 
 /** Flatten a node's JSDoc blocks (+ tags) into a single-line description. */

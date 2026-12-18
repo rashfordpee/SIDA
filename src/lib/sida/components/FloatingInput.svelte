@@ -3,19 +3,31 @@
 	import Tooltip from './Tooltip.svelte';
 
 	interface Props {
+		/** The floating label text */
 		label: string;
+		/** The field value (two-way) */
 		value?: string;
+		/** How much visual weight it carries */
 		emphasis?: 'restrained' | 'strong';
+		/** Greyed-out hint shown while the field is empty and unfocused */
 		placeholder?: string;
+		/** HTML input type (defaults to 'text') */
 		type?: string;
+		/** Helper text shown below the field when there is no error */
 		helper?: string;
+		/** Error message (empty means valid) */
 		error?: string;
 		/** short explainer shown in an Info tooltip above the field; unset = no visual change */
 		hint?: string;
+		/** Marks the field as required with an asterisk */
 		required?: boolean;
+		/** Marks the field as optional when not required */
 		optional?: boolean;
+		/** Disables the field */
 		disabled?: boolean;
+		/** Short text shown before the value inside the field */
 		prefix?: string;
+		/** Short text shown after the value inside the field */
 		suffix?: string;
 		/** recommended limit: enforced while typing + shown as a live counter */
 		maxlength?: number;
@@ -23,6 +35,7 @@
 		min?: string;
 		/** show the `n / max` counter (needs `maxlength`) */
 		showCount?: boolean;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

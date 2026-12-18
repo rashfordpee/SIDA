@@ -2,13 +2,19 @@
 	import { Check, Minus } from 'lucide-svelte';
 
 	interface Props {
+		/** The label beside the box */
 		label: string;
+		/** Whether it is checked (two-way) */
 		checked?: boolean;
 		/** render the box in the indeterminate (mixed) state */
 		indeterminate?: boolean;
+		/** Disables the checkbox */
 		disabled?: boolean;
+		/** Helper text below the label */
 		helper?: string;
+		/** How big: small or medium */
 		size?: 'sm' | 'md';
+		/** Extra classes on the root element. */
 		class?: string;
 		[key: string]: unknown;
 	}

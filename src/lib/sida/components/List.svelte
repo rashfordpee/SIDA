@@ -2,15 +2,19 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		/** The row data */
 		items?: Record<string, unknown>[];
 		/** stable id for each item (keys the each block and drives selection) */
 		getItemId: (item: Record<string, unknown>) => string;
+		/** The highlighted row id */
 		selectedId?: string | null;
 		/** fired with the full item when selected */
 		onSelect?: (item: Record<string, unknown>) => void;
 		/** full row content (leading visual, label, meta, trailing action) */
 		row?: Snippet<[item: Record<string, unknown>, active: boolean]>;
+		/** Accessible label for the list region */
 		label?: string;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

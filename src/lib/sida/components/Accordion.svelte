@@ -3,6 +3,7 @@
 	import type { ContentSection } from '$lib/sida/landing/content/types';
 
 	interface Props {
+		/** The sections: { heading, body } each */
 		items: ContentSection[];
 	}
 

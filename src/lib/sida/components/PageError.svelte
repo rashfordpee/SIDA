@@ -3,13 +3,21 @@
 	import type { IconComponent } from '../config/types';
 
 	interface Props {
+		/** The heading */
 		title?: string;
+		/** What happened, plainly */
 		description?: string;
+		/** The main action label (usually Retry) */
 		primaryLabel?: string;
+		/** The second action label (usually Go back) */
 		secondaryLabel?: string;
+		/** Runs when the main action is pressed */
 		onPrimary?: () => void;
+		/** Runs when the second action is pressed */
 		onSecondary?: () => void;
+		/** Icon shown above the message (defaults to WifiOff) */
 		icon?: IconComponent;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 

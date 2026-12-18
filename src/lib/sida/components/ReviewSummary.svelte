@@ -9,10 +9,15 @@
 	}
 
 	interface Props {
+		/** The section title */
 		title?: string;
+		/** The rows: { label, value, onedit? } */
 		fields: Field[];
+		/** The edit button label */
 		editLabel?: string;
+		/** Icon shown on each edit button (defaults to Pencil) */
 		editIcon?: IconComponent;
+		/** Extra classes on the root element. */
 		class?: string;
 	}
 
