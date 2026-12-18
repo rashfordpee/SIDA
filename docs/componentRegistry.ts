@@ -652,12 +652,18 @@ meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	{ name: 'hint', type: 'string', required: false, description: 'Short explainer in an Info tooltip above the field' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }], { origin: 'lab' });
 
-meta['Timer'] = m('Timer', 'A ticking time readout.', 'feedback',
-	'A time value formatted as HH:MM:SS — counting up elapsed time or down to zero.',
-	['Elapsed time and countdowns', 'Session and duration readouts'],
+meta['Timer'] = m('Timer', 'A ticking timer with an hourglass and synced digits.', 'feedback',
+	'A compact timer pill: a rotating hourglass beside a live mm:ss or h:mm:ss readout. Pass duration (seconds) for a countdown to zero; omit it to count up. The hourglass rotation tracks elapsed progress and stays still under reduced motion while the digits keep ticking.',
+	['Countdowns and elapsed-time readouts', 'Session and task durations'],
 	['Calendar dates - format them directly'],
-	[{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: small, medium, or large' }],
-	{ origin: 'lab' });
+	[{ name: 'duration', type: 'number', required: false, description: 'Countdown length in seconds; omit for a count-up timer' },
+	{ name: 'running', type: 'boolean', required: false, default: 'true', description: 'Whether the timer is ticking' },
+	{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: small, medium, or large' },
+	{ name: 'tone', type: "'neutral' | 'success' | 'warning' | 'danger' | 'information'", required: false, default: "'neutral'", description: 'Semantic tone: neutral, success, warning, danger, or information' },
+	{ name: 'label', type: 'string', required: false, default: "''", description: 'Accessible name applied via aria-label' },
+	{ name: 'showDigits', type: 'boolean', required: false, default: 'true', description: 'Shows the time digits beside the hourglass' },
+	{ name: 'class', type: 'string', required: false, description: 'Extra classes on the root element.' }],
+	{ origin: 'organic' });
 
 meta['Toast'] = m('Toast', 'A brief popup that dismisses itself.', 'feedback',
 	'Small notifications driven by a store, not by markup: call toasts.push({ title, tone }) from anywhere and it appears, then leaves on its own.',

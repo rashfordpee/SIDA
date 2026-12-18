@@ -60,7 +60,7 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	InfoNETCard: { demoProps: { kind: 'news', headline: 'System update', summary: 'New features available.', timestamp: '2h ago' } },
 	ContextControl: { demoProps: { label: 'UniCal', extra: 'Main Campus' } },
 	BackNavigation: { demoProps: { parent: 'Components', onclick: () => {} } },
-	Timer: { demoProps: { size: 'md' } },
+	Timer: { wrapperId: 'TimerDemo' },
 	AvatarGroup: { demoProps: { members: [{ name: 'Ada Lovelace' }, { name: 'Alan Turing' }, { name: 'Grace Hopper' }, { name: 'Linus Torvalds' }], max: 3 } },
 	YrkaWorking: { demoProps: { class: 'h-32 w-auto' } },
 

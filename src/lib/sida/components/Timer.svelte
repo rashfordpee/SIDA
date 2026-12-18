@@ -1,139 +1,139 @@
 <script lang="ts">
+	import { Hourglass } from '@lucide/svelte';
+
 	interface Props {
+		/** Countdown length in seconds; omit for a count-up timer */
+		duration?: number;
+		/** Whether the timer is ticking */
+		running?: boolean;
 		/** How big: small, medium, or large */
 		size?: 'sm' | 'md' | 'lg';
+		/** Semantic tone: neutral, success, warning, danger, or information */
+		tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'information';
+		/** Accessible name applied via aria-label */
+		label?: string;
+		/** Shows the time digits beside the hourglass */
+		showDigits?: boolean;
 		/** Extra classes on the root element. */
 		class?: string;
 	}
 
-	let { size = 'md', class: klass = '' }: Props = $props();
+	type Size = NonNullable<Props['size']>;
+	type Tone = NonNullable<Props['tone']>;
+
+	let {
+		duration,
+		running = true,
+		size = 'md',
+		tone = 'neutral',
+		label = '',
+		showDigits = true,
+		class: klass = ''
+	}: Props = $props();
+
+	const sizes: Record<Size, string> = {
+		sm: 'h-5 gap-1 px-2 text-xs',
+		md: 'h-6 gap-1.5 px-2.5 text-sm',
+		lg: 'h-7 gap-2 px-3 text-base'
+	};
+
+	const iconSizes: Record<Size, string> = {
+		sm: 'size-3.5',
+		md: 'size-4',
+		lg: 'size-5'
+	};
+
+	const tones: Record<Tone, string> = {
+		neutral: 'border-line-subtle bg-elevated text-ink-secondary',
+		success: 'border-line-subtle bg-success-subtle text-success',
+		warning: 'border-line-subtle bg-warning-subtle text-warning',
+		danger: 'border-line-subtle bg-danger-subtle text-danger',
+		information: 'border-line-subtle bg-information-subtle text-information'
+	};
+
+	let elapsed = $state(0);
+	let reducedMotion = $state(false);
+	let syncedDuration: number | undefined;
+	let durationReady = false;
+
+	$effect(() => {
+		if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+		const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+		reducedMotion = query.matches;
+		const onChange = (event: MediaQueryListEvent) => {
+			reducedMotion = event.matches;
+		};
+		query.addEventListener('change', onChange);
+		return () => query.removeEventListener('change', onChange);
+	});
+
+	$effect(() => {
+		const total = duration === undefined ? undefined : Math.max(0, duration);
+		if (!durationReady || total !== syncedDuration) {
+			durationReady = true;
+			syncedDuration = total;
+			elapsed = 0;
+		}
+		if (!running) return;
+		if (total !== undefined && total <= 0) return;
+
+		const id = setInterval(() => {
+			if (total !== undefined) {
+				if (elapsed >= total) {
+					clearInterval(id);
+					return;
+				}
+				elapsed = Math.min(total, elapsed + 1);
+				if (elapsed >= total) clearInterval(id);
+			} else {
+				elapsed += 1;
+			}
+		}, 1000);
+		return () => clearInterval(id);
+	});
+
+	const remaining = $derived(
+		duration === undefined ? undefined : Math.max(0, duration - elapsed)
+	);
+
+	const displaySeconds = $derived(
+		duration === undefined ? Math.max(0, Math.floor(elapsed)) : Math.ceil(remaining ?? 0)
+	);
+
+	function formatTime(seconds: number): string {
+		const total = Math.max(0, Math.floor(seconds));
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total % 3600) / 60);
+		const secs = total % 60;
+		const ss = String(secs).padStart(2, '0');
+		if (hours > 0) return `${hours}:${String(minutes).padStart(2, '0')}:${ss}`;
+		return `${String(minutes).padStart(2, '0')}:${ss}`;
+	}
+
+	const digits = $derived(formatTime(displaySeconds));
+
+	const progress = $derived.by(() => {
+		if (duration === undefined) return elapsed / 60;
+		const total = Math.max(0, duration);
+		if (total === 0) return 1;
+		return Math.min(1, elapsed / total);
+	});
+
+	const rotation = $derived(reducedMotion ? 0 : progress * 360);
 </script>
 
-<svg
-	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 24 24"
-	fill="none"
-	stroke="currentColor"
-	stroke-width="2"
-	stroke-linecap="round"
-	stroke-linejoin="round"
-	aria-hidden="true"
-	class="timer-shell text-ink-secondary {size === 'lg' ? 'size-10' : size === 'sm' ? 'size-4' : 'size-6'} {klass}"
+<div
+	role="timer"
+	aria-live="off"
+	aria-label={label || undefined}
+	class="inline-flex max-w-full shrink-0 items-center rounded-full border font-medium leading-none {sizes[size]} {tones[tone]} {klass}"
 >
-	<!-- Frame (static) -->
-	<path d="M5 22h14" />
-	<path d="M5 2h14" />
-
-	<!-- Sand in upper bulb -->
-	<g class="timer-sand timer-sand--upper">
-		<path
-			d="M7.5 3.5v3a1.5 1.5 0 0 0 .4 1L12 11.5l4.1-4a1.5 1.5 0 0 0 .4-1v-3z"
-			fill="currentColor"
-			stroke="none"
-		/>
-	</g>
-
-	<!-- Sand in lower bulb -->
-	<g class="timer-sand timer-sand--lower">
-		<path
-			d="M16.5 20.5v-3a1.5 1.5 0 0 0-.4-1L12 12.5l-4.1 4a1.5 1.5 0 0 0-.4 1v3z"
-			fill="currentColor"
-			stroke="none"
-		/>
-	</g>
-</svg>
-
-<style>
-	.timer-shell {
-		animation: timer-flip 4s ease-in-out infinite;
-	}
-
-	.timer-sand {
-		transform-box: fill-box;
-		transform-origin: center;
-	}
-
-	.timer-sand--upper {
-		animation: timer-drain-upper 4s ease-in-out infinite;
-	}
-
-	.timer-sand--lower {
-		animation: timer-drain-lower 4s ease-in-out infinite;
-	}
-
-	@keyframes timer-flip {
-		0%,
-		40% {
-			transform: rotate(0deg);
-		}
-		50%,
-		90% {
-			transform: rotate(180deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
-
-	@keyframes timer-drain-upper {
-		0%,
-		5% {
-			opacity: 1;
-		}
-		40%,
-		55% {
-			opacity: 0;
-		}
-		90%,
-		100% {
-			opacity: 1;
-		}
-	}
-
-	@keyframes timer-drain-lower {
-		0%,
-		5% {
-			opacity: 0;
-		}
-		40%,
-		55% {
-			opacity: 1;
-		}
-		90%,
-		100% {
-			opacity: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.timer-shell {
-			animation: timer-flip 4s ease-in-out infinite !important;
-		}
-		.timer-sand--upper {
-			animation: timer-pulse-upper 4s ease-in-out infinite !important;
-		}
-		.timer-sand--lower {
-			animation: timer-pulse-lower 4s ease-in-out infinite !important;
-		}
-	}
-
-	@keyframes timer-pulse-upper {
-		0%,
-		100% {
-			opacity: 1;
-		}
-		50% {
-			opacity: 0.4;
-		}
-	}
-
-	@keyframes timer-pulse-lower {
-		0%,
-		100% {
-			opacity: 0;
-		}
-		50% {
-			opacity: 0.6;
-		}
-	}
-</style>
+	<Hourglass
+		aria-hidden="true"
+		class="{iconSizes[size]} shrink-0 origin-center transition-transform duration-slow ease-standard motion-reduce:transition-none"
+		style={`transform: rotate(${rotation}deg)`}
+	/>
+	{#if showDigits}
+		<span class="tabular-nums">{digits}</span>
+	{/if}
+</div>

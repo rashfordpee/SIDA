@@ -2670,11 +2670,45 @@ export const componentProps: Record<string, PropMeta[]> = {
 	],
 	"Timer": [
 		{
+			"name": "duration",
+			"type": "number",
+			"required": false,
+			"description": "Countdown length in seconds; omit for a count-up timer"
+		},
+		{
+			"name": "running",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Whether the timer is ticking"
+		},
+		{
 			"name": "size",
 			"type": "'sm' | 'md' | 'lg'",
 			"required": false,
 			"default": "'md'",
 			"description": "How big: small, medium, or large"
+		},
+		{
+			"name": "tone",
+			"type": "'neutral' | 'success' | 'warning' | 'danger' | 'information'",
+			"required": false,
+			"default": "'neutral'",
+			"description": "Semantic tone: neutral, success, warning, danger, or information"
+		},
+		{
+			"name": "label",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "Accessible name applied via aria-label"
+		},
+		{
+			"name": "showDigits",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows the time digits beside the hourglass"
 		},
 		{
 			"name": "class",
