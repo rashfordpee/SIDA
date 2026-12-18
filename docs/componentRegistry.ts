@@ -152,13 +152,17 @@ meta['CelebrationBurst'] = m('CelebrationBurst', 'Confetti for a moment worth ce
 	{ origin: 'lab' });
 
 meta['Checkbox'] = m('Checkbox', 'A checkbox: on or off.', 'selection',
-	'A standard checkbox with a visible label, optional helper text, and two sizes. The label is required — never a bare box.',
+	'A standard checkbox with a visible label (plain text or a rich children snippet), optional helper/error text, and two sizes. A visible label or rich snippet is required — never a bare box.',
 	['Turning a single setting on or off', 'Picking several items from a list'],
 	['Picking exactly one option from a set - use Radio'],
-	[{ name: 'label', type: 'string', required: true, description: 'The label beside the box' },
+	[{ name: 'label', type: 'string', required: false, default: "''", description: 'The label beside the box; optional when children supplies rich label content' },
+	{ name: 'children', type: 'Snippet', required: false, description: 'Rich label content (links and inline markup); takes precedence over label. Link/button clicks do not toggle the box.' },
 	{ name: 'checked', type: 'boolean', required: false, description: 'Whether it is checked (two-way)' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the checkbox' },
+	{ name: 'required', type: 'boolean', required: false, default: 'false', description: 'Marks the checkbox as required' },
 	{ name: 'helper', type: 'string', required: false, default: "''", description: 'Helper text below the label' },
+	{ name: 'error', type: 'string', required: false, default: "''", description: 'Validation error shown below the label and marks the input invalid' },
+	{ name: 'onchange', type: '(checked: boolean) => void', required: false, description: 'Runs when the checked state changes' },
 	{ name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'How big: small or medium' }],
 	{ origin: 'lab' });
 

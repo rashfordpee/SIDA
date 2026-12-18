@@ -35,11 +35,15 @@ try {
 // Parse every registry entry and its origin from the registry source.
 const regSrc = fs.readFileSync(REGISTRY_FILE, 'utf8');
 const registry = new Map();
-const entryRe = /meta\['([^']+)'\]\s*=\s*m\(([\s\S]*?)\);/g;
-let m;
-while ((m = entryRe.exec(regSrc))) {
-	const name = m[1];
-	const body = m[2];
+// Slice each entry from its `meta['X'] = m(` start to the next entry (or
+// EOF). A non-greedy `);` regex would stop early when a description string
+// itself contains `);` (e.g. "...(links); takes precedence").
+const entryStarts = [...regSrc.matchAll(/meta\['([^']+)'\]\s*=\s*m\(/g)];
+for (let i = 0; i < entryStarts.length; i++) {
+	const name = entryStarts[i][1];
+	const start = entryStarts[i].index;
+	const end = i + 1 < entryStarts.length ? entryStarts[i + 1].index : regSrc.length;
+	const body = regSrc.slice(start, end);
 	const originMatch = body.match(/\{\s*origin:\s*'([^']+)'\s*\}/);
 	registry.set(name, originMatch ? originMatch[1] : null);
 }

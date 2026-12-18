@@ -463,8 +463,15 @@ export const componentProps: Record<string, PropMeta[]> = {
 		{
 			"name": "label",
 			"type": "string",
-			"required": true,
-			"description": "The label beside the box"
+			"required": false,
+			"default": "''",
+			"description": "The label beside the box; optional when children supplies rich label content"
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "Rich label content (links and inline markup); takes precedence over label. Clicks on links/buttons do not toggle the box."
 		},
 		{
 			"name": "checked",
@@ -488,11 +495,31 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Disables the checkbox"
 		},
 		{
+			"name": "required",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Marks the checkbox as required"
+		},
+		{
 			"name": "helper",
 			"type": "string",
 			"required": false,
 			"default": "''",
 			"description": "Helper text below the label"
+		},
+		{
+			"name": "error",
+			"type": "string",
+			"required": false,
+			"default": "''",
+			"description": "Validation error shown below the label and marks the input invalid"
+		},
+		{
+			"name": "onchange",
+			"type": "(checked: boolean) => void",
+			"required": false,
+			"description": "Runs when the checked state changes"
 		},
 		{
 			"name": "size",
