@@ -26,7 +26,7 @@
 		class: klass = ''
 	}: Props = $props();
 
-	let optionRefs: Array<HTMLElement | undefined> = [];
+	let optionRefs = $state<Array<HTMLElement | undefined>>([]);
 
 	const selectable = $derived(options.filter((o) => !o.disabled));
 
