@@ -87,7 +87,8 @@ meta['BackNavigation'] = m('BackNavigation', 'A back button that names where it 
 	['Jumping to a specific ancestor - use Breadcrumb'],
 	[{ name: 'parent', type: 'string | null', required: false, description: 'The parent page name (empty means contextual back)' },
 	{ name: 'label', type: 'string', required: false, default: "'Back'", description: 'The button label' },
-	{ name: 'onclick', type: '() => void', required: true, description: 'Runs when tapped' }],
+	{ name: 'onclick', type: '() => void', required: true, description: 'Runs when tapped' },
+	{ name: 'flush', type: 'boolean', required: false, default: 'false', description: 'Omits the baked bottom margin when true' }],
 	{ origin: 'lab' });
 
 meta['Breadcrumb'] = m('Breadcrumb', 'You-are-here trail with tappable ancestors.', 'navigation',

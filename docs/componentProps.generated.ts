@@ -101,6 +101,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Runs when tapped"
 		},
 		{
+			"name": "flush",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Omits the baked bottom margin when true (default false)"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,
