@@ -80,7 +80,7 @@
 	);
 </script>
 
-<label class="relative inline-flex cursor-pointer gap-3 {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
+<label class="relative inline-flex self-start cursor-pointer gap-3 {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
 	<input
 		{...rest}
 		id={fieldId}

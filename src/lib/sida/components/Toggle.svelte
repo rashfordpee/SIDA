@@ -28,7 +28,7 @@
 	aria-label={label || undefined}
 	disabled={disabled}
 	onclick={() => (checked = !checked)}
-	class="group inline-flex min-h-11 min-w-11 items-center justify-center gap-3 {disabled ? 'cursor-not-allowed' : 'cursor-pointer'} {klass}"
+	class="group inline-flex min-h-11 min-w-11 w-fit self-start items-center justify-center gap-3 {disabled ? 'cursor-not-allowed' : 'cursor-pointer'} {klass}"
 >
 	<span
 		aria-hidden="true"
