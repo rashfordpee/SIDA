@@ -146,7 +146,7 @@
 		class="fixed z-50 flex flex-col bg-panel pt-[env(safe-area-inset-top)] shadow-lg transition-transform duration-200 ease-standard {positionClass} {slideIn} {klass}"
 	>
 		<header class="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
-			<h2 title={title} class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>
+			<h2 class="flex-1 truncate text-base font-semibold text-ink">{title}</h2>
 			<button
 				type="button"
 				aria-label={closeLabel ?? `Close ${title}`}

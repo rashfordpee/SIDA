@@ -117,7 +117,7 @@
 			<div class="flex items-center justify-between gap-3">
 				{#if eyebrow}<p class="min-w-0 truncate whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}
 				{#if density === 'standard' && badgeLabel}
-					<span title={badgeLabel} class="max-w-[50%] shrink-0 truncate whitespace-nowrap rounded-[var(--sida-radius-xs)] bg-accent-subtle px-2 py-0.5 text-xs font-medium text-accent-text">{badgeLabel}</span>
+					<span class="max-w-[50%] shrink-0 truncate whitespace-nowrap rounded-[var(--sida-radius-xs)] bg-accent-subtle px-2 py-0.5 text-xs font-medium text-accent-text">{badgeLabel}</span>
 				{/if}
 			</div>
 			{#if title}<h3 class="{density === 'compact' ? 'text-[15px]' : 'text-lg'} min-w-0 font-semibold leading-snug break-words text-ink">{title}</h3>{/if}

@@ -40,7 +40,6 @@
 			<dd class="flex min-w-0 items-center justify-end gap-1.5">
 				<span
 					class="min-w-0 truncate text-sm text-ink {row.mono ? 'font-mono text-[13px]' : ''}"
-					title={row.value}
 				>
 					{middleTruncate(row.value)}
 				</span>

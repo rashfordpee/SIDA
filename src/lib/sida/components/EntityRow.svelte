@@ -20,8 +20,8 @@
 <div class="flex items-center gap-3 {klass}">
 	{#if avatar}<div class="shrink-0">{@render avatar()}</div>{/if}
 	<div class="min-w-0 flex-1">
-		<p title={name} class="truncate text-sm font-medium text-ink">{name}</p>
-		{#if meta}<p title={meta} class="truncate text-xs text-ink-tertiary">{meta}</p>{/if}
+		<p class="truncate text-sm font-medium text-ink">{name}</p>
+		{#if meta}<p class="truncate text-xs text-ink-tertiary">{meta}</p>{/if}
 	</div>
 	{#if action}<div class="shrink-0">{@render action()}</div>{/if}
 </div>

@@ -178,7 +178,7 @@
 			onblur={() => (focused = false)}
 			class="{fieldSurfaceClass} {fieldBorderClass(error)} flex items-center gap-2 text-left pl-4 pr-3 {heightClass} {value ? '' : 'text-ink-tertiary'}"
 		>
-			<span title={selectedLabel} class="min-w-0 flex-1 truncate">{value ? selectedLabel : ''}</span>
+			<span class="min-w-0 flex-1 truncate">{value ? selectedLabel : ''}</span>
 			<ChevronDown aria-hidden="true" class="size-4 shrink-0 text-ink-tertiary transition-transform {open ? 'rotate-180' : ''}" />
 		</button>
 		{#if open}
@@ -208,7 +208,7 @@
 							}}
 							class="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm {opt.disabled ? 'cursor-not-allowed opacity-50' : ''} {i === active ? 'bg-elevated' : ''} {opt.value === value ? 'font-medium text-accent-text' : 'text-ink'}"
 						>
-							<span title={opt.label} class="min-w-0 flex-1 truncate">{opt.label}</span>
+							<span class="min-w-0 flex-1 truncate">{opt.label}</span>
 							{#if opt.value === value}
 								<Check aria-hidden="true" class="size-3.5 shrink-0" />
 							{/if}

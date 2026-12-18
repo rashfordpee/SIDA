@@ -75,7 +75,7 @@
 					{#if row}
 						{@render row(item, active)}
 					{:else}
-						<span title={displayText(item)} class="min-w-0 flex-1 truncate text-sm text-ink">{displayText(item)}</span>
+						<span class="min-w-0 flex-1 truncate text-sm text-ink">{displayText(item)}</span>
 					{/if}
 				</button>
 			</li>

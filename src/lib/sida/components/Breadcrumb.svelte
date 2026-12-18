@@ -24,11 +24,10 @@
 					<span aria-hidden="true" class="select-none text-sm text-ink-disabled">/</span>
 				{/if}
 				{#if crumb.current}
-					<span aria-current="page" title={crumb.label} class="truncate font-semibold text-ink">{crumb.label}</span>
+					<span aria-current="page" class="truncate font-semibold text-ink">{crumb.label}</span>
 				{:else}
 					<button
 						type="button"
-						title={crumb.label}
 						onclick={() => onNavigate?.(i)}
 						class="truncate rounded-[var(--sida-radius-xs)] px-1 py-1 font-medium text-ink-secondary transition hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 					>
