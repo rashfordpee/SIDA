@@ -76,11 +76,11 @@
 	);
 	const Mark = $derived(mark);
 	const markClass = $derived(
-		`${checkSize} text-accent-contrast ${indeterminate || checked ? 'opacity-100' : 'opacity-0'}`
+		`${checkSize} origin-center text-accent-contrast transition-transform duration-fast ease-out motion-safe:group-hover:scale-[1.08] ${indeterminate || checked ? 'opacity-100' : 'opacity-0'}`
 	);
 </script>
 
-<label class="relative inline-flex self-start cursor-pointer gap-3 {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
+<label class="group relative inline-flex self-start cursor-pointer gap-3 {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
 	<input
 		{...rest}
 		id={fieldId}
