@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { Hourglass } from '@lucide/svelte';
-
 	interface Props {
 		/** Countdown length in seconds; omit for a count-up timer */
 		duration?: number;
@@ -32,9 +30,9 @@
 	}: Props = $props();
 
 	const sizes: Record<Size, string> = {
-		sm: 'h-5 gap-1 px-2 text-xs',
-		md: 'h-6 gap-1.5 px-2.5 text-sm',
-		lg: 'h-7 gap-2 px-3 text-base'
+		sm: 'gap-1.5 px-2.5 py-1 text-xs',
+		md: 'gap-2 px-3 py-1.5 text-sm',
+		lg: 'gap-2.5 px-4 py-2 text-base'
 	};
 
 	const iconSizes: Record<Size, string> = {
@@ -44,28 +42,20 @@
 	};
 
 	const tones: Record<Tone, string> = {
-		neutral: 'border-line-subtle bg-elevated text-ink-secondary',
-		success: 'border-line-subtle bg-success-subtle text-success',
-		warning: 'border-line-subtle bg-warning-subtle text-warning',
-		danger: 'border-line-subtle bg-danger-subtle text-danger',
-		information: 'border-line-subtle bg-information-subtle text-information'
+		neutral: 'text-ink-secondary',
+		success: 'text-success',
+		warning: 'text-warning',
+		danger: 'text-danger',
+		information: 'text-information'
 	};
 
+	const upperBulb = 'M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2z';
+	const lowerBulb = 'M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22z';
+	const clipId = `timer-clip-${crypto.randomUUID()}`;
+
 	let elapsed = $state(0);
-	let reducedMotion = $state(false);
 	let syncedDuration: number | undefined;
 	let durationReady = false;
-
-	$effect(() => {
-		if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-		const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-		reducedMotion = query.matches;
-		const onChange = (event: MediaQueryListEvent) => {
-			reducedMotion = event.matches;
-		};
-		query.addEventListener('change', onChange);
-		return () => query.removeEventListener('change', onChange);
-	});
 
 	$effect(() => {
 		const total = duration === undefined ? undefined : Math.max(0, duration);
@@ -112,27 +102,55 @@
 
 	const digits = $derived(formatTime(displaySeconds));
 
-	const progress = $derived.by(() => {
-		if (duration === undefined) return elapsed / 60;
-		const total = Math.max(0, duration);
-		if (total === 0) return 1;
-		return Math.min(1, elapsed / total);
-	});
-
-	const rotation = $derived(reducedMotion ? 0 : progress * 360);
+	const secondsWithinMinute = $derived(displaySeconds % 60);
+	const filled = $derived(Math.floor(displaySeconds / 60) % 2 === 1);
+	const fillFraction = $derived(secondsWithinMinute / 60);
+	const fillHeight = $derived(10 * fillFraction);
+	const fillY = $derived(filled ? 2 : 22 - fillHeight);
+	const flipDegrees = $derived(filled ? 180 : 0);
 </script>
 
 <div
 	role="timer"
 	aria-live="off"
 	aria-label={label || undefined}
-	class="inline-flex max-w-full shrink-0 items-center rounded-full border font-medium leading-none {sizes[size]} {tones[tone]} {klass}"
+	class="inline-flex max-w-full shrink-0 items-center rounded-[var(--sida-radius-xs)] border border-line-subtle bg-elevated font-medium leading-none {sizes[size]} {tones[tone]} {klass}"
 >
-	<Hourglass
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
 		aria-hidden="true"
-		class="{iconSizes[size]} shrink-0 origin-center transition-transform duration-slow ease-standard motion-reduce:transition-none"
-		style={`transform: rotate(${rotation}deg)`}
-	/>
+		class="{iconSizes[size]} shrink-0 origin-center transition-transform duration-base ease-standard motion-reduce:transition-none"
+		style={`transform: rotate(${flipDegrees}deg)`}
+	>
+		<defs>
+			<clipPath id={clipId}>
+				<path d={filled ? upperBulb : lowerBulb} />
+			</clipPath>
+		</defs>
+		<!-- Frame (static) -->
+		<path d="M5 22h14" />
+		<path d="M5 2h14" />
+		<!-- Glass outline -->
+		<path d={upperBulb} />
+		<path d={lowerBulb} />
+		<!-- Sand fill clipped to the lower bulb -->
+		<rect
+			class="timer-sand"
+			x="6"
+			y={fillY}
+			width="12"
+			height={fillHeight}
+			fill="currentColor"
+			stroke="none"
+			clip-path={`url(#${clipId})`}
+		/>
+	</svg>
 	{#if showDigits}
 		<span class="tabular-nums">{digits}</span>
 	{/if}

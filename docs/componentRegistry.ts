@@ -653,7 +653,7 @@ meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }], { origin: 'lab' });
 
 meta['Timer'] = m('Timer', 'A ticking timer with an hourglass and synced digits.', 'feedback',
-	'A compact timer pill: a rotating hourglass beside a live mm:ss or h:mm:ss readout. Pass duration (seconds) for a countdown to zero; omit it to count up. The hourglass rotation tracks elapsed progress and stays still under reduced motion while the digits keep ticking.',
+	'A compact timer card: an hourglass whose lower bulb fills with sand across each minute, alongside mm:ss or h:mm:ss digits. Pass duration (seconds) for a countdown to zero; omit it to count up. The hourglass flips at each minute boundary, and reduced motion applies the flip instantly while the fill still updates every second.',
 	['Countdowns and elapsed-time readouts', 'Session and task durations'],
 	['Calendar dates - format them directly'],
 	[{ name: 'duration', type: 'number', required: false, description: 'Countdown length in seconds; omit for a count-up timer' },
