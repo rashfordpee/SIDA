@@ -1654,8 +1654,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "direction",
 			"type": "'down' | 'up'",
 			"required": false,
-			"default": "'down'",
-			"description": "panel direction: 'down' below the trigger, 'up' above it (e.g. composer at screen bottom)"
+			"description": "Panel direction: 'down' below the trigger, 'up' above it; omit to auto-flip from available viewport space"
+		},
+		{
+			"name": "maxHeight",
+			"type": "number",
+			"required": false,
+			"default": "320",
+			"description": "Maximum panel height in pixels before it scrolls internally (default 320)"
 		},
 		{
 			"name": "align",

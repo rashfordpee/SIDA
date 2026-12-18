@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { Ellipsis } from 'lucide-svelte';
 	import type { IconComponent } from '../config/types';
+	import { resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
 
 	export interface MenuItem {
 		id: string;
@@ -20,8 +22,10 @@
 		triggerIcon?: IconComponent;
 		/** 'default' = bordered button; 'icon' = round icon-only button (composer/chat triggers) */
 		triggerVariant?: 'default' | 'icon';
-		/** panel direction: 'down' below the trigger, 'up' above it (e.g. composer at screen bottom) */
+		/** Panel direction: 'down' below the trigger, 'up' above it; omit to auto-flip from available viewport space */
 		direction?: 'down' | 'up';
+		/** Maximum panel height in pixels before it scrolls internally (default 320) */
+		maxHeight?: number;
 		/** panel alignment: 'left' | 'right', or 'responsive' (right on desktop, left below lg) */
 		align?: 'left' | 'right' | 'responsive';
 		/** accessible name for the menu itself */
@@ -37,7 +41,8 @@
 		triggerLabel = '',
 		triggerIcon: TriggerIcon = Ellipsis,
 		triggerVariant = 'default',
-		direction = 'down',
+		direction,
+		maxHeight = 320,
 		align = 'right',
 		menuLabel = 'Actions',
 		onSelect,
@@ -50,9 +55,16 @@
 			: 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-3 text-sm font-medium text-ink transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)'
 	);
 
+	let open = $state(false);
+	let positioned = $state(false);
+	let openUp = $state(false);
+	let panelHeightCap = $state(320);
+	let trigger = $state<HTMLButtonElement>();
+	let menuEl = $state<HTMLDivElement>();
+
 	const panelClass = $derived(
 		[
-			direction === 'up' ? 'bottom-full mb-2' : 'top-full mt-1',
+			openUp ? 'bottom-full mb-2' : 'top-full mt-1',
 			align === 'left'
 				? 'left-0'
 				: align === 'responsive'
@@ -61,19 +73,36 @@
 		].join(' ')
 	);
 
-	let open = $state(false);
-	let trigger = $state<HTMLButtonElement>();
-	let menuEl = $state<HTMLDivElement>();
+	function placeMenu() {
+		if (!open || !trigger || !menuEl) return;
+		const rect = trigger.getBoundingClientRect();
+		const placement = resolveMenuPlacement({
+			direction,
+			triggerTop: rect.top,
+			triggerBottom: rect.bottom,
+			viewportHeight: window.innerHeight,
+			panelHeight: menuEl.scrollHeight,
+			maxHeight
+		});
+		openUp = placement.openUp;
+		panelHeightCap = placement.maxHeight;
+		positioned = true;
+	}
 
 	function openMenu() {
 		open = true;
-		requestAnimationFrame(() => {
-			const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]');
-			first?.focus();
+		positioned = false;
+		tick().then(() => {
+			requestAnimationFrame(() => {
+				placeMenu();
+				const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]');
+				first?.focus();
+			});
 		});
 	}
 	function closeMenu() {
 		open = false;
+		positioned = false;
 		trigger?.focus();
 	}
 	function choose(id: string) {
@@ -117,10 +146,22 @@
 	$effect(() => {
 		if (!open) return;
 		function onClick(e: MouseEvent) {
-			if (!menuEl?.contains(e.target as Node) && !trigger?.contains(e.target as Node)) open = false;
+			if (!menuEl?.contains(e.target as Node) && !trigger?.contains(e.target as Node)) {
+				open = false;
+				positioned = false;
+			}
+		}
+		function onViewportChange() {
+			placeMenu();
 		}
 		window.addEventListener('mousedown', onClick);
-		return () => window.removeEventListener('mousedown', onClick);
+		window.addEventListener('resize', onViewportChange);
+		window.addEventListener('scroll', onViewportChange, true);
+		return () => {
+			window.removeEventListener('mousedown', onClick);
+			window.removeEventListener('resize', onViewportChange);
+			window.removeEventListener('scroll', onViewportChange, true);
+		};
 	});
 </script>
 
@@ -145,7 +186,8 @@
 			role="menu"
 			tabindex="-1"
 			aria-label={menuLabel}
-			class="absolute z-40 w-56 overflow-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas py-1 shadow-md {panelClass}"
+			class="absolute z-40 w-56 overflow-y-auto overflow-x-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas py-1 shadow-md {positioned ? '' : 'invisible'} {panelClass}"
+			style:max-height="{panelHeightCap}px"
 			onkeydown={onMenuKeydown}
 		>
 			{#each items as item (item.id)}
