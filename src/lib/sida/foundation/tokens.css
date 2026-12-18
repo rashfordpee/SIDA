@@ -303,27 +303,3 @@ textarea:focus-visible {
 	}
 }
 
-/* ======================= Docs: fixed brand accent ========================
- * The component library is not part of any single product, so it pins its own
- * accent family (YOUreka brand orange) that no product scope can change.
- * Declared directly on the docs root element, these own declarations override
- * any inherited `sida-product-*` value for the docs subtree. */
-.docs-accent {
-	--sida-product-accent: #fe7303;
-	--sida-product-accent-hover: #e66602;
-	--sida-product-accent-active: #c75702;
-	--sida-product-accent-subtle: #fdf0e1;
-	--sida-product-accent-border: #f9d3ab;
-	--sida-product-accent-text: #c95502;
-	--sida-product-accent-contrast: #ffffff;
-}
-
-.theme-dark .docs-accent {
-	--sida-product-accent: #ff7a0d;
-	--sida-product-accent-hover: #fe7303;
-	--sida-product-accent-active: #e66602;
-	--sida-product-accent-subtle: #3a2410;
-	--sida-product-accent-border: #7a4a1c;
-	--sida-product-accent-text: #ffa04a;
-	--sida-product-accent-contrast: #16181c;
-}

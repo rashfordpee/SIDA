@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import { Ellipsis } from 'lucide-svelte';
 	import type { IconComponent } from '../config/types';
 	import { resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
@@ -55,23 +55,33 @@
 			: 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-3 text-sm font-medium text-ink transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)'
 	);
 
+	const menuId = `sida-menu-${crypto.randomUUID()}`;
+	const PORTAL_GAP = 4;
+
 	let open = $state(false);
 	let positioned = $state(false);
 	let openUp = $state(false);
 	let panelHeightCap = $state(320);
+	let panelTop = $state(0);
+	let panelLeft = $state(0);
 	let trigger = $state<HTMLButtonElement>();
 	let menuEl = $state<HTMLDivElement>();
 
-	const panelClass = $derived(
-		[
-			openUp ? 'bottom-full mb-2' : 'top-full mt-1',
-			align === 'left'
-				? 'left-0'
-				: align === 'responsive'
-					? 'right-0 max-lg:left-0 max-lg:right-auto'
-					: 'right-0'
-		].join(' ')
-	);
+	function portal(node: HTMLElement) {
+		if (typeof document === 'undefined') return;
+		document.body.appendChild(node);
+		return {
+			destroy() {
+				node.remove();
+			}
+		};
+	}
+
+	// If the component unmounts while open, focus would otherwise be lost
+	// with the removed portal node. Return it to the trigger when possible.
+	onDestroy(() => {
+		if (open) trigger?.focus();
+	});
 
 	function placeMenu() {
 		if (!open || !trigger || !menuEl) return;
@@ -82,10 +92,15 @@
 			triggerBottom: rect.bottom,
 			viewportHeight: window.innerHeight,
 			panelHeight: menuEl.scrollHeight,
-			maxHeight
+			maxHeight,
+			gap: PORTAL_GAP
 		});
 		openUp = placement.openUp;
 		panelHeightCap = placement.maxHeight;
+		panelTop = placement.openUp ? rect.top - PORTAL_GAP : rect.bottom + PORTAL_GAP;
+		const panelWidth = menuEl.offsetWidth || 224;
+		const alignLeft = align === 'left' || (align === 'responsive' && window.innerWidth < 1024);
+		panelLeft = alignLeft ? rect.left : rect.right - panelWidth;
 		positioned = true;
 	}
 
@@ -95,8 +110,12 @@
 		tick().then(() => {
 			requestAnimationFrame(() => {
 				placeMenu();
-				const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]');
-				first?.focus();
+				// placeMenu flips `positioned` true; wait for that class update
+				// so the panel is no longer `invisible` before focusing an item.
+				tick().then(() => {
+					const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]');
+					first?.focus();
+				});
 			});
 		});
 	}
@@ -171,6 +190,7 @@
 		bind:this={trigger}
 		aria-haspopup="menu"
 		aria-expanded={open}
+		aria-controls={menuId}
 		aria-label={triggerLabel || menuLabel}
 		onclick={() => (open ? closeMenu() : openMenu())}
 		onkeydown={onTriggerKeydown}
@@ -183,10 +203,14 @@
 	{#if open}
 		<div
 			bind:this={menuEl}
+			use:portal
+			id={menuId}
 			role="menu"
 			tabindex="-1"
 			aria-label={menuLabel}
-			class="absolute z-40 w-56 overflow-y-auto overflow-x-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas py-1 shadow-md {positioned ? '' : 'invisible'} {panelClass}"
+			class="fixed z-50 w-56 overflow-y-auto overflow-x-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas py-1 shadow-md {openUp ? '-translate-y-full' : ''} {positioned ? '' : 'invisible'}"
+			style:top="{panelTop}px"
+			style:left="{panelLeft}px"
 			style:max-height="{panelHeightCap}px"
 			onkeydown={onMenuKeydown}
 		>

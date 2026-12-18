@@ -92,7 +92,7 @@
 	<title>SIDA — Component Library</title>
 </svelte:head>
 
-<div class="docs-accent flex h-dvh flex-col bg-canvas text-ink">
+<div class="flex h-dvh flex-col bg-canvas text-ink">
 	<!-- Global header: brand + global search. Its border-b is the thin
 	     separator the sidebar meets at the top-left corner. -->
 	<header class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-3 border-b border-line-subtle bg-panel px-4 lg:px-6">
@@ -185,3 +185,28 @@
 		{/if}
 	</Drawer>
 </div>
+
+<style>
+	/* Docs fixed brand accent — declared on the root html so body-portaled
+	   overlays (Menu) inherit the same accent as the docs subtree. The
+	   docs site is not a product, so it pins YOUreka brand orange. */
+	:global(html:root) {
+		--sida-product-accent: #fe7303;
+		--sida-product-accent-hover: #e66602;
+		--sida-product-accent-active: #c75702;
+		--sida-product-accent-subtle: #fdf0e1;
+		--sida-product-accent-border: #f9d3ab;
+		--sida-product-accent-text: #c95502;
+		--sida-product-accent-contrast: #ffffff;
+	}
+
+	:global(html.theme-dark:root) {
+		--sida-product-accent: #ff7a0d;
+		--sida-product-accent-hover: #fe7303;
+		--sida-product-accent-active: #e66602;
+		--sida-product-accent-subtle: #3a2410;
+		--sida-product-accent-border: #7a4a1c;
+		--sida-product-accent-text: #ffa04a;
+		--sida-product-accent-contrast: #16181c;
+	}
+</style>
