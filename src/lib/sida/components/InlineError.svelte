@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { CircleAlert, RefreshCw, X } from 'lucide-svelte';
+	import type { IconComponent } from '../config/types';
 
 	interface Props {
 		/** The error heading */
@@ -8,6 +9,8 @@
 		description?: string;
 		/** The action button label (often Retry) */
 		actionLabel?: string;
+		/** Action button icon (defaults to RefreshCw; null hides the icon) */
+		actionIcon?: IconComponent | null;
 		/** Filled block or outlined box */
 		surface?: 'filled' | 'outlined';
 		/** Runs when the action is pressed */
@@ -22,6 +25,7 @@
 		title = 'This section could not be loaded',
 		description = 'The latest activity failed to sync. Your saved work is safe — you can retry, or continue with what is shown.',
 		actionLabel = 'Retry',
+		actionIcon: ActionIcon = RefreshCw,
 		surface = 'filled',
 		onAction,
 		onDismiss,
@@ -48,7 +52,7 @@
 					onclick={onAction}
 					class="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-danger transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 				>
-					<RefreshCw class="size-3.5" aria-hidden="true" />
+					{#if ActionIcon}<ActionIcon class="size-3.5" aria-hidden="true" />{/if}
 					{actionLabel}
 				</button>
 			{/if}

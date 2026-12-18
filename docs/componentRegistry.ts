@@ -380,6 +380,7 @@ meta['InlineError'] = m('InlineError', 'An error message right where things brok
 	[{ name: 'title', type: 'string', required: false, default: "'Something went wrong'", description: 'The error heading' },
 	{ name: 'description', type: 'string', required: false, default: "''", description: 'What happened, plainly' },
 	{ name: 'actionLabel', type: 'string', required: false, default: "''", description: 'The action button label (often Retry)' },
+	{ name: 'actionIcon', type: 'IconComponent | null', required: false, default: 'RefreshCw', description: 'Action button icon; null hides the icon' },
 	{ name: 'surface', type: "'filled' | 'outlined'", required: false, default: "'filled'", description: 'Filled block or outlined box' },
 	{ name: 'onAction', type: '() => void', required: false, description: 'Runs when the action is pressed' },
 	{ name: 'onDismiss', type: '() => void', required: false, description: 'Runs when dismissed' }],

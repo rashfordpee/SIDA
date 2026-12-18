@@ -1459,6 +1459,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "The action button label (often Retry)"
 		},
 		{
+			"name": "actionIcon",
+			"type": "IconComponent | null",
+			"required": false,
+			"description": "Action button icon (defaults to RefreshCw; null hides the icon)"
+		},
+		{
 			"name": "surface",
 			"type": "'filled' | 'outlined'",
 			"required": false,
