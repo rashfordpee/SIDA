@@ -652,15 +652,15 @@ meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	{ name: 'hint', type: 'string', required: false, description: 'Short explainer in an Info tooltip above the field' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }], { origin: 'lab' });
 
-meta['Timer'] = m('Timer', 'A ticking timer with an hourglass and synced digits.', 'feedback',
-	'A compact neutral timer card: an hourglass whose upper bulb drains toward the neck while the lower bulb fills from the neck down, with falling dots feeding the lower bulb beside mm:ss or h:mm:ss digits. Pass duration (seconds) for a countdown to zero; omit it to count up. The hourglass flips at each minute boundary, and reduced motion applies the flip instantly while the fill still updates every second.',
+meta['Timer'] = m('Timer', 'A ticking timer with a rotating hand and synced digits.', 'feedback',
+	'A compact neutral timer card: a stopwatch-style timer icon with a hand that sweeps across the dial beside mm:ss or h:mm:ss digits. Pass duration (seconds) for a countdown to zero; omit it to count up. The hand sweeps smoothly between second ticks, holds under reduced motion, and freezes when a countdown reaches zero.',
 	['Countdowns and elapsed-time readouts', 'Session and task durations'],
 	['Calendar dates - format them directly'],
 	[{ name: 'duration', type: 'number', required: false, description: 'Countdown length in seconds; omit for a count-up timer' },
 	{ name: 'running', type: 'boolean', required: false, default: 'true', description: 'Whether the timer is ticking' },
 	{ name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: small, medium, or large' },
 	{ name: 'label', type: 'string', required: false, default: "''", description: 'Accessible name applied via aria-label' },
-	{ name: 'showDigits', type: 'boolean', required: false, default: 'true', description: 'Shows the time digits beside the hourglass' },
+	{ name: 'showDigits', type: 'boolean', required: false, default: 'true', description: 'Shows the time digits beside the timer icon' },
 	{ name: 'class', type: 'string', required: false, description: 'Extra classes on the root element.' }],
 	{ origin: 'organic' });
 

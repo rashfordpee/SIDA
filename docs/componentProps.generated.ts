@@ -2701,7 +2701,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "true",
-			"description": "Shows the time digits beside the hourglass"
+			"description": "Shows the time digits beside the timer icon"
 		},
 		{
 			"name": "class",
