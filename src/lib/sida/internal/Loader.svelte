@@ -21,42 +21,36 @@
 	const CENTER = 24;
 	const RADIUS = 18;
 	const AMPLITUDE = 2.2;
-	const WAVES = 2.5;
-	const SAMPLES = 56;
+	const WAVES = 10;
+	const SAMPLES = WAVES * 8;
 
 	const round = (value: number) => Math.round(value * 100) / 100;
 
-	function polar(radius: number, degrees: number) {
-		const radians = (degrees * Math.PI) / 180;
-		return {
-			x: CENTER + radius * Math.cos(radians),
-			y: CENTER + radius * Math.sin(radians)
-		};
-	}
-
-	const trackStart = polar(RADIUS, 45);
-	const trackEnd = polar(RADIUS, 315);
-	const trackPath = `M ${round(trackStart.x)} ${round(trackStart.y)} A ${RADIUS} ${RADIUS} 0 1 1 ${round(trackEnd.x)} ${round(trackEnd.y)}`;
-
-	function buildWavyPath(): string {
-		const points = Array.from({ length: SAMPLES + 1 }, (_, index) => {
-			const u = index / SAMPLES;
-			const radius = RADIUS + AMPLITUDE * Math.sin(WAVES * Math.PI * 2 * u);
-			return polar(radius, 315 + 90 * u);
+	function buildWavyRing(): string {
+		const points = Array.from({ length: SAMPLES }, (_, index) => {
+			const theta = (index / SAMPLES) * Math.PI * 2;
+			const radius = RADIUS + AMPLITUDE * Math.sin(WAVES * theta);
+			return {
+				x: CENTER + radius * Math.cos(theta),
+				y: CENTER + radius * Math.sin(theta)
+			};
 		});
 		let d = `M ${round(points[0].x)} ${round(points[0].y)}`;
-		for (let i = 1; i < points.length - 1; i++) {
-			const next = points[i + 1];
-			const midX = (points[i].x + next.x) / 2;
-			const midY = (points[i].y + next.y) / 2;
-			d += ` Q ${round(points[i].x)} ${round(points[i].y)} ${round(midX)} ${round(midY)}`;
+		for (let i = 0; i < SAMPLES; i++) {
+			const p0 = points[(i - 1 + SAMPLES) % SAMPLES];
+			const p1 = points[i];
+			const p2 = points[(i + 1) % SAMPLES];
+			const p3 = points[(i + 2) % SAMPLES];
+			const c1x = p1.x + (p2.x - p0.x) / 6;
+			const c1y = p1.y + (p2.y - p0.y) / 6;
+			const c2x = p2.x - (p3.x - p1.x) / 6;
+			const c2y = p2.y - (p3.y - p1.y) / 6;
+			d += ` C ${round(c1x)} ${round(c1y)} ${round(c2x)} ${round(c2y)} ${round(p2.x)} ${round(p2.y)}`;
 		}
-		const last = points[points.length - 1];
-		d += ` L ${round(last.x)} ${round(last.y)}`;
-		return d;
+		return `${d} Z`;
 	}
 
-	const wavyPath = buildWavyPath();
+	const wavyRing = buildWavyRing();
 </script>
 
 <span
@@ -73,17 +67,26 @@
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		aria-hidden="true"
-		class="loader-spin {sizes[size]}"
+		class="{sizes[size]}"
 	>
-		<path d={trackPath} stroke-opacity="0.25" />
-		<path d={wavyPath} />
+		<g class="loader-spin">
+			<path class="loader-track" d={wavyRing} stroke-opacity="0.25" />
+			<path
+				class="loader-active"
+				d={wavyRing}
+				pathLength="100"
+				stroke-dasharray="90 10"
+				stroke-dashoffset="0"
+			/>
+		</g>
 	</svg>
 </span>
 
 <style>
 	.loader-spin {
+		transform-box: view-box;
+		transform-origin: 24px 24px;
 		animation: loader-spin 1400ms linear infinite;
-		transform-origin: center;
 	}
 
 	@keyframes loader-spin {
