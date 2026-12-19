@@ -1,7 +1,12 @@
+<script module lang="ts">
+	import { registerDemo } from '$demo/registry';
+
+	registerDemo();
+</script>
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import './layout.css';
-	import '$demo/registry';
 	import '@fontsource-variable/ibm-plex-sans';
 	import favicon from '$assets/favicon.svg';
 
