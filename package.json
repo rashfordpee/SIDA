@@ -1,7 +1,7 @@
 {
 	"name": "sida-design-system",
 	"private": false,
-	"version": "0.3.1",
+	"version": "0.4.0",
 	"type": "module",
 	"description": "SIDA — a mobile-first coded UX design system for Svelte 5 + SvelteKit: accessible components, a composable product shell, and design tokens.",
 	"license": "MIT",
