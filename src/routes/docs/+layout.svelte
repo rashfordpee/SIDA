@@ -187,26 +187,27 @@
 </div>
 
 <style>
-	/* Docs fixed brand accent — declared on the root html so body-portaled
+	/* Docs fixed accent — declared on the root html so body-portaled
 	   overlays (Menu) inherit the same accent as the docs subtree. The
-	   docs site is not a product, so it pins YOUreka brand orange. */
+	   docs site matches the demo's default PayIQue product accent so the
+	   first paint and hydrated runtime accent agree. */
 	:global(html:root) {
-		--sida-product-accent: #fe7303;
-		--sida-product-accent-hover: #e66602;
-		--sida-product-accent-active: #c75702;
-		--sida-product-accent-subtle: #fdf0e1;
-		--sida-product-accent-border: #f9d3ab;
-		--sida-product-accent-text: #c95502;
+		--sida-product-accent: #0d7c43;
+		--sida-product-accent-hover: #0b6b3a;
+		--sida-product-accent-active: #095b31;
+		--sida-product-accent-subtle: #e4f5ec;
+		--sida-product-accent-border: #a9ddc0;
+		--sida-product-accent-text: #0c7742;
 		--sida-product-accent-contrast: #ffffff;
 	}
 
 	:global(html.theme-dark:root) {
-		--sida-product-accent: #ff7a0d;
-		--sida-product-accent-hover: #fe7303;
-		--sida-product-accent-active: #e66602;
-		--sida-product-accent-subtle: #3a2410;
-		--sida-product-accent-border: #7a4a1c;
-		--sida-product-accent-text: #ffa04a;
-		--sida-product-accent-contrast: #16181c;
+		--sida-product-accent: #0d7c43;
+		--sida-product-accent-hover: #0b6b3a;
+		--sida-product-accent-active: #095b31;
+		--sida-product-accent-subtle: #11331f;
+		--sida-product-accent-border: #1f5a38;
+		--sida-product-accent-text: #5fd38f;
+		--sida-product-accent-contrast: #ffffff;
 	}
 </style>
