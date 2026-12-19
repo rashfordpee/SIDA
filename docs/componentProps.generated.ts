@@ -1605,8 +1605,15 @@ export const componentProps: Record<string, PropMeta[]> = {
 		{
 			"name": "items",
 			"type": "string[]",
-			"required": true,
-			"description": "ticker items (supplementary content only — never critical or actionable)"
+			"required": false,
+			"default": "[]",
+			"description": "ticker items when no children snippet is supplied (supplementary content only — never critical or actionable)"
+		},
+		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "custom content rendered once per track copy instead of text items (e.g. logo images)"
 		},
 		{
 			"name": "speed",

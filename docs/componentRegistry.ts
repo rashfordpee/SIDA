@@ -417,10 +417,11 @@ meta['LoadingState'] = m('LoadingState', 'A spinner for whole pages and sections
 	{ origin: 'organic' });
 
 meta['Marquee'] = m('Marquee', 'A slow ambient announcement ticker.', 'motion',
-	'Supplementary items drifting on a seamless loop. Pauses on hover, focus, or demand, and goes fully static for reduced-motion users. Approved from Lab candidate MARQ-01. Never for critical or tappable content.',
-	['Headline strips and announcement tickers', 'Quiet dividers between sections'],
+	'Supplementary text or custom content such as partner logos drifting on a seamless loop. Renders text items, or accepts a children snippet for images and rich marks. Pauses on hover, focus, or demand, and goes fully static for reduced-motion users. Approved from Lab candidate MARQ-01. Never for critical or tappable content.',
+	['Headline strips and announcement tickers', 'Partner and customer logo strips', 'Quiet dividers between sections'],
 	['Must-read content - it never sits still', 'Feedback states - use Toast or Status'],
-	[{ name: 'items', type: 'string[]', required: true, description: 'Ticker items (supplementary only)' },
+	[{ name: 'items', type: 'string[]', required: false, default: '[]', description: 'Ticker items when no children snippet is supplied (supplementary only)' },
+	{ name: 'children', type: 'Snippet', required: false, description: 'Custom content rendered once per track copy instead of text items (e.g. logo images)' },
 	{ name: 'speed', type: "'slow' | 'standard' | 'fast'", required: false, default: "'standard'", description: 'Loop speed (48s / 28s / 14s)' },
 	{ name: 'direction', type: "'left' | 'right'", required: false, default: "'left'", description: 'Which way it travels' },
 	{ name: 'ariaLabel', type: 'string', required: false, default: "'Announcements'", description: 'The name announced to screen readers' },

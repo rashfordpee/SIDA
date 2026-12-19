@@ -1,12 +1,14 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 
 	export type MarqueeSpeed = 'slow' | 'standard' | 'fast';
 	export type MarqueeDirection = 'left' | 'right';
 
 	interface Props {
-		/** ticker items (supplementary content only — never critical or actionable) */
-		items: string[];
+		/** ticker items when no children snippet is supplied (supplementary content only — never critical or actionable) */
+		items?: string[];
+		/** custom content rendered once per track copy instead of text items (e.g. logo images) */
+		children?: Snippet;
 		/** loop speed */
 		speed?: MarqueeSpeed;
 		/** travel direction */
@@ -18,7 +20,8 @@
 	}
 
 	let {
-		items,
+		items = [],
+		children,
 		speed = 'standard',
 		direction = 'left',
 		ariaLabel = 'Announcements',
@@ -64,12 +67,16 @@
 					class="flex shrink-0 items-center gap-8 pr-8 {copy === 1 ? 'motion-reduce:hidden' : ''}"
 					aria-hidden={copy === 1 ? 'true' : undefined}
 				>
-					{#each items as item (copy + item)}
-						<span class="flex shrink-0 items-center gap-8 whitespace-nowrap">
-							<span class="text-sm text-ink-secondary">{item}</span>
-							<span aria-hidden="true" class="size-1 shrink-0 rounded-full bg-ink-tertiary"></span>
-						</span>
-					{/each}
+					{#if children}
+						{@render children()}
+					{:else}
+						{#each items as item (copy + item)}
+							<span class="flex shrink-0 items-center gap-8 whitespace-nowrap">
+								<span class="text-sm text-ink-secondary">{item}</span>
+								<span aria-hidden="true" class="size-1 shrink-0 rounded-full bg-ink-tertiary"></span>
+							</span>
+						{/each}
+					{/if}
 				</div>
 			{/each}
 		</div>

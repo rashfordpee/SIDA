@@ -67,7 +67,7 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	Dialog: { wrapperId: 'DialogDemo' },
 	ImageEditor: { wrapperId: 'ImageEditorDemo' },
 	Carousel: { wrapperId: 'CarouselDemo' },
-	Marquee: { demoProps: { items: ['Payroll settled for 214 teams', 'Weekend slots now open', 'Receipts export to CSV'] } },
+	Marquee: { wrapperId: 'MarqueeDemo' },
 	ConfirmDialog: { wrapperId: 'ConfirmDialogDemo' },
 	Drawer: { wrapperId: 'DrawerDemo' },
 	Menu: { demoProps: { items: [{ id: 'edit', label: 'Edit' }, { id: 'duplicate', label: 'Duplicate' }, { separator: true }, { id: 'delete', label: 'Delete', danger: true }], triggerLabel: 'Actions' } },
