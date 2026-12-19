@@ -117,7 +117,7 @@
 	}
 </script>
 
-<div class="relative w-full min-w-0 max-w-full overflow-x-auto rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas shadow-sm {klass}">
+<div class="w-full min-w-0 max-w-full overflow-x-auto rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas shadow-sm {klass}">
 	{#if selectable && selectedCount > 0}
 		<div class="border-b border-line-subtle bg-panel px-3 py-2 text-xs font-medium text-ink-secondary">
 			{selectedCount} selected
@@ -158,10 +158,10 @@
 					</th>
 				{/each}
 				{#if expandable}
-					<th class="w-12 px-3 py-3"><span class="sr-only">Details</span></th>
+					<th class="w-12 px-3 py-3"><span class="relative"><span class="sr-only">Details</span></span></th>
 				{/if}
 				{#if hasActions}
-					<th class="w-12 px-3 py-3"><span class="sr-only">Row actions</span></th>
+					<th class="w-12 px-3 py-3"><span class="relative"><span class="sr-only">Row actions</span></span></th>
 				{/if}
 			</tr>
 		</thead>

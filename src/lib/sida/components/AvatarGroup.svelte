@@ -23,9 +23,9 @@
 	const overflow = $derived(Math.max(0, members.length - visible.length));
 </script>
 
-<div class="relative flex items-center {klass}">
+<div class="flex items-center {klass}">
 	{#if members.length > 0}
-		<span class="sr-only">{members.length} members</span>
+		<span class="relative"><span class="sr-only">{members.length} members</span></span>
 	{/if}
 	<div class="flex -space-x-2">
 		{#each visible as m (m.name)}
