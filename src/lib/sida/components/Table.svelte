@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { ChevronDown, ArrowUpDown, ArrowUp, ArrowDown, EllipsisVertical } from '@lucide/svelte';
 	import Menu, { type MenuItem } from './Menu.svelte';
+	import Checkbox from './Checkbox.svelte';
 
 	export interface TableColumn {
 		id: string;
@@ -128,12 +129,13 @@
 			<tr class="border-b border-line-subtle bg-panel text-left text-xs uppercase tracking-wide text-ink-tertiary">
 				{#if selectable}
 					<th class="w-10 px-3 py-3">
-						<input
-							type="checkbox"
-							aria-label="Select all rows"
+						<Checkbox
+							size="sm"
 							checked={allSelected}
+							indeterminate={selectedCount > 0 && !allSelected}
+							aria-label="Select all rows"
 							onchange={toggleAll}
-							class="size-4 accent-[var(--sida-product-accent)]"
+							class="align-middle"
 						/>
 					</th>
 				{/if}
@@ -178,12 +180,12 @@
 				>
 					{#if selectable}
 						<td class="px-3 py-3 align-middle">
-							<input
-								type="checkbox"
-								aria-label={getRowLabel ? `Select ${getRowLabel(row)}` : 'Select row'}
+							<Checkbox
+								size="sm"
 								checked={isSelected}
+								aria-label={getRowLabel ? `Select ${getRowLabel(row)}` : 'Select row'}
 								onchange={() => toggleSelect(rowId)}
-								class="size-4 accent-[var(--sida-product-accent)]"
+								class="align-middle"
 							/>
 						</td>
 					{/if}

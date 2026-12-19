@@ -54,7 +54,7 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	Card: { wrapperId: 'CardDemo' },
 	Accordion: { demoProps: { items: [{ heading: 'What is SIDA?', body: ['SIDA is the YOUreka design system.'] }, { heading: 'How do I use it?', body: ['Import components from $lib/sida/components.'] }] } },
 	Pagination: { demoProps: { total: 100, perPage: 10, page: 1 } },
-	Table: { demoProps: { columns: [{ id: 'name', label: 'Name' }, { id: 'role', label: 'Role' }], rows: [{ name: 'Ada Lovelace', role: 'Engineer' }, { name: 'Alan Turing', role: 'Scientist' }], getRowId: (row: Record<string, unknown>) => String(row.name) } },
+	Table: { demoProps: { columns: [{ id: 'name', label: 'Name' }, { id: 'role', label: 'Role' }], rows: [{ name: 'Ada Lovelace', role: 'Engineer' }, { name: 'Alan Turing', role: 'Scientist' }], getRowId: (row: Record<string, unknown>) => String(row.name), selectable: true, getRowLabel: (row: Record<string, unknown>) => String(row.name) } },
 	ReviewSummary: { demoProps: { title: 'Review your details', fields: [{ label: 'Name', value: 'Ada Lovelace' }, { label: 'Email', value: 'ada@example.com' }] } },
 	CommandComposer: { demoProps: { placeholder: 'Type a command…' } },
 	InfoNETCard: { demoProps: { kind: 'news', headline: 'System update', summary: 'New features available.', timestamp: '2h ago' } },
