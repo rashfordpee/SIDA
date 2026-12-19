@@ -65,7 +65,7 @@ const sizeClass = $derived(
 	);
 
 	const base =
-		'inline-flex items-center justify-center whitespace-nowrap font-medium transition ' +
+		'relative inline-flex items-center justify-center whitespace-nowrap font-medium transition ' +
 		'select-none disabled:pointer-events-none disabled:opacity-50 ' +
 		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
 

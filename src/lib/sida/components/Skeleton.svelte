@@ -33,7 +33,7 @@
 </script>
 
 {#if variant === 'text'}
-	<div role="status" class="w-full {klass}">
+	<div role="status" class="relative w-full {klass}">
 		<span class="sr-only">Loading content…</span>
 		<span aria-hidden="true" class="skeleton-bar mb-3 block h-5 w-1/3 {barClass}"></span>
 		{#each Array(lines) as _, i (i)}
@@ -44,7 +44,7 @@
 		{/each}
 	</div>
 {:else if variant === 'card'}
-	<div role="status" class="w-full overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas shadow-sm {klass}">
+	<div role="status" class="relative w-full overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas shadow-sm {klass}">
 		<span class="sr-only">Loading media card…</span>
 		<span aria-hidden="true" class="skeleton-bar block aspect-[16/9] w-full {barClass}"></span>
 		<div class="space-y-2.5 p-4">
@@ -58,7 +58,7 @@
 		</div>
 	</div>
 {:else if dataVariant === 'table'}
-	<div role="status" class="w-full {klass}">
+	<div role="status" class="relative w-full {klass}">
 		<span class="sr-only">Loading data…</span>
 		<div class="overflow-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas">
 			<div class="grid grid-cols-[2fr_1fr_1fr] gap-3 border-b border-line-subtle bg-panel px-4 py-3">
@@ -76,7 +76,7 @@
 		</div>
 	</div>
 {:else if dataVariant === 'list'}
-	<div role="status" class="flex w-full flex-col gap-1.5 {klass}">
+	<div role="status" class="relative flex w-full flex-col gap-1.5 {klass}">
 		<span class="sr-only">Loading data…</span>
 		{#each Array(rows) as _, i (i)}
 			<div class="flex items-center gap-3 rounded-[var(--sida-radius-xs)] px-2 py-2.5">
@@ -89,7 +89,7 @@
 		{/each}
 	</div>
 {:else if dataVariant === 'profile'}
-	<div role="status" class="w-full {klass}">
+	<div role="status" class="relative w-full {klass}">
 		<span class="sr-only">Loading data…</span>
 		<div class="flex items-center gap-4 rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-4">
 			<span aria-hidden="true" class="skeleton-bar size-12 shrink-0 rounded-full {barClass}"></span>
@@ -101,7 +101,7 @@
 		</div>
 	</div>
 {:else}
-	<div role="status" class="w-full {klass}">
+	<div role="status" class="relative w-full {klass}">
 		<span class="sr-only">Loading data…</span>
 		<div class="grid grid-cols-2 gap-3">
 			{#each Array(4) as _, i (i)}

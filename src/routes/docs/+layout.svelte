@@ -92,7 +92,7 @@
 	<title>SIDA — Component Library</title>
 </svelte:head>
 
-<div class="flex h-dvh flex-col bg-canvas text-ink">
+<div class="flex h-dvh flex-col overflow-hidden bg-canvas text-ink">
 	<!-- Global header: brand + global search. Its border-b is the thin
 	     separator the sidebar meets at the top-left corner. -->
 	<header class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-3 border-b border-line-subtle bg-panel px-4 lg:px-6">
@@ -139,7 +139,7 @@
 		</aside>
 
 		<!-- Main scrollable content area -->
-		<main id="docs-scroller" class="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+		<main id="docs-scroller" class="relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
 			{@render children()}
 		</main>
 

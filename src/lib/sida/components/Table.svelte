@@ -117,7 +117,7 @@
 	}
 </script>
 
-<div class="w-full min-w-0 max-w-full overflow-x-auto rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas shadow-sm {klass}">
+<div class="relative w-full min-w-0 max-w-full overflow-x-auto rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas shadow-sm {klass}">
 	{#if selectable && selectedCount > 0}
 		<div class="border-b border-line-subtle bg-panel px-3 py-2 text-xs font-medium text-ink-secondary">
 			{selectedCount} selected

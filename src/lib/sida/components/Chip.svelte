@@ -37,7 +37,7 @@
 	);
 
 	const base =
-		'inline-flex max-w-full items-center justify-center gap-1 overflow-hidden text-ellipsis whitespace-nowrap rounded-[var(--sida-radius-xs)] border py-1 pl-2 pr-1.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)';
+		'relative inline-flex max-w-full items-center justify-center gap-1 overflow-hidden text-ellipsis whitespace-nowrap rounded-[var(--sida-radius-xs)] border py-1 pl-2 pr-1.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)';
 </script>
 
 {#if variant === 'chip'}

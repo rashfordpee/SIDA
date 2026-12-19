@@ -23,7 +23,7 @@
 	const overflow = $derived(Math.max(0, members.length - visible.length));
 </script>
 
-<div class="flex items-center {klass}">
+<div class="relative flex items-center {klass}">
 	{#if members.length > 0}
 		<span class="sr-only">{members.length} members</span>
 	{/if}
