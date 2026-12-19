@@ -155,12 +155,13 @@ meta['CelebrationBurst'] = m('CelebrationBurst', 'Confetti for a moment worth ce
 	{ origin: 'lab' });
 
 meta['Checkbox'] = m('Checkbox', 'A checkbox: on or off.', 'selection',
-	'A standard checkbox with a visible label (plain text or a rich children snippet), optional helper/error text, and two sizes. A visible label or rich snippet is required — never a bare box.',
-	['Turning a single setting on or off', 'Picking several items from a list'],
+	'A standard checkbox with a visible label (plain text or a rich children snippet), optional helper/error text, and two sizes. Omit the label and children, and pass aria-label or aria-labelledby, for a bare box in row selection. Indeterminate renders the mixed minus mark.',
+	['Turning a single setting on or off', 'Picking several items from a list', 'Row selection with an aria-label (bare mode)'],
 	['Picking exactly one option from a set - use Radio'],
-	[{ name: 'label', type: 'string', required: false, default: "''", description: 'The label beside the box; optional when children supplies rich label content' },
+	[{ name: 'label', type: 'string', required: false, default: "''", description: 'The label beside the box; optional when children supplies rich label content or when aria-label/aria-labelledby names a bare control' },
 	{ name: 'children', type: 'Snippet', required: false, description: 'Rich label content (links and inline markup); takes precedence over label. Link/button clicks do not toggle the box.' },
 	{ name: 'checked', type: 'boolean', required: false, description: 'Whether it is checked (two-way)' },
+	{ name: 'indeterminate', type: 'boolean', required: false, default: 'false', description: 'Render the box in the indeterminate (mixed) state; exposed as indeterminate + aria-checked="mixed"' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the checkbox' },
 	{ name: 'required', type: 'boolean', required: false, default: 'false', description: 'Marks the checkbox as required' },
 	{ name: 'helper', type: 'string', required: false, default: "''", description: 'Helper text below the label' },

@@ -3,13 +3,13 @@
 	import { Check, Minus } from '@lucide/svelte';
 
 	interface Props {
-		/** The label beside the box; optional when children supplies rich label content */
+		/** The label beside the box; optional when children supplies rich label content or when aria-label/aria-labelledby names a bare control (e.g. table row selection) */
 		label?: string;
 		/** Rich label content (links and inline markup); takes precedence over label. Clicks on links/buttons do not toggle the box. */
 		children?: Snippet;
 		/** Whether it is checked (two-way) */
 		checked?: boolean;
-		/** render the box in the indeterminate (mixed) state */
+		/** render the box in the indeterminate (mixed) state; exposed on the input as indeterminate + aria-checked="mixed" */
 		indeterminate?: boolean;
 		/** Disables the checkbox */
 		disabled?: boolean;
@@ -62,6 +62,7 @@
 	$effect(() => {
 		if (inputEl) inputEl.indeterminate = indeterminate;
 	});
+	const hasLabelColumn = $derived(!!(children || label || helper || error));
 
 	const checkSize = $derived(size === 'sm' ? 'size-3.5' : 'size-4');
 	const boxSize = $derived(size === 'sm' ? 'size-4' : 'size-5');
@@ -80,7 +81,7 @@
 	);
 </script>
 
-<label class="group relative inline-flex self-start cursor-pointer gap-3 {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
+<label class="group relative inline-flex self-start cursor-pointer {hasLabelColumn ? 'gap-3' : ''} {children || helper || error ? 'items-start' : 'items-center'} {disabled ? 'cursor-not-allowed opacity-50' : ''} {klass}">
 	<input
 		{...rest}
 		id={fieldId}
@@ -91,6 +92,7 @@
 		{required}
 		aria-invalid={error ? 'true' : undefined}
 		aria-describedby={describedBy}
+		aria-checked={indeterminate ? 'mixed' : undefined}
 		onchange={(e) => onchange?.((e.target as HTMLInputElement).checked)}
 		class="peer sr-only"
 	/>
@@ -100,11 +102,13 @@
 	>
 		<Mark aria-hidden="true" class={markClass} />
 	</span>
-	<span class="flex min-w-0 flex-col">
-		<span class="{labelSize} leading-relaxed text-ink" role="presentation" onclick={handleLabelClick}>
-			{#if children}{@render children()}{:else}{label}{/if}
+	{#if hasLabelColumn}
+		<span class="flex min-w-0 flex-col">
+			<span class="{labelSize} leading-relaxed text-ink" role="presentation" onclick={handleLabelClick}>
+				{#if children}{@render children()}{:else}{label}{/if}
+			</span>
+			{#if helper && !error}<span class="text-xs text-ink-tertiary" id="{fieldId}-helper">{helper}</span>{/if}
+			{#if error}<span class="text-xs font-medium text-danger" id="{fieldId}-error">{error}</span>{/if}
 		</span>
-		{#if helper && !error}<span class="text-xs text-ink-tertiary" id="{fieldId}-helper">{helper}</span>{/if}
-		{#if error}<span class="text-xs font-medium text-danger" id="{fieldId}-error">{error}</span>{/if}
-	</span>
+	{/if}
 </label>

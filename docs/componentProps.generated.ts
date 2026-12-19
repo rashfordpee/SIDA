@@ -485,7 +485,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "string",
 			"required": false,
 			"default": "''",
-			"description": "The label beside the box; optional when children supplies rich label content"
+			"description": "The label beside the box; optional when children supplies rich label content or when aria-label/aria-labelledby names a bare control (e.g. table row selection)"
 		},
 		{
 			"name": "children",
@@ -505,7 +505,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "boolean",
 			"required": false,
 			"default": "false",
-			"description": "render the box in the indeterminate (mixed) state"
+			"description": "render the box in the indeterminate (mixed) state; exposed on the input as indeterminate + aria-checked=\"mixed\""
 		},
 		{
 			"name": "disabled",
