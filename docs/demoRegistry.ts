@@ -65,6 +65,7 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	YrkaWorking: { demoProps: { class: 'h-32 w-auto' } },
 
 	Dialog: { wrapperId: 'DialogDemo' },
+	ImageEditor: { wrapperId: 'ImageEditorDemo' },
 	Carousel: { wrapperId: 'CarouselDemo' },
 	Marquee: { demoProps: { items: ['Payroll settled for 214 teams', 'Weekend slots now open', 'Receipts export to CSV'] } },
 	ConfirmDialog: { wrapperId: 'ConfirmDialogDemo' },
