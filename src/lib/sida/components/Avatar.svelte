@@ -93,7 +93,7 @@
 	{#if status}
 		<span
 			aria-hidden="true"
-			class="absolute -bottom-0.5 -right-0.5 rounded-full ring-2 ring-canvas {statusSizeClass} {statusColorClass}"
+			class="absolute -bottom-0.5 right-0 rounded-full ring-2 ring-canvas {statusSizeClass} {statusColorClass}"
 		></span>
 		<span class="sr-only">{statusText}</span>
 	{/if}
