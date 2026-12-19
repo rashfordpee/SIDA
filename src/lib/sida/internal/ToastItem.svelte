@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { CircleAlert, CircleCheck, CircleX, Info, X } from '@lucide/svelte';
+	import { X } from '@lucide/svelte';
 	import {
 		TOAST_AUTO_DISMISS_MS,
 		finalizeToastDismiss,
@@ -17,20 +17,12 @@
 
 	let { toast }: Props = $props();
 
-	const tones: Record<
-		ToastTone,
-		{ bar: string; badge: string; text: string; Icon: typeof CircleCheck }
-	> = {
-		success: { bar: 'bg-success', badge: 'bg-success', text: 'text-success', Icon: CircleCheck },
-		information: {
-			bar: 'bg-information',
-			badge: 'bg-information',
-			text: 'text-information',
-			Icon: Info
-		},
-		warning: { bar: 'bg-warning', badge: 'bg-warning', text: 'text-warning', Icon: CircleAlert },
-		danger: { bar: 'bg-danger', badge: 'bg-danger', text: 'text-danger', Icon: CircleX },
-		neutral: { bar: 'bg-ink-tertiary', badge: 'bg-ink-tertiary', text: 'text-ink-tertiary', Icon: Info }
+	const tones: Record<ToastTone, { bar: string; icon: string; text: string }> = {
+		success: { bar: 'bg-success', icon: 'text-success', text: 'text-success' },
+		information: { bar: 'bg-information', icon: 'text-information', text: 'text-information' },
+		warning: { bar: 'bg-warning', icon: 'text-warning', text: 'text-warning' },
+		danger: { bar: 'bg-danger', icon: 'text-danger', text: 'text-danger' },
+		neutral: { bar: 'bg-ink-tertiary', icon: 'text-ink-tertiary', text: 'text-ink-tertiary' }
 	};
 
 	const autoDismiss = $derived(isToastAutoDismiss(toast.id));
@@ -168,12 +160,34 @@
 			? 'translate-y-0 opacity-100 duration-base'
 			: 'translate-y-2 opacity-0 duration-base'}"
 >
-	<span
+	<svg
+		viewBox="0 0 24 24"
+		fill="none"
 		aria-hidden="true"
-		class="mt-3 ml-4 flex size-7 shrink-0 items-center justify-center rounded-full text-white {tone.badge}"
+		class="mt-3 ml-4 size-4.5 shrink-0 {tone.icon}"
 	>
-		<tone.Icon class="size-3.5" aria-hidden="true" />
-	</span>
+		<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
+		<g
+			fill="none"
+			stroke="white"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			{#if toast.tone === 'success'}
+				<path d="m9 12 2 2 4-4" />
+			{:else if toast.tone === 'danger'}
+				<path d="m15 9-6 6" />
+				<path d="m9 9 6 6" />
+			{:else if toast.tone === 'warning'}
+				<path d="M12 8v4" />
+				<path d="M12 16h.01" />
+			{:else}
+				<path d="M12 16v-4" />
+				<path d="M12 8h.01" />
+			{/if}
+		</g>
+	</svg>
 
 	<div class="min-w-0 flex-1 py-3 pr-2">
 		<p class="break-words text-sm font-semibold text-ink">{toast.title}</p>
@@ -195,7 +209,7 @@
 		type="button"
 		aria-label="Dismiss notification"
 		onclick={() => toasts.dismiss(toast.id)}
-		class="mr-1 mt-1 flex size-11 shrink-0 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+		class="mr-1 mt-1 flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 	>
 		<X size={18} />
 	</button>

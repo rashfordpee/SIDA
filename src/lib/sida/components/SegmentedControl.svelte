@@ -57,7 +57,7 @@
 	aria-label={label}
 	tabindex="-1"
 	onkeydown={onKeydown}
-	class="inline-flex max-w-full items-center rounded-full border border-line-subtle bg-canvas p-0.5 {klass}"
+	class="inline-flex max-w-full items-center rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-0.5 {klass}"
 >
 	{#each options as option, i (option.id)}
 		{@const active = option.id === value}
@@ -70,7 +70,7 @@
 			disabled={option.disabled}
 			bind:this={optionRefs[i]}
 			onclick={() => select(option.id)}
-			class="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:text-ink'}"
+			class="whitespace-nowrap rounded-[var(--sida-radius-xs)] px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:text-ink'}"
 		>
 			{option.label}
 		</button>
