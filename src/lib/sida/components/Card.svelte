@@ -61,16 +61,16 @@
 
 {#if variant === 'horizontal'}
 	<article class="group flex w-full flex-col overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas shadow-sm transition hover:shadow-md @md:flex-row {klass}">
-		<div class="aspect-[16/9] overflow-hidden bg-panel @md:aspect-auto @md:w-2/5 @md:self-stretch">
-			{#if image}
+		{#if image}
+			<div class="aspect-[16/9] overflow-hidden bg-panel @md:aspect-auto @md:w-2/5 @md:self-stretch">
 				<img
 					src={image}
 					{alt}
 					loading="lazy"
 					class="h-full w-full object-cover transition duration-slow group-hover:scale-[1.02]"
 				/>
-			{/if}
-		</div>
+			</div>
+		{/if}
 		<div class="flex flex-1 flex-col gap-2 p-5">
 			{#if eyebrow}<p class="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}
 			{#if title}<h3 class="min-w-0 break-words text-lg font-semibold leading-snug text-ink">{title}</h3>{/if}
@@ -100,8 +100,8 @@
 	<article
 		class="group flex w-full flex-col overflow-hidden border border-line-subtle bg-canvas shadow-sm transition hover:shadow-md {radius === '8' ? 'rounded-[var(--sida-radius-sm)]' : 'rounded-[var(--sida-radius-xs)]'} {klass}"
 	>
-		<div class="aspect-[16/9] overflow-hidden bg-panel transition duration-slow group-hover:scale-[1.02]">
-			{#if image}
+		{#if image}
+			<div class="aspect-[16/9] overflow-hidden bg-panel transition duration-slow group-hover:scale-[1.02]">
 				<div class="relative h-full w-full overflow-hidden">
 					<img
 						src={image}
@@ -111,8 +111,8 @@
 						style="object-position: {imageFocusX}% {imageFocusY}%; transform: scale({imageZoom}); transform-origin: {imageFocusX}% {imageFocusY}%;"
 					/>
 				</div>
-			{/if}
-		</div>
+			</div>
+		{/if}
 		<div class="flex flex-1 flex-col {density === 'compact' ? 'gap-1.5 p-4' : 'gap-2 p-5'}">
 			<div class="flex items-center justify-between gap-3">
 				{#if eyebrow}<p class="min-w-0 truncate whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}

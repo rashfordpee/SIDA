@@ -51,7 +51,7 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	InlineError: { demoProps: { title: 'Something went wrong', description: 'Please try again.', actionLabel: 'Retry' } },
 	NotFound: { demoProps: { description: "The page you're looking for doesn't exist.", actionLabel: 'Go home' } },
 	PageError: { demoProps: { description: 'An unexpected error occurred.', primaryLabel: 'Try again', secondaryLabel: 'Go home' } },
-	Card: { demoProps: { title: 'Getting Started', description: 'Learn how to integrate SIDA components into your project.', eyebrow: 'Guide', actionLabel: 'Read more' } },
+	Card: { wrapperId: 'CardDemo' },
 	Accordion: { demoProps: { items: [{ heading: 'What is SIDA?', body: ['SIDA is the YOUreka design system.'] }, { heading: 'How do I use it?', body: ['Import components from $lib/sida/components.'] }] } },
 	Pagination: { demoProps: { total: 100, perPage: 10, page: 1 } },
 	Table: { demoProps: { columns: [{ id: 'name', label: 'Name' }, { id: 'role', label: 'Role' }], rows: [{ name: 'Ada Lovelace', role: 'Engineer' }, { name: 'Alan Turing', role: 'Scientist' }], getRowId: (row: Record<string, unknown>) => String(row.name) } },
