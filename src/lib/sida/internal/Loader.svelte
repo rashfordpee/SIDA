@@ -69,34 +69,33 @@
 		aria-hidden="true"
 		class="{sizes[size]}"
 	>
-		<g class="loader-spin">
-			<path class="loader-track" d={wavyRing} stroke-opacity="0.25" />
-			<path
-				class="loader-active"
-				d={wavyRing}
-				pathLength="100"
-				stroke-dasharray="90 10"
-				stroke-dashoffset="0"
-			/>
-		</g>
+		<path class="loader-track" d={wavyRing} stroke-opacity="0.25" />
+		<path
+			class="loader-active"
+			d={wavyRing}
+			pathLength="100"
+			stroke-dasharray="25 75"
+			stroke-dashoffset="0"
+		/>
 	</svg>
 </span>
 
 <style>
-	.loader-spin {
-		transform-box: view-box;
-		transform-origin: 24px 24px;
-		animation: loader-spin 1400ms linear infinite;
+	.loader-active {
+		animation: loader-travel 1400ms linear infinite;
 	}
 
-	@keyframes loader-spin {
+	@keyframes loader-travel {
+		from {
+			stroke-dashoffset: 0;
+		}
 		to {
-			transform: rotate(360deg);
+			stroke-dashoffset: -100;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.loader-spin {
+		.loader-active {
 			animation: none;
 		}
 	}
