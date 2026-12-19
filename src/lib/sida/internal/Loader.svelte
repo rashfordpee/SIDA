@@ -21,7 +21,7 @@
 	const CENTER = 24;
 	const RADIUS = 18;
 	const AMPLITUDE = 2.2;
-	const WAVES = 10;
+	const WAVES = 6;
 	const SAMPLES = WAVES * 8;
 
 	const round = (value: number) => Math.round(value * 100) / 100;
