@@ -32,6 +32,13 @@
 	>
 		Danger
 	</Button>
+	<Button
+		size="small"
+		variant="secondary"
+		onclick={() => toasts.push({ title: 'Update available', description: 'A new build of the Command Centre is available.', tone: 'neutral' })}
+	>
+		Neutral
+	</Button>
 </div>
 
 <Toast />
