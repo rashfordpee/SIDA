@@ -39,6 +39,19 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Text shown when the member has no name or usable initials (defaults to '?')"
 		},
 		{
+			"name": "status",
+			"type": "AvatarStatus | null",
+			"required": false,
+			"default": "null",
+			"description": "Presence dot at the avatar's bottom-right: online, away, busy, or offline. Omit or pass null for no badge."
+		},
+		{
+			"name": "statusLabel",
+			"type": "string",
+			"required": false,
+			"description": "Visually hidden text for the status dot; defaults to the status name"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,

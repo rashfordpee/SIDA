@@ -122,6 +122,7 @@ export type { TabItem } from './sida/components/Tabs.svelte';
 export type { PillTone, PillSize, PillVariant, PillWeight, PillRadius } from './sida/components/Pill.svelte';
 export type { MenuItem } from './sida/components/Menu.svelte';
 export type { CarouselSlide } from './sida/components/Carousel.svelte';
+export type { AvatarStatus } from './sida/components/Avatar.svelte';
 export type { MarqueeSpeed, MarqueeDirection } from './sida/components/Marquee.svelte';
 
 // ── Landing content (types + lookup only; the four built-in product

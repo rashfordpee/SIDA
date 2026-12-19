@@ -64,12 +64,14 @@ meta['Accordion'] = m('Accordion', 'Stacked sections that open one at a time.', 
 	{ origin: 'organic' });
 
 meta['Avatar'] = m('Avatar', 'A person in a circle: photo or initials.', 'identity',
-	'Shows a profile photo, or initials when there is no photo. Four sizes, circle or square. Never renders empty.',
-	['Profile pictures anywhere', 'Who-did-it indicators in lists and nav'],
+	'Shows a profile photo, or initials when there is no photo. Four sizes, circle or square. Never renders empty. An optional presence dot marks online, away, busy, or offline status with a canvas-coloured 2px separation ring.',
+	['Profile pictures anywhere', 'Who-did-it indicators in lists and nav', 'Presence indicators in people lists and chat'],
 	['Several people together - use AvatarGroup'],
 	[{ name: 'profile', type: '{ name: string; avatar?: string | null }', required: true, description: 'The person: name plus optional photo URL' },
 	{ name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'How big: extra-small to large' },
-	{ name: 'shape', type: "'circle' | 'square'", required: false, default: "'circle'", description: 'Circle or rounded square' }],
+	{ name: 'shape', type: "'circle' | 'square'", required: false, default: "'circle'", description: 'Circle or rounded square' },
+	{ name: 'status', type: "'online' | 'away' | 'busy' | 'offline' | null", required: false, default: 'null', description: 'Presence dot at the avatar bottom-right; omit or null for no badge' },
+	{ name: 'statusLabel', type: 'string', required: false, description: 'Visually hidden status text for screen readers; defaults to the status name' }],
 	{ origin: 'lab' });
 
 meta['AvatarGroup'] = m('AvatarGroup', 'Overlapping faces with a "+N" overflow.', 'identity',
