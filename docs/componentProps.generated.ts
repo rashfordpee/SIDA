@@ -2690,13 +2690,6 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "How big: small, medium, or large"
 		},
 		{
-			"name": "tone",
-			"type": "'neutral' | 'success' | 'warning' | 'danger' | 'information'",
-			"required": false,
-			"default": "'neutral'",
-			"description": "Semantic tone: neutral, success, warning, danger, or information"
-		},
-		{
 			"name": "label",
 			"type": "string",
 			"required": false,
