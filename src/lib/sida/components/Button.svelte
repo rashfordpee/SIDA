@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Loader from '../internal/Loader.svelte';
 
 	interface Props {
 		/** The label text */
@@ -80,7 +81,7 @@ const sizeClass = $derived(
 		{...rest}
 	>
 		{#if loading}
-			<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+			<Loader size="sm" />
 		{:else if startIcon}
 			{@render startIcon()}
 		{/if}
@@ -100,7 +101,7 @@ const sizeClass = $derived(
 		{...rest}
 	>
 		{#if loading}
-			<span aria-hidden="true" class="sida-spinner size-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+			<Loader size="sm" />
 			<span class="sr-only">Working…</span>
 		{:else if startIcon}
 			{@render startIcon()}
