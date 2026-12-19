@@ -130,7 +130,7 @@
 		>
 			<header class="flex items-center gap-3 border-b border-line-subtle px-5 py-4">
 				<h2 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">{title}</h2>
-				<button type="button" aria-label={closeLabel} onclick={close} class="flex size-11 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)">
+				<button type="button" aria-label={closeLabel} onclick={close} class="flex size-11 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)">
 					<X size={18} aria-hidden="true" />
 				</button>
 			</header>

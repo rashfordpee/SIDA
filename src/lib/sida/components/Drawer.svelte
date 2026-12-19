@@ -151,7 +151,7 @@
 				type="button"
 				aria-label={closeLabel ?? `Close ${title}`}
 				onclick={close}
-				class="flex size-11 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) -mr-3"
+				class="flex size-11 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) -mr-3"
 			>
 				<X size={18} aria-hidden="true" />
 			</button>
