@@ -2,8 +2,7 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => ({
 	toc: [
-		{ id: 'installation', label: 'Installation' },
-		{ id: 'principles', label: 'Principles' },
-		{ id: 'components', label: 'Components' }
+		{ id: 'start-here', label: 'Start here' },
+		{ id: 'go-deeper', label: 'Go deeper' }
 	]
 });

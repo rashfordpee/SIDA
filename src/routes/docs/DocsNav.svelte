@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { BookOpen, Bot, Compass, LayoutDashboard } from '@lucide/svelte';
+	import { Blocks, BookOpen, Bot, Compass, LayoutDashboard, Rocket } from '@lucide/svelte';
 	import NavItem from '$lib/sida/components/NavItem.svelte';
 	import type { Category, ComponentDoc } from '$docs/componentRegistry';
 
@@ -20,7 +20,9 @@
 
 	let { groups, currentHref, onNavigate, class: klass = '' }: Props = $props();
 
+	const gettingStartedHref = '/docs/getting-started';
 	const overviewHref = '/docs';
+	const componentsHref = '/docs/components';
 	const principlesHref = '/docs/principles';
 	const shellsHref = '/docs/shells';
 	const buildingWithAiHref = '/docs/building-with-ai';
@@ -31,8 +33,16 @@
 	}
 </script>
 
+{#snippet gettingStartedIcon()}
+	<Rocket class="size-4" aria-hidden="true" />
+{/snippet}
+
 {#snippet overviewIcon()}
 	<BookOpen class="size-4" aria-hidden="true" />
+{/snippet}
+
+{#snippet componentsIcon()}
+	<Blocks class="size-4" aria-hidden="true" />
 {/snippet}
 
 {#snippet principlesIcon()}
@@ -50,6 +60,12 @@
 <nav class="flex flex-col gap-4 p-3 {klass}" aria-label="Documentation">
 	<div class="flex flex-col gap-0.5">
 		<NavItem
+			label="Getting started"
+			icon={gettingStartedIcon}
+			active={currentHref === gettingStartedHref}
+			onclick={() => go(gettingStartedHref)}
+		/>
+		<NavItem
 			label="Overview"
 			icon={overviewIcon}
 			active={currentHref === overviewHref}
@@ -66,6 +82,12 @@
 			icon={shellsIcon}
 			active={currentHref === shellsHref}
 			onclick={() => go(shellsHref)}
+		/>
+		<NavItem
+			label="Components"
+			icon={componentsIcon}
+			active={currentHref === componentsHref}
+			onclick={() => go(componentsHref)}
 		/>
 		<NavItem
 			label="Building with AI"

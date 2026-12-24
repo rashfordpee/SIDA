@@ -11,10 +11,26 @@ Two reference products (PayIQue, ClinIQx) prove the model — each registers int
 
 ## Install (consumers)
 
-SIDA ships on the public npm registry as `sida-design-system` — no token, no registry config:
+SIDA ships on the public npm registry as `sida-design-system` — no token, no registry config. Requires Node.js 20 or newer:
 
 ```sh
 npm install sida-design-system
+```
+
+SIDA uses Tailwind CSS 4 syntax, so install Tailwind and its Vite plugin, then register the plugin in `vite.config.ts` before `sveltekit()`:
+
+```sh
+npm install -D tailwindcss @tailwindcss/vite
+```
+
+```ts
+import tailwindcss from '@tailwindcss/vite';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+	plugins: [tailwindcss(), sveltekit()]
+});
 ```
 
 In your app CSS, import Tailwind first, then SIDA (that is the whole CSS setup):
@@ -47,7 +63,9 @@ Then import from the package root:
 import { Button, Shell, toasts } from 'sida-design-system';
 ```
 
-Requires Svelte 5, SvelteKit 2, and Tailwind v4 (peer dependencies). The full quickstart lives in the docs (`/docs#installation`).
+Use `@lucide/svelte` (not `lucide-svelte`) and `@fontsource-variable/ibm-plex-sans` (not the static `@fontsource/ibm-plex-sans`).
+
+Requires Svelte 5, SvelteKit 2, and Tailwind v4 (peer dependencies). The full quickstart, requirements, and pitfalls live in the docs (`/docs/getting-started`).
 
 ## Develop this repo
 

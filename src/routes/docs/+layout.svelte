@@ -89,7 +89,7 @@
 </script>
 
 <svelte:head>
-	<title>SIDA — Component Library</title>
+	<title>SIDA — Documentation</title>
 </svelte:head>
 
 <div class="flex h-dvh flex-col overflow-hidden bg-canvas text-ink">
@@ -99,14 +99,14 @@
 		<a
 			href="/docs"
 			class="flex shrink-0 items-center gap-2 rounded-[var(--sida-radius-xs)] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
-			aria-label="SIDA component library home"
+			aria-label="SIDA documentation home"
 		>
 			<span class="flex size-9 items-center justify-center rounded-[var(--sida-radius-sm)] bg-accent text-accent-contrast">
 				<Blocks class="size-4.5" aria-hidden="true" />
 			</span>
 			<span class="hidden leading-tight sm:block">
 				<span class="block text-sm font-semibold tracking-tight">SIDA</span>
-				<span class="block text-[11px] text-ink-tertiary">Component Library</span>
+				<span class="block text-[11px] text-ink-tertiary">Documentation</span>
 			</span>
 		</a>
 
