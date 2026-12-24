@@ -1752,6 +1752,20 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Icon-only mode for narrow rails"
 		},
 		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "Child navigation rows, usually NavItems. Present makes this row an expandable group; prefer a single nested level."
+		},
+		{
+			"name": "expanded",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"bindable": true,
+			"description": "Whether the child list is expanded (two-way). Ignored when collapsed or when children is absent."
+		},
+		{
 			"name": "onclick",
 			"type": "() => void",
 			"required": false,

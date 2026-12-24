@@ -445,15 +445,17 @@ meta['Menu'] = m('Menu', 'A dropdown list of actions behind one trigger.', 'over
 	{ origin: 'lab' });
 
 meta['NavItem'] = m('NavItem', 'One row in the sidebar navigation.', 'navigation',
-	'A single nav entry: icon, label, and an optional count badge. Handles active, disabled, and collapsed (icon-only) states.',
-	['Sidebar and rail navigation rows', 'Product navigation lists'],
-	['Tabs across the top of a page - use Tabs', 'You-are-here trails - use Breadcrumb'],
+	'A single nav entry: icon, label, and an optional count badge. Handles active, disabled, and collapsed (icon-only) states. Pass children to render an expandable group with an indented child list.',
+	['Sidebar and rail navigation rows', 'Product navigation lists', 'Expandable nav groups with child rows'],
+	['Tabs across the top of a page - use Tabs', 'You-are-here trails - use Breadcrumb', 'Deep multi-level trees - prefer a single child level'],
 	[{ name: 'label', type: 'string', required: true, description: 'The row label' },
 	{ name: 'icon', type: 'Snippet', required: false, description: 'Icon before the label' },
 	{ name: 'active', type: 'boolean', required: false, default: 'false', description: 'Whether it looks like the current page' },
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the row' },
 	{ name: 'badge', type: 'string', required: false, default: "''", description: 'Count or label chip on the row' },
 	{ name: 'collapsed', type: 'boolean', required: false, default: 'false', description: 'Icon-only mode for narrow rails' },
+	{ name: 'children', type: 'Snippet', required: false, description: 'Child navigation rows, usually NavItems; makes the row an expandable group (prefer one nested level)' },
+	{ name: 'expanded', type: 'boolean', required: false, default: 'false', description: 'Whether the child list is expanded (bindable; ignored when collapsed or when children is absent)' },
 	{ name: 'onclick', type: '() => void', required: false, description: 'Runs when tapped' }],
 	{ origin: 'organic' });
 
