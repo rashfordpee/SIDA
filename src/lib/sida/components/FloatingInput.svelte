@@ -1,6 +1,13 @@
 <script lang="ts">
 	import type { FullAutoFill } from 'svelte/elements';
 	import { Info } from '@lucide/svelte';
+	import {
+		fieldFloatingLabelClass,
+		fieldLegendClass,
+		fieldLegendTextClass,
+		fieldOverlayClass,
+		fieldSurfaceClass
+	} from '$lib/sida/foundation/fieldBase';
 	import Tooltip from './Tooltip.svelte';
 
 	interface Props {
@@ -151,10 +158,10 @@
 		<label
 			for={fieldId}
 			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,color] duration-fast ease-standard {floating
-				? 'top-0 -translate-y-1/2 scale-[0.78]'
+				? fieldFloatingLabelClass(true)
 				: formatHint
-					? 'top-0 -translate-y-1/2 scale-[0.78] opacity-0'
-					: 'top-1/2 -translate-y-1/2 scale-100'} {labelTint}"
+					? `${fieldFloatingLabelClass(true)} opacity-0`
+					: fieldFloatingLabelClass(false)} {labelTint}"
 		>
 			{label}
 			{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="text-ink-disabled"> (optional)</span>{/if}
@@ -180,30 +187,16 @@
 			oninput={handleInput}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
-			class="relative z-0 h-14 w-full rounded-[var(--sida-radius-xs)] bg-transparent text-[16px] text-ink transition duration-fast ease-standard placeholder:text-ink-tertiary focus:outline-none disabled:pointer-events-none disabled:opacity-50 {padL} {padR}"
+			class="{fieldSurfaceClass} relative z-0 h-14 focus:outline-none {padL} {padR}"
 		/>
 
 		{#if suffix}
 			<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-ink-tertiary">{suffix}</span>
 		{/if}
 
-		<fieldset
-			aria-hidden="true"
-			class="pointer-events-none absolute inset-0 z-[1] m-0 p-0 [min-inline-size:0] rounded-[var(--sida-radius-xs)] border transition duration-fast ease-standard {error
-				? 'border-danger'
-				: focused
-					? 'border-accent'
-					: 'border-line-default'} {!error && !focused && !disabled ? 'group-hover:border-line-strong' : ''} {disabled ? 'opacity-50' : ''}"
-		>
-			<legend
-				class="float-none my-0 mr-0 ml-[calc(1rem_-_1px)] block w-auto overflow-hidden whitespace-nowrap p-0 [font:inherit] leading-[0]! transition-[max-width] duration-fast ease-standard {floating
-					? 'max-w-full'
-					: 'max-w-[0.01px]'}"
-			>
-				<!-- Hidden copy sets the native border notch width to the floated
-				     label's visual width: text-sm (0.875rem) scaled 0.78 = 0.6825rem,
-				     px-1 (0.25rem) scaled 0.78 = 0.195rem each side. -->
-				<span class="invisible inline-block whitespace-nowrap px-[0.195rem] text-[0.6825rem] leading-none">{label}{#if required}{' *'}{:else if optional}{' (optional)'}{/if}</span>
+		<fieldset aria-hidden="true" class={fieldOverlayClass({ error, focused, disabled })}>
+			<legend class={fieldLegendClass(floating)}>
+				<span class={fieldLegendTextClass}>{label}{#if required}{' *'}{:else if optional}{' (optional)'}{/if}</span>
 			</legend>
 		</fieldset>
 	</div>

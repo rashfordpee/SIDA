@@ -1,7 +1,14 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { ChevronDown, Check } from '@lucide/svelte';
-	import { fieldSurfaceClass, fieldBorderClass, fieldFloatingLabelClass, fieldLabelTint } from '$lib/sida/foundation/fieldBase';
+	import {
+		fieldFloatingLabelClass,
+		fieldLabelTint,
+		fieldLegendClass,
+		fieldLegendTextClass,
+		fieldOverlayClass,
+		fieldSurfaceClass
+	} from '$lib/sida/foundation/fieldBase';
 
 	interface Option {
 		value: string;
@@ -151,10 +158,10 @@
 </script>
 
 <div class="flex w-full flex-col gap-1.5 {klass}" bind:this={rootEl}>
-	<div class="relative">
+	<div class="relative group">
 		<label
 			for={fieldId}
-			class="pointer-events-none absolute left-4 z-10 max-w-[calc(100%-2rem)] origin-[0] truncate px-1 text-sm leading-none transition-[top,transform,background-color,color] duration-fast ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
+			class="pointer-events-none absolute left-4 z-10 max-w-[calc(100%-2rem)] origin-[0] truncate px-1 text-sm leading-none transition-[top,transform,color] duration-fast ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
 		>
 			{label}
 			{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="text-ink-disabled"> (optional)</span>{/if}
@@ -176,11 +183,16 @@
 			onkeydown={onKeydown}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
-			class="{fieldSurfaceClass} {fieldBorderClass(error)} flex items-center gap-2 text-left pl-4 pr-3 {heightClass} {value ? '' : 'text-ink-tertiary'}"
+			class="{fieldSurfaceClass} relative z-0 flex items-center gap-2 text-left pl-4 pr-3 {heightClass} {value ? '' : 'text-ink-tertiary'}"
 		>
 			<span class="min-w-0 flex-1 truncate">{value ? selectedLabel : ''}</span>
 			<ChevronDown aria-hidden="true" class="size-4 shrink-0 text-ink-tertiary transition-transform {open ? 'rotate-180' : ''}" />
 		</button>
+		<fieldset aria-hidden="true" class={fieldOverlayClass({ error, focused, disabled })}>
+			<legend class={fieldLegendClass(floating)}>
+				<span class={fieldLegendTextClass}>{label}{#if required}{' *'}{:else if optional}{' (optional)'}{/if}</span>
+			</legend>
+		</fieldset>
 		{#if open}
 			<div
 				role="listbox"

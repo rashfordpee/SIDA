@@ -1,25 +1,45 @@
 /**
- * Shared SIDA field styling for the floating-input family (Select, TextArea,
- * SearchField). Kept in ONE place so a state/border/label fix never needs
- * repeating across sibling components.
+ * Shared SIDA field styling for the floating-field family (FloatingInput,
+ * Select, TextArea, SearchField). Kept in ONE place so a state/border/label
+ * fix never needs repeating across sibling components.
  */
 
-/** Base surface for a field control (4px radius ladder, canvas surface). */
+/** Base control surface: transparent so the surrounding surface shows
+ *  through; the visible border lives on the decorative fieldset overlay. */
 export const fieldSurfaceClass =
-	'w-full rounded-[var(--sida-radius-xs)] border bg-canvas text-[16px] text-ink placeholder:text-ink-tertiary transition duration-150 ease-standard hover:border-line-strong focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50';
+	'w-full rounded-[var(--sida-radius-xs)] bg-transparent text-[16px] text-ink placeholder:text-ink-tertiary transition duration-fast ease-standard focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50';
 
-/** Border state: danger on error, otherwise default line with accent focus. */
-export function fieldBorderClass(error: string): string {
-	return error ? 'border-danger' : 'border-line-default focus:border-accent';
+/** Decorative fieldset border overlay. Parent wrapper must be `relative group`. */
+export function fieldOverlayClass({
+	error = '',
+	focused = false,
+	disabled = false
+}: {
+	error?: string;
+	focused?: boolean;
+	disabled?: boolean;
+}): string {
+	const border = error ? 'border-danger' : focused ? 'border-accent' : 'border-line-default';
+	const hover = !error && !focused && !disabled ? ' group-hover:border-line-strong' : '';
+	const opacity = disabled ? ' opacity-50' : '';
+	return `pointer-events-none absolute inset-0 z-[1] m-0 p-0 [min-inline-size:0] rounded-[var(--sida-radius-xs)] border transition duration-fast ease-standard ${border}${hover}${opacity}`;
 }
 
-/** Floating-label position: floated above the field, or centred as placeholder.
- *  The floated patch reads --field-surface (container-provided, canvas
- *  fallback) so it matches whatever surface the field sits on. */
+/** Native fieldset/legend notch: legend max-width collapses the border gap
+ *  when resting and opens it as the visible label floats. */
+export function fieldLegendClass(floating: boolean): string {
+	return `float-none my-0 mr-0 ml-[calc(1rem_-_1px)] block w-auto overflow-hidden whitespace-nowrap p-0 [font:inherit] leading-[0]! transition-[max-width] duration-fast ease-standard ${floating ? 'max-w-full' : 'max-w-[0.01px]'}`;
+}
+
+/** Hidden legend copy sized to the floated label's visual width:
+ *  text-sm (0.875rem) scaled 0.78 = 0.6825rem,
+ *  px-1 (0.25rem) scaled 0.78 = 0.195rem each side. */
+export const fieldLegendTextClass =
+	'invisible inline-block whitespace-nowrap px-[0.195rem] text-[0.6825rem] leading-none';
+
+/** Floating-label position: floated above the field, or centred as placeholder. */
 export function fieldFloatingLabelClass(floating: boolean): string {
-	return floating
-		? 'top-0 -translate-y-1/2 scale-[0.78] bg-[var(--field-surface,var(--sida-surface-canvas))]'
-		: 'top-1/2 -translate-y-1/2 scale-100';
+	return floating ? 'top-0 -translate-y-1/2 scale-[0.78]' : 'top-1/2 -translate-y-1/2 scale-100';
 }
 
 /** Floating-label tint: accent while focused, tertiary otherwise (restrained). */

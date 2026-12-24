@@ -1,7 +1,14 @@
 <script lang="ts">
 	import { Info } from '@lucide/svelte';
 	import Tooltip from './Tooltip.svelte';
-	import { fieldSurfaceClass, fieldBorderClass, fieldFloatingLabelClass, fieldLabelTint } from '$lib/sida/foundation/fieldBase';
+	import {
+		fieldFloatingLabelClass,
+		fieldLabelTint,
+		fieldLegendClass,
+		fieldLegendTextClass,
+		fieldOverlayClass,
+		fieldSurfaceClass
+	} from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
 		/** The visible field label */
@@ -72,7 +79,7 @@
 </script>
 
 <div class="flex w-full flex-col gap-1.5 {klass}">
-	<div class="relative {hint && !error && !helper && !(showCount && maxlength) ? 'mb-6' : ''}">
+	<div class="relative group {hint && !error && !helper && !(showCount && maxlength) ? 'mb-6' : ''}">
 		{#if hint && !error && !helper && !(showCount && maxlength)}
 			<!-- Layout B: below the field, right-aligned to the container edge,
 				outside the label. Touch reveal waits on toggletip (OVL-04
@@ -94,7 +101,7 @@
 		{/if}
 		<label
 			for={fieldId}
-			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,background-color,color] duration-fast ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
+			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,color] duration-fast ease-standard {fieldFloatingLabelClass(floating)} {fieldLabelTint(focused)}"
 		>
 			{label}
 			{#if required}<span class="text-danger"> *</span>{:else if optional}<span class="text-ink-disabled"> (optional)</span>{/if}
@@ -110,8 +117,13 @@
 			aria-describedby={describedBy}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
-			class="{fieldSurfaceClass} {fieldBorderClass(error)} resize-y pt-7 pb-3 pl-4 pr-4 {heightClass}"
+			class="{fieldSurfaceClass} relative z-0 resize-y pt-7 pb-3 pl-4 pr-4 {heightClass}"
 		></textarea>
+		<fieldset aria-hidden="true" class={fieldOverlayClass({ error, focused, disabled })}>
+			<legend class={fieldLegendClass(floating)}>
+				<span class={fieldLegendTextClass}>{label}{#if required}{' *'}{:else if optional}{' (optional)'}{/if}</span>
+			</legend>
+		</fieldset>
 	</div>
 	{#if error || helper || (showCount && maxlength)}
 		<div class="flex {hint ? 'items-center' : 'items-start'} justify-between gap-2">

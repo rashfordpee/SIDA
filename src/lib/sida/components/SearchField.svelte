@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Search, X } from '@lucide/svelte';
-	import { fieldSurfaceClass, fieldBorderClass } from '$lib/sida/foundation/fieldBase';
+	import { fieldOverlayClass, fieldSurfaceClass } from '$lib/sida/foundation/fieldBase';
 
 	interface Props {
 		/** The accessible label */
@@ -28,9 +28,10 @@
 	}: Props = $props();
 
 	let inputId = crypto.randomUUID();
+	let focused = $state(false);
 </script>
 
-<div class="relative {klass}">
+<div class="relative group {klass}">
 	<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-ink-tertiary">
 		<Search class="size-4" />
 	</span>
@@ -42,8 +43,11 @@
 		bind:value
 		{placeholder}
 		{disabled}
-		class="{fieldSurfaceClass} {fieldBorderClass('')} min-h-11 min-w-0 truncate pl-11 pr-11 placeholder:text-ellipsis"
+		onfocus={() => (focused = true)}
+		onblur={() => (focused = false)}
+		class="{fieldSurfaceClass} relative z-0 min-h-11 min-w-0 truncate pl-11 pr-11 placeholder:text-ellipsis"
 	/>
+	<fieldset aria-hidden="true" class={fieldOverlayClass({ focused, disabled })}></fieldset>
 	{#if value}
 		<button
 			type="button"
