@@ -157,7 +157,7 @@
 		{/if}
 		<label
 			for={fieldId}
-			class="pointer-events-none absolute left-4 z-10 origin-[0] whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,color] duration-fast ease-standard {floating
+			class="pointer-events-none absolute left-4 z-10 origin-left whitespace-nowrap px-1 text-sm leading-none transition-[top,transform,color] duration-fast ease-standard {floating
 				? fieldFloatingLabelClass(true)
 				: formatHint
 					? `${fieldFloatingLabelClass(true)} opacity-0`

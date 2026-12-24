@@ -9,7 +9,10 @@
 export const fieldSurfaceClass =
 	'w-full rounded-[var(--sida-radius-xs)] bg-transparent text-[16px] text-ink placeholder:text-ink-tertiary transition duration-fast ease-standard focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50';
 
-/** Decorative fieldset border overlay. Parent wrapper must be `relative group`. */
+/** Decorative fieldset border overlay. Parent wrapper must be `relative group`.
+ *  Negative top offsets by half the legend text height (0.6825rem / 2) so the
+ *  native top border (drawn at the legend box's vertical center) sits on the
+ *  control top edge; bottom stays anchored to the control bottom. */
 export function fieldOverlayClass({
 	error = '',
 	focused = false,
@@ -22,7 +25,7 @@ export function fieldOverlayClass({
 	const border = error ? 'border-danger' : focused ? 'border-accent' : 'border-line-default';
 	const hover = !error && !focused && !disabled ? ' group-hover:border-line-strong' : '';
 	const opacity = disabled ? ' opacity-50' : '';
-	return `pointer-events-none absolute inset-0 z-[1] m-0 p-0 [min-inline-size:0] rounded-[var(--sida-radius-xs)] border transition duration-fast ease-standard ${border}${hover}${opacity}`;
+	return `pointer-events-none absolute inset-x-0 bottom-0 top-[-0.34125rem] z-[1] m-0 p-0 [min-inline-size:0] rounded-[var(--sida-radius-xs)] border transition duration-fast ease-standard ${border}${hover}${opacity}`;
 }
 
 /** Native fieldset/legend notch: legend max-width collapses the border gap
