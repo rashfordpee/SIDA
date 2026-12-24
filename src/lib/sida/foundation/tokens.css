@@ -45,9 +45,9 @@
 	--sida-surface-overlay: rgba(17, 19, 23, 0.4);
 	--sida-surface-inverse: #17191d;
 
-	/* Floating-label patch surface. Containers hosting fields on a
-	 * non-canvas surface override this (e.g. panel cards set it to the
-	 * panel token); canvas fallback keeps unset containers identical. */
+	/* Compatibility only: fields now draw their notch with a native
+	 * fieldset/legend and no longer read --field-surface. Kept so existing
+	 * consumers that override it continue to work unchanged. */
 	--field-surface: var(--sida-surface-canvas);
 
 	/* ---- Text ---- */
