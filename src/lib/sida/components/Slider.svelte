@@ -34,11 +34,20 @@
 
 	const sliderId = crypto.randomUUID();
 
+	/** Slider thumb size in px — shared with the CSS thumb/hit area and fill math. */
+	const THUMB_SIZE = 20;
+	/** Tuck the fill slightly under the opaque thumb so subpixel rounding never shows a hairline. */
+	const FILL_TUCK = 2;
+
 	const pct = $derived(max === min ? 0 : Math.round(((value - min) / (max - min)) * 100));
-	const fillWidth = $derived(pct <= 0 ? '0px' : `calc(${pct}% - 10px)`);
+	const fillWidth = $derived(
+		pct <= 0
+			? '0px'
+			: `calc(${pct}% - ${(pct * THUMB_SIZE) / 100}px + ${FILL_TUCK}px)`
+	);
 </script>
 
-<div class="w-full {klass}">
+<div class="w-full {klass}" style="--slider-thumb-size: {THUMB_SIZE}px">
 	<div class="mb-1.5 flex items-center justify-between gap-3">
 		{#if label}<label for={sliderId} class="text-sm font-medium text-ink">{label}</label>{/if}
 		<span class="text-xs tabular-nums text-ink-tertiary">{value}{unit}</span>
@@ -62,7 +71,7 @@
 			{step}
 			{disabled}
 			aria-label={label}
-			class="relative block h-5 w-full cursor-pointer appearance-none bg-transparent disabled:pointer-events-none disabled:opacity-50 [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[calc(var(--sida-radius-xs)/2)] [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-accent [&::-webkit-slider-thumb]:bg-canvas [&::-webkit-slider-thumb]:shadow-sm [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-[calc(var(--sida-radius-xs)/2)] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-accent [&::-moz-range-thumb]:bg-canvas [&::-moz-range-thumb]:shadow-sm"
+			class="relative block h-[var(--slider-thumb-size)] w-full cursor-pointer appearance-none bg-transparent disabled:pointer-events-none disabled:opacity-50 [&::-webkit-slider-thumb]:size-[var(--slider-thumb-size)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[var(--sida-radius-xs)] [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-accent [&::-webkit-slider-thumb]:bg-canvas [&::-webkit-slider-thumb]:shadow-sm [&::-moz-range-thumb]:size-[var(--slider-thumb-size)] [&::-moz-range-thumb]:rounded-[var(--sida-radius-xs)] [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-accent [&::-moz-range-thumb]:bg-canvas [&::-moz-range-thumb]:shadow-sm"
 		/>
 	</div>
 	{#if helper}<p class="mt-1 text-xs text-ink-tertiary">{helper}</p>{/if}
