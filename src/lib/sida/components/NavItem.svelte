@@ -42,10 +42,164 @@
 	const childListId = `sida-navitem-${crypto.randomUUID()}`;
 	const expandable = $derived(!!children && !collapsed);
 
+	// Child-list guide rail and sliding highlight (direct child rows only).
+	let childrenEl = $state<HTMLDivElement>();
+	let indicator = $state({ top: 0, height: 0, visible: false });
+	let transitionsEnabled = $state(false);
+	let targetButton: HTMLElement | null = null;
+	let userTracked = false;
+	let currentTop = 0;
+	let currentHeight = 0;
+	let raf = 0;
+
 	function handleClick() {
 		if (expandable) expanded = !expanded;
 		onclick?.();
 	}
+
+	function directChildButton(target: EventTarget | null): HTMLElement | null {
+		if (!childrenEl || !(target instanceof Element)) return null;
+		const button = target.closest('button');
+		if (!button) return null;
+		// Only buttons belonging directly to this list; deeper nested lists reject.
+		if (button.closest('[data-sida-nav-children]') !== childrenEl) return null;
+		return button as HTMLElement;
+	}
+
+	function findActiveChild(): HTMLElement | null {
+		if (!childrenEl) return null;
+		const buttons = childrenEl.querySelectorAll<HTMLElement>('button[aria-current="page"]');
+		for (const button of buttons) {
+			if (button.closest('[data-sida-nav-children]') === childrenEl) return button;
+		}
+		return null;
+	}
+
+	function applyPosition(button: HTMLElement) {
+		if (!childrenEl) return;
+		const containerRect = childrenEl.getBoundingClientRect();
+		const buttonRect = button.getBoundingClientRect();
+		currentTop = buttonRect.top - containerRect.top + childrenEl.scrollTop;
+		currentHeight = buttonRect.height;
+		indicator = { top: currentTop, height: currentHeight, visible: true };
+		targetButton = button;
+	}
+
+	function hideIndicator() {
+		indicator = { top: currentTop, height: currentHeight, visible: false };
+		targetButton = null;
+	}
+
+	function resetToActive() {
+		const active = findActiveChild();
+		if (active) applyPosition(active);
+		else hideIndicator();
+	}
+
+	function setUserTarget(button: HTMLElement) {
+		userTracked = true;
+		applyPosition(button);
+	}
+
+	function resetTracking() {
+		userTracked = false;
+		resetToActive();
+	}
+
+	function reposition() {
+		if (!expanded || collapsed || !children || !childrenEl) return;
+		if (
+			userTracked &&
+			targetButton &&
+			targetButton.isConnected &&
+			targetButton.closest('[data-sida-nav-children]') === childrenEl
+		) {
+			applyPosition(targetButton);
+		} else {
+			userTracked = false;
+			resetToActive();
+		}
+	}
+
+	function handlePointerOver(event: PointerEvent) {
+		if (!expanded || collapsed) return;
+		const button = directChildButton(event.target);
+		if (button) setUserTarget(button);
+	}
+
+	function handlePointerDown(event: PointerEvent) {
+		if (!expanded || collapsed) return;
+		const button = directChildButton(event.target);
+		if (button) setUserTarget(button);
+	}
+
+	function handlePointerLeave() {
+		if (!expanded || collapsed) return;
+		resetTracking();
+	}
+
+	function handleFocusIn(event: FocusEvent) {
+		if (!expanded || collapsed) return;
+		const button = directChildButton(event.target);
+		if (button) setUserTarget(button);
+	}
+
+	function handleFocusOut(event: FocusEvent) {
+		if (!expanded || collapsed) return;
+		const next = event.relatedTarget;
+		if (next instanceof Node && childrenEl?.contains(next)) return;
+		resetTracking();
+	}
+
+	// On open: place instantly at the active child (or hide) before enabling
+	// transitions, so first paint never slides from the wrong row.
+	$effect(() => {
+		const open = expanded && !collapsed && !!children;
+		if (!open || !childrenEl) {
+			cancelAnimationFrame(raf);
+			transitionsEnabled = false;
+			userTracked = false;
+			targetButton = null;
+			currentTop = 0;
+			currentHeight = 0;
+			indicator = { top: 0, height: 0, visible: false };
+			return;
+		}
+		cancelAnimationFrame(raf);
+		transitionsEnabled = false;
+		userTracked = false;
+		targetButton = null;
+		resetToActive();
+		raf = requestAnimationFrame(() => {
+			transitionsEnabled = true;
+		});
+		return () => cancelAnimationFrame(raf);
+	});
+
+	// Recompute on container resize, window resize, scroll, or child/active changes.
+	$effect(() => {
+		if (!expanded || collapsed || !children || !childrenEl) return;
+		const el = childrenEl;
+		const onResize = () => reposition();
+		const onScroll = () => reposition();
+		const ro = new ResizeObserver(reposition);
+		const mo = new MutationObserver(() => reposition());
+		ro.observe(el);
+		mo.observe(el, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			attributeFilter: ['aria-current']
+		});
+		window.addEventListener('resize', onResize);
+		el.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			ro.disconnect();
+			mo.disconnect();
+			window.removeEventListener('resize', onResize);
+			el.removeEventListener('scroll', onScroll);
+		};
+	});
 </script>
 
 {#snippet navRow(extraClass: string)}
@@ -90,7 +244,35 @@
 {#if children && !collapsed}
 	<div class="flex w-full flex-col {klass}">
 		{@render navRow('')}
-		<div id={childListId} class="{expanded ? 'flex' : 'hidden'} mt-1 flex-col gap-1 pl-4">
+		<div
+			bind:this={childrenEl}
+			id={childListId}
+			data-sida-nav-children
+			role="group"
+			class="{expanded ? 'flex' : 'hidden'} relative mt-1 flex-col gap-1 pl-4"
+			onpointerover={expanded ? handlePointerOver : undefined}
+			onpointerdown={expanded ? handlePointerDown : undefined}
+			onpointerleave={expanded ? handlePointerLeave : undefined}
+			onfocusin={expanded ? handleFocusIn : undefined}
+			onfocusout={expanded ? handleFocusOut : undefined}
+		>
+			{#if expanded}
+				<span
+					aria-hidden="true"
+					data-sida-nav-rail
+					class="pointer-events-none absolute inset-y-0 left-1.5 z-0 w-px bg-line-subtle/70"
+				></span>
+				<span
+					aria-hidden="true"
+					data-sida-nav-indicator
+					class="pointer-events-none absolute left-1.5 top-0 z-[1] w-[2px] rounded-full bg-accent/50 {indicator.visible
+						? 'opacity-100'
+						: 'opacity-0'} {transitionsEnabled
+						? 'transition-[transform,height,opacity] duration-fast ease-standard motion-reduce:transition-none'
+						: ''}"
+					style="transform: translateY({indicator.top}px); height: {indicator.height}px;"
+				></span>
+			{/if}
 			{@render children()}
 		</div>
 	</div>
