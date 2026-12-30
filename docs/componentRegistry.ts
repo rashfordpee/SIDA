@@ -611,7 +611,7 @@ meta['StepIndicator'] = m('StepIndicator', 'Numbered steps showing where you are
 	['Multi-step forms and wizards', 'Showing progress through a fixed sequence'],
 	['A single percent bar - use Progress', 'Steps in any order - use Tabs'],
 	[{ name: 'steps', type: 'Step[]', required: true, description: 'The steps: { label }' },
-	{ name: 'current', type: 'number', required: true, description: 'Which step is active, counting from 0' },
+	{ name: 'current', type: 'number', required: true, description: 'Which step is active, counting from 1 (1 = first step)' },
 	{ name: 'completeLabel', type: 'string', required: false, default: "'Complete'", description: 'The label on finished steps' }],
 	{ origin: 'lab' });
 

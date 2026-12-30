@@ -6,7 +6,7 @@
 	interface Props {
 		/** The steps: { label } */
 		steps: Step[];
-		/** Which step is active, counting from 0 */
+		/** Which step is active, counting from 1 (1 = first step) */
 		current: number;
 		/** The label on finished steps */
 		completeLabel?: string;

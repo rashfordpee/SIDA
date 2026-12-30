@@ -2466,7 +2466,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "current",
 			"type": "number",
 			"required": true,
-			"description": "Which step is active, counting from 0"
+			"description": "Which step is active, counting from 1 (1 = first step)"
 		},
 		{
 			"name": "completeLabel",
