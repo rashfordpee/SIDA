@@ -1319,7 +1319,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 		},
 		{
 			"name": "variant",
-			"type": "'default' | 'subtle' | 'danger' | 'accent'",
+			"type": "'default' | 'subtle' | 'ghost' | 'danger' | 'accent'",
 			"required": false,
 			"default": "'default'",
 			"description": "Which look"

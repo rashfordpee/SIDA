@@ -7,7 +7,7 @@
 		/** The accessible label (required — there is no visible text) */
 		label: string;
 		/** Which look */
-		variant?: 'default' | 'subtle' | 'danger' | 'accent';
+		variant?: 'default' | 'subtle' | 'ghost' | 'danger' | 'accent';
 		/** Button size: small, medium, or large */
 		size?: 'small' | 'medium' | 'large';
 		/** Disables the button */
@@ -39,6 +39,7 @@
 		{
 			default: 'text-ink-secondary hover:bg-elevated hover:text-ink',
 			subtle: 'text-accent-text hover:bg-accent-subtle',
+			ghost: 'bg-transparent text-ink-secondary hover:bg-elevated hover:text-ink active:translate-y-px',
 			danger: 'text-danger hover:bg-danger-subtle',
 			accent: 'bg-accent text-accent-contrast hover:bg-accent-hover shadow-sm'
 		}[variant]
