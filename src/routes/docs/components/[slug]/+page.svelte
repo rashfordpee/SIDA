@@ -1,14 +1,21 @@
 <script lang="ts">
-	import { CircleCheck, CircleX } from '@lucide/svelte';
+	import { ArrowLeft, ArrowRight, CircleCheck, CircleX } from '@lucide/svelte';
 	import type { ComponentDoc } from '$docs/componentRegistry';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
+	import Button from '$lib/sida/components/Button.svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import Table from '$lib/sida/components/Table.svelte';
 	import type { TableColumn } from '$lib/sida/components/Table.svelte';
 	import CodeBlock from '../../CodeBlock.svelte';
 	import LiveDemo from '../../LiveDemo.svelte';
 
+	interface ComponentLink {
+		id: string;
+		name: string;
+	}
+
 	interface Props {
-		data: { comp: ComponentDoc };
+		data: { comp: ComponentDoc; prev?: ComponentLink | null; next?: ComponentLink | null };
 	}
 
 	let { data }: Props = $props();
@@ -41,6 +48,7 @@
 </svelte:head>
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
+	<BackNavigation parent="Overview" href="/docs" />
 	<!-- Title + tagline -->
 	<div class="mb-8 flex flex-col gap-2">
 		<div class="flex flex-wrap items-center gap-2">
@@ -51,14 +59,14 @@
 	</div>
 
 	<!-- Import -->
-	<section id="import" class="mb-10 scroll-mt-6">
+	<section id="import" class="mb-10 scroll-mt-16">
 		<h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Import</h2>
 		<CodeBlock code={`import { ${comp.name} } from 'sida-design-system';`} label={`Copy import for ${comp.name}`} />
 	</section>
 
 	<!-- Guidelines -->
 	{#if comp.useWhen.length > 0 || comp.avoidWhen.length > 0}
-		<section id="usage" class="mb-10 scroll-mt-6">
+		<section id="usage" class="mb-10 scroll-mt-16">
 			<h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Guidelines</h2>
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 				{#if comp.useWhen.length > 0}
@@ -93,7 +101,7 @@
 
 	<!-- Props API table -->
 	{#if comp.props.length > 0}
-		<section id="props" class="mb-10 scroll-mt-6">
+		<section id="props" class="mb-10 scroll-mt-16">
 			<h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Props</h2>
 			<Table columns={propColumns} rows={propRows} {getRowId} minWidth="40rem" emptyText="No props defined">
 				{#snippet cell(row, column)}
@@ -112,7 +120,7 @@
 	{/if}
 
 	<!-- Live example -->
-	<section id="example" class="scroll-mt-6">
+	<section id="example" class="scroll-mt-16">
 		<h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Live example</h2>
 		<div class="max-w-full rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas p-6">
 			{#key comp.id}
@@ -120,4 +128,19 @@
 			{/key}
 		</div>
 	</section>
+
+	<nav aria-label="Component pagination" class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-6">
+		{#if data.prev}
+			<Button href={`/docs/components/${data.prev.id}`} variant="secondary">
+				{#snippet startIcon()}<ArrowLeft size={16} aria-hidden="true" />{/snippet}
+				Previous: {data.prev.name}
+			</Button>
+		{/if}
+		{#if data.next}
+			<Button href={`/docs/components/${data.next.id}`} class="ml-auto">
+				{#snippet endIcon()}<ArrowRight size={16} aria-hidden="true" />{/snippet}
+				Next: {data.next.name}
+			</Button>
+		{/if}
+	</nav>
 </div>

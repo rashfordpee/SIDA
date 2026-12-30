@@ -1,148 +1,89 @@
 <script lang="ts">
-	import Button from '$lib/sida/components/Button.svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
 </script>
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
 	<section class="mb-12 flex flex-col gap-3">
+		<BackNavigation parent="Overview" href="/docs" />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Shells</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-			Every product runs inside the same
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>:
-			the shared app frame with navigation, content area, and InfoNET feed. You
-			don't build a new frame per product — you plug your product's content into
-			this one. This page documents what exists: its regions, its props, and how
-			views plug in.
+			The Shell contract from <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/kit</code>:
+			the app frame export, its props, and the registration it expects. Product
+			shell surfaces, landing, workflows, InfoNET and product-specific copy are
+			listed in the Kit reference callout at the bottom of this page.
 		</p>
-		<div class="mt-2 flex flex-wrap items-center gap-2">
-			<Button href="/docs" variant="secondary">Back to Overview</Button>
-		</div>
 	</section>
 
-	<section id="shell" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The Shell</h2>
+	<section id="shell" class="mb-12 scroll-mt-16">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The Shell export</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
-			takes a single
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">children</code>
-			snippet — the current view — and places it in the frame. The shell itself is
-			view-agnostic: it owns chrome, theme/product switching, and responsive
-			behaviour, never page content. Light/dark theme and per-product accents apply
-			through <em>scope classes</em> — small CSS classes like
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">theme-dark</code>
-			that switch a whole set of design tokens at once. They live on the
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">html</code>
-			element, so the entire page follows instantly.
-		</p>
-		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
-			How it works: the current view renders twice (desktop and mobile mains), with
-			CSS ensuring only one is ever visible.
-		</p>
-		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			One invariant: the package ships no products, so the registries start
-			empty. Register at least one product (plus its pages and landing
-			content) before mounting
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>
-			— mounting it with an empty registry throws immediately instead of
-			rendering an empty frame.
+			takes a required <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">children</code>
+			snippet and an optional <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">switcher</code>
+			mode (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">'auto' | 'always' | 'never'</code>).
+			It owns the kit’s app chrome and responsive layout; the current view is
+			passed through the children snippet. Theme and product accent scopes live
+			on <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">&lt;html&gt;</code>
+			as <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">theme-*</code>
+			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-*</code>
+			classes.
 		</p>
 	</section>
 
-	<section id="regions" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Regions</h2>
-		<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5">
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Header — shared context bar</strong> — The top bar. It shows your product name, the product switcher, the
-					light/dark toggle, and the profile entry. On mobile it also opens the
-				navigation drawer and shows the active chat title. The switcher lists
-				every registered product: external ones link out to their domain;
-				internal ones (demo multi-product hosting) switch SPA state. External entries are marked with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">externalUrl</code>
-					— and the switcher hides itself when one or fewer
-					internal products are registered. Override per mount with
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">{'<Shell switcher="always">'}</code>.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Left rail — product navigation</strong> — Your product's navigation, hosting
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">ProductNavigation</code>.
-					On desktop it is a rail you can expand (272px) or collapse (72px). On
-					mobile the same navigation becomes a left-side drawer.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Centre mainframe</strong> — The centre content column and the layout priority. This is where your views
-					render: command centre, workflows, InfoNET detail, profile, or a registered
-					page via
-					<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">PageRenderer</code>.
-					Side panels yield to it, never the reverse.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">Right InfoNET panel</strong> — A fixed 340px feed on desktop. It stays mounted while collapsing. This
-					means the centre column grows smoothly instead of jumping. Reopen it from
-					the draggable edge tabs. On mobile there is no side panel — InfoNET becomes
-					a full page instead.</li>
-		</ul>
-	</section>
-
-	<section id="responsive" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Responsive behaviour</h2>
+	<section id="prerequisites" class="mb-12 scroll-mt-16">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Prerequisites</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			Below the
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">lg</code>
-			breakpoint (1024px), the three columns become one: single column, drawer
-			navigation, full-page InfoNET. Only positioning changes. Meaning and behavior
-			stay identical at every size. Safe-area insets (notches, home indicators) are
-			honored throughout.
+			The package ships no product data: the registry starts empty. Register at
+			least one product with <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">defineProduct</code>
+			+ <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerProduct</code>
+			from the kit entry before mounting
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Shell</code>;
+			mounting it with an empty registry throws immediately instead of rendering
+			an empty frame.
 		</p>
+		<CodeBlock
+			code={`import { defineProduct, registerProduct } from 'sida-design-system/kit';\n\nregisterProduct(defineProduct({ id: 'my-product', name: 'My Product' /* ... */ }));`}
+			label="Copy product registration prerequisite"
+			class="mt-4 max-w-2xl"
+		/>
 	</section>
 
-	<section id="usage" class="mb-12 scroll-mt-6">
+	<section id="usage" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Usage</h2>
 		<CodeBlock
 			code={`import { Toast } from 'sida-design-system';\nimport { Shell, CommandCentre, PageRenderer, resolve } from 'sida-design-system/kit';\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} />\n  {:else if def}\n    <PageRenderer page={def} />\n  {/if}\n</Shell>\n<Toast />`}
 			label="Copy Shell usage snippet"
+			class="max-w-2xl"
 		/>
-		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">
-			Styling is not optional: import
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">tailwindcss</code>
-			then
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/styles.css</code>
-			in your app CSS — otherwise components render unstyled. The SIDA
-			import carries the tokens, the component base layer, the typeface,
-			and the component scan, so there is nothing else to configure.
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Import Tailwind then the package stylesheet in your app CSS:
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@import 'tailwindcss';</code>
+			followed by
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@import 'sida-design-system/styles.css';</code>.
 		</p>
 	</section>
 
-	<section id="pieces" class="mb-12 scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Shell pieces</h2>
-		<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5">
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">CommandCentre</strong> — Your product's home screen: a centred composer plus hot-action chips when idle, the active thread with a bottom dock once chatting.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">InfonetPage</strong> — The full-page InfoNET: channel list and single-item detail. This is also what the desktop side panel becomes on mobile.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">NotFound / PageError</strong> — The package-provided error surfaces: unknown slugs throw branded 404s through your root error boundary — never silent redirects.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">ModuleView</strong> — The fallback page for a view with no content yet, with a route back to the command centre.</li>
-			<li class="text-sm leading-relaxed text-ink-secondary"><strong class="font-semibold text-ink">ProfilePage</strong> — Profile and preferences tabs, including the theme and font-size controls.</li>
-		</ul>
-	</section>
-
-	<section id="scope" class="scroll-mt-6">
-		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What’s exported, what’s not</h2>
-		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			The shell state is exported singletons — one product per deployment,
-			so shared library-owned state is correct:
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">appState</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">activeProduct</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToView</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">switchProduct</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openWorkflow / closeWorkflow</code>,
-			the InfoNET navigation functions
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToInfoNet</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToInfoNetDetail</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">backFromInfoNet</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">backFromInfoNetDetail</code>),
-			and the command engine
-			(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">resolve</code>,
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">suggestions</code>).
-			Read
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">$appState.view</code>
-			as the single source of truth for your mainframe branch — not a
-			parallel local variable. Shell mounts its own chrome (side panel, edge
-			tab, switcher) and keeps the chat history and entry stores inside
-			the package — build on the exported state functions instead.
-			Register new products with
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">defineProduct</code> /
-			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerProduct</code>.
-		</p>
+	<section id="reference" class="scroll-mt-16">
+		<div class="max-w-2xl rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
+			<h2 class="mb-2 text-sm font-semibold text-ink">Kit reference</h2>
+			<p class="text-sm leading-relaxed text-ink-secondary">
+				The <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/kit</code>
+				entry also exports shell state and navigation helpers
+				(<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">appState</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">activeProduct</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">goToView</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">switchProduct</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openWorkflow</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">closeWorkflow</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">resolve</code>),
+				page rendering (<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">PageRenderer</code>,
+				<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">registerPage</code>),
+				landing content helpers, product workflows, the InfoNET store/editor, and
+				product config/registration. Product shell regions, landing pages,
+				workflows, InfoNET data and YOUreka-specific copy are product-owned; this
+				page documents only the kit Shell contract.
+			</p>
+		</div>
 	</section>
 </div>

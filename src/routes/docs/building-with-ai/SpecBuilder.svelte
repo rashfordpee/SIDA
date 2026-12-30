@@ -707,7 +707,7 @@
 					>
 						<Button>Get started</Button>
 						<span class="bg-accent-subtle px-2 py-1 text-sm font-medium text-accent-text">
-							<Hyperlink href="#">Learn more</Hyperlink>
+							<Hyperlink href="/docs">Learn more</Hyperlink>
 						</span>
 						<Pill tone="accent" class="border border-accent-border">New</Pill>
 						<span

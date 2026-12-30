@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getComponentById, getAllComponents } from '$docs/componentRegistry';
+import { getComponentById, getAllComponents, getComponentsByCategory } from '$docs/componentRegistry';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params }) => {
@@ -18,5 +18,14 @@ export const load: PageLoad = ({ params }) => {
 		{ id: 'example', label: 'Live example' }
 	];
 
-	return { comp, toc };
+	const ordered = getComponentsByCategory().flatMap((group) => group.components);
+	const index = ordered.findIndex((item) => item.id === comp.id);
+	const prev =
+		index > 0 ? { id: ordered[index - 1].id, name: ordered[index - 1].name } : null;
+	const next =
+		index >= 0 && index < ordered.length - 1
+			? { id: ordered[index + 1].id, name: ordered[index + 1].name }
+			: null;
+
+	return { comp, toc, prev, next };
 };

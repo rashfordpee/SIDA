@@ -3,7 +3,9 @@
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
 	import { Copy, Check, Download } from '@lucide/svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import Button from '$lib/sida/components/Button.svelte';
+	import EmptyState from '$lib/sida/components/EmptyState.svelte';
 	import Tabs from '$lib/sida/components/Tabs.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
@@ -86,21 +88,23 @@
 	}
 </script>
 
-<div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
+<div
+	class="mx-auto w-full max-w-4xl px-gutter py-8 opacity-40 blur-[2px] md:px-8 lg:px-12 lg:py-10"
+	inert
+	aria-hidden="true"
+>
 	<section class="mb-12 flex flex-col gap-3">
+		<BackNavigation parent="Overview" href="/docs" />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Building with AI</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The fastest way to add a product to SIDA is with an AI coding agent. You
 			describe your product by filling in one template file; the agent reads it
 			and builds everything. This walkthrough assumes a SvelteKit project —
-			<a href="/docs/getting-started#installation" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">see Installation to create one</a>.
+			<a href="/docs#sveltekit" class="font-semibold text-accent-text underline underline-offset-2 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">see Installation to create one</a>.
 		</p>
-		<div class="mt-2 flex flex-wrap items-center gap-2">
-			<Button href="/docs" variant="secondary">Back to Overview</Button>
-		</div>
 	</section>
 
-	<section id="mental-model" class="mb-12 scroll-mt-6">
+	<section id="mental-model" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The mental model</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			A SIDA product is two things. First, a <strong class="font-semibold text-ink">registration</strong>:
@@ -133,7 +137,7 @@
 	</div>
 
 	{#if view === 'developers'}
-	<section id="template" class="mb-12 scroll-mt-6">
+	<section id="template" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The product spec template</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			One Markdown file, two parts. Save your filled copy as
@@ -216,7 +220,7 @@
 	{/if}
 
 	{#if view === 'authors'}
-	<section id="spec-builder" class="mb-12 scroll-mt-6">
+	<section id="spec-builder" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Fill out the spec here</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Prefer a form to a blank file? Fill in the landing content below, add a
@@ -231,7 +235,7 @@
 		</div>
 	</section>
 
-	<section id="authors-next" class="mb-12 scroll-mt-6">
+	<section id="authors-next" class="mb-12 scroll-mt-16">
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			When the form is complete, copy or download the assembled spec and send it to your developer.
 			Their job is code and wiring from here.
@@ -240,7 +244,7 @@
 	{/if}
 
 	{#if view === 'developers'}
-	<section id="agent-prompt" class="mb-12 scroll-mt-6">
+	<section id="agent-prompt" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The agent prompt</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Attach your filled
@@ -254,7 +258,7 @@
 		/>
 	</section>
 
-	<section id="accent" class="mb-12 scroll-mt-6">
+	<section id="accent" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Give your product its accent</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The visual accent is an
@@ -288,7 +292,7 @@
 		</p>
 	</section>
 
-	<section id="registration" class="mb-12 scroll-mt-6">
+	<section id="registration" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the agent does</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The agent turns Part B into a registration call. It checks that call with
@@ -328,7 +332,7 @@
 		</p>
 	</section>
 
-	<section id="view-wiring" class="mb-12 scroll-mt-6">
+	<section id="view-wiring" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Wire your views</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The shell draws the frame; you draw what goes inside it. View-switching
@@ -357,7 +361,7 @@
 		</p>
 	</section>
 
-	<section id="intents" class="mb-12 scroll-mt-6">
+	<section id="intents" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Commands and intents for your product</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The command engine starts empty — no product's slash commands ship in
@@ -380,7 +384,7 @@
 		</p>
 	</section>
 
-	<section id="deployment" class="mb-12 scroll-mt-6">
+	<section id="deployment" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Deployment model: internal vs external products</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The real model is one product per domain (e.g.
@@ -418,7 +422,7 @@
 		</p>
 	</section>
 
-	<section id="landing" class="mb-12 scroll-mt-6">
+	<section id="landing" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Landing for your product</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			On your domain the landing page <em>is</em> the site root —
@@ -452,7 +456,7 @@
 		/>
 	</section>
 
-	<section id="cms" class="mb-12 scroll-mt-6">
+	<section id="cms" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Mount the CMS</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The InfoNET Content Editor ships in the package — mount it, don't rebuild
@@ -477,7 +481,7 @@
 		</p>
 	</section>
 
-	<section id="not-included" class="mb-12 scroll-mt-6">
+	<section id="not-included" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What the package doesn't include</h2>		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			First, the real sign-in and storage behind the Content Editor — the
 			editor UI itself (`InfoNetEditor`, `InfoNetAdminList`) ships in the
@@ -490,4 +494,26 @@
 		</p>
 	</section>
 	{/if}
+</div>
+
+<div
+	class="fixed inset-x-0 bottom-0 top-16 z-20 flex items-center justify-center overflow-hidden bg-canvas/70 p-6 backdrop-blur-md lg:left-64 xl:right-56"
+	role="region"
+	aria-label="Building with AI deprecation notice"
+>
+	<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+		<div class="absolute -left-24 top-[-12%] size-[26rem] rounded-full bg-panel/90 blur-3xl"></div>
+		<div class="absolute right-[-8rem] top-[8%] size-[30rem] rounded-full bg-elevated/90 blur-3xl"></div>
+		<div class="absolute bottom-[-10rem] left-1/3 size-[28rem] rounded-full bg-ink-tertiary/10 blur-3xl"></div>
+	</div>
+	<div class="relative z-10 w-full max-w-lg">
+		<EmptyState
+			title="Building with AI is deprecated."
+			description="The AI spec builder and walkthrough are retired. Use the Overview for installation, migration notes and the component catalog, or open Shells for the kit contract."
+		>
+			{#snippet action()}
+				<Button href="/docs">Go to Overview</Button>
+			{/snippet}
+		</EmptyState>
+	</div>
 </div>

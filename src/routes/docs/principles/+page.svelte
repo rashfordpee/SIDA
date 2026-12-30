@@ -1,22 +1,20 @@
 <script lang="ts">
-	import Button from '$lib/sida/components/Button.svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import TwoActionsPair from './examples/TwoActionsPair.svelte';
 </script>
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
 	<section class="mb-12 flex flex-col gap-3">
+		<BackNavigation parent="Overview" href="/docs" />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Design Principles</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The rules SIDA actually follows when making decisions. Each one shows up in
 			the shipped components — file references are included. This page describes
 			consistent practice, not a wishlist.
 		</p>
-		<div class="mt-2 flex flex-wrap items-center gap-2">
-			<Button href="/docs" variant="secondary">Back to Overview</Button>
-		</div>
 	</section>
 
-	<section id="token-driven" class="mb-12 scroll-mt-6">
+	<section id="token-driven" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">1. Token-driven, never raw values</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Every style points at a named SIDA token: surfaces, text, status colors, the
@@ -30,7 +28,7 @@
 		</p>
 	</section>
 
-	<section id="progressive-disclosure" class="mb-12 scroll-mt-6">
+	<section id="progressive-disclosure" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">2. Progressive disclosure over dumping</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Show the essentials first. Advanced, raw, destructive, or rarely-used options
@@ -43,7 +41,7 @@
 		</p>
 	</section>
 
-	<section id="two-actions" class="mb-12 scroll-mt-6">
+	<section id="two-actions" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">3. Two actions max per group</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Never put more than two action buttons together, side by side or stacked.
@@ -60,7 +58,7 @@
 		</div>
 	</section>
 
-	<section id="delete" class="mb-12 scroll-mt-6">
+	<section id="delete" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">4. Delete means confirm + disintegrate</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Every delete action opens a
@@ -73,7 +71,7 @@
 		</p>
 	</section>
 
-	<section id="one-shell" class="mb-12 scroll-mt-6">
+	<section id="one-shell" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">5. One shell, one product per deployment</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			There are no per-product shells. One composable
@@ -85,7 +83,7 @@
 		</p>
 	</section>
 
-	<section id="hybrid-law" class="mb-12 scroll-mt-6">
+	<section id="hybrid-law" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">6. Hybrid law: conversation understands, structure completes</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			The Command Centre composer is the front door, not the room. Conversation
@@ -95,7 +93,7 @@
 		</p>
 	</section>
 
-	<section id="allowlist" class="mb-12 scroll-mt-6">
+	<section id="allowlist" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">7. Allowlist, don’t escape</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Where non-developers write content, the system allowlists instead of escaping.
@@ -110,7 +108,7 @@
 		</p>
 	</section>
 
-	<section id="canonical-ids" class="mb-12 scroll-mt-6">
+	<section id="canonical-ids" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">8. Canonical ids over ad-hoc strings</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Navigation targets, page references, and icons resolve through registries
@@ -123,7 +121,7 @@
 		</p>
 	</section>
 
-	<section id="touch-first" class="mb-12 scroll-mt-6">
+	<section id="touch-first" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">9. Touch-first, hover is enhancement</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Mobile (≈360px) is where the design starts. Desktop behavior is added on top
@@ -134,7 +132,7 @@
 		</p>
 	</section>
 
-	<section id="declared" class="mb-12 scroll-mt-6">
+	<section id="declared" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">10. Stubs and origins are declared, never half-built</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Every component declares its origin —
@@ -148,7 +146,7 @@
 		</p>
 	</section>
 
-	<section id="lucide-icons" class="mb-12 scroll-mt-6">
+	<section id="lucide-icons" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">11. Icons are Lucide, never glyphs</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Every icon in the interface is imported from @lucide/svelte. Never Unicode
@@ -161,7 +159,7 @@
 		</p>
 	</section>
 
-	<section id="icon-text" class="mb-12 scroll-mt-6">
+	<section id="icon-text" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">12. Icon and text align by vertical center</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			When an icon sits next to text, their vertical centers align — not their
@@ -178,7 +176,7 @@
 		</p>
 	</section>
 
-	<section id="structure" class="mb-12 scroll-mt-6">
+	<section id="structure" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">13. Structure serves content, not the reverse</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			One heading per idea. If a section needs multiple subheadings to explain
@@ -207,7 +205,7 @@
 		</p>
 	</section>
 
-	<section id="containers" class="mb-12 scroll-mt-6">
+	<section id="containers" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">14. Related content lives in a container</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			Content that belongs together sits inside a defined container — a card, a
@@ -233,7 +231,7 @@
 		</p>
 	</section>
 
-	<section id="caveats" class="scroll-mt-6">
+	<section id="caveats" class="scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Validation status</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			These patterns carry expert review only — no representative-user validation yet.

@@ -76,7 +76,7 @@ import { Shell, defineProduct, registerProduct, sidaSettings } from 'sida-design
 
 Use `@lucide/svelte` (not `lucide-svelte`) and `@fontsource-variable/ibm-plex-sans` (not the static `@fontsource/ibm-plex-sans`).
 
-Requires Svelte 5 and Tailwind v4 (peer dependencies). SvelteKit 2 is optional and required only for the `sida-design-system/kit` entry. The full quickstart, requirements, and pitfalls live in the docs (`/docs/getting-started`).
+Requires Svelte 5 and Tailwind v4 (peer dependencies). SvelteKit 2 is optional and required only for the `sida-design-system/kit` entry. The full quickstart, requirements, and migration notes live in the docs (`/docs`).
 
 ## Develop this repo
 
