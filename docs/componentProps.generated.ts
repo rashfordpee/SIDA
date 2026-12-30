@@ -108,9 +108,15 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "The button label"
 		},
 		{
+			"name": "href",
+			"type": "string",
+			"required": false,
+			"description": "Renders as an anchor when provided"
+		},
+		{
 			"name": "onclick",
 			"type": "() => void",
-			"required": true,
+			"required": false,
 			"description": "Runs when tapped"
 		},
 		{
