@@ -11,7 +11,7 @@
 	<title>Getting started — SIDA</title>
 	<meta
 		name="description"
-		content="Install SIDA into a SvelteKit 2 app, wire Tailwind CSS 4, seed the theme, and render your first component."
+		content="Install SIDA into a Svelte 5 app with Tailwind CSS 4, optionally add SvelteKit for the kit entry, seed the theme, and render your first component."
 	/>
 </svelte:head>
 
@@ -19,9 +19,9 @@
 	<section class="mb-12 flex flex-col gap-3">
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Getting started</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-			SIDA is a mobile-first coded UX design system for Svelte 5 and SvelteKit.
-			This page takes a fresh app from install to a rendered component, then
-			points you at the component catalog.
+			SIDA is a mobile-first coded UX design system for Svelte 5. This page takes
+			a fresh app from install to a rendered component, then points you at the
+			component catalog.
 		</p>
 		<div class="mt-2 flex flex-wrap items-center gap-2">
 			<Button href="/docs/components">Browse components</Button>
@@ -84,8 +84,8 @@
 				<li class="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary">
 					<CircleCheck class="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
 					<span>
-						<strong class="font-semibold text-ink">Node.js ≥ 20</strong> — the package
-						declares <code class={inlineCode}>engines.node &gt;= 20</code>; check with
+						<strong class="font-semibold text-ink">Node.js ≥ 20.19</strong> — the package
+						declares <code class={inlineCode}>engines.node &gt;= 20.19</code>; check with
 						<code class={inlineCode}>node -v</code>.
 					</span>
 				</li>
@@ -100,9 +100,13 @@
 				<li class="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary">
 					<CircleCheck class="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
 					<span>
-						<strong class="font-semibold text-ink">SvelteKit 2.x</strong> —
-						<code class={inlineCode}>@sveltejs/kit ^2.63</code>. SvelteKit 3 is not
-						supported yet; apply the downgrade below if your scaffold installed it.
+						<strong class="font-semibold text-ink">SvelteKit 2.x (optional)</strong> —
+						<code class={inlineCode}>@sveltejs/kit ^2.63</code> is required only for
+						the <code class={inlineCode}>sida-design-system/kit</code> entry (shell,
+						landing, pages, stores, config). The root
+						<code class={inlineCode}>sida-design-system</code> entry is Svelte +
+						Tailwind only and runs without SvelteKit. SvelteKit 3 is not supported
+						yet; apply the downgrade below if your scaffold installed it.
 					</span>
 				</li>
 				<li class="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary">
@@ -123,10 +127,11 @@
 
 		<div class="mt-4 flex max-w-2xl flex-col gap-3 rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
 			<p class="text-sm leading-relaxed text-ink-secondary">
-				<strong class="font-semibold text-ink">Using SvelteKit 3?</strong> SIDA
-				currently requires SvelteKit 2.x. If
-				<code class={inlineCode}>sv create</code> installed 3.x, downgrade Kit and
-				adapter-auto together before continuing:
+				<strong class="font-semibold text-ink">Using SvelteKit 3?</strong> The root
+				entry has no SvelteKit dependency. The optional
+				<code class={inlineCode}>sida-design-system/kit</code> entry targets
+				SvelteKit 2.x. If <code class={inlineCode}>sv create</code> installed 3.x,
+				downgrade Kit and adapter-auto together before continuing:
 			</p>
 			<CodeBlock
 				code={`npm install @sveltejs/kit@2 @sveltejs/adapter-auto@6 --save-exact`}
@@ -155,9 +160,12 @@
 					0. (Optional) Create a SvelteKit project
 				</h3>
 				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-					Skip this if you already have a SvelteKit 2.x app. Otherwise scaffold one
-					with the official CLI and answer the prompts (SvelteKit, TypeScript, no
-					extras needed):
+					The root <code class={inlineCode}>sida-design-system</code> entry works in
+					a bare Svelte + Vite app — skip this step there. Create a SvelteKit 2.x
+					project when you want the <code class={inlineCode}>sida-design-system/kit</code>
+					entry (shell, landing, pages, stores, config). Scaffold one with the
+					official CLI and answer the prompts (SvelteKit, TypeScript, no extras
+					needed):
 				</p>
 				<CodeBlock
 					code={`npx sv create my-product\ncd my-product`}
@@ -176,8 +184,22 @@
 			<div class="flex flex-col gap-3">
 				<h3 class="text-sm font-semibold text-ink">1. Install SIDA</h3>
 				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-					SIDA ships on the public npm registry — no token or registry configuration:
+					Both paths install the same public npm package — no token or registry
+					configuration:
 				</p>
+				<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ink-secondary">
+					<li>
+						<strong class="font-semibold text-ink">Root entry — Svelte + Tailwind only:</strong>
+						import components, core utilities and prop types from
+						<code class={inlineCode}>sida-design-system</code>. No SvelteKit app is required.
+					</li>
+					<li>
+						<strong class="font-semibold text-ink">Kit entry — adds SvelteKit:</strong>
+						import the shell, landing, pages, workflows, InfoNET, stores, config and
+						<code class={inlineCode}>formatNaira</code> from
+						<code class={inlineCode}>sida-design-system/kit</code>.
+					</li>
+				</ul>
 				<CodeBlock
 					code="npm install sida-design-system"
 					prefix="$"
@@ -208,6 +230,15 @@
 				<CodeBlock
 					code={`import tailwindcss from '@tailwindcss/vite';\nimport { sveltekit } from '@sveltejs/kit/vite';\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({\n\tplugins: [tailwindcss(), sveltekit()]\n});`}
 					label="Copy vite.config.ts snippet"
+				/>
+				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+					For a bare Svelte + Vite app (no SvelteKit), use
+					<code class={inlineCode}>svelte()</code> from
+					<code class={inlineCode}>@sveltejs/vite-plugin-svelte</code> instead:
+				</p>
+				<CodeBlock
+					code={`import tailwindcss from '@tailwindcss/vite';\nimport { svelte } from '@sveltejs/vite-plugin-svelte';\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({\n\tplugins: [tailwindcss(), svelte()]\n});`}
+					label="Copy bare Svelte vite.config.ts snippet"
 				/>
 				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
 					If your project already has a
@@ -276,21 +307,34 @@
 
 			<div class="flex flex-col gap-3">
 				<h3 class="text-sm font-semibold text-ink">5. Import and use a component</h3>
+				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+					Start with the root entry in any Svelte 5 + Tailwind app:
+				</p>
 				<CodeBlock
-					code={`import { Button, Progress, Shell, toasts } from 'sida-design-system';`}
-					label="Copy import snippet"
+					code={`import { Button, Progress, toasts } from 'sida-design-system';`}
+					label="Copy root import snippet"
 				/>
 				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-					The package root exports everything: all components, the shell pieces
+					In a SvelteKit app, add the kit entry for product-scoped pieces:
+				</p>
+				<CodeBlock
+					code={`import { Shell, defineProduct, registerProduct, sidaSettings } from 'sida-design-system/kit';`}
+					label="Copy kit import snippet"
+				/>
+				<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+					The root entry exports all components, core utilities
+					(<code class={inlineCode}>toasts</code>,
+					<code class={inlineCode}>middleTruncate</code>,
+					<code class={inlineCode}>SIDA_THEME_INIT_SCRIPT</code>) and generic prop
+					types. The kit entry exports the shell pieces
 					(<code class={inlineCode}>Shell</code>,
 					<code class={inlineCode}>Header</code>,
-					<code class={inlineCode}>CommandCentre</code>…), ready-made workflows
+					<code class={inlineCode}>CommandCentre</code>…), workflows
 					(<code class={inlineCode}>MakePayment</code>,
-					<code class={inlineCode}>BookAppointment</code>), landing components, and
-					utilities (<code class={inlineCode}>toasts</code>,
-					<code class={inlineCode}>sidaSettings</code>,
-					<code class={inlineCode}>formatNaira</code>…). Each component page shows
-					its own exact import line.
+					<code class={inlineCode}>BookAppointment</code>), landing components,
+					page rendering, stores (<code class={inlineCode}>sidaSettings</code>),
+					config/registration and <code class={inlineCode}>formatNaira</code>. Each
+					component page shows its own exact import line.
 				</p>
 				<CodeBlock
 					code={`<script lang="ts">\n\timport { Button } from 'sida-design-system';\n<\/script>\n\n<Button>Save changes</Button>`}
