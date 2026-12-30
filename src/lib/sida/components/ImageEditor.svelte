@@ -44,8 +44,6 @@
 	let img = $state<HTMLImageElement | null>(null);
 	let loaded = $state(false);
 	let confirming = $state(false);
-	/** set once a confirm/cancel path owns the close, so Dialog's onclose stays quiet */
-	let settled = $state(false);
 
 	/** zoom multiplier over the cover fit (1 = whole image visible) */
 	let scale = $state(1);
@@ -188,7 +186,6 @@
 	}
 
 	function cancel() {
-		settled = true;
 		open = false;
 		oncancel?.();
 	}
@@ -203,7 +200,6 @@
 			(blob) => {
 				confirming = false;
 				if (!blob) return;
-				settled = true;
 				open = false;
 				onconfirm({ blob, url: URL.createObjectURL(blob) });
 			},
@@ -212,12 +208,8 @@
 		);
 	}
 
-	/** Dialog chrome (X / Escape) maps to cancel — quiet when confirm/cancel already ran. */
+	/** Dialog chrome (X / Escape) maps to cancel. */
 	function onDialogClose() {
-		if (settled) {
-			settled = false;
-			return;
-		}
 		oncancel?.();
 	}
 </script>

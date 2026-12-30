@@ -5,5 +5,6 @@
 <div class="flex flex-wrap items-center gap-2">
 	<Chip label="Design" />
 	<Chip label="Selected" selected />
-	<Chip label="Removable" removable />
+	<Chip label="Removable chip" removable onremove={() => {}} />
+	<Chip label="Tag" variant="tag" removable />
 </div>

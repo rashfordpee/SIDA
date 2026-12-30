@@ -19,6 +19,16 @@
 	}
 
 	let { name, meta = '', avatar, action, href, onclick, class: klass = '' }: Props = $props();
+
+	function handleRowClick(event: MouseEvent) {
+		if (!onclick) return;
+		const target = event.target as Element | null;
+		const interactive = target?.closest(
+			'a, button, input, select, textarea, summary, [role="button"], [role="link"], [role="menuitem"], [contenteditable="true"]'
+		);
+		if (interactive && interactive !== event.currentTarget) return;
+		onclick(event);
+	}
 </script>
 
 {#snippet content()}
@@ -33,7 +43,7 @@
 {#if href}
 	<a
 		{href}
-		{onclick}
+		onclick={handleRowClick}
 		class="flex items-center gap-3 text-left text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
 	>
 		{@render content()}
@@ -41,7 +51,7 @@
 {:else if onclick}
 	<button
 		type="button"
-		{onclick}
+		onclick={handleRowClick}
 		class="m-0 flex cursor-pointer appearance-none items-center gap-3 border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
 	>
 		{@render content()}

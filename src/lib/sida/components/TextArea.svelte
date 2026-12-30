@@ -111,6 +111,8 @@
 			id={fieldId}
 			bind:this={element}
 			bind:value
+			{rows}
+			{placeholder}
 			{disabled}
 			maxlength={maxlength}
 			aria-invalid={error || overLimit ? 'true' : undefined}

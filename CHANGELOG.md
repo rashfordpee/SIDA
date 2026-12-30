@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-30
+
+### Fixed
+
+- Accordion now opens only one section at a time, matching its documented single-open behavior (behavior change aligned to docs).
+- Button `href` anchors now honor `disabled` and block activation while `loading`.
+- Chip now defaults to the selectable filter chip variant; `selected`, `onchange`, `tone`, `class` and `removable` work on the default path, with `removable` defaulting to false.
+- CommandComposer now honors `maxHeight` values above 128px instead of applying a fixed cap.
+- EntityRow no longer fires row `onclick` when a nested button, link or input is clicked.
+- ImageEditor resets its close state on reopen and programmatic close so the next dialog close correctly fires `oncancel`.
+- Menu keyboard roving now skips disabled items.
+- Pagination guards `perPage <= 0` and clamps out-of-range pages, preventing infinite loops.
+- Progress renders the supplied `value` on first paint with bar width and displayed percentage in agreement.
+- SearchField now fires `onSearch` on Enter/form submit and preserves `onclear`.
+- TextArea now forwards `rows` and `placeholder` to the inner textarea.
+
+### Added
+
+- Component test suite (Vitest + @testing-library/svelte) covering all 54 catalog components, including regression tests for every fix above; `npm test` is wired into `npm run check`.
+
+### Changed
+
+- Component registry metadata updated to match component source (defaults, omitted props, descriptions and prop types).
+
 ## [0.6.0] - 2026-12-30
 
 ### Changed — breaking

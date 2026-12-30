@@ -214,7 +214,7 @@
 			disabled={disabled}
 			placeholder={placeholder}
 			aria-label="Command"
-			style="outline: none"
+			style="outline: none; max-height: {maxHeight}px"
 			oninput={autosize}
 			onkeydown={(e) => {
 				if (e.key === 'Enter' && !e.shiftKey) {
@@ -222,7 +222,7 @@
 					handleSubmit();
 				}
 			}}
-			class="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-[16px] text-ink placeholder:text-ink-tertiary outline-none focus:outline-none"
+			class="min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-[16px] text-ink placeholder:text-ink-tertiary outline-none focus:outline-none"
 		></textarea>
 		<button
 			type="submit"

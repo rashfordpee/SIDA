@@ -12,13 +12,11 @@
 	let open = $state<Set<number>>(new Set());
 
 	function toggle(i: number) {
-		const next = new Set(open);
-		if (next.has(i)) {
-			next.delete(i);
+		if (open.has(i)) {
+			open = new Set();
 		} else {
-			next.add(i);
+			open = new Set([i]);
 		}
-		open = next;
 	}
 </script>
 

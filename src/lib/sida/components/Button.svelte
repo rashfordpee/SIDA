@@ -70,15 +70,25 @@ const sizeClass = $derived(
 		'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) focus-visible:outline-solid';
 
 	const isBusy = $derived(loading);
+	const linkBlocked = $derived(disabled || loading);
 </script>
 
 {#if href}
 	<a
 		{href}
 		aria-busy={isBusy ? 'true' : undefined}
-		aria-disabled={isBusy ? 'true' : undefined}
-		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {klass}"
+		aria-disabled={linkBlocked ? 'true' : undefined}
+		tabindex={disabled ? -1 : undefined}
+		class="sidas-btn {base} {sizeClass} {variantClass} {block ? 'w-full inline-flex' : ''} {linkBlocked ? 'pointer-events-none opacity-50' : ''} {klass}"
 		{...rest}
+		onclick={(e) => {
+			if (linkBlocked) {
+				e.preventDefault();
+				return;
+			}
+			const userHandler = rest.onclick;
+			if (typeof userHandler === 'function') userHandler(e);
+		}}
 	>
 		{#if loading}
 			<Loader size="sm" />

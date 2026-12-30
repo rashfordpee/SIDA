@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { tweened } from 'svelte/motion';
 	import { Check, Loader } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
 
@@ -39,11 +38,6 @@
 		class: klass = ''
 	}: Props = $props();
 
-	const display = tweened(0, { duration: 300 });
-	$effect(() => {
-		display.set(value);
-	});
-
 	const pct = $derived(max === 0 ? 0 : Math.max(0, Math.min(100, Math.round((value / max) * 100))));
 	const done = $derived(!indeterminate && value >= max);
 </script>
@@ -64,7 +58,7 @@
 			<div class="flex items-center justify-between gap-3">
 				<span class="truncate text-sm font-medium text-ink">{done ? completeLabel : label}</span>
 				{#if showValue && !indeterminate}
-					<span class="text-sm font-semibold tabular-nums text-ink-secondary">{Math.round($display)}%</span>
+					<span class="text-sm font-semibold tabular-nums text-ink-secondary">{pct}%</span>
 				{/if}
 			</div>
 			{#if description}

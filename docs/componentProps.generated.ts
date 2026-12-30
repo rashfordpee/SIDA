@@ -578,8 +578,8 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "variant",
 			"type": "'tag' | 'chip'",
 			"required": false,
-			"default": "'tag'",
-			"description": "tag = removable label on an item; chip = selectable filter condition"
+			"default": "'chip'",
+			"description": "chip = selectable filter condition (default); tag = removable label on an item"
 		},
 		{
 			"name": "selected",
@@ -600,7 +600,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "removable",
 			"type": "boolean",
 			"required": false,
-			"default": "true",
+			"default": "false",
 			"description": "Shows a small remove button"
 		},
 		{
@@ -613,7 +613,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "onremove",
 			"type": "() => void",
 			"required": false,
-			"description": "fired when a tag is removed (only relevant for `variant=\"tag\"`)"
+			"description": "fired when the remove control is pressed"
 		},
 		{
 			"name": "class",

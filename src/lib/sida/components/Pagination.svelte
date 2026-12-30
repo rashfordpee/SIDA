@@ -19,12 +19,18 @@
 		class: klass = ''
 	}: Props = $props();
 
-	const pages = $derived(Math.max(1, Math.ceil(total / perPage)));
+	const safePerPage = $derived(
+		perPage > 0 && Number.isFinite(perPage) ? perPage : Math.max(1, total)
+	);
+	const pages = $derived(Math.max(1, Math.ceil(total / safePerPage)));
+	const currentPage = $derived(
+		Math.min(Math.max(1, Number.isFinite(page) ? Math.trunc(page) : 1), pages)
+	);
 
 	const visible = $derived.by(() => {
 		const out: Array<number | 'ellipsis'> = [];
 		for (let i = 1; i <= pages; i++) {
-			if (i === 1 || i === pages || Math.abs(i - page) <= 1) {
+			if (i === 1 || i === pages || Math.abs(i - currentPage) <= 1) {
 				out.push(i);
 			} else if (out[out.length - 1] !== 'ellipsis') {
 				out.push('ellipsis');
@@ -33,8 +39,8 @@
 		return out;
 	});
 
-	const from = $derived(total === 0 ? 0 : (page - 1) * perPage + 1);
-	const to = $derived(Math.min(page * perPage, total));
+	const from = $derived(total === 0 ? 0 : (currentPage - 1) * safePerPage + 1);
+	const to = $derived(Math.min(currentPage * safePerPage, total));
 </script>
 
 <nav aria-label="Pagination" class="flex w-full flex-wrap items-center justify-between gap-3 {klass}">
@@ -45,8 +51,8 @@
 		<button
 			type="button"
 			aria-label="Previous page"
-			disabled={page <= 1}
-			onclick={() => (page = Math.max(1, page - 1))}
+			disabled={currentPage <= 1}
+			onclick={() => (page = Math.max(1, currentPage - 1))}
 			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 		>
 			<ChevronLeft class="size-4" aria-hidden="true" />
@@ -57,9 +63,9 @@
 			{:else}
 				<button
 					type="button"
-					aria-current={page === p ? 'page' : undefined}
+					aria-current={currentPage === p ? 'page' : undefined}
 					onclick={() => (page = p)}
-					class="min-w-9 rounded-[var(--sida-radius-xs)] border px-2 py-2 text-sm font-medium transition-[background-color,color,border-color] duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {page === p ? 'border-accent bg-accent text-accent-contrast' : 'border-line-default bg-canvas text-ink-secondary hover:bg-elevated'}"
+					class="min-w-9 rounded-[var(--sida-radius-xs)] border px-2 py-2 text-sm font-medium transition-[background-color,color,border-color] duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {currentPage === p ? 'border-accent bg-accent text-accent-contrast' : 'border-line-default bg-canvas text-ink-secondary hover:bg-elevated'}"
 				>
 					{p}
 				</button>
@@ -68,8 +74,8 @@
 		<button
 			type="button"
 			aria-label="Next page"
-			disabled={page >= pages}
-			onclick={() => (page = Math.min(pages, page + 1))}
+			disabled={currentPage >= pages}
+			onclick={() => (page = Math.min(pages, currentPage + 1))}
 			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 		>
 			<ChevronRight class="size-4" aria-hidden="true" />

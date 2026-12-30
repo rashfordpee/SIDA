@@ -33,9 +33,19 @@
 
 	let inputId = crypto.randomUUID();
 	let focused = $state(false);
+
+	function submitSearch() {
+		onSearch?.(value ?? '');
+	}
 </script>
 
-<div class="relative group {klass}">
+<form
+	class="relative group {klass}"
+	onsubmit={(e) => {
+		e.preventDefault();
+		submitSearch();
+	}}
+>
 	<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-ink-tertiary">
 		<Search class="size-4" />
 	</span>
@@ -49,6 +59,14 @@
 		{disabled}
 		onfocus={() => (focused = true)}
 		onblur={() => (focused = false)}
+		onkeydown={(event) => {
+			if (event.key === 'Enter') {
+				event.preventDefault();
+				submitSearch();
+			}
+			const userHandler = rest.onkeydown;
+			if (typeof userHandler === 'function') userHandler(event);
+		}}
 		class="{fieldSurfaceClass} relative z-0 min-h-11 min-w-0 truncate pl-11 pr-11 placeholder:text-ellipsis"
 	/>
 	<fieldset aria-hidden="true" class={fieldOverlayClass({ focused, disabled })}></fieldset>
@@ -65,4 +83,4 @@
 			<X class="size-4" />
 		</button>
 	{/if}
-</div>
+</form>

@@ -113,7 +113,7 @@
 				// placeMenu flips `positioned` true; wait for that class update
 				// so the panel is no longer `invisible` before focusing an item.
 				tick().then(() => {
-					const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]');
+					const first = menuEl?.querySelector<HTMLElement>('[role="menuitem"]:not([disabled])');
 					first?.focus();
 				});
 			});
@@ -139,7 +139,9 @@
 	}
 
 	function onMenuKeydown(e: KeyboardEvent) {
-		const menuitems = Array.from(menuEl?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+		const menuitems = Array.from(
+			menuEl?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? []
+		);
 		if (!menuitems.length) return;
 		const idx = menuitems.indexOf(document.activeElement as HTMLElement);
 		if (e.key === 'ArrowDown') {
