@@ -267,6 +267,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "The card text"
 		},
 		{
+			"name": "children",
+			"type": "Snippet",
+			"required": false,
+			"description": "Custom body content rendered after the title in place of description, meta and action"
+		},
+		{
 			"name": "meta",
 			"type": "string",
 			"required": false,

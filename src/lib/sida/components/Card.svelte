@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { ChevronRight, ArrowUpRight } from '@lucide/svelte';
 
 	interface Props {
@@ -14,6 +15,8 @@
 		title?: string;
 		/** The card text */
 		description?: string;
+		/** Custom body content rendered after the title in place of description, meta and action */
+		children?: Snippet;
 		/** Small meta line shown beside the action */
 		meta?: string;
 		/** The action button label */
@@ -45,6 +48,7 @@
 		eyebrow = '',
 		title = '',
 		description = '',
+		children,
 		meta = '',
 		actionLabel = '',
 		external = false,
@@ -74,25 +78,29 @@
 		<div class="flex flex-1 flex-col gap-2 p-5">
 			{#if eyebrow}<p class="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}
 			{#if title}<h3 class="min-w-0 break-words text-lg font-semibold leading-snug text-ink">{title}</h3>{/if}
-			{#if description}<p class="line-clamp-3 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
-			{#if meta || actionLabel}
-				<div class="mt-auto flex items-center justify-between gap-3 pt-2">
-					{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
-					{#if actionLabel}
-						<button
-							type="button"
-							onclick={onAction}
-							class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
-						>
-							{actionLabel}
-							{#if external}
-								<ArrowUpRight class="size-3.5" aria-hidden="true" />
-							{:else}
-								<ChevronRight class="size-3.5" aria-hidden="true" />
-							{/if}
-						</button>
-					{/if}
-				</div>
+			{#if children}
+				{@render children()}
+			{:else}
+				{#if description}<p class="line-clamp-3 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
+				{#if meta || actionLabel}
+					<div class="mt-auto flex items-center justify-between gap-3 pt-2">
+						{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
+						{#if actionLabel}
+							<button
+								type="button"
+								onclick={onAction}
+								class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+							>
+								{actionLabel}
+								{#if external}
+									<ArrowUpRight class="size-3.5" aria-hidden="true" />
+								{:else}
+									<ChevronRight class="size-3.5" aria-hidden="true" />
+								{/if}
+							</button>
+						{/if}
+					</div>
+				{/if}
 			{/if}
 		</div>
 	</article>
@@ -121,25 +129,29 @@
 				{/if}
 			</div>
 			{#if title}<h3 class="{density === 'compact' ? 'text-[15px]' : 'text-lg'} min-w-0 font-semibold leading-snug break-words text-ink">{title}</h3>{/if}
-			{#if description}<p class="line-clamp-2 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
-			{#if meta || actionLabel}
-				<div class="mt-auto flex items-center justify-between gap-3 {density === 'standard' ? 'border-t border-line-subtle pt-3' : 'pt-2'}">
-					{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
-					{#if actionLabel}
-						<button
-							type="button"
-							onclick={onAction}
-							class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
-						>
-							{actionLabel}
-							{#if external}
-								<ArrowUpRight class="size-3.5" aria-hidden="true" />
-							{:else}
-								<ChevronRight class="size-3.5" aria-hidden="true" />
-							{/if}
-						</button>
-					{/if}
-				</div>
+			{#if children}
+				{@render children()}
+			{:else}
+				{#if description}<p class="line-clamp-2 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
+				{#if meta || actionLabel}
+					<div class="mt-auto flex items-center justify-between gap-3 {density === 'standard' ? 'border-t border-line-subtle pt-3' : 'pt-2'}">
+						{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
+						{#if actionLabel}
+							<button
+								type="button"
+								onclick={onAction}
+								class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+							>
+								{actionLabel}
+								{#if external}
+									<ArrowUpRight class="size-3.5" aria-hidden="true" />
+								{:else}
+									<ChevronRight class="size-3.5" aria-hidden="true" />
+								{/if}
+							</button>
+						{/if}
+					</div>
+				{/if}
 			{/if}
 		</div>
 	</article>
