@@ -23,6 +23,7 @@
 	--color-canvas: var(--sida-surface-canvas);
 	--color-panel: var(--sida-surface-panel);
 	--color-elevated: var(--sida-surface-elevated);
+	--color-state-hover: var(--sida-state-hover);
 	--color-inverse: var(--sida-surface-inverse);
 
 	/* text */

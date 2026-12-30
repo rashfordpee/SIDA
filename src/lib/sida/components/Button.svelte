@@ -57,7 +57,7 @@ const sizeClass = $derived(
 	const variantClass = $derived(
 		{
 			primary: 'bg-accent text-accent-contrast font-medium shadow-sm hover:bg-accent-hover active:brightness-90',
-			secondary: 'bg-panel text-ink border border-line-default hover:bg-elevated shadow-sm active:translate-y-px',
+			secondary: 'bg-panel text-ink border border-line-default hover:bg-state-hover shadow-sm active:translate-y-px',
 			ghost: 'bg-transparent text-ink-secondary hover:bg-elevated hover:text-ink active:translate-y-px',
 			danger: 'bg-danger text-white font-medium shadow-sm hover:brightness-105 active:brightness-90',
 			subtle: 'bg-accent-subtle text-accent-text hover:bg-accent-subtle font-medium active:translate-y-px'

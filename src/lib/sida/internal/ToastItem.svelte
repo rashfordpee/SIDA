@@ -209,7 +209,7 @@
 		type="button"
 		aria-label="Dismiss notification"
 		onclick={() => toasts.dismiss(toast.id)}
-		class="mr-1 mt-1 flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+		class="mr-1 mt-1 flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 	>
 		<X size={18} />
 	</button>

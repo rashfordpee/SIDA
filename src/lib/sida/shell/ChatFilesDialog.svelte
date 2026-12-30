@@ -151,7 +151,7 @@
 							download={file.name}
 							aria-label={`Download ${file.name}`}
 							title={`Download ${file.name}`}
-							class="flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+							class="flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 						>
 							<Download size={16} aria-hidden="true" />
 						</a>

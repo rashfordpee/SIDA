@@ -259,7 +259,7 @@
 			<div class="mb-3 overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-default bg-panel shadow-md" role="listbox" aria-label="Command suggestions">
 				<div class="divide-y divide-line-subtle">
 					{#each candidates as s (s.command)}
-						<button type="button" role="option" aria-selected="false" onclick={() => apply(s)} class="flex w-full items-center gap-3 px-3 py-3 text-left text-sm text-ink transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
+						<button type="button" role="option" aria-selected="false" onclick={() => apply(s)} class="flex w-full items-center gap-3 px-3 py-3 text-left text-sm text-ink transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
 							<span class="rounded-[var(--sida-radius-xs)] bg-accent-subtle px-2 py-1 font-mono text-xs font-semibold text-accent-text">{s.command}</span>
 							<span class="min-w-0 flex-1 truncate">{s.label}</span>
 							<CornerDownLeft size={15} aria-hidden="true" class="shrink-0 text-ink-tertiary" />
@@ -390,7 +390,7 @@
 				<button
 					type="button"
 					onclick={jumpToLatest}
-					class="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line-subtle bg-panel/95 py-2 pl-3 pr-4 text-sm font-medium text-ink-secondary shadow-md backdrop-blur transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+					class="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line-subtle bg-panel/95 py-2 pl-3 pr-4 text-sm font-medium text-ink-secondary shadow-md backdrop-blur transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 				>
 					<ArrowDown size={16} aria-hidden="true" />
 					Jump to latest message

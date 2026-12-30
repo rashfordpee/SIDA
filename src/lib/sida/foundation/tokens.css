@@ -45,6 +45,11 @@
 	--sida-surface-overlay: rgba(17, 19, 23, 0.4);
 	--sida-surface-inverse: #17191d;
 
+	/* Hover surface for interactive rows/controls sitting on panel surfaces
+	 * (--sida-surface-panel). Visibly distinct from panel and elevated so
+	 * hover feedback survives on panels; use only where the host is panel. */
+	--sida-state-hover: #e9ebee;
+
 	/* Compatibility only: fields now draw their notch with a native
 	 * fieldset/legend and no longer read --field-surface. Kept so existing
 	 * consumers that override it continue to work unchanged. */
@@ -146,6 +151,8 @@
 	--sida-surface-canvas: #0f1115;
 	--sida-surface-panel: #17191e;
 	--sida-surface-elevated: #1e2127;
+	/* Hover surface: distinct from dark panel and elevated (see :root note). */
+	--sida-state-hover: #262b35;
 	--sida-surface-overlay: rgba(8, 10, 13, 0.6);
 	--sida-surface-inverse: #f4f6f8;
 

@@ -34,7 +34,7 @@
 		type="button"
 		aria-label="Open product menu"
 		onclick={onmenu}
-		class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) lg:hidden"
+		class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) lg:hidden"
 	>
 		<Menu size={20} />
 	</button>
@@ -65,7 +65,7 @@
 				type="button"
 				aria-label="Switch between light and dark theme"
 				onclick={() => sidaSettings.update((s) => ({ ...s, theme: theme === 'light' ? 'dark' : 'light' }))}
-				class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				{#if theme === 'light'}<Moon size={20} />{:else}<Sun size={20} />{/if}
 			</button>
@@ -75,7 +75,7 @@
 			type="button"
 			aria-label="Open your profile"
 			onclick={() => goToView('profile')}
-			class="hidden size-11 shrink-0 items-center justify-center rounded-full transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) lg:flex"
+			class="hidden size-11 shrink-0 items-center justify-center rounded-full transition hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) lg:flex"
 		>
 			<Avatar profile={$sidaMember} size="sm" class="bg-accent-subtle text-sm font-semibold text-accent-text" />
 		</button>

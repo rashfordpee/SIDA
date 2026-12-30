@@ -44,7 +44,7 @@
 				title="Collapse InfoNET"
 				aria-label="Collapse InfoNET"
 				onclick={() => sidaSettings.update((s) => ({ ...s, infoNetExpanded: !s.infoNetExpanded }))}
-				class="flex size-11 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="flex size-11 items-center justify-center rounded-full text-ink-secondary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<PanelRightClose size={18} />
 			</button>
@@ -57,7 +57,7 @@
 				type="button"
 				onclick={() => (channel = tab.id)}
 				aria-pressed={channel === tab.id}
-				class="rounded-full px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {channel === tab.id ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:bg-elevated hover:text-ink'}">{tab.label}</button>
+				class="rounded-full px-3 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {channel === tab.id ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:bg-state-hover hover:text-ink'}">{tab.label}</button>
 		{/each}
 	</div>
 

@@ -120,7 +120,7 @@
 				aria-expanded={open}
 				aria-controls="sida-product-menu"
 				aria-label="Switch product"
-				class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<LayoutGrid size={20} aria-hidden="true" />
 			</button>
@@ -162,7 +162,7 @@
 						<a
 							href={p.externalUrl}
 							role="menuitem"
-							class="flex w-full min-w-0 items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {scope} text-ink hover:bg-elevated"
+							class="flex w-full min-w-0 items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {scope} text-ink hover:bg-state-hover"
 						>
 							{@render ItemBody()}
 						</a>
@@ -172,7 +172,7 @@
 							role="menuitemradio"
 							aria-checked={current}
 							onclick={() => select(p)}
-							class="flex w-full min-w-0 items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {scope} {current ? 'text-accent-text' : 'text-ink hover:bg-elevated'}"
+							class="flex w-full min-w-0 items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {scope} {current ? 'text-accent-text' : 'text-ink hover:bg-state-hover'}"
 						>
 							{@render ItemBody()}
 						</button>

@@ -128,7 +128,7 @@
 				aria-expanded={recentOpen}
 				aria-controls="sida-recent"
 				onclick={() => (recentOpen = !recentOpen)}
-				class="flex h-9 w-full items-center justify-between gap-2 rounded-[var(--sida-radius-sm)] px-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="flex h-9 w-full items-center justify-between gap-2 rounded-[var(--sida-radius-sm)] px-2 text-xs font-semibold uppercase tracking-wide text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<span>Recent</span>
 				{#if recentOpen}
@@ -144,7 +144,7 @@
 						<button
 							type="button"
 							onclick={() => { if (item.id !== $activeChatId) { unloadChat(); loadChat(item.id); } updateChat(item.id, { unread: false }); activeChatId.set(item.id); goToView('home'); onchange?.(); }}
-							class="group flex h-10 w-full items-center gap-2 rounded-[var(--sida-radius-sm)] px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {isActive ? 'bg-accent-subtle font-semibold text-accent-text' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}"
+							class="group flex h-10 w-full items-center gap-2 rounded-[var(--sida-radius-sm)] px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {isActive ? 'bg-accent-subtle font-semibold text-accent-text' : 'text-ink-secondary hover:bg-state-hover hover:text-ink'}"
 						>
 							{#if item.pinned}
 								<Pin size={12} aria-hidden="true" class="shrink-0" />
@@ -186,7 +186,7 @@
 								onfocus={(e) => showTip(e.currentTarget, item.label)}
 								onblur={hideTip}
 						onclick={() => { if (item.id === 'home') newChat(); goToView(item.id); onchange?.(); }}
-							class="group relative flex size-11 mx-auto items-center justify-center rounded-[var(--sida-radius-sm)] transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-secondary'}">
+							class="group relative flex size-11 mx-auto items-center justify-center rounded-[var(--sida-radius-sm)] transition hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-secondary'}">
 								<ItemIcon size={RAIL_ICON_SIZE} aria-hidden="true" />
 								{@render badge()}
 							</button>
@@ -195,7 +195,7 @@
 								type="button"
 								aria-current={active ? 'page' : undefined}
 								onclick={() => { if (item.id === 'home') newChat(); goToView(item.id); onchange?.(); }}
-								class="group flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle font-semibold text-accent-text' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}">
+								class="group flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle font-semibold text-accent-text' : 'text-ink-secondary hover:bg-state-hover hover:text-ink'}">
 								<span aria-hidden="true" class="inline-flex shrink-0 items-center {active ? 'text-accent-text' : 'text-ink-secondary'}"><ItemIcon size={19} /></span>
 								<span title={item.label} class="truncate">{item.label}</span>
 								{#if isNavBadgeVisible(item, product.id, $appState.seenViews)}
@@ -217,7 +217,7 @@
 				title={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
 				aria-label={navExpanded ? 'Collapse navigation' : 'Expand navigation'}
 				onclick={() => { sidaSettings.update((s) => ({ ...s, navExpanded: !s.navExpanded })); onchange?.(); }}
-				class="flex items-center justify-center gap-2 rounded-[var(--sida-radius-sm)] text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {isCollapsed ? 'size-11 mx-auto' : 'h-11 w-full'}"
+				class="flex items-center justify-center gap-2 rounded-[var(--sida-radius-sm)] text-ink-secondary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {isCollapsed ? 'size-11 mx-auto' : 'h-11 w-full'}"
 			>
 				{#if navExpanded}
 					<PanelLeftClose size={RAIL_ICON_SIZE} aria-hidden="true" />{#if !isCollapsed}<span class="text-sm">Collapse</span>{/if}
@@ -232,7 +232,7 @@
 				<button
 					type="button"
 					onclick={() => { goToView('profile'); onchange?.(); }}
-					class="flex min-w-0 flex-1 items-center gap-3 rounded-[var(--sida-radius-sm)] py-1 text-left transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+					class="flex min-w-0 flex-1 items-center gap-3 rounded-[var(--sida-radius-sm)] py-1 text-left transition hover:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 				>
 					<Avatar profile={$sidaMember} size="sm" class="bg-accent-subtle text-sm font-bold text-accent-text" />
 					<div class="min-w-0 leading-tight">
@@ -244,7 +244,7 @@
 					type="button"
 					aria-label="Sign out"
 					onclick={() => (confirmSignOut = true)}
-					class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
+					class="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)">
 					<LogOut size={17} />
 				</button>
 			</div>

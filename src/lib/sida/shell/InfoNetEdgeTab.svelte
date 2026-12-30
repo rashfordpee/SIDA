@@ -276,7 +276,7 @@
 	style:top="{top}px"
 	style:transform="translateX({dragX}px)"
 	style:transition={transition}
-	class="fixed z-30 flex size-11 {sideDrag ? 'cursor-grab active:cursor-grabbing' : 'cursor-ns-resize'} touch-none items-center justify-center border border-line-subtle bg-panel text-ink-secondary shadow-md hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {side === 'left' ? 'left-[env(safe-area-inset-left)] rounded-r-[var(--sida-radius-sm)] border-l-0' : 'right-[env(safe-area-inset-right)] rounded-l-[var(--sida-radius-sm)] border-r-0'} {klass}"
+	class="fixed z-30 flex size-11 {sideDrag ? 'cursor-grab active:cursor-grabbing' : 'cursor-ns-resize'} touch-none items-center justify-center border border-line-subtle bg-panel text-ink-secondary shadow-md hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {side === 'left' ? 'left-[env(safe-area-inset-left)] rounded-r-[var(--sida-radius-sm)] border-l-0' : 'right-[env(safe-area-inset-right)] rounded-l-[var(--sida-radius-sm)] border-r-0'} {klass}"
 	{...rest}
 >
 	<Newspaper size={18} aria-hidden="true" />

@@ -225,7 +225,7 @@
 			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm no-underline transition {
 				disabled ? 'pointer-events-none opacity-40' :
 				active ? 'bg-accent-subtle text-accent-text font-semibold' :
-				'text-ink-secondary hover:bg-elevated hover:text-ink'
+				'text-ink-secondary hover:bg-state-hover hover:text-ink'
 			} {collapsed ? 'justify-center px-0' : ''} {extraClass}"
 		>
 			{#if icon}
@@ -253,7 +253,7 @@
 			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition {
 				disabled ? 'pointer-events-none opacity-40' :
 				active ? 'bg-accent-subtle text-accent-text font-semibold' :
-				'text-ink-secondary hover:bg-elevated hover:text-ink'
+				'text-ink-secondary hover:bg-state-hover hover:text-ink'
 			} {collapsed ? 'justify-center px-0' : ''} {extraClass}"
 		>
 			{#if icon}
