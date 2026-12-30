@@ -1,7 +1,7 @@
 {
 	"name": "sida-design-system",
 	"private": false,
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"type": "module",
 	"description": "SIDA — a mobile-first coded UX design system for Svelte 5 + SvelteKit: accessible components, a composable product shell, and design tokens.",
 	"license": "MIT",
@@ -77,7 +77,7 @@
 	},
 	"dependencies": {
 		"@fontsource-variable/ibm-plex-sans": "^5.3.0",
-		"@lucide/svelte": "^1.94.0",
+		"@lucide/svelte": "1.94.0",
 		"markdown-it": "^14.3.2"
 	}
 }
