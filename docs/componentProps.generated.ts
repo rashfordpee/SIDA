@@ -2225,6 +2225,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "fired when the selection changes with the new value"
 		},
 		{
+			"name": "overflow",
+			"type": "'visible' | 'scroll'",
+			"required": false,
+			"default": "'visible'",
+			"description": "Overflow behavior: visible (current) or horizontal scroll on narrow screens"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,

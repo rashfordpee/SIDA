@@ -14,6 +14,8 @@
 		label?: string;
 		/** fired when the selection changes with the new value */
 		onchange?: (value: string) => void;
+		/** Overflow behavior: visible (current) or horizontal scroll on narrow screens */
+		overflow?: 'visible' | 'scroll';
 		/** Extra classes on the root element. */
 		class?: string;
 	}
@@ -23,6 +25,7 @@
 		value = $bindable(),
 		label = 'Options',
 		onchange,
+		overflow = 'visible',
 		class: klass = ''
 	}: Props = $props();
 
@@ -57,7 +60,10 @@
 	aria-label={label}
 	tabindex="-1"
 	onkeydown={onKeydown}
-	class="inline-flex max-w-full items-center rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-0.5 {klass}"
+	class="inline-flex max-w-full items-center rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas p-0.5 {overflow ===
+	'scroll'
+		? 'min-w-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+		: ''} {klass}"
 >
 	{#each options as option, i (option.id)}
 		{@const active = option.id === value}
