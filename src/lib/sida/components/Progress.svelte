@@ -12,6 +12,8 @@
 		value?: number;
 		/** What counts as 100% */
 		max?: number;
+		/** Shows an indeterminate sliding bar instead of a measured fill */
+		indeterminate?: boolean;
 		/** label shown when the value reaches max (defaults to 'Complete') */
 		completeLabel?: string;
 		/** Prints the live percent beside the bar */
@@ -29,6 +31,7 @@
 		description = '',
 		value = $bindable(0),
 		max = 100,
+		indeterminate = false,
 		completeLabel = 'Complete',
 		showValue = true,
 		ariaLabel = '',
@@ -42,7 +45,7 @@
 	});
 
 	const pct = $derived(max === 0 ? 0 : Math.max(0, Math.min(100, Math.round((value / max) * 100))));
-	const done = $derived(value >= max);
+	const done = $derived(!indeterminate && value >= max);
 </script>
 
 <div class="flex w-full flex-col gap-2 {klass}">
@@ -60,7 +63,7 @@
 		<div class="min-w-0 flex-1">
 			<div class="flex items-center justify-between gap-3">
 				<span class="truncate text-sm font-medium text-ink">{done ? completeLabel : label}</span>
-				{#if showValue}
+				{#if showValue && !indeterminate}
 					<span class="text-sm font-semibold tabular-nums text-ink-secondary">{Math.round($display)}%</span>
 				{/if}
 			</div>
@@ -70,16 +73,46 @@
 			<div
 				class="mt-1.5 h-1.5 w-full overflow-hidden rounded-[var(--sida-radius-xs)] bg-elevated"
 				role="progressbar"
-				aria-valuenow={value}
+				aria-valuenow={indeterminate ? undefined : value}
 				aria-valuemin="0"
 				aria-valuemax={max}
 				aria-label={ariaLabel || label || 'Progress'}
 			>
-				<div
-					class="h-full rounded-[var(--sida-radius-xs)] {done ? 'bg-success' : 'bg-accent'} transition-[width] duration-base ease-standard"
-					style:width="{pct}%"
-				></div>
+				{#if indeterminate}
+					<div
+						class="progress-indeterminate-bar h-full w-2/5 rounded-[var(--sida-radius-xs)] bg-accent"
+						aria-hidden="true"
+					></div>
+				{:else}
+					<div
+						class="h-full rounded-[var(--sida-radius-xs)] {done ? 'bg-success' : 'bg-accent'} transition-[width] duration-base ease-standard"
+						style:width="{pct}%"
+					></div>
+				{/if}
 			</div>
 		</div>
 	</div>
 </div>
+
+<style>
+	.progress-indeterminate-bar {
+		animation: progress-indeterminate calc(var(--sida-duration-slow) * 4) var(--sida-ease-standard)
+			infinite;
+	}
+
+	@keyframes progress-indeterminate {
+		from {
+			transform: translateX(-150%);
+		}
+		to {
+			transform: translateX(350%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.progress-indeterminate-bar {
+			animation: none;
+			transform: translateX(75%);
+		}
+	}
+</style>

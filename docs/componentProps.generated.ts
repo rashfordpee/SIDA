@@ -2040,6 +2040,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "What counts as 100%"
 		},
 		{
+			"name": "indeterminate",
+			"type": "boolean",
+			"required": false,
+			"default": "false",
+			"description": "Shows an indeterminate sliding bar instead of a measured fill"
+		},
+		{
 			"name": "completeLabel",
 			"type": "string",
 			"required": false,
