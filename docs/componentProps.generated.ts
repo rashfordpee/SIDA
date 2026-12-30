@@ -1505,6 +1505,13 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Filled block or outlined box"
 		},
 		{
+			"name": "dismissible",
+			"type": "boolean",
+			"required": false,
+			"default": "true",
+			"description": "Shows the dismiss control and allows dismissing (default true)"
+		},
+		{
 			"name": "onAction",
 			"type": "() => void",
 			"required": false,

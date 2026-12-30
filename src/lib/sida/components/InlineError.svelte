@@ -13,6 +13,8 @@
 		actionIcon?: IconComponent | null;
 		/** Filled block or outlined box */
 		surface?: 'filled' | 'outlined';
+		/** Shows the dismiss control and allows dismissing (default true) */
+		dismissible?: boolean;
 		/** Runs when the action is pressed */
 		onAction?: () => void;
 		/** Runs when dismissed */
@@ -27,6 +29,7 @@
 		actionLabel = 'Retry',
 		actionIcon: ActionIcon = RefreshCw,
 		surface = 'filled',
+		dismissible = true,
 		onAction,
 		onDismiss,
 		class: klass = ''
@@ -35,7 +38,7 @@
 	let dismissed = $state(false);
 </script>
 
-{#if !dismissed}
+{#if !dismissible || !dismissed}
 	<div
 		role="alert"
 		class="flex w-full items-start gap-3 rounded-[var(--sida-radius-xs)] px-4 py-3 {klass} {surface === 'outlined'
@@ -57,16 +60,18 @@
 				</button>
 			{/if}
 		</div>
-		<button
-			type="button"
-			aria-label="Dismiss error"
-			onclick={() => {
-				dismissed = true;
-				onDismiss?.();
-			}}
-			class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
-		>
-			<X class="size-4" aria-hidden="true" />
-		</button>
+		{#if dismissible}
+			<button
+				type="button"
+				aria-label="Dismiss error"
+				onclick={() => {
+					dismissed = true;
+					onDismiss?.();
+				}}
+				class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+			>
+				<X class="size-4" aria-hidden="true" />
+			</button>
+		{/if}
 	</div>
 {/if}
