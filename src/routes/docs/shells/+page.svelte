@@ -91,7 +91,7 @@
 	<section id="usage" class="mb-12 scroll-mt-6">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Usage</h2>
 		<CodeBlock
-			code={`import { Shell, Toast } from 'sida-design-system';\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} />\n  {:else if def}\n    <PageRenderer page={def} />\n  {/if}\n</Shell>\n<Toast />`}
+			code={`import { Toast } from 'sida-design-system';\nimport { Shell, CommandCentre, PageRenderer, resolve } from 'sida-design-system/kit';\n\n<Shell>\n  {#if view === 'home'}\n    <CommandCentre onresolve={resolve} />\n  {:else if def}\n    <PageRenderer page={def} />\n  {/if}\n</Shell>\n<Toast />`}
 			label="Copy Shell usage snippet"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-tertiary">

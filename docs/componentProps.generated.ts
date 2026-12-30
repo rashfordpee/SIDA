@@ -711,7 +711,7 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"name": "dangerNote",
 			"type": "string",
 			"required": false,
-			"default": "'This action cannot be undone. Any dispute, receipt or payment linked to the record will be lost.'",
+			"default": "'This action cannot be undone.'",
 			"description": "danger callout body (empty = hidden)"
 		},
 		{

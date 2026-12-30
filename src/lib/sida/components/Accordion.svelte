@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ChevronDown } from '@lucide/svelte';
-	import type { ContentSection } from '$lib/sida/landing/content/types';
+	import type { ContentSection } from '$lib/sida/foundation/types';
 
 	interface Props {
 		/** The sections: { heading, body } each */

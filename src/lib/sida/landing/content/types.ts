@@ -1,5 +1,8 @@
 import type { LucideProps } from '@lucide/svelte';
 import type { Component } from 'svelte';
+import type { ContentSection } from '$lib/sida/foundation/types';
+
+export type { ContentSection } from '$lib/sida/foundation/types';
 
 export type CtaVariant = 'primary' | 'secondary' | 'ghost' | 'subtle' | 'danger';
 
@@ -9,11 +12,6 @@ export interface LandingCTA {
 	label: string;
 	href: string;
 	variant?: CtaVariant;
-}
-
-export interface ContentSection {
-	heading: string;
-	body: string[];
 }
 
 /** Peer sub-sections of the same page rendered as underline tabs (see Tabs.svelte). */

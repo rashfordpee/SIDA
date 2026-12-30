@@ -20,7 +20,7 @@
  *
  * Theme / product re-maps apply via scope classes on <html>
  * (`theme-dark`, `sida-product-<id>`) — see `sidaSettings` in the
- * package root. Fonts beyond IBM Plex Sans Variable are not bundled.
+ * `sida-design-system/kit` entry. Fonts beyond IBM Plex Sans Variable are not bundled.
  */
 
 @import '@fontsource-variable/ibm-plex-sans';

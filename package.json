@@ -26,7 +26,7 @@
 	],
 	"svelte": "./dist/index.js",
 	"engines": {
-		"node": ">=20.0.0"
+		"node": ">=20.19"
 	},
 	"publishConfig": {
 		"access": "public"
@@ -36,6 +36,11 @@
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js",
 			"default": "./dist/index.js"
+		},
+		"./kit": {
+			"types": "./dist/kit.d.ts",
+			"svelte": "./dist/kit.js",
+			"default": "./dist/kit.js"
 		},
 		"./styles.css": "./dist/styles.css",
 		"./package.json": "./package.json"
@@ -48,8 +53,8 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && node scripts/guard-scope-ownership.mjs && node scripts/guard-positioned-ancestors.mjs && node scripts/guard-theme-init-sync.mjs && node scripts/guard-component-metadata.mjs && node scripts/guard-motion.mjs",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --config ./svelte.config.js && node scripts/guard-scope-ownership.mjs && node scripts/guard-positioned-ancestors.mjs && node scripts/guard-theme-init-sync.mjs && node scripts/guard-component-metadata.mjs && node scripts/guard-motion.mjs && node scripts/guard-core-boundary.mjs",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --config ./svelte.config.js --watch",
 		"prepack": "npm run package",
 		"prepublishOnly": "npm run check",
 		"docs:generate": "node scripts/extract-component-metadata.mjs",
@@ -59,6 +64,11 @@
 		"@sveltejs/kit": "^2.63.0",
 		"svelte": "^5.56.1",
 		"tailwindcss": "^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@sveltejs/kit": {
+			"optional": true
+		}
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^7.0.1",

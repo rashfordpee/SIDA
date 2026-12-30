@@ -11,13 +11,18 @@ Two reference products (PayIQue, ClinIQx) prove the model — each registers int
 
 ## Install (consumers)
 
-SIDA ships on the public npm registry as `sida-design-system` — no token, no registry config. Requires Node.js 20 or newer:
+SIDA ships on the public npm registry as `sida-design-system` — no token, no registry config. Requires Node.js 20.19 or newer.
+
+There are two install paths on the same package and stylesheet:
+
+- **Root entry (`sida-design-system`) — Svelte + Tailwind only.** Uses Svelte 5 and Tailwind CSS 4; no SvelteKit app is required. Import components, core utilities and generic prop types from `sida-design-system`.
+- **Kit entry (`sida-design-system/kit`) — adds SvelteKit.** For the shell, landing, page rendering, workflows, InfoNET, product stores/config and `formatNaira`/date helpers. Requires SvelteKit 2.
 
 ```sh
 npm install sida-design-system
 ```
 
-SIDA uses Tailwind CSS 4 syntax, so install Tailwind and its Vite plugin, then register the plugin in `vite.config.ts` before `sveltekit()`:
+SIDA uses Tailwind CSS 4 syntax, so install Tailwind and its Vite plugin, then register the plugin in `vite.config.ts` before `sveltekit()` (or before `svelte()` in a bare Svelte Vite app):
 
 ```sh
 npm install -D tailwindcss @tailwindcss/vite
@@ -32,6 +37,8 @@ export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()]
 });
 ```
+
+For a bare Svelte app without SvelteKit, use `svelte()` from `@sveltejs/vite-plugin-svelte` instead of `sveltekit()`; the root entry's import graph has no SvelteKit runtime imports.
 
 In your app CSS, import Tailwind first, then SIDA (that is the whole CSS setup):
 
@@ -57,15 +64,19 @@ Seed the persisted theme before first paint in `app.html` (render `SIDA_THEME_IN
 </script>
 ```
 
-Then import from the package root:
+Then import from the entry that matches your app:
 
 ```js
-import { Button, Shell, toasts } from 'sida-design-system';
+// Root entry — Svelte + Tailwind only (works with or without SvelteKit)
+import { Button, Progress, toasts } from 'sida-design-system';
+
+// Kit entry — SvelteKit required (shell, landing, pages, stores, config)
+import { Shell, defineProduct, registerProduct, sidaSettings } from 'sida-design-system/kit';
 ```
 
 Use `@lucide/svelte` (not `lucide-svelte`) and `@fontsource-variable/ibm-plex-sans` (not the static `@fontsource/ibm-plex-sans`).
 
-Requires Svelte 5, SvelteKit 2, and Tailwind v4 (peer dependencies). The full quickstart, requirements, and pitfalls live in the docs (`/docs/getting-started`).
+Requires Svelte 5 and Tailwind v4 (peer dependencies). SvelteKit 2 is optional and required only for the `sida-design-system/kit` entry. The full quickstart, requirements, and pitfalls live in the docs (`/docs/getting-started`).
 
 ## Develop this repo
 

@@ -1,5 +1,6 @@
 // Guards the component metadata contract:
-//   1. Every src/lib/sida/components/*.svelte has a docs registry entry.
+//   1. Metadata keys match the globbed src/lib/sida/components/*.svelte set
+//      exactly, in both directions (no missing or stale entries).
 //   2. Every docs registry entry declares a valid origin ('lab' or 'organic').
 //   3. Every generated prop carries a non-empty description.
 //
@@ -54,8 +55,13 @@ for (const [name, origin] of registry) {
 		fail(`${REGISTRY_FILE}: meta['${name}'] has invalid origin "${origin}" (expected 'lab' or 'organic')`);
 }
 
+const idSet = new Set(ids);
 for (const id of ids) {
 	if (!registry.has(id)) fail(`${REGISTRY_FILE}: missing registry entry for component "${id}"`);
+}
+for (const name of registry.keys()) {
+	if (!idSet.has(name))
+		fail(`${REGISTRY_FILE}: stale metadata entry "${name}" has no matching ${COMPONENTS_DIR}/*.svelte file`);
 }
 
 // Evaluate the registry to get effective metadata (used for zero-generated

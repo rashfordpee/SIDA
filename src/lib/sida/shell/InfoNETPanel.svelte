@@ -3,7 +3,7 @@
 	import { activeProduct, appState, goToInfoNetDetail, isInfoNetItemRead } from './appstate';
 	import { sidaSettings } from '$lib/sida/foundation/stores';
 	import { customerEntries, infonetEntries } from '$lib/sida/infonet/infonetStore';
-	import { formatDeadline } from '$lib/sida/foundation/format';
+	import { formatDeadline } from '$lib/sida/config/format';
 	import InfoNETCard from '$lib/sida/components/InfoNETCard.svelte';
 	import Pill from '$lib/sida/components/Pill.svelte';
 	import type { InfoNetKind } from '$lib/sida/config/types';
