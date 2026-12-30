@@ -18,6 +18,7 @@
 		Helvetica,
 		Arial,
 		sans-serif;
+	--font-mono: var(--sida-font-mono);
 
 	/* surfaces */
 	--color-canvas: var(--sida-surface-canvas);

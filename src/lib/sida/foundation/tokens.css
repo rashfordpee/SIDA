@@ -20,6 +20,9 @@
 :root {
 	color-scheme: light;
 
+	/* ---- Typography ---- */
+	--sida-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
 	/* ---- Ecosystem brand (fixed) ---- */
 	--sida-brand-orange: #fe7303;
 	--sida-brand-green: #1a9b48;
