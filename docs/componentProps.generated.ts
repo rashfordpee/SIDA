@@ -1749,6 +1749,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "The row label"
 		},
 		{
+			"name": "href",
+			"type": "string",
+			"required": false,
+			"description": "Renders as an anchor for leaf rows when provided; expandable rows stay buttons"
+		},
+		{
 			"name": "icon",
 			"type": "Snippet",
 			"required": false,

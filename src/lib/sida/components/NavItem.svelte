@@ -6,6 +6,8 @@
 	interface Props {
 		/** The row label */
 		label: string;
+		/** Renders as an anchor for leaf rows when provided; expandable rows stay buttons */
+		href?: string;
 		/** Icon before the label */
 		icon?: Snippet;
 		/** Whether it looks like the current page */
@@ -28,6 +30,7 @@
 
 	let {
 		label,
+		href,
 		icon,
 		active = false,
 		disabled = false,
@@ -41,6 +44,7 @@
 
 	const childListId = `sida-navitem-${crypto.randomUUID()}`;
 	const expandable = $derived(!!children && !collapsed);
+	const leafLink = $derived(!!href && !children);
 
 	// Child-list guide rail and sliding highlight (direct child rows only).
 	let childrenEl = $state<HTMLDivElement>();
@@ -52,23 +56,29 @@
 	let currentHeight = 0;
 	let raf = 0;
 
-	function handleClick() {
+	function handleClick(event: MouseEvent) {
 		if (expandable) expanded = !expanded;
+		if (leafLink && disabled) {
+			event.preventDefault();
+			return;
+		}
 		onclick?.();
 	}
 
 	function directChildButton(target: EventTarget | null): HTMLElement | null {
 		if (!childrenEl || !(target instanceof Element)) return null;
-		const button = target.closest('button');
+		const button = target.closest('button, a');
 		if (!button) return null;
-		// Only buttons belonging directly to this list; deeper nested lists reject.
+		// Only rows belonging directly to this list; deeper nested lists reject.
 		if (button.closest('[data-sida-nav-children]') !== childrenEl) return null;
 		return button as HTMLElement;
 	}
 
 	function findActiveChild(): HTMLElement | null {
 		if (!childrenEl) return null;
-		const buttons = childrenEl.querySelectorAll<HTMLElement>('button[aria-current="page"]');
+		const buttons = childrenEl.querySelectorAll<HTMLElement>(
+			'button[aria-current="page"], a[aria-current="page"]'
+		);
 		for (const button of buttons) {
 			if (button.closest('[data-sida-nav-children]') === childrenEl) return button;
 		}
@@ -202,48 +212,78 @@
 	});
 </script>
 
-{#snippet navRow(extraClass: string)}
-	<button
-		type="button"
-		onclick={handleClick}
-		disabled={disabled}
-		aria-label={collapsed ? label : undefined}
-		aria-expanded={expandable ? expanded : undefined}
-		aria-controls={expandable ? childListId : undefined}
-		aria-current={active ? 'page' : undefined}
-		class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition {
-			disabled ? 'pointer-events-none opacity-40' :
-			active ? 'bg-accent-subtle text-accent-text font-semibold' :
-			'text-ink-secondary hover:bg-elevated hover:text-ink'
-		} {collapsed ? 'justify-center px-0' : ''} {extraClass}"
-	>
-		{#if icon}
-			<span aria-hidden="true" class="inline-flex shrink-0 items-center {active ? 'text-accent-text' : 'text-ink-secondary'}">
-				{@render icon()}
-			</span>
-		{/if}
-		{#if !collapsed}
-			<span class="truncate">{label}</span>
-			{#if expandable}
-				<span class="ml-auto flex shrink-0 items-center gap-2">
-					{#if badge}
-						<Pill tone="accent" size="md" weight="semibold">{badge}</Pill>
-					{/if}
-					<ChevronRight
-						class="size-4 shrink-0 text-ink-tertiary motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-standard motion-reduce:transition-none {expanded ? 'rotate-90' : ''}"
-						aria-hidden="true"
-					/>
+{#snippet navRow(extraClass: string, isRoot: boolean)}
+	{#if leafLink}
+		<a
+			{href}
+			onclick={handleClick}
+			aria-label={collapsed ? label : undefined}
+			aria-current={active ? 'page' : undefined}
+			aria-disabled={disabled ? 'true' : undefined}
+			tabindex={disabled ? -1 : undefined}
+			data-sida-nav-item={isRoot ? '' : undefined}
+			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm no-underline transition {
+				disabled ? 'pointer-events-none opacity-40' :
+				active ? 'bg-accent-subtle text-accent-text font-semibold' :
+				'text-ink-secondary hover:bg-elevated hover:text-ink'
+			} {collapsed ? 'justify-center px-0' : ''} {extraClass}"
+		>
+			{#if icon}
+				<span aria-hidden="true" class="inline-flex shrink-0 items-center {active ? 'text-accent-text' : 'text-ink-secondary'}">
+					{@render icon()}
 				</span>
-			{:else if badge}
-				<Pill tone="accent" size="md" weight="semibold" class="ml-auto">{badge}</Pill>
 			{/if}
-		{/if}
-	</button>
+			{#if !collapsed}
+				<span class="truncate">{label}</span>
+				{#if badge}
+					<Pill tone="accent" size="md" weight="semibold" class="ml-auto">{badge}</Pill>
+				{/if}
+			{/if}
+		</a>
+	{:else}
+		<button
+			type="button"
+			onclick={handleClick}
+			disabled={disabled}
+			aria-label={collapsed ? label : undefined}
+			aria-expanded={expandable ? expanded : undefined}
+			aria-controls={expandable ? childListId : undefined}
+			aria-current={active ? 'page' : undefined}
+			data-sida-nav-item={isRoot ? '' : undefined}
+			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition {
+				disabled ? 'pointer-events-none opacity-40' :
+				active ? 'bg-accent-subtle text-accent-text font-semibold' :
+				'text-ink-secondary hover:bg-elevated hover:text-ink'
+			} {collapsed ? 'justify-center px-0' : ''} {extraClass}"
+		>
+			{#if icon}
+				<span aria-hidden="true" class="inline-flex shrink-0 items-center {active ? 'text-accent-text' : 'text-ink-secondary'}">
+					{@render icon()}
+				</span>
+			{/if}
+			{#if !collapsed}
+				<span class="truncate">{label}</span>
+				{#if expandable}
+					<span class="ml-auto flex shrink-0 items-center gap-2">
+						{#if badge}
+							<Pill tone="accent" size="md" weight="semibold">{badge}</Pill>
+						{/if}
+						<ChevronRight
+							class="size-4 shrink-0 text-ink-tertiary motion-safe:transition-transform motion-safe:duration-fast motion-safe:ease-standard motion-reduce:transition-none {expanded ? 'rotate-90' : ''}"
+							aria-hidden="true"
+						/>
+					</span>
+				{:else if badge}
+					<Pill tone="accent" size="md" weight="semibold" class="ml-auto">{badge}</Pill>
+				{/if}
+			{/if}
+		</button>
+	{/if}
 {/snippet}
 
 {#if children && !collapsed}
-	<div class="flex w-full flex-col {klass}">
-		{@render navRow('')}
+	<div class="flex w-full flex-col {klass}" data-sida-nav-item>
+		{@render navRow('', false)}
 		<div
 			bind:this={childrenEl}
 			id={childListId}
@@ -277,5 +317,5 @@
 		</div>
 	</div>
 {:else}
-	{@render navRow(klass)}
+	{@render navRow(klass, true)}
 {/if}
