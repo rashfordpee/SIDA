@@ -604,6 +604,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Shows a small remove button"
 		},
 		{
+			"name": "onchange",
+			"type": "(selected: boolean) => void",
+			"required": false,
+			"description": "fired when a chip is toggled (only relevant for `variant=\"chip\"`)"
+		},
+		{
 			"name": "onremove",
 			"type": "() => void",
 			"required": false,

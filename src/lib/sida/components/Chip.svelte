@@ -12,6 +12,8 @@
 		tone?: 'neutral' | 'accent';
 		/** Shows a small remove button */
 		removable?: boolean;
+		/** fired when a chip is toggled (only relevant for `variant="chip"`) */
+		onchange?: (selected: boolean) => void;
 		/** fired when a tag is removed (only relevant for `variant="tag"`) */
 		onremove?: () => void;
 		/** Extra classes on the root element. */
@@ -24,6 +26,7 @@
 		selected = $bindable(false),
 		tone = 'neutral',
 		removable = true,
+		onchange,
 		onremove,
 		class: klass = ''
 	}: Props = $props();
@@ -45,7 +48,11 @@
 		type="button"
 		role="checkbox"
 		aria-checked={selected}
-		onclick={() => (selected = !selected)}
+		onclick={() => {
+			const next = !selected;
+			selected = next;
+			onchange?.(next);
+		}}
 		class="{base} {selected ? 'border-accent bg-accent-subtle text-accent-text' : 'border-line-default bg-canvas text-ink-secondary hover:bg-elevated'}"
 	>
 		{label}
