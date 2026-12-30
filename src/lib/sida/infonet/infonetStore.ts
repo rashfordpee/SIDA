@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
 import { products } from '$lib/sida/config';
 import type { InfoNetItem, ProductConfig, ProductId } from '$lib/sida/config/types';
-import { isDeadlineExpired } from '$lib/sida/foundation/format';
+import { isDeadlineExpired } from '$lib/sida/config/format';
 
 /**
  * InfoNET CMS content model.

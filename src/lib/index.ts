@@ -1,7 +1,8 @@
-// YOUreka SIDA — public package API.
-// Official components, shell surfaces, landing components, foundation
-// utilities, and configuration types that consumers import from 'sida-design-system'.
-// Internal modules, demo pages, and private state are intentionally NOT exported.
+// YOUreka SIDA — core public package API.
+// Svelte + Tailwind consumers import components, core foundation utilities and
+// generic prop types from 'sida-design-system' (no SvelteKit required).
+// SvelteKit/product-scoped exports (shell, landing, pages, stores, config)
+// live in 'sida-design-system/kit'.
 
 // ── Components ────────────────────────────────────────────────────────────
 export { default as Accordion } from './sida/components/Accordion.svelte';
@@ -59,64 +60,15 @@ export { default as Toggle } from './sida/components/Toggle.svelte';
 export { default as Tooltip } from './sida/components/Tooltip.svelte';
 export { default as YrkaWorking } from './sida/components/YrkaWorking.svelte';
 
-// ── Shell surfaces (composable product shell) ─────────────────────────────
-export { default as Shell } from './sida/shell/Shell.svelte';
-export { default as CommandCentre } from './sida/shell/CommandCentre.svelte';
-export { default as Header } from './sida/shell/Header.svelte';
-export { default as ProductNavigation } from './sida/shell/ProductNavigation.svelte';
-export { default as InfonetPage } from './sida/shell/InfonetPage.svelte';
-export { default as ProfilePage } from './sida/shell/ProfilePage.svelte';
-export { default as ModuleView } from './sida/shell/ModuleView.svelte';
-
-// ── Workflows ─────────────────────────────────────────────────────────────
-export { default as MakePayment } from './sida/workflows/MakePayment.svelte';
-export { default as BookAppointment } from './sida/workflows/BookAppointment.svelte';
-
-// ── Landing ───────────────────────────────────────────────────────────────
-export { default as LandingShell } from './sida/landing/LandingShell.svelte';
-export { default as LandingHero } from './sida/landing/LandingHero.svelte';
-export { default as LandingNav } from './sida/landing/LandingNav.svelte';
-export { default as LandingMobileNav } from './sida/landing/LandingMobileNav.svelte';
-export { default as PublicFooter } from './sida/landing/PublicFooter.svelte';
-export { default as PublicPage } from './sida/landing/PublicPage.svelte';
-export { default as PublicWorkspace } from './sida/landing/PublicWorkspace.svelte';
-export { default as TrustStrip } from './sida/landing/TrustStrip.svelte';
-export { default as SupportFab } from './sida/landing/SupportFab.svelte';
-export { default as AuthRedirectModal } from './sida/landing/AuthRedirectModal.svelte';
-export { default as HeroCarousel } from './sida/landing/HeroCarousel.svelte';
-export { default as HeroCopyRegion } from './sida/landing/HeroCopyRegion.svelte';
-export { default as HeroMedia } from './sida/landing/HeroMedia.svelte';
-
-// ── Foundation utilities & stores ─────────────────────────────────────────
-export { formatNaira, middleTruncate } from './sida/foundation/format';
+// ── Core foundation utilities ─────────────────────────────────────────────
+export { middleTruncate } from './sida/foundation/format';
 export { mergeClasses } from './sida/foundation/mergeClasses';
 export { toasts } from './sida/foundation/toasts';
 export type { Toast as ToastData, ToastTone, ToastVariant } from './sida/foundation/toasts';
-export { sidaSettings, sidaMember, sidaScopes, resetMember, resetSettings } from './sida/foundation/stores';
-export type { SidaSettings, SidaMember, ThemeId, FontSizeId } from './sida/foundation/stores';
 export { SIDA_THEME_INIT_SCRIPT } from './sida/foundation/themeInit';
-export { applyProductAccent } from './sida/foundation/productAccent';
 
-// ── Configuration API ─────────────────────────────────────────────────────
-// NOTE: the package ships zero product-specific data — the `products`
-// registry starts empty and is populated via defineProduct/registerProduct.
-// This repo's demo registers its reference products in `demo/registry.ts`.
-export { getProduct, products, productsVersion } from './sida/config';
-export type {
-	ProductId,
-	ProductConfig,
-	ProductAccentTokens,
-	NavGroup,
-	NavItem as ProductNavItem,
-	HotAction as ProductHotAction,
-	InfoNetItem,
-	InfoNetKind,
-	ProfileField,
-	IconComponent
-} from './sida/config/types';
-export { summarizeInfoNet } from './sida/config/types';
-
-// ── Public prop types ─────────────────────────────────────────────────────
+// ── Generic types ─────────────────────────────────────────────────────────
+export type { ContentSection } from './sida/foundation/types';
 export type { TableColumn, SortDirection } from './sida/components/Table.svelte';
 export type { TabItem } from './sida/components/Tabs.svelte';
 export type { PillTone, PillSize, PillVariant, PillWeight, PillRadius } from './sida/components/Pill.svelte';
@@ -124,96 +76,3 @@ export type { MenuItem } from './sida/components/Menu.svelte';
 export type { CarouselSlide } from './sida/components/Carousel.svelte';
 export type { AvatarStatus } from './sida/components/Avatar.svelte';
 export type { MarqueeSpeed, MarqueeDirection } from './sida/components/Marquee.svelte';
-
-// ── Landing content (types + lookup only; the four built-in product
-// contents are this repo's internal reference data, not public API) ─────────
-export type {
-	CtaVariant,
-	LucideIcon,
-	LandingCTA,
-	ContentSection,
-	TabbedSection,
-	NavDestination,
-	HeroImage,
-	MobileMediaPosition,
-	HeroSlide,
-	HeroVideo,
-	HeroMedia as HeroMediaData,
-	TrustItem,
-	FooterColumn,
-	LandingContent
-} from './sida/landing/content/types';
-export { getLandingContent, registerLandingContent } from './sida/landing/content';
-
-// ── Page rendering (renderer + registry mechanism; page definitions are
-// host-owned — this repo's demo registers its reference pages in
-// `demo/registry.ts`) ─────────────────────────────────────────────────────
-export { default as PageRenderer } from './sida/pages/PageRenderer.svelte';
-export { getPageDef, registerPage } from './sida/config/pageRegistry';
-export type { PageDef } from './sida/config/pageRegistry';
-
-// ── Icon registry ───────────────────────────────────────────────────────────
-export { iconRegistry, iconFor } from './sida/config/icons';
-
-// ── Shell state (singletons: one product per deployment, so shared
-// library-owned state is correct — no per-app factory) ───────────────────
-export {
-	appState,
-	activeProduct,
-	activeProductId,
-	openWorkflow,
-	closeWorkflow,
-	goToView,
-	switchProduct,
-	goToInfoNet,
-	goToInfoNetDetail,
-	backFromInfoNetDetail,
-	backFromInfoNet,
-	markInfoNetRead,
-	isInfoNetItemRead,
-	isNavBadgeVisible
-} from './sida/shell/appstate';
-export type {
-	AppState,
-	ActiveView,
-	WorkflowId,
-	InfoNetChannel
-} from './sida/shell/appstate';
-export { resolve, suggestions, sectionToken } from './sida/shell/intents';
-
-// ── InfoNET content layer (store, body renderer, parser) ───────────────────
-export {
-	infonetEntries,
-	newEntryId,
-	addEntry,
-	updateEntry,
-	removeEntry,
-	customerEntries,
-	isCustomerKind,
-	INFO_NET_EDITOR_KINDS,
-	INFONET_STORAGE_VERSION
-} from './sida/infonet/infonetStore';
-export type { InfoNetEntry, InfoNetEditorKind, CustomerInfoNetEntry } from './sida/infonet/infonetStore';
-export { default as InfoNetBody } from './sida/infonet/InfoNetBody.svelte';
-export { parseInfoNetBody, ACTION_IDS } from './sida/infonet/parseInfoNetBody';
-export type {
-	ActionId,
-	CalloutTone,
-	ActionVariant,
-	InfoNetSegment
-} from './sida/infonet/parseInfoNetBody';
-export { default as InfoNetEditor } from './sida/infonet/InfoNetEditor.svelte';
-export { default as InfoNetAdminList } from './sida/infonet/InfoNetAdminList.svelte';
-
-// ── Product registration ────────────────────────────────────────────────────
-export { validateProduct, defineProduct, registerProduct } from './sida/config/register';
-export type { DraftProductConfig } from './sida/config/register';
-export { registerIntents, registerGlobalCommands } from './sida/shell/intents';
-export type {
-	CommandDef,
-	ProductIntents,
-	IntentResult,
-	QuickMenuAction,
-	QuickMenu,
-	Suggestion
-} from './sida/shell/intents';

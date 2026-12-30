@@ -37,7 +37,7 @@
 		type InfoNetEditorKind,
 		type InfoNetEntry
 	} from '$lib/sida/infonet/infonetStore';
-	import { relativeTime } from '$lib/sida/foundation/format';
+	import { relativeTime } from '$lib/sida/config/format';
 	import { toasts } from '$lib/sida/foundation/toasts';
 	import type { ProductId } from '$lib/sida/config/types';
 

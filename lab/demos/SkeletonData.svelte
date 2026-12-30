@@ -2,7 +2,7 @@
 	import Skeleton, { type SkeletonMotion } from '../candidates/loading/_shared/Skeleton.svelte';
 	import PILL from '../candidates/pills/PILL-02.svelte';
 	import { payiqueTransactions } from '$mock/payiqueMock';
-	import { formatNaira } from '$lib/sida/foundation/format';
+	import { formatNaira } from '$lib/sida/config/format';
 	import PropBar from '../candidates/_shared/PropBar.svelte';
 
 	let motion = $state<SkeletonMotion>('pulse');

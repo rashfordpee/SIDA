@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ChevronLeft, ChevronRight, RefreshCw, Inbox } from '@lucide/svelte';
 	import { payiqueTransactions } from '$mock/payiqueMock';
-	import { formatNaira } from '$lib/sida/foundation/format';
+	import { formatNaira } from '$lib/sida/config/format';
 	import Skeleton from '../loading/_shared/Skeleton.svelte';
 
 	type TableState = 'data' | 'loading' | 'empty' | 'error';

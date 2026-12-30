@@ -2,7 +2,7 @@
 	import { fade } from 'svelte/transition';
 	import { activeProduct, appState, isInfoNetItemRead, markInfoNetRead } from './appstate';
 	import { customerEntries, infonetEntries } from '$lib/sida/infonet/infonetStore';
-	import { formatDeadline } from '$lib/sida/foundation/format';
+	import { formatDeadline } from '$lib/sida/config/format';
 	import InfoNetBody from '$lib/sida/infonet/InfoNetBody.svelte';
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import Button from '$lib/sida/components/Button.svelte';

@@ -9,7 +9,7 @@
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import ConfirmDialog from '$lib/sida/components/ConfirmDialog.svelte';
 	import DisintegrationEffect from '$lib/sida/components/DisintegrationEffect.svelte';
-	import { relativeTime, formatDeadline } from '$lib/sida/foundation/format';
+	import { relativeTime, formatDeadline } from '$lib/sida/config/format';
 	import {
 		infonetEntries,
 		removeEntry,

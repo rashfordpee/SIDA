@@ -3,7 +3,7 @@
 	import SearchField from '$lib/sida/components/SearchField.svelte';
 	import Status from '$lib/sida/components/Status.svelte';
 	import EmptyState from '$lib/sida/components/EmptyState.svelte';
-	import { formatNaira } from '$lib/sida/foundation/format';
+	import { formatNaira } from '$lib/sida/config/format';
 
 	export interface TransactionRow {
 		id: string;

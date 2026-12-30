@@ -31,7 +31,7 @@
 		open = $bindable(false),
 		title = 'Delete record',
 		description = 'This permanently removes the record and its audit trail from this workspace.',
-		dangerNote = 'This action cannot be undone. Any dispute, receipt or payment linked to the record will be lost.',
+		dangerNote = 'This action cannot be undone.',
 		confirmWord = 'DELETE',
 		confirmLabel = 'Delete permanently',
 		cancelLabel = 'Cancel',

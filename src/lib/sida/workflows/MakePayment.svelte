@@ -9,7 +9,7 @@
 	import ReviewSummary from '$lib/sida/components/ReviewSummary.svelte';
 	import LoadingState from '$lib/sida/components/LoadingState.svelte';
 	import Dialog from '$lib/sida/components/Dialog.svelte';
-	import { formatNaira } from '$lib/sida/foundation/format';
+	import { formatNaira } from '$lib/sida/config/format';
 	import { toasts } from '$lib/sida/foundation/toasts';
 
 	interface Beneficiary {

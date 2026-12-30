@@ -292,15 +292,6 @@ meta['FloatingInput'] = m('FloatingInput', 'A text field whose label floats up o
 	{ name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Disables the field' }],
 	{ origin: 'lab' });
 
-meta['HeroStage'] = m('HeroStage', 'The responsive landing-hero composition.', 'layout',
-	'Full-bleed media with overlaid copy below lg, framed two-column at lg. Accepted as-is in the 2026-09-26 landing consolidation (hero work split reviewably; no Lab candidate covers hero composition), so organic — not a Lab derivation.',
-	['Landing hero sections'],
-	['Product shell surfaces - use Shell'],
-	[{ name: 'media', type: 'Snippet', required: true, description: 'The hero media layer' },
-	{ name: 'copy', type: 'Snippet', required: true, description: 'The hero copy layer' },
-	{ name: 'copyPosition', type: "'center' | 'lower'", required: false, default: "'center'", description: 'Vertical anchor of the copy block' }],
-	{ origin: 'organic' });
-
 meta['HotAction'] = m('HotAction', 'The big action button for the Command Centre.', 'buttons',
 	'A high-emphasis button for the single most important action on screen — sending a message or running a command. One per view.',
 	['The one main action: send, submit, run'],
@@ -353,29 +344,6 @@ meta['InfoNETCard'] = m('InfoNETCard', 'One card in the InfoNET feed.', 'data',
 	{ name: 'summary', type: 'string', required: false, description: 'One-line preview text' },
 	{ name: 'read', type: 'boolean', required: false, default: 'false', description: 'Whether it already looks read' },
 	{ name: 'onaction', type: '() => void', required: false, description: 'Runs when the card action is pressed' }],
-	{ origin: 'organic' });
-
-meta['InfoNetEditor'] = m('InfoNetEditor', 'Create/edit form for one InfoNET item.', 'data',
-	'Kind, headline, summary, MDX-lite body with toolbar, deadline, image upload with crop, live preview, delete with typed confirm. Props-driven: onSave/onDelete/onCancel/onViewInInfoNet carry navigation.',
-	['The /admin/new and /admin/[id] routes'],
-	['Customer surfaces - they read entries, never edit them'],
-	[{ name: 'productId', type: 'string', required: true, description: 'Owning product slug' },
-	{ name: 'entry', type: 'InfoNetEntry | null', required: false, default: 'null', description: 'Item under edit (null = create)' },
-	{ name: 'onSave', type: '(id: string) => void', required: true, description: 'Fired after save with the entry id' },
-	{ name: 'onDelete', type: '() => void', required: true, description: 'Fired after delete completes' },
-	{ name: 'onCancel', type: '() => void', required: true, description: 'Fired for Back/Cancel' },
-	{ name: 'onViewInInfoNet', type: '() => void', required: true, description: 'Fired for the toast View action' }],
-	{ origin: 'organic' });
-
-meta['InfoNetAdminList'] = m('InfoNetAdminList', 'Kind-tabbed list of InfoNET items with delete.', 'data',
-	'All/news/notice/alert/event tabs, per-row stamps and deadline cues, inline edit/delete on desktop with a 3-dot menu on mobile, typed-DELETE confirm with disintegration. Props-driven: onBack/onCreate/onEdit carry navigation.',
-	['The /admin route'],
-	['Customer feed surfaces - use InfonetPage'],
-	[{ name: 'productId', type: 'string', required: true, description: 'Owning product slug' },
-	{ name: 'productName', type: 'string', required: true, description: 'Display name for the heading' },
-	{ name: 'onBack', type: '() => void', required: true, description: 'Fired for the Back control' },
-	{ name: 'onCreate', type: '() => void', required: true, description: 'Fired for every create affordance' },
-	{ name: 'onEdit', type: '(id: string) => void', required: true, description: 'Fired with the entry id for every edit affordance' }],
 	{ origin: 'organic' });
 
 meta['InlineError'] = m('InlineError', 'An error message right where things broke.', 'feedback',

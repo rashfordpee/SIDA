@@ -11,7 +11,7 @@ import type { InfoNetKind, ProductConfig } from './types';
  * is keyed on open string records, so consumers add products through THIS
  * module (plus `registerPage`, `registerIntents`, `registerLandingContent`):
  *
- *   import { defineProduct, registerProduct } from 'sida-design-system';
+ *   import { defineProduct, registerProduct } from 'sida-design-system/kit';
  *   registerProduct(defineProduct({ id: 'my-product', ... }));
  *
  * `defineProduct` validates the shape and throws on the first blocking
