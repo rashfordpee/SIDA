@@ -53,6 +53,7 @@
 		showCount?: boolean;
 		/** Extra classes on the root element. */
 		class?: string;
+		[key: string]: unknown;
 	}
 
 	let {
@@ -76,8 +77,19 @@
 		maxlength,
 		min,
 		showCount = false,
-		class: klass = ''
+		class: klass = '',
+		...rest
 	}: Props = $props();
+
+	const handledHandlers = new Set(['oninput', 'onfocus', 'onblur']);
+	const forwardedRest = $derived(
+		Object.fromEntries(Object.entries(rest).filter(([key]) => !handledHandlers.has(key)))
+	);
+
+	function forwardNativeHandler(name: 'oninput' | 'onfocus' | 'onblur', event: Event) {
+		const handler = (rest as Record<string, unknown>)[name];
+		if (typeof handler === 'function') (handler as (event: Event) => void)(event);
+	}
 
 	const fieldId = crypto.randomUUID();
 
@@ -172,6 +184,7 @@
 		{/if}
 
 		<input
+			{...forwardedRest}
 			id={fieldId}
 			type={inputType}
 			value={inputValue}
@@ -184,9 +197,18 @@
 			min={min}
 			aria-invalid={error || overLimit ? 'true' : undefined}
 			aria-describedby={describedBy}
-			oninput={handleInput}
-			onfocus={() => (focused = true)}
-			onblur={() => (focused = false)}
+			oninput={(event) => {
+				handleInput(event);
+				forwardNativeHandler('oninput', event);
+			}}
+			onfocus={(event) => {
+				focused = true;
+				forwardNativeHandler('onfocus', event);
+			}}
+			onblur={(event) => {
+				focused = false;
+				forwardNativeHandler('onblur', event);
+			}}
 			class="{fieldSurfaceClass} relative z-0 h-14 focus:outline-none {padL} {padR}"
 		/>
 
