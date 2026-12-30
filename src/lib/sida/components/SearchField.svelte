@@ -15,6 +15,8 @@
 		class?: string;
 		/** Runs when the search is submitted */
 		onSearch?: (value: string) => void;
+		/** Runs when the clear button is clicked */
+		onclear?: () => void;
 		[key: string]: unknown;
 	}
 
@@ -24,6 +26,8 @@
 		placeholder = 'Search…',
 		disabled = false,
 		class: klass = '',
+		onSearch,
+		onclear,
 		...rest
 	}: Props = $props();
 
@@ -52,7 +56,10 @@
 		<button
 			type="button"
 			aria-label="Clear search"
-			onclick={() => (value = '')}
+			onclick={() => {
+				value = '';
+				onclear?.();
+			}}
 			class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 		>
 			<X class="size-4" />

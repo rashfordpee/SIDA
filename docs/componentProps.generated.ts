@@ -2182,6 +2182,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "(value: string) => void",
 			"required": false,
 			"description": "Runs when the search is submitted"
+		},
+		{
+			"name": "onclear",
+			"type": "() => void",
+			"required": false,
+			"description": "Runs when the clear button is clicked"
 		}
 	],
 	"SegmentedControl": [
