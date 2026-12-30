@@ -1071,6 +1071,18 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "Trailing action slot"
 		},
 		{
+			"name": "href",
+			"type": "string",
+			"required": false,
+			"description": "Renders the row as a link when provided"
+		},
+		{
+			"name": "onclick",
+			"type": "(e: MouseEvent) => void",
+			"required": false,
+			"description": "Makes the row interactive when href is absent; receives the click event"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,
