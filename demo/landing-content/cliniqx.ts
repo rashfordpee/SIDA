@@ -16,6 +16,7 @@ export const cliniqxContent: LandingContent = {
 			{ id: 'services', label: 'Services' },
 			{ id: 'info', label: 'Info' }
 		],
+		extra: [{ label: 'Feature', href: '#feature' }],
 		signIn: { label: 'Sign in', href: '/?launch=cliniqx', variant: 'ghost' },
 		getStarted: { label: 'Get started', href: '/?launch=cliniqx', variant: 'primary' }
 	},

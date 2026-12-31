@@ -1,0 +1,260 @@
+import { describe, expect, it } from 'vitest';
+import { render } from 'svelte/server';
+import { createRawSnippet } from 'svelte';
+
+import MediaCopy from '$lib/sida/landing/MediaCopy.svelte';
+import LandingFeatureSplit from '$lib/sida/landing/LandingFeatureSplit.svelte';
+import LandingHero from '$lib/sida/landing/LandingHero.svelte';
+import LandingShell from '$lib/sida/landing/LandingShell.svelte';
+import LandingNav from '$lib/sida/landing/LandingNav.svelte';
+import LandingMobileNav from '$lib/sida/landing/LandingMobileNav.svelte';
+import TrustStrip from '$lib/sida/landing/TrustStrip.svelte';
+import PublicFooter from '$lib/sida/landing/PublicFooter.svelte';
+import PublicPage from '$lib/sida/landing/PublicPage.svelte';
+import PublicWorkspace from '$lib/sida/landing/PublicWorkspace.svelte';
+import SupportFab from '$lib/sida/landing/SupportFab.svelte';
+import AuthRedirectModal from '$lib/sida/landing/AuthRedirectModal.svelte';
+import HeroCarousel from '$lib/sida/landing/HeroCarousel.svelte';
+import HeroCopyRegion from '$lib/sida/landing/HeroCopyRegion.svelte';
+import HeroMedia from '$lib/sida/landing/HeroMedia.svelte';
+import type { LandingContent, HeroMedia as HeroMediaData } from '$lib/sida/landing/content/types';
+import { smokeCases } from './catalogSmokeCases';
+
+const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
+
+function makeHeroMedia(mode: 'image' | 'carousel' = 'image'): HeroMediaData {
+	const image = { src: '/media/hero.jpg', alt: 'Acme hero' };
+	if (mode === 'carousel') {
+		return {
+			mode: 'carousel',
+			aspect: 'aspect-[4/3] md:aspect-[16/10]',
+			slides: [
+				{
+					id: 'one',
+					heading: 'Slide one',
+					copy: 'First slide copy',
+					media: image
+				},
+				{
+					id: 'two',
+					heading: 'Slide two',
+					copy: 'Second slide copy',
+					media: image
+				}
+			]
+		};
+	}
+	return { mode: 'image', image };
+}
+
+function makeContent(mode: 'image' | 'carousel' = 'image'): LandingContent {
+	return {
+		product: 'acme',
+		name: 'Acme',
+		monogram: 'A',
+		brand: 'Acme, a YOUreka product',
+		byline: 'by YOUreka',
+		accentClass: 'sida-product-payique',
+		nav: {
+			destinations: [
+				{ id: 'about', label: 'About' },
+				{ id: 'services', label: 'Services' }
+			],
+			extra: [{ label: 'Feature', href: '#feature' }],
+			signIn: { label: 'Sign in', href: '/?launch=acme', variant: 'ghost' },
+			getStarted: { label: 'Get started', href: '/?launch=acme', variant: 'primary' }
+		},
+		hero: {
+			title: 'Hero title',
+			description: 'Hero description',
+			primaryCta: { label: 'Get started', href: '/landing/acme/start', variant: 'primary' },
+			secondaryCta: { label: 'Contact', href: '#contact', variant: 'secondary' },
+			media: makeHeroMedia(mode)
+		},
+		trust: {
+			items: [{ value: '24', label: 'Teams using Acme', asOf: 'As of 2026' }]
+		},
+		pages: [
+			{
+				id: 'about',
+				label: 'About',
+				title: 'About Acme',
+				description: 'How Acme works.',
+				body: ['Acme keeps work in one place.']
+			}
+		],
+		footer: {
+			columns: [
+				{
+					title: 'Product',
+					links: [
+						{ label: 'About', href: '/landing/acme/about' },
+						{ label: 'Feature', href: '/landing/acme#feature' }
+					]
+				}
+			]
+		}
+	};
+}
+
+function ssr(component: any, props?: Record<string, unknown>) {
+	const options: any = props ? { props } : {};
+	const result = render(component, options);
+	expect(typeof result.body).toBe('string');
+	expect(result.body.length).toBeGreaterThan(0);
+	return result;
+}
+
+describe('landing component SSR renders', () => {
+	it('MediaCopy renders on the server', () => {
+		const { body } = ssr(MediaCopy, {
+			id: 'media-copy',
+			mediaPosition: 'left',
+			copy: html('<p>Copy region</p>'),
+			media: html('<img src="/x.jpg" alt="Media region" />')
+		});
+		expect(body).toContain('data-media-position="left"');
+		expect(body).toContain('Copy region');
+		expect(body).toContain('Media region');
+	});
+
+	it('LandingFeatureSplit renders media snippet on the server without recursion', () => {
+		const { body } = ssr(LandingFeatureSplit, {
+			id: 'feature',
+			eyebrow: 'Why Acme',
+			title: 'One place for every task',
+			body: 'Plan and finish work without switching tools.',
+			bullets: ['Shared workspace', 'Trusted status'],
+			action: { label: 'Explore services', href: '/landing/acme/services' },
+			media: html('<img src="/feature.jpg" alt="Feature visual" />')
+		});
+		expect(body).toContain('id="feature"');
+		expect(body).toContain('data-media-position="left"');
+		expect(body).toContain('Why Acme');
+		expect(body).toContain('Feature visual');
+		expect(body).toContain('Explore services');
+	});
+
+	it('LandingFeatureSplit renders without a media snippet on the server', () => {
+		const { body } = ssr(LandingFeatureSplit, { title: 'Feature only' });
+		expect(body).toContain('Feature only');
+	});
+
+	it('LandingHero image variant renders on the server', () => {
+		const { body } = ssr(LandingHero, {
+			content: makeContent('image'),
+			id: 'hero',
+			mediaPosition: 'left'
+		});
+		expect(body).toContain('id="hero"');
+		expect(body).toContain('data-media-position="left"');
+		expect(body).toContain('Hero title');
+	});
+
+	it('LandingHero carousel variant renders on the server', () => {
+		const { body } = ssr(LandingHero, {
+			content: makeContent('carousel'),
+			id: 'hero-carousel'
+		});
+		expect(body).toContain('id="hero-carousel"');
+		expect(body).toContain('Slide one');
+	});
+
+	it('LandingShell renders children and footer on the server', () => {
+		const { body } = ssr(LandingShell, {
+			content: makeContent(),
+			children: html('<p id="page">Short page</p>')
+		});
+		expect(body).toContain('data-landing-shell');
+		expect(body).toContain('Short page');
+		expect(body).toContain('<footer');
+	});
+
+	it('LandingNav renders route and anchor links on the server', () => {
+		const { body } = ssr(LandingNav, { content: makeContent() });
+		expect(body).toContain('href="/landing/acme/about"');
+		expect(body).toContain('href="#feature"');
+	});
+
+	it('LandingMobileNav renders on the server', () => {
+		const { body } = ssr(LandingMobileNav, { content: makeContent(), open: true });
+		expect(body).toContain('About');
+	});
+
+	it('TrustStrip renders id and metrics on the server', () => {
+		const { body } = ssr(TrustStrip, {
+			id: 'trust',
+			product: 'Acme',
+			items: [{ value: '24', label: 'Teams using Acme' }]
+		});
+		expect(body).toContain('id="trust"');
+		expect(body).toContain('24');
+	});
+
+	it('PublicFooter renders links on the server', () => {
+		const { body } = ssr(PublicFooter, { content: makeContent() });
+		expect(body).toContain('<footer');
+		expect(body).toContain('href="/landing/acme#feature"');
+	});
+
+	it('HeroMedia structured media renders on the server', () => {
+		const { body } = ssr(HeroMedia, {
+			media: { mode: 'image', image: { src: '/hero.jpg', alt: 'Hero alt' } }
+		});
+		expect(body).toContain('Hero alt');
+	});
+
+	it('HeroMedia arbitrary children snippet renders on the server', () => {
+		const { body } = ssr(HeroMedia, {
+			children: html('<iframe src="https://example.com/embed" title="Tour"></iframe>')
+		});
+		expect(body).toContain('https://example.com/embed');
+	});
+
+	it('HeroCarousel renders on the server', () => {
+		const { body } = ssr(HeroCarousel, { media: makeHeroMedia('carousel') });
+		expect(body).toContain('Product highlights');
+	});
+
+	it('HeroCopyRegion renders on the server', () => {
+		const { body } = ssr(HeroCopyRegion, {
+			heading: 'Hero heading',
+			description: 'Hero description',
+			primaryCta: { label: 'Start', href: '/start', variant: 'primary' }
+		});
+		expect(body).toContain('Hero heading');
+	});
+
+	it('PublicPage renders on the server', () => {
+		const { body } = ssr(PublicPage, { page: makeContent().pages[0] });
+		expect(body).toContain('About Acme');
+	});
+
+	it('PublicWorkspace renders on the server', () => {
+		const { body } = ssr(PublicWorkspace, {
+			title: 'Workspace',
+			description: 'Description',
+			children: html('<p>Workspace body</p>')
+		});
+		expect(body).toContain('Workspace body');
+	});
+
+	it('SupportFab renders on the server', () => {
+		const { body } = ssr(SupportFab, { name: 'Acme' });
+		expect(body).toContain('Open support');
+	});
+
+	it('AuthRedirectModal renders without throwing on the server', () => {
+		expect(() => render(AuthRedirectModal, { props: { content: makeContent() } })).not.toThrow();
+	});
+});
+
+describe('catalog component SSR smoke', () => {
+	for (const [name, Component, props] of smokeCases) {
+		it(`${name} SSR renders with default/minimal props`, () => {
+			const result = render(Component, props ? { props } : {});
+			expect(typeof result.body).toBe('string');
+			expect(result.body.length).toBeGreaterThan(0);
+		});
+	}
+});

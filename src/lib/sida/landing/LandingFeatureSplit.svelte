@@ -34,7 +34,7 @@
 		mediaPosition = 'left',
 		id,
 		class: klass = '',
-		media
+		media: mediaSnippet
 	}: Props = $props();
 </script>
 
@@ -68,6 +68,6 @@
 		</div>
 	{/snippet}
 	{#snippet media()}
-		{@render media?.()}
+		{@render mediaSnippet?.()}
 	{/snippet}
 </MediaCopy>
