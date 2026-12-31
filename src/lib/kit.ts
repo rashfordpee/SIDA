@@ -18,6 +18,8 @@ export { default as BookAppointment } from './sida/workflows/BookAppointment.sve
 // ── Landing ───────────────────────────────────────────────────────────────
 export { default as LandingShell } from './sida/landing/LandingShell.svelte';
 export { default as LandingHero } from './sida/landing/LandingHero.svelte';
+export { default as MediaCopy } from './sida/landing/MediaCopy.svelte';
+export { default as LandingFeatureSplit } from './sida/landing/LandingFeatureSplit.svelte';
 export { default as LandingNav } from './sida/landing/LandingNav.svelte';
 export { default as LandingMobileNav } from './sida/landing/LandingMobileNav.svelte';
 export { default as PublicFooter } from './sida/landing/PublicFooter.svelte';

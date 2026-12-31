@@ -3,6 +3,7 @@
 	import SearchField from '$lib/sida/components/SearchField.svelte';
 	import Status from '$lib/sida/components/Status.svelte';
 	import EmptyState from '$lib/sida/components/EmptyState.svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 
 	export interface AppointmentRow {
 		id: string;
@@ -39,6 +40,7 @@
 </script>
 
 <div class="flex flex-col gap-5">
+	<BackNavigation parent="Home" href="/" />
 	<SearchField bind:value={query} placeholder="Search appointments" />
 	{#if filtered.length === 0}
 		<EmptyState

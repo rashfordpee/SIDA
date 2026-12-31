@@ -5,10 +5,12 @@
 		items: TrustItem[];
 		/** Product name for the rail's accessible name, e.g. "Acme key figures". */
 		product?: string;
+		/** Optional anchor id applied to the root section. */
+		id?: string;
 		class?: string;
 	}
 
-	let { items, product = '', class: klass = '' }: Props = $props();
+	let { items, product = '', id, class: klass = '' }: Props = $props();
 </script>
 
 <!--
@@ -18,7 +20,7 @@
 	shadows, no icons circles, no autoplay. Values are data-driven and must be
 	verified (placeholders like "—" until real figures exist).
 -->
-<section data-trust-strip class="{klass}">
+<section {id} data-trust-strip class="{klass}">
 	<div class="mx-auto w-full max-w-[76rem] px-gutter pt-4 pb-6 md:px-8 md:pt-5 md:pb-6">
 		<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-panel p-3 lg:rounded-[var(--sida-radius-sm)] lg:p-0">
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -43,11 +45,13 @@
 
 						<span class="flex flex-col items-center gap-1">
 							{#if item.value}
-								<span class="text-base font-semibold leading-none text-ink">{item.value}</span>
+								<span class="text-xl font-bold leading-none tracking-tight text-ink md:text-2xl"
+									>{item.value}</span
+								>
 							{/if}
-							<span class="text-sm text-ink-secondary">{item.label}</span>
+							<span class="text-sm font-medium text-ink-secondary">{item.label}</span>
 							{#if item.asOf}
-								<span class="text-xs text-ink-tertiary">{item.asOf}</span>
+								<span class="text-xs text-ink-secondary">{item.asOf}</span>
 							{/if}
 						</span>
 					</li>

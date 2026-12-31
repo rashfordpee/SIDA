@@ -3,13 +3,17 @@
 	import HeroMedia from './HeroMedia.svelte';
 	import HeroCarousel from './HeroCarousel.svelte';
 	import HeroCopyRegion from './HeroCopyRegion.svelte';
-	import HeroStage from './HeroStage.svelte';
+	import MediaCopy from './MediaCopy.svelte';
 
 	interface Props {
 		content: LandingContent;
+		/** Which side the media sits on at desktop width. */
+		mediaPosition?: 'left' | 'right';
+		/** Optional anchor id for the hero section (defaults to the legacy `top`). */
+		id?: string;
 	}
 
-	let { content }: Props = $props();
+	let { content, mediaPosition = 'right', id = 'top' }: Props = $props();
 
 	const carousel = $derived(
 		content.hero.media.mode === 'carousel' && (content.hero.media.slides?.length ?? 0) > 0
@@ -17,17 +21,24 @@
 </script>
 
 {#if carousel}
-	<section id="top" class="flex flex-1 flex-col">
+	<section id={id} class="flex flex-1 flex-col">
 		<div class="m-auto w-full max-w-[76rem] px-gutter pt-8 pb-6 md:px-8 md:pt-12 md:pb-9 lg:pt-16">
 			<HeroCarousel
 				media={content.hero.media}
 				mobileMediaPosition={content.hero.mobileMediaPosition}
 				copyPosition={content.hero.copyPosition}
+				{mediaPosition}
 			/>
 		</div>
 	</section>
 {:else}
-	<HeroStage copyPosition={content.hero.copyPosition}>
+	<MediaCopy
+		{id}
+		{mediaPosition}
+		class="hero-media-copy flex flex-1 flex-col {content.hero.copyPosition === 'lower'
+			? 'hero-media-copy-lower'
+			: ''}"
+	>
 		{#snippet media()}
 			<HeroMedia media={content.hero.media} />
 		{/snippet}
@@ -39,5 +50,5 @@
 				secondaryCta={content.hero.secondaryCta}
 			/>
 		{/snippet}
-	</HeroStage>
+	</MediaCopy>
 {/if}

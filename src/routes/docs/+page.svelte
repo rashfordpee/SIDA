@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, Compass, LayoutDashboard } from '@lucide/svelte';
+	import { ArrowRight, Compass, LayoutDashboard, Link2 } from '@lucide/svelte';
 	import CodeBlock from './CodeBlock.svelte';
 	import SearchField from '$lib/sida/components/SearchField.svelte';
 	import Table from '$lib/sida/components/Table.svelte';
@@ -17,7 +17,7 @@
 	const componentCount = allComponents.length;
 	const version = pkg.version;
 	const bugfixCount = 11;
-	const testCount = 141;
+	const testCount = 152;
 
 	let filter = $state('');
 	const filterTerm = $derived(filter.trim().toLowerCase());
@@ -303,6 +303,18 @@
 				</span>
 				<span class="text-xs leading-relaxed text-ink-secondary">
 					The Shell contract and kit entry points.
+				</span>
+			</a>
+			<a
+				href="/docs/landing-seo"
+				class="flex flex-col gap-2 rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4 transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+			>
+				<span class="flex items-center gap-2 text-sm font-semibold text-ink">
+					<Link2 class="size-4 shrink-0 text-accent-text" aria-hidden="true" />
+					Landing deep linking &amp; SEO recipe
+				</span>
+				<span class="text-xs leading-relaxed text-ink-secondary">
+					Routes, anchors, metadata, sitemap, and media for landing pages.
 				</span>
 			</a>
 		</div>

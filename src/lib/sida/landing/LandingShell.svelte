@@ -16,11 +16,13 @@
 	let mobileOpen = $state(false);
 </script>
 
-<LandingNav {content} onmenu={() => (mobileOpen = true)} />
-<LandingMobileNav {content} bind:open={mobileOpen} />
+<div data-landing-shell class="flex min-h-screen flex-col">
+	<LandingNav {content} onmenu={() => (mobileOpen = true)} />
+	<LandingMobileNav {content} bind:open={mobileOpen} />
 
-<main class="flex flex-1 flex-col">{@render children()}</main>
+	<main class="flex flex-1 flex-col">{@render children()}</main>
 
-<PublicFooter {content} />
+	<PublicFooter {content} />
 
-<AuthRedirectModal {content} />
+	<AuthRedirectModal {content} />
+</div>

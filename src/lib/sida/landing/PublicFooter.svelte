@@ -19,12 +19,15 @@
 				<span>&copy; 2026 YOUreka</span>
 			</p>
 
-			<ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
-				{#each allLinks as link (link.href + link.label)}
-					<li>
+			<ul class="flex flex-wrap items-center gap-x-4 gap-y-2">
+				{#each allLinks as link, index (link.href + link.label)}
+					<li class="flex items-center gap-4">
+						{#if index > 0}
+							<span aria-hidden="true" class="h-4 w-px bg-line-subtle"></span>
+						{/if}
 						<a
 							href={link.href}
-							class="inline-block py-1 text-sm text-ink-secondary transition hover:text-ink"
+							class="inline-block py-1 text-sm text-ink-secondary underline-offset-4 transition hover:text-ink hover:underline"
 						>
 							{link.label}
 						</a>

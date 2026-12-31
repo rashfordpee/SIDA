@@ -2,6 +2,7 @@
 	import Table, { type TableColumn } from '$lib/sida/components/Table.svelte';
 	import SearchField from '$lib/sida/components/SearchField.svelte';
 	import EmptyState from '$lib/sida/components/EmptyState.svelte';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 
 	export interface PatientRow {
 		id: string;
@@ -32,6 +33,7 @@
 </script>
 
 <div class="flex flex-col gap-2">
+	<BackNavigation parent="Home" href="/" />
 	<SearchField bind:value={query} placeholder="Search patients" />
 	{#if filtered.length === 0}
 		<EmptyState

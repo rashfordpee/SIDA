@@ -26,7 +26,7 @@
 				href={link.href}
 				onclick={() => (open = false)}
 				aria-current={active ? 'page' : undefined}
-				class="rounded-[var(--sida-radius-sm)] px-3 py-2.5 text-base font-medium text-ink transition hover:bg-elevated {active ? 'bg-elevated' : ''}"
+				class="rounded-[var(--sida-radius-xs)] px-3 py-2.5 text-base font-medium text-ink transition hover:bg-elevated {active ? 'bg-elevated' : ''}"
 			>
 				{link.label}
 			</a>

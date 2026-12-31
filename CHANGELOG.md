@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-31
+
+### Added
+
+- `MediaCopy` landing primitive with `mediaPosition` (default `'right'`), optional `id`, and arbitrary `media`/`copy` snippets.
+- `LandingFeatureSplit` — defined inverted composition of `MediaCopy`, defaulting to media on the left.
+- `LandingHero`: `mediaPosition` (default `'right'`) and optional `id` props.
+- `TrustStrip`: optional `id` anchor on the root section.
+- `HeroMedia`: optional `children` snippet for arbitrary media such as `<video>` or a YouTube `<iframe>` (additive).
+- Docs: Landing deep linking & SEO recipe covering routes, anchors, route metadata, sitemap, robots.txt, and media slots.
+
+### Changed
+
+- TrustStrip metric value and sub-copy legibility strengthened with token-based type classes.
+- PublicFooter: dividers between links and hover underline on links.
+- LandingShell: short pages push the footer to the viewport bottom with a flex column and `min-height: 100vh` wrapper; footer stays in normal document flow.
+- Landing nav active container radius set to 4px (bespoke `LandingNav`/`LandingMobileNav` styling; `NavItem` unchanged).
+
+### Fixed
+
+- Inner landing and demo pages now include `BackNavigation`.
+
 ## [0.6.1] - 2026-12-30
 
 ### Fixed

@@ -86,4 +86,14 @@
 			</p>
 		</div>
 	</section>
+
+	<p class="mt-6 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+		Landing routes, metadata, anchors, and media:
+		<a
+			href="/docs/landing-seo"
+			class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+		>
+			Landing deep linking &amp; SEO recipe
+		</a>.
+	</p>
 </div>

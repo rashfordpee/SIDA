@@ -8,13 +8,21 @@
 		mobileMediaPosition?: MobileMediaPosition;
 		/** vertical anchor of the copy column on desktop (mobile stacks) */
 		copyPosition?: CopyPosition;
+		/** Which side the carousel sits on at desktop width. */
+		mediaPosition?: 'left' | 'right';
 	}
 
-	let { media, mobileMediaPosition = 'after-copy', copyPosition = 'center' }: Props = $props();
+	let {
+		media,
+		mobileMediaPosition = 'after-copy',
+		copyPosition = 'center',
+		mediaPosition = 'right'
+	}: Props = $props();
 
 	const lower = $derived(copyPosition === 'lower');
 
 	const mediaFirst = $derived(mobileMediaPosition === 'before-copy');
+	const mediaLeft = $derived(mediaPosition === 'left');
 	const slides = $derived(media.slides ?? []);
 	const aspect = $derived(media.aspect ?? 'aspect-[4/3] md:aspect-[16/10]');
 	const intervalMs = 7000;
@@ -31,7 +39,7 @@
 <div
 	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] {lower ? 'lg:items-end' : 'lg:items-center'} lg:gap-12 {lower ? 'lg:pb-16' : ''}"
 >
-	<div class="{mediaFirst ? 'order-2 mt-8 lg:order-none lg:mt-0' : 'order-1 lg:order-none'}">
+	<div class="{mediaFirst ? 'order-2 mt-8' : 'order-1'} lg:mt-0 {mediaLeft ? 'lg:order-2' : 'lg:order-1'}">
 		{#if slide}
 			<HeroCopyRegion
 				heading={slide.heading}
@@ -41,7 +49,7 @@
 		{/if}
 	</div>
 
-	<div class="{mediaFirst ? 'order-1 lg:order-none' : 'order-2 mt-8 lg:order-none lg:mt-0'}">
+	<div class="{mediaFirst ? 'order-1' : 'order-2 mt-8'} lg:mt-0 {mediaLeft ? 'lg:order-1' : 'lg:order-2'}">
 		<Carousel {slides} {intervalMs} {aspect} ariaLabel="Product highlights" bind:index>
 			{#snippet children(item, i)}
 				{#if broken[item.id]}

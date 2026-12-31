@@ -4,6 +4,7 @@
 	import Status from '$lib/sida/components/Status.svelte';
 	import EmptyState from '$lib/sida/components/EmptyState.svelte';
 	import { formatNaira } from '$lib/sida/config/format';
+	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 
 	export interface TransactionRow {
 		id: string;
@@ -52,6 +53,7 @@
 </script>
 
 <div class="flex flex-col gap-5">
+	<BackNavigation parent="Home" href="/" />
 	<SearchField bind:value={query} class="flex-1" placeholder="Search transactions" />
 	{#if sorted.length === 0}
 		<EmptyState
