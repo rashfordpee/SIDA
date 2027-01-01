@@ -64,44 +64,46 @@
 </script>
 
 {#if variant === 'horizontal'}
-	<article class="group flex w-full flex-col overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas shadow-sm transition hover:shadow-md @md:flex-row {klass}">
-		{#if image}
-			<div class="aspect-[16/9] overflow-hidden bg-panel @md:aspect-auto @md:w-2/5 @md:self-stretch">
-				<img
-					src={image}
-					{alt}
-					loading="lazy"
-					class="h-full w-full object-cover transition duration-slow group-hover:scale-[1.02]"
-				/>
-			</div>
-		{/if}
-		<div class="flex flex-1 flex-col gap-2 p-5">
-			{#if eyebrow}<p class="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}
-			{#if title}<h3 class="min-w-0 break-words text-lg font-semibold leading-snug text-ink">{title}</h3>{/if}
-			{#if children}
-				{@render children()}
-			{:else}
-				{#if description}<p class="line-clamp-3 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
-				{#if meta || actionLabel}
-					<div class="mt-auto flex items-center justify-between gap-3 pt-2">
-						{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
-						{#if actionLabel}
-							<button
-								type="button"
-								onclick={onAction}
-								class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
-							>
-								{actionLabel}
-								{#if external}
-									<ArrowUpRight class="size-3.5" aria-hidden="true" />
-								{:else}
-									<ChevronRight class="size-3.5" aria-hidden="true" />
-								{/if}
-							</button>
-						{/if}
-					</div>
-				{/if}
+	<article class="@container group flex w-full flex-col overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-canvas shadow-sm transition hover:shadow-md {klass}">
+		<div class="flex w-full flex-col @md:flex-row">
+			{#if image}
+				<div class="aspect-[16/9] overflow-hidden bg-panel @md:aspect-auto @md:w-2/5 @md:self-stretch">
+					<img
+						src={image}
+						{alt}
+						loading="lazy"
+						class="h-full w-full object-cover transition duration-slow group-hover:scale-[1.02]"
+					/>
+				</div>
 			{/if}
+			<div class="flex flex-1 flex-col gap-2 p-5">
+				{#if eyebrow}<p class="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</p>{/if}
+				{#if title}<h3 class="min-w-0 break-words text-lg font-semibold leading-snug text-ink">{title}</h3>{/if}
+				{#if children}
+					{@render children()}
+				{:else}
+					{#if description}<p class="line-clamp-3 min-w-0 break-words text-sm leading-relaxed text-ink-secondary">{description}</p>{/if}
+					{#if meta || actionLabel}
+						<div class="mt-auto flex items-center justify-between gap-3 pt-2">
+							{#if meta}<span class="min-w-0 break-words text-xs text-ink-tertiary">{meta}</span>{/if}
+							{#if actionLabel}
+								<button
+									type="button"
+									onclick={onAction}
+									class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-text transition hover:text-accent active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+								>
+									{actionLabel}
+									{#if external}
+										<ArrowUpRight class="size-3.5" aria-hidden="true" />
+									{:else}
+										<ChevronRight class="size-3.5" aria-hidden="true" />
+									{/if}
+								</button>
+							{/if}
+						</div>
+					{/if}
+				{/if}
+			</div>
 		</div>
 	</article>
 {:else}

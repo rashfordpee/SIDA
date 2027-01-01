@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Menu` stays inside viewport edges on mobile, narrows on very narrow screens, and reacts to visual viewport changes.
 - `Dialog` close button optically aligns with content padding on desktop and mobile.
 - `ConfirmDialog` footer buttons match SIDA Button text alignment and layout.
+- `Card` horizontal variant now works standalone (the container context was missing).
 
 ## [0.7.0] - 2026-12-31
 

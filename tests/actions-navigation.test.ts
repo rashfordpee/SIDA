@@ -219,7 +219,13 @@ describe('Card', () => {
 				children: snippet('<p data-testid="body">Custom body</p>')
 			}
 		});
-		expect(container.querySelector('article')!.className).toContain('@md:flex-row');
+		const article = container.querySelector('article')!;
+		expect(article.className).toContain('@container');
+		const layout = article.firstElementChild as HTMLElement;
+		expect(layout.className).toContain('flex-col');
+		expect(layout.className).toContain('@md:flex-row');
+		expect(layout.querySelector('img')).toBeTruthy();
+		expect(layout.querySelector('[data-testid="body"]')).toBeTruthy();
 		expect(container.querySelector('[data-testid="body"]')).toBeTruthy();
 		expect(container.textContent).not.toContain('Hidden description');
 		expect(container.querySelector('button')).toBeNull();
