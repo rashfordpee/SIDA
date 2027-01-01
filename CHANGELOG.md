@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Carousel` autoplay is gated only by `prefers-reduced-motion` (mobile autoplay restored); the pause/play control shows wherever autoplay runs.
 - Active/pressed states applied consistently across catalog interactive components: `IconButton` (all variants), `Accordion`, `BackNavigation`, `Breadcrumb`, `Card`, `Carousel` indicators, `Chip`, `CommandComposer`, `ConfirmDialog`, `ContextControl`, `Dialog`, `Drawer`, `EmptyState`, `EntityRow`, `FloatingInput` hint buttons, `Hyperlink`, `InfoNETCard`, `InlineError`, `KeyValue`, `List`, `Marquee`, `Menu`, `NavItem`, `NotFound`, `PageError`, `Pagination`, `ReviewSummary`, `SearchField` clear, `SegmentedControl`, `Select`, `Table`, `Tabs`, `TextArea` hint buttons, and `Toast` actions/close.
 - `Chip` selected state is borderless; unselected chips keep their border.
+- `Card` horizontal variant image uses `object-contain` (fits the container); vertical variant unchanged.
 
 ### Fixed
 

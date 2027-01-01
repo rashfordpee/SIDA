@@ -72,7 +72,7 @@
 						src={image}
 						{alt}
 						loading="lazy"
-						class="h-full w-full object-cover transition duration-slow group-hover:scale-[1.02]"
+						class="h-full w-full object-contain"
 					/>
 				</div>
 			{/if}

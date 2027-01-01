@@ -21,15 +21,17 @@
 
 	<div class="flex flex-col gap-3">
 		<h3 class="text-sm font-semibold text-ink">Horizontal variant</h3>
-		<Card
-			variant="horizontal"
-			image={cardImage}
-			alt="Unical identity hero illustration"
-			eyebrow="Guide"
-			title="Horizontal card"
-			description="Media sits beside the copy on wide cards and stacks on narrow ones."
-			meta="6 min read"
-			actionLabel="Read more"
-		/>
+		<div class="max-w-lg">
+			<Card
+				variant="horizontal"
+				image={cardImage}
+				alt="Unical identity hero illustration"
+				eyebrow="Guide"
+				title="Horizontal card"
+				description="Media sits beside the copy on wide cards and stacks on narrow ones."
+				meta="6 min read"
+				actionLabel="Read more"
+			/>
+		</div>
 	</div>
 </div>

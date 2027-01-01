@@ -203,6 +203,7 @@ describe('Card', () => {
 		expect(container.textContent).toContain('Title');
 		expect(container.textContent).toContain('Description');
 		expect(container.querySelector('img')?.getAttribute('style')).toContain('object-position: 30% 40%');
+		expect(container.querySelector('img')?.className).toContain('object-cover');
 		const btn = container.querySelector('button')!;
 		await fireEvent.click(btn);
 		expect(onAction).toHaveBeenCalled();
@@ -224,7 +225,9 @@ describe('Card', () => {
 		const layout = article.firstElementChild as HTMLElement;
 		expect(layout.className).toContain('flex-col');
 		expect(layout.className).toContain('@md:flex-row');
-		expect(layout.querySelector('img')).toBeTruthy();
+		const img = layout.querySelector('img')!;
+		expect(img.className).toContain('object-contain');
+		expect(img.className).not.toContain('object-cover');
 		expect(layout.querySelector('[data-testid="body"]')).toBeTruthy();
 		expect(container.querySelector('[data-testid="body"]')).toBeTruthy();
 		expect(container.textContent).not.toContain('Hidden description');
