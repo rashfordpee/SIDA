@@ -477,7 +477,8 @@
 		{
 			eyebrow: 'Hero',
 			title: 'Carousel hero',
-			description: 'LandingHero carousel with per-slide copy and media; UNICAL displays the media-left flip.',
+			description:
+				'LandingHero carousel with per-slide copy and media: autoplay runs on all devices except prefers-reduced-motion, hover pauses on desktop, touch supports hold-to-pause and tap-toggle, the pause/play control is available wherever autoplay runs, and playback pauses while a video or iframe slide is active.',
 			href: '/landing/unical',
 			linkLabel: 'Open UNICAL IDID'
 		},

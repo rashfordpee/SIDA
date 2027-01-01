@@ -6,6 +6,8 @@
 
 <script lang="ts" generics="T extends CarouselSlide">
 	import { onMount, type Snippet } from 'svelte';
+	import { Pause, Play } from '@lucide/svelte';
+	import IconButton from './IconButton.svelte';
 
 	interface Props {
 		/** peer visuals to rotate (three to six); position reads from the top bars */
@@ -34,42 +36,120 @@
 		class: klass = ''
 	}: Props = $props();
 
-	let paused = $state(false);
+	let hoverCapable = $state(false);
 	let reduced = $state(false);
+	let hoverPaused = $state(false);
+	let focusPaused = $state(false);
+	let dragging = $state(false);
+	let holdPaused = $state(false);
+	let manualPaused = $state(false);
+	let documentHidden = $state(false);
+	let activeMedia = $state<'image' | 'video' | 'iframe'>('image');
+	let videoPlaying = $state(false);
 	let elapsedMs = $state(0);
 	let fill = $state(0);
-	let region: HTMLElement;
+	let timerRestart = $state(0);
+	let region = $state<HTMLElement>();
 
-	/* ── drag state ── */
+	/* ── pointer / drag state ── */
 	let dragX = $state(0);
-	let dragging = $state(false);
-	let startX = $state(0);
+	let startX = 0;
+	let pointerActive = false;
+	let pointerId: number | null = null;
+	let suppressClickUntil = 0;
+	let holdTimer: ReturnType<typeof setTimeout> | null = null;
+	let holdTriggered = false;
 	const DRAG_THRESHOLD = 50;
+	const MOVE_THRESHOLD = 4;
+	const HOLD_DELAY = 270;
 
 	onMount(() => {
-		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-		reduced = mq.matches;
-		const onChange = () => (reduced = mq.matches);
-		mq.addEventListener('change', onChange);
-		return () => mq.removeEventListener('change', onChange);
+		const hoverMq = window.matchMedia('(hover: hover)');
+		hoverCapable = hoverMq.matches;
+		const onHoverChange = () => (hoverCapable = hoverMq.matches);
+		hoverMq.addEventListener('change', onHoverChange);
+
+		const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+		reduced = reducedMq.matches;
+		const onReducedChange = () => (reduced = reducedMq.matches);
+		reducedMq.addEventListener('change', onReducedChange);
+
+		documentHidden = document.hidden;
+		const onVisibility = () => (documentHidden = document.hidden);
+		document.addEventListener('visibilitychange', onVisibility);
+
+		return () => {
+			hoverMq.removeEventListener('change', onHoverChange);
+			reducedMq.removeEventListener('change', onReducedChange);
+			document.removeEventListener('visibilitychange', onVisibility);
+			if (holdTimer !== null) clearTimeout(holdTimer);
+		};
 	});
 
+	const autoplayAvailable = $derived(!reduced && slides.length > 1);
+	const mediaBlocked = $derived(
+		activeMedia === 'iframe' || (activeMedia === 'video' && videoPlaying)
+	);
+	const autoplayRunning = $derived(
+		autoplayAvailable &&
+			!manualPaused &&
+			!hoverPaused &&
+			!focusPaused &&
+			!dragging &&
+			!holdPaused &&
+			!mediaBlocked &&
+			!documentHidden
+	);
 	const currentFill = $derived(reduced ? 1 : fill);
+
+	/* ── active slide media detection ── */
+	$effect(() => {
+		if (!region) return;
+		if (slides.length === 0) {
+			activeMedia = 'image';
+			videoPlaying = false;
+			return;
+		}
+		const activeSlide = region.querySelector<HTMLElement>(`[data-carousel-slide="${index}"]`);
+		const video = activeSlide?.querySelector('video') ?? null;
+		const iframe = activeSlide?.querySelector('iframe') ?? null;
+		activeMedia = iframe ? 'iframe' : video ? 'video' : 'image';
+		videoPlaying = video ? !video.paused && !video.ended : false;
+		if (!video) return;
+
+		const onPlay = () => (videoPlaying = true);
+		const onPause = () => (videoPlaying = false);
+		const onEnded = () => (videoPlaying = false);
+		video.addEventListener('play', onPlay);
+		video.addEventListener('pause', onPause);
+		video.addEventListener('ended', onEnded);
+		return () => {
+			video.removeEventListener('play', onPlay);
+			video.removeEventListener('pause', onPause);
+			video.removeEventListener('ended', onEnded);
+		};
+	});
 
 	/* ── autoplay ── */
 	$effect(() => {
-		if (reduced || paused || slides.length < 2) return;
+		void timerRestart;
+		const running = autoplayRunning;
+		const interval = intervalMs;
+		if (!running) return;
 		elapsedMs = 0;
 		fill = 0;
+		let elapsed = 0;
 		let last = performance.now();
 		let raf: number;
 		const tick = (now: number) => {
-			const dt = now - last;
+			const dt = Math.max(0, now - last);
 			last = now;
-			elapsedMs += dt;
-			fill = Math.min(elapsedMs / intervalMs, 1);
-			if (elapsedMs >= intervalMs) {
+			elapsed += dt;
+			elapsedMs = Math.min(elapsed, interval);
+			fill = Math.min(elapsed / interval, 1);
+			if (elapsed >= interval) {
 				go(index + 1);
+				return;
 			}
 			raf = requestAnimationFrame(tick);
 		};
@@ -77,11 +157,47 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
+	function resetTimer() {
+		elapsedMs = 0;
+		fill = 0;
+		timerRestart += 1;
+	}
+
 	function go(i: number) {
 		if (slides.length === 0) return;
 		index = ((i % slides.length) + slides.length) % slides.length;
-		elapsedMs = 0;
-		fill = 0;
+		resetTimer();
+	}
+
+	function toggleManualPause() {
+		if (!autoplayAvailable) return;
+		manualPaused = !manualPaused;
+	}
+
+	function isInteractiveTarget(target: EventTarget | null) {
+		return (
+			target instanceof Element &&
+			!!target.closest(
+				'a, button, input, select, textarea, video, iframe, [role="button"], [role="link"], [data-carousel-playback-control]'
+			)
+		);
+	}
+
+	function suppressNextClick() {
+		suppressClickUntil = performance.now() + 100;
+	}
+
+	function clearHoldTimer() {
+		if (holdTimer !== null) {
+			clearTimeout(holdTimer);
+			holdTimer = null;
+		}
+	}
+
+	function cancelHold() {
+		clearHoldTimer();
+		holdTriggered = false;
+		holdPaused = false;
 	}
 
 	/* ── keyboard ── */
@@ -96,36 +212,114 @@
 		}
 	}
 
-	function onFocusIn() {
-		if (region?.contains(document.activeElement)) paused = true;
+	function onFocusIn(e: FocusEvent) {
+		const target = e.target as Node | null;
+		if (!region?.contains(target)) return;
+		if (target instanceof Element && target.closest('[data-carousel-playback-control]')) return;
+		focusPaused = true;
 	}
 
 	function onFocusOut(e: FocusEvent) {
-		if (!region?.contains(e.relatedTarget as Node | null)) paused = false;
+		const next = e.relatedTarget as Node | null;
+		if (!region?.contains(next)) {
+			focusPaused = false;
+			return;
+		}
+		if (next instanceof Element && next.closest('[data-carousel-playback-control]')) {
+			focusPaused = false;
+		}
 	}
 
-	/* ── drag / swipe ── */
+	/* ── click / tap ── */
+	function onSlideClick(e: MouseEvent) {
+		if (
+			!autoplayAvailable ||
+			performance.now() < suppressClickUntil ||
+			isInteractiveTarget(e.target)
+		) {
+			return;
+		}
+		toggleManualPause();
+	}
+
+	/* ── pointer: tap, swipe, hold-to-pause ── */
 	function onPointerDown(e: PointerEvent) {
-		if (slides.length < 2) return;
+		if (slides.length < 2 || isInteractiveTarget(e.target)) return;
 		startX = e.clientX;
-		dragging = true;
+		pointerId = e.pointerId;
+		pointerActive = true;
+		dragging = false;
+		holdTriggered = false;
 		dragX = 0;
-		paused = true;
-		(e.target as HTMLElement).setPointerCapture(e.pointerId);
+		(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+		clearHoldTimer();
+		if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+			holdTimer = setTimeout(() => {
+				holdTimer = null;
+				if (pointerActive && !dragging) {
+					holdTriggered = true;
+					holdPaused = true;
+				}
+			}, HOLD_DELAY);
+		}
 	}
 
 	function onPointerMove(e: PointerEvent) {
-		if (!dragging) return;
-		dragX = e.clientX - startX;
+		if (!pointerActive) return;
+		const dx = e.clientX - startX;
+		if (!dragging && Math.abs(dx) > MOVE_THRESHOLD) {
+			dragging = true;
+			if (holdTriggered || holdPaused) cancelHold();
+			else clearHoldTimer();
+		}
+		if (dragging) dragX = dx;
 	}
 
-	function onPointerUp() {
-		if (!dragging) return;
+	function endPointer(e: PointerEvent, navigate: boolean) {
+		if (!pointerActive) return;
+		const wasDragging = dragging;
+		const wasHold = holdTriggered;
+		const dx = dragX;
+		pointerActive = false;
+		if (pointerId !== null) {
+			try {
+				(e.currentTarget as HTMLElement).releasePointerCapture?.(pointerId);
+			} catch {
+				/* pointer capture may already be released */
+			}
+			pointerId = null;
+		}
+		clearHoldTimer();
 		dragging = false;
-		if (dragX < -DRAG_THRESHOLD) go(index + 1);
-		else if (dragX > DRAG_THRESHOLD) go(index - 1);
 		dragX = 0;
-		paused = false;
+		holdTriggered = false;
+
+		if (wasHold) {
+			holdPaused = false;
+			suppressNextClick();
+			return;
+		}
+
+		if (wasDragging) {
+			suppressNextClick();
+			if (navigate && Math.abs(dx) > DRAG_THRESHOLD) {
+				go(index + (dx < 0 ? 1 : -1));
+			}
+			return;
+		}
+
+		if (navigate) {
+			suppressNextClick();
+			toggleManualPause();
+		}
+	}
+
+	function onPointerUp(e: PointerEvent) {
+		endPointer(e, true);
+	}
+
+	function onPointerCancel(e: PointerEvent) {
+		endPointer(e, false);
 	}
 </script>
 
@@ -134,13 +328,19 @@
 <div
 	bind:this={region}
 	class="relative select-none {klass}"
+	style="-webkit-touch-callout: none;"
+	data-autoplay={autoplayRunning ? 'running' : 'paused'}
 	role="region"
 	aria-roledescription="carousel"
 	aria-label={ariaLabel}
-	onmouseenter={() => (paused = true)}
-	onmouseleave={() => (paused = false)}
+	onmouseenter={() => {
+		if (hoverCapable) hoverPaused = true;
+	}}
+	onmouseleave={() => (hoverPaused = false)}
 >
 	<!-- slide viewport -->
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<div
 		class="overflow-hidden rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel {aspect}"
 		role="group"
@@ -149,10 +349,12 @@
 		onpointerdown={onPointerDown}
 		onpointermove={onPointerMove}
 		onpointerup={onPointerUp}
-		onpointercancel={onPointerUp}
+		onpointercancel={onPointerCancel}
+		onclick={onSlideClick}
 	>
 		{#each slides as slide, i (slide.id)}
 			<div
+				data-carousel-slide={i}
 				aria-hidden={i !== index}
 				class="absolute inset-0 transition-opacity duration-slow {i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}"
 				style:transform={i === index && dragging ? `translateX(${dragX * 0.25}px)` : undefined}
@@ -183,4 +385,22 @@
 			</div>
 		{/if}
 	</div>
+
+	{#if autoplayAvailable}
+		<div data-carousel-playback-control class="absolute bottom-3 right-3 z-30">
+			<IconButton
+				label={manualPaused ? 'Play slideshow' : 'Pause slideshow'}
+				variant="default"
+				size="medium"
+				class="border border-line-subtle bg-panel/90 shadow-sm backdrop-blur"
+				onclick={toggleManualPause}
+			>
+				{#if manualPaused}
+					<Play size={18} aria-hidden="true" />
+				{:else}
+					<Pause size={18} aria-hidden="true" />
+				{/if}
+			</IconButton>
+		</div>
+	{/if}
 </div>

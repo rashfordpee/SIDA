@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `HeroSlideMedia` union and `HeroIframe`: carousel slides accept image, video, and iframe media.
 - `LandingContent.logo` and logo rendering in `LandingNav` and `LandingMobileNav` with monogram fallback.
 - Live demo links and demo route registration fallback.
+- `Carousel` pause/play control (accessibility — WCAG 2.2.2).
+- `Carousel` hold-to-pause on touch and pen pointers.
 
 ### Changed
 
@@ -22,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `MediaCopy` media-left grid column swap also affects `LandingFeatureSplit`.
 - `PublicWorkspace` top padding and `PublicPage` section heading size are consumer-visible style changes.
 - 1School demo now uses a carousel hero with a YouTube slide; UNICAL IDID shows the media-left hero flip.
+- `Carousel` autoplay is gated only by `prefers-reduced-motion` (mobile autoplay restored); the pause/play control shows wherever autoplay runs.
 
 ### Fixed
 
@@ -30,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `PublicWorkspace` top padding reduced.
 - `PublicPage` section heading size reduced.
 - ClinIQx feature-split bullets removed.
+- `Carousel` no longer advances while the active slide is a video or iframe.
+- `Carousel` tap toggles autoplay instead of restarting the timer, and manual pause persists.
+- `Carousel` drag/swipe and keyboard navigation reset the timer; hold release does not override a manual pause.
 
 ## [0.7.0] - 2026-12-31
 
