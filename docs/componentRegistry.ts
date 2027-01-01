@@ -24,6 +24,12 @@ export interface ComponentDoc {
 	/** 'lab' = derived from an approved Lab candidate; 'organic' = pre-Lab
 	 *  primitive approved as-is, NOT Lab-derived */
 	origin?: 'lab' | 'organic';
+	/** Release status shown as a docs badge (e.g. beta). */
+	status?: 'beta';
+	/** Version the component was added; recent versions show a New badge. */
+	since?: string;
+	/** Version of the last significant update; set shows an Updated badge. */
+	updated?: string;
 }
 
 export interface Category {
@@ -863,6 +869,23 @@ meta['YrkaWorking'] = m('YrkaWorking', 'A "working on it" animation for AI waits
 	{ origin: 'lab' });
 
 /**
+ * Short demo set of component lifecycle metadata. Kept adjacent to the entries
+ * so the origin-literal shape used by guard-component-metadata stays intact.
+ */
+const componentMeta: Partial<
+	Record<string, Pick<ComponentDoc, 'status' | 'since' | 'updated'>>
+> = {
+	YrkaWorking: { status: 'beta', since: '0.7.0' },
+	Carousel: { updated: '0.7.0' },
+	NavItem: { updated: '0.5.0' },
+	Drawer: { updated: '0.7.0' }
+};
+
+for (const [id, extra] of Object.entries(componentMeta)) {
+	if (meta[id]) Object.assign(meta[id], extra);
+}
+
+/**
  * Auto-discover all production components from the filesystem.
  * LAZY glob: keys give the id list without loading any component module.
  * The live component is only imported on demand via getComponent().
@@ -923,6 +946,9 @@ export function getAllComponents(): ComponentDoc[] {
 			props: m?.props ?? [],
 			videoUrl: m?.videoUrl,
 			origin: m?.origin,
+			status: m?.status,
+			since: m?.since,
+			updated: m?.updated
 		};
 	});
 }
@@ -942,6 +968,9 @@ export function getComponentById(id: string): ComponentDoc | undefined {
 		props: m.props,
 		videoUrl: m.videoUrl,
 		origin: m.origin,
+		status: m.status,
+		since: m.since,
+		updated: m.updated
 	};
 }
 

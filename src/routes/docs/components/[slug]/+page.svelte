@@ -7,6 +7,7 @@
 	import Table from '$lib/sida/components/Table.svelte';
 	import type { TableColumn } from '$lib/sida/components/Table.svelte';
 	import CodeBlock from '../../CodeBlock.svelte';
+	import { componentBadges } from '../../componentBadges';
 	import LiveDemo from '../../LiveDemo.svelte';
 
 	interface ComponentLink {
@@ -54,6 +55,9 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<h1 class="text-2xl font-semibold tracking-tight text-ink">{comp.name}</h1>
 			<Pill tone="accent" size="sm" variant="subtle">{comp.category}</Pill>
+			{#each componentBadges(comp) as badge (badge.label)}
+				<Pill tone={badge.tone} size="sm" variant="subtle">{badge.label}</Pill>
+			{/each}
 		</div>
 		<p class="text-sm leading-relaxed text-ink-secondary">{comp.tagline}</p>
 	</div>

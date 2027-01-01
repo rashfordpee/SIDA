@@ -3,6 +3,10 @@ import type { Component } from 'svelte';
 /** Lazy demo wrapper modules — only the wrapper for the current slug is loaded.
  *  Absolute root-relative glob into src/ so Vite bundles them as app modules. */
 const demoModules = import.meta.glob('/src/routes/docs/demos/*.svelte');
+const demoRawModules = import.meta.glob('/src/routes/docs/demos/*.svelte', {
+	query: '?raw',
+	import: 'default'
+});
 
 /** Resolve a demo wrapper by id (dynamic import of just that wrapper). */
 export async function getDemo(id: string): Promise<Component | undefined> {
@@ -76,3 +80,57 @@ export const demos: Record<string, { wrapperId?: string; demoProps?: Record<stri
 	CelebrationBurst: { wrapperId: 'CelebrationBurstDemo' },
 	DisintegrationEffect: { wrapperId: 'DisintegrationEffectDemo' }
 };
+
+function formatDemoValue(value: unknown, indent = ''): string {
+	if (value === null) return 'null';
+	if (typeof value === 'string') return JSON.stringify(value);
+	if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+	if (typeof value === 'function') return '() => {}';
+	if (Array.isArray(value)) {
+		if (value.length === 0) return '[]';
+		const next = indent + '\t';
+		return `[\n${value.map((item) => `${next}${formatDemoValue(item, next)},`).join('\n')}\n${indent}]`;
+	}
+	if (typeof value === 'object') {
+		const entries = Object.entries(value as Record<string, unknown>);
+		if (entries.length === 0) return '{}';
+		const next = indent + '\t';
+		const body = entries
+			.map(([key, item]) => {
+				const name = /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
+				return `${next}${name}: ${formatDemoValue(item, next)},`;
+			})
+			.join('\n');
+		return `{\n${body}\n${indent}}`;
+	}
+	return 'undefined';
+}
+
+/** Build a copyable Svelte usage snippet for prop-driven registry demos. */
+export function demoUsageSource(slug: string, props?: Record<string, unknown>): string {
+	const entries = props ? Object.entries(props) : [];
+	const lines = [`import { ${slug} } from 'sida-design-system';`, ''];
+	if (entries.length === 0) {
+		lines.push(`<${slug} />`);
+		return lines.join('\n');
+	}
+	lines.push(`<${slug}`);
+	for (const [key, value] of entries) {
+		const name = /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
+		lines.push(`\t${name}={${formatDemoValue(value, '\t')}}`);
+	}
+	lines.push('/>');
+	return lines.join('\n');
+}
+
+/** Resolve the source shown by the Code view for a component demo. */
+export async function getDemoSource(slug: string): Promise<string | undefined> {
+	const cfg = demos[slug];
+	if (!cfg) return undefined;
+	if (cfg.wrapperId) {
+		const loader = demoRawModules[`/src/routes/docs/demos/${cfg.wrapperId}.svelte`];
+		if (loader) return (await loader()) as string;
+	}
+	if (cfg.demoProps !== undefined) return demoUsageSource(slug, cfg.demoProps);
+	return undefined;
+}

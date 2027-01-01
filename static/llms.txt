@@ -1,0 +1,102 @@
+# SIDA Design System
+
+> A mobile-first coded UX design system for Svelte 5 and Tailwind CSS. The root entry is Svelte + Tailwind only; the `sida-design-system/kit` entry adds the SvelteKit product shell, landing, pages, workflows, and stores.
+
+## Docs
+
+- [Overview](/docs): installation, updates, SvelteKit setup, migration notes, and the component catalog.
+- [Using the kit](/docs/shells): Shell setup, landing kit props, capabilities, and reference.
+- [Landing SEO recipe](/docs/landing-seo): routes, metadata, sitemap, robots, and social cards.
+- [Design Principles](/docs/principles): the rules every SIDA surface follows.
+- [Migration notes](/docs#migration): breaking changes and upgrade steps.
+- [Building with AI](/docs/building-with-ai): author a product from the SIDA spec template.
+- [Component Lab](/lab/components): candidate components under review.
+
+## Components
+
+### Buttons & Actions
+
+- [Button](/docs/components/Button): The button. Use it for actions and navigation.
+- [HotAction](/docs/components/HotAction): The big action button for the Command Centre.
+- [IconButton](/docs/components/IconButton): A button that shows only an icon.
+
+### Forms & Inputs
+
+- [FloatingInput](/docs/components/FloatingInput): A text field whose label floats up on focus.
+- [SearchField](/docs/components/SearchField): A search box with icon and clear button.
+- [Select](/docs/components/Select): A dropdown for picking one value.
+- [TextArea](/docs/components/TextArea): A multi-line text box.
+
+### Selection & Toggle
+
+- [Checkbox](/docs/components/Checkbox): A checkbox: on or off.
+- [Chip](/docs/components/Chip): A small tag or filter pill.
+- [Radio](/docs/components/Radio): Pick exactly one from a visible set.
+- [SegmentedControl](/docs/components/SegmentedControl): A row of visible choices; pick one.
+- [Slider](/docs/components/Slider): Drag to pick a number in a range.
+- [Toggle](/docs/components/Toggle): An on/off switch. Flipping it applies immediately.
+
+### Data Display
+
+- [EntityRow](/docs/components/EntityRow): One row: avatar, name, and an action.
+- [InfoNETCard](/docs/components/InfoNETCard): One card in the InfoNET feed.
+- [KeyValue](/docs/components/KeyValue): Label/value rows for detail screens.
+- [List](/docs/components/List): A scrollable list with selectable rows.
+- [Table](/docs/components/Table): A data table: columns, selection, expandable rows.
+
+### Navigation
+
+- [BackNavigation](/docs/components/BackNavigation): A back button that names where it goes.
+- [Breadcrumb](/docs/components/Breadcrumb): You-are-here trail with tappable ancestors.
+- [ContextControl](/docs/components/ContextControl): A compact switcher for the active context.
+- [Hyperlink](/docs/components/Hyperlink): A text link that lives inside sentences.
+- [NavItem](/docs/components/NavItem): One row in the sidebar navigation.
+- [Pagination](/docs/components/Pagination): Page-by-page controls for long lists.
+- [Tabs](/docs/components/Tabs): A tab bar for switching between peer sections.
+
+### Overlays & Dialogs
+
+- [ConfirmDialog](/docs/components/ConfirmDialog): A ready-made "are you sure?" dialog.
+- [Dialog](/docs/components/Dialog): A modal box for focused tasks.
+- [Drawer](/docs/components/Drawer): A panel that slides in from the edge.
+- [Menu](/docs/components/Menu): A dropdown list of actions behind one trigger.
+- [Tooltip](/docs/components/Tooltip): A small hint on hover or keyboard focus.
+
+### Feedback & Status
+
+- [EmptyState](/docs/components/EmptyState): A friendly placeholder for "nothing here yet".
+- [InlineError](/docs/components/InlineError): An error message right where things broke.
+- [LoadingState](/docs/components/LoadingState): A spinner for whole pages and sections.
+- [NotFound](/docs/components/NotFound): The 404 page.
+- [PageError](/docs/components/PageError): A full-page failure with a way forward.
+- [Pill](/docs/components/Pill): A small colored badge: labels, counts, statuses.
+- [Progress](/docs/components/Progress): One task row with a live percent bar.
+- [ReviewSummary](/docs/components/ReviewSummary): A check-before-you-submit summary.
+- [Skeleton](/docs/components/Skeleton): A shimmering stand-in while content loads.
+- [Status](/docs/components/Status): A colored word saying how something stands.
+- [StepIndicator](/docs/components/StepIndicator): Numbered steps showing where you are.
+- [Timer](/docs/components/Timer): A ticking timer with a rotating hand and synced digits.
+- [Toast](/docs/components/Toast): A brief popup that dismisses itself.
+
+### Identity & Avatars
+
+- [Avatar](/docs/components/Avatar): A person in a circle: photo or initials.
+- [AvatarGroup](/docs/components/AvatarGroup): Overlapping faces with a "+N" overflow.
+
+### Motion & Effects
+
+- [Carousel](/docs/components/Carousel): Rotating peer visuals with top progress bars
+- [CelebrationBurst](/docs/components/CelebrationBurst): Confetti for a moment worth celebrating.
+- [DisintegrationEffect](/docs/components/DisintegrationEffect): An item dissolving into particles on delete.
+- [Marquee](/docs/components/Marquee): A slow ambient announcement ticker.
+- [YrkaWorking](/docs/components/YrkaWorking): A "working on it" animation for AI waits.
+
+### Data Entry
+
+- [CommandComposer](/docs/components/CommandComposer): The chat-style message box with send.
+- [ImageEditor](/docs/components/ImageEditor): Crop and zoom a picked image before upload.
+
+### Surfaces & Cards
+
+- [Accordion](/docs/components/Accordion): Stacked sections that open one at a time.
+- [Card](/docs/components/Card): A content card: image, title, text, action.

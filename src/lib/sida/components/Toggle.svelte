@@ -12,6 +12,8 @@
 		class?: string;
 	}
 
+	const labelId = `sida-toggle-label-${crypto.randomUUID()}`;
+
 	let {
 		label = '',
 		checked = $bindable(false),
@@ -25,7 +27,7 @@
 	type="button"
 	role="switch"
 	aria-checked={checked}
-	aria-label={label || undefined}
+	aria-labelledby={label ? labelId : undefined}
 	disabled={disabled}
 	onclick={() => (checked = !checked)}
 	class="group inline-flex min-h-11 min-w-11 w-fit self-start items-center justify-center gap-3 {disabled ? 'cursor-not-allowed' : 'cursor-pointer'} {klass}"
@@ -40,7 +42,7 @@
 	</span>
 	{#if label}
 		<span class="flex flex-col text-left">
-			<span class="text-sm text-ink">{label}</span>
+			<span id={labelId} class="text-sm text-ink">{label}</span>
 			{#if helper}<span class="text-xs text-ink-tertiary">{helper}</span>{/if}
 		</span>
 	{/if}

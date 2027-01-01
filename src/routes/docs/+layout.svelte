@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 	import { Blocks, Menu } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 	import { getComponentsByCategory } from '$docs/componentRegistry';
@@ -115,6 +116,33 @@
 
 	const hasResults = $derived(filteredGroups.length > 0 || sectionResults.length > 0);
 
+	const searchTargets = $derived.by<Array<{ href: string; label: string }>>(() => {
+		if (!trimmed) return [];
+		const targets: Array<{ href: string; label: string }> = [];
+		for (const section of sectionResults) targets.push({ href: section.href, label: section.label });
+		for (const group of filteredGroups) {
+			for (const component of group.components) {
+				targets.push({
+					href: component.href ?? `/docs/components/${component.id}`,
+					label: component.name
+				});
+			}
+		}
+		return targets;
+	});
+
+	let highlightedIndex = $state(0);
+	const highlightedHref = $derived(
+		searchTargets.length
+			? searchTargets[Math.min(highlightedIndex, searchTargets.length - 1)]?.href
+			: undefined
+	);
+
+	$effect(() => {
+		void trimmed;
+		highlightedIndex = 0;
+	});
+
 	let activeId = $state<string>();
 
 	function scrollToHash(hash: string, behavior: ScrollBehavior = 'smooth') {
@@ -171,6 +199,35 @@
 		mobileNavOpen = false;
 	}
 
+	function navigateToSearchTarget(href: string) {
+		const target = new URL(href, window.location.origin);
+		const sameLocation =
+			target.pathname === window.location.pathname && target.search === window.location.search;
+		handleNavigate();
+		if (sameLocation && target.hash) {
+			history.replaceState(null, '', `${target.pathname}${target.search}${target.hash}`);
+			scrollToHash(target.hash);
+			return;
+		}
+		void goto(href);
+	}
+
+	function onSearchSubmit() {
+		const target = searchTargets[highlightedIndex] ?? searchTargets[0];
+		if (target) navigateToSearchTarget(target.href);
+	}
+
+	function onSearchKeydown(event: KeyboardEvent) {
+		if (searchTargets.length === 0) return;
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			highlightedIndex = Math.min(highlightedIndex + 1, searchTargets.length - 1);
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			highlightedIndex = Math.max(highlightedIndex - 1, 0);
+		}
+	}
+
 	// Navigate a hash change (search result, cross-page anchor, deep link) inside
 	// the docs scroller rather than letting the window scroll behind the frame.
 	$effect(() => {
@@ -198,6 +255,11 @@
 		const update = () => {
 			if (ids.length === 0) {
 				activeId = undefined;
+				return;
+			}
+			const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+			if (maxScroll > 1 && scroller.scrollTop >= maxScroll - 1) {
+				activeId = ids[ids.length - 1];
 				return;
 			}
 			const threshold = scroller.getBoundingClientRect().top + HEADER_OFFSET + 24;
@@ -256,6 +318,8 @@
 			placeholder="Search components and sections…"
 			label="Search documentation"
 			bind:value={query}
+			onSearch={onSearchSubmit}
+			onkeydown={onSearchKeydown}
 		/>
 
 		<IconButton
@@ -277,6 +341,8 @@
 					groups={filteredGroups}
 					sections={sectionResults}
 					{currentHref}
+					searching={!!trimmed}
+					{highlightedHref}
 					onNavigate={handleNavigate}
 				/>
 			{:else}
@@ -295,7 +361,7 @@
 		<!-- On this page (xl+ only) -->
 		{#if toc.length > 0}
 			<aside class="hidden w-56 shrink-0 border-l border-line-subtle xl:block" aria-label="On this page">
-				<div class="sticky top-0 max-h-dvh overflow-y-auto p-4">
+				<div class="sticky top-0 max-h-[calc(100dvh-4rem)] overflow-y-auto p-4">
 					<p class="mb-3 text-[11px] font-semibold uppercase tracking-wide text-ink-tertiary">On this page</p>
 					<nav class="flex flex-col gap-0.5">
 						{#each toc as section (section.id)}
@@ -321,6 +387,8 @@
 				groups={filteredGroups}
 				sections={sectionResults}
 				{currentHref}
+				searching={!!trimmed}
+				{highlightedHref}
 				onNavigate={handleNavigate}
 			/>
 		{:else}

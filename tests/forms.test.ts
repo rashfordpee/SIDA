@@ -378,11 +378,24 @@ describe('Toggle', () => {
 		expect(btn.getAttribute('aria-checked')).toBe('false');
 		expect(container.textContent).toContain('Enable');
 		expect(container.textContent).toContain('Hint');
+		const labelId = btn.getAttribute('aria-labelledby');
+		expect(labelId).toBeTruthy();
+		expect(container.querySelector(`#${labelId}`)?.textContent).toBe('Enable');
 		expect(btn.className).toContain('tg');
 		await fireEvent.click(btn);
 		expect(btn.getAttribute('aria-checked')).toBe('true');
 		await rerender({ label: 'Enable', checked: true, disabled: true });
 		expect(btn.disabled).toBe(true);
+	});
+
+	it('leaves a label-less toggle unchanged and without a label association', () => {
+		const { container } = render(Toggle, { props: { checked: true } });
+		const btn = container.querySelector('button') as HTMLButtonElement;
+		expect(btn.getAttribute('role')).toBe('switch');
+		expect(btn.getAttribute('aria-checked')).toBe('true');
+		expect(btn.getAttribute('aria-labelledby')).toBeNull();
+		expect(btn.getAttribute('aria-label')).toBeNull();
+		expect(container.textContent?.trim()).toBe('');
 	});
 });
 
