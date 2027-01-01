@@ -601,7 +601,7 @@
 
 		{#each propGroups as group (group.id)}
 			<div class="mt-8">
-				<h3 class="mb-4 text-base font-semibold tracking-tight text-ink">{group.title}</h3>
+				<h3 class="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">{group.title}</h3>
 				<div class="flex flex-col gap-6">
 					{#each group.components as component (component.name)}
 						<div>
