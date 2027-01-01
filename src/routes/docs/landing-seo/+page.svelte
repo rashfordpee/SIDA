@@ -171,7 +171,7 @@ Disallow:`}
 				href="/landing/cliniqx"
 				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
 			>
-				See the Z-pattern at /landing/cliniqx
+				See the Z-pattern at https://sida-three.vercel.app/landing/cliniqx
 			</a>,
 			<a
 				href="/landing/unical"

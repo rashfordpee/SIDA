@@ -234,6 +234,7 @@ describe('Chip', () => {
 		expect(control.getAttribute('aria-checked')).toBe('false');
 		expect(container.querySelector('[aria-label="Remove Filter"]')).toBeNull();
 		expect(container.querySelector('span')?.className).toContain('custom');
+		expect(container.querySelector('span')?.className).toContain('border-line-default');
 		await fireEvent.click(control);
 		expect(control.getAttribute('aria-checked')).toBe('true');
 		expect(onchange).toHaveBeenCalledWith(true);
@@ -244,7 +245,8 @@ describe('Chip', () => {
 		const selected = render(Chip, { props: { label: 'On', selected: true, tone: 'accent', class: 'c' } });
 		expect(selected.container.querySelector('[role="checkbox"]')?.getAttribute('aria-checked')).toBe('true');
 		const root = selected.container.firstElementChild as HTMLElement;
-		expect(root.className).toContain('border-accent');
+		expect(root.className).toContain('border-transparent');
+		expect(root.className).not.toContain('border-accent');
 		expect(root.className).toContain('c');
 
 		const removable = render(Chip, { props: { label: 'Remove me', removable: true, onremove } });

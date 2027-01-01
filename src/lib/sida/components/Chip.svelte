@@ -39,7 +39,7 @@
 			: 'border-line-default bg-elevated text-ink-secondary'
 	);
 	const selectedClass = $derived(
-		selected ? 'border-accent bg-accent-subtle text-accent-text' : `${toneClass} hover:bg-elevated`
+		selected ? 'border-transparent bg-accent-subtle text-accent-text' : `${toneClass} hover:bg-elevated`
 	);
 
 	const base =

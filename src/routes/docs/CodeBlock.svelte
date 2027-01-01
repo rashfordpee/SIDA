@@ -2,6 +2,7 @@
 	import { Copy, Check } from '@lucide/svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
+	import { highlightCode, TOKEN_CLASS } from './highlight';
 
 	interface Props {
 		code: string;
@@ -14,6 +15,7 @@
 	let { code, prefix = '', label = 'Copy snippet', class: klass = '' }: Props = $props();
 
 	let copied = $state(false);
+	const tokens = $derived(highlightCode(code));
 
 	async function copy() {
 		try {
@@ -31,7 +33,9 @@
 >
 	<code class="min-w-0 flex-1 py-1.5 font-mono text-[13px] text-ink">
 		{#if prefix}<span class="select-none text-ink-tertiary">{prefix}</span>{/if}<span
-			class="break-all whitespace-pre-wrap">{code}</span
+			class="break-all whitespace-pre-wrap">{#each tokens as token, i (i)}<span
+					class={TOKEN_CLASS[token.kind]}>{token.text}</span
+				>{/each}</span
 		>
 	</code>
 	<Tooltip content={copied ? 'Copied!' : 'Copy'}>

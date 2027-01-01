@@ -519,8 +519,8 @@ meta['Marquee'] = m('Marquee', 'A slow ambient announcement ticker.', 'motion',
 	{ name: "class", type: "string", required: false, description: "Extra classes on the wrapper" }],
 	{ origin: 'lab' });
 
-meta['Menu'] = m('Menu', 'A dropdown list of actions behind one trigger.', 'overlays',
-	'Actions hidden behind a trigger: an icon-only 3-dot overflow button or a labelled button. Auto-flips up when there is not enough viewport room below, stays inside the left and right viewport edges, narrows on very narrow screens, scrolls internally at its max-height, and keeps full keyboard support (arrows, Home/End, Escape) and closes on outside click. Approved from Lab candidate OVL-03.',
+meta['Menu'] = m('Menu', 'A trigger-invoked action menu (dropdown) — not a right-click context menu or arbitrary-content popover.', 'overlays',
+	'A trigger-invoked action menu (dropdown) — not a right-click context menu and not a popover for arbitrary content. Actions stay hidden behind an icon-only 3-dot overflow button or a labelled button. Auto-flips up when there is not enough viewport room below, stays inside the left and right viewport edges, narrows on very narrow screens, scrolls internally at its max-height, and keeps full keyboard support (arrows, Home/End, Escape) and closes on outside click. Approved from Lab candidate OVL-03.',
 	['Action menus (edit, delete, share)', 'Hiding 3+ actions behind a 3-dot button'],
 	['Plain page navigation - use a NavItem list', 'Always-visible option sets - use Radio or SegmentedControl'],
 	[
