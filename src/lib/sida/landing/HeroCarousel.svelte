@@ -37,7 +37,9 @@
 </script>
 
 <div
-	class="flex flex-col lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] {lower ? 'lg:items-end' : 'lg:items-center'} lg:gap-12 {lower ? 'lg:pb-16' : ''}"
+	class="flex flex-col {mediaLeft
+		? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
+		: 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'} lg:grid {lower ? 'lg:items-end' : 'lg:items-center'} lg:gap-12 {lower ? 'lg:pb-16' : ''}"
 >
 	<div class="{mediaFirst ? 'order-2 mt-8' : 'order-1'} lg:mt-0 {mediaLeft ? 'lg:order-2' : 'lg:order-1'}">
 		{#if slide}

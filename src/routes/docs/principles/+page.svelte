@@ -5,7 +5,7 @@
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
 	<section class="mb-12 flex flex-col gap-3">
-		<BackNavigation parent="Overview" href="/docs" />
+		<BackNavigation parent="Overview" href="/docs" flush />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Design Principles</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The rules SIDA actually follows when making decisions. Each one shows up in

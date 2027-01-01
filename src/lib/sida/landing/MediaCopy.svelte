@@ -25,7 +25,9 @@
 
 <section {id} data-media-position={mediaPosition} class="w-full {klass}">
 	<div
-		class="media-copy-grid mx-auto grid w-full max-w-[76rem] grid-cols-1 items-center gap-8 px-gutter py-10 md:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:py-16"
+		class="media-copy-grid mx-auto grid w-full max-w-[76rem] grid-cols-1 items-center gap-8 px-gutter py-10 md:px-8 lg:gap-12 lg:py-16 {mediaPosition === 'left'
+			? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
+			: 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'}"
 	>
 		<div class="media-copy-copy min-w-0 {mediaPosition === 'right' ? 'lg:order-1' : 'lg:order-2'}">
 			{@render copy?.()}

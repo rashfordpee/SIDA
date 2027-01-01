@@ -94,7 +94,7 @@
 	aria-hidden="true"
 >
 	<section class="mb-12 flex flex-col gap-3">
-		<BackNavigation parent="Overview" href="/docs" />
+		<BackNavigation parent="Overview" href="/docs" flush />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Building with AI</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The fastest way to add a product to SIDA is with an AI coding agent. You

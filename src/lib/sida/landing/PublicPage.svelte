@@ -37,7 +37,7 @@
 				<div class="mt-6 space-y-8">
 					{#each tab.sections as section (section.heading)}
 						<div>
-							<h2 class="text-lg font-semibold text-ink">{section.heading}</h2>
+							<h2 class="text-base font-semibold text-ink">{section.heading}</h2>
 							<div class="mt-2 space-y-3">
 								{#each section.body as paragraph (paragraph)}
 									<p class="text-base leading-relaxed text-ink-secondary">{paragraph}</p>
@@ -53,7 +53,7 @@
 	{:else}
 		{#each page.sections ?? [] as section (section.heading)}
 			<div>
-				<h2 class="mt-8 text-lg font-semibold text-ink">{section.heading}</h2>
+				<h2 class="mt-8 text-base font-semibold text-ink">{section.heading}</h2>
 				<div class="mt-2 space-y-3">
 					{#each section.body as paragraph (paragraph)}
 						<p class="text-base leading-relaxed text-ink-secondary">{paragraph}</p>

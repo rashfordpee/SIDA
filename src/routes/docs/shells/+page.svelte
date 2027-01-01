@@ -482,7 +482,7 @@
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
 	<section class="mb-12 flex flex-col gap-3">
-		<BackNavigation parent="Overview" href="/docs" />
+		<BackNavigation parent="Overview" href="/docs" flush />
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Shells</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The Shell contract from <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/kit</code>:
