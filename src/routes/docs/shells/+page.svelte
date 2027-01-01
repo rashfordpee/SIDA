@@ -2,6 +2,10 @@
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
 	import Card from '$lib/sida/components/Card.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
+	import unicalHero from '$assets/screenshots_for_docs/unical-idid-hero.png';
+	import cliniqxFeatureVideo from '$assets/screenshots_for_docs/cliniqx-feature-video.png';
+	import oneSchoolYoutube from '$assets/screenshots_for_docs/1school-youtube-hero.png';
+	import payiqueDefaultHero from '$assets/screenshots_for_docs/payique-default-hero.png';
 
 	interface PropRow {
 		name: string;
@@ -428,6 +432,8 @@
 		description: string;
 		href: string;
 		linkLabel: string;
+		image?: string;
+		alt?: string;
 	}
 
 	const capabilities: CapabilityCard[] = [
@@ -436,7 +442,9 @@
 			title: 'Hero media left',
 			description: 'Landing hero with the media column on the left and copy on the right.',
 			href: '/landing/unical',
-			linkLabel: 'Open UNICAL IDID'
+			linkLabel: 'Open UNICAL IDID',
+			image: unicalHero,
+			alt: 'UNICAL IDID hero with media on the left and copy on the right'
 		},
 		{
 			eyebrow: 'Mobile',
@@ -447,32 +455,50 @@
 			linkLabel: 'Open ClinIQx (mobile viewport)'
 		},
 		{
+			eyebrow: 'Hero',
+			title: 'Default hero layout',
+			description:
+				'Standard landing hero with copy on the left, media on the right, and carousel progress bars over the media.',
+			href: '/landing/payique',
+			linkLabel: 'Open PayIQue',
+			image: payiqueDefaultHero,
+			alt: 'PayIQue hero with copy on the left, media on the right, and carousel progress bars'
+		},
+		{
 			eyebrow: 'Media',
 			title: 'Video in media slot',
 			description: 'A native HTML video inside a media snippet, with poster image and controls.',
 			href: '/landing/cliniqx#feature',
-			linkLabel: 'Open ClinIQx feature'
+			linkLabel: 'Open ClinIQx feature',
+			image: cliniqxFeatureVideo,
+			alt: 'ClinIQx feature split with a native video in the media slot and copy on the right'
 		},
 		{
 			eyebrow: 'Media',
 			title: 'YouTube embed',
 			description: 'A YouTube iframe slide in the LandingHero carousel.',
 			href: '/landing/1school#hero',
-			linkLabel: 'Open 1School hero'
+			linkLabel: 'Open 1School hero',
+			image: oneSchoolYoutube,
+			alt: '1School hero with a YouTube embed in the carousel'
 		},
 		{
 			eyebrow: 'Sections',
 			title: 'Inverted feature split',
 			description: 'LandingFeatureSplit with media left and copy right, the inversion of the hero.',
 			href: '/landing/cliniqx#feature',
-			linkLabel: 'Open ClinIQx feature'
+			linkLabel: 'Open ClinIQx feature',
+			image: cliniqxFeatureVideo,
+			alt: 'ClinIQx feature split with media on the left and copy on the right'
 		},
 		{
 			eyebrow: 'Anchors',
 			title: 'Deep-link anchors',
 			description: 'Section ids for hero, trust, and feature, with a nav anchor to #feature.',
 			href: '/landing/cliniqx#feature',
-			linkLabel: 'Open ClinIQx feature'
+			linkLabel: 'Open ClinIQx feature',
+			image: cliniqxFeatureVideo,
+			alt: 'ClinIQx feature section targeted by the #feature deep-link anchor'
 		},
 		{
 			eyebrow: 'Hero',
@@ -480,7 +506,9 @@
 			description:
 				'LandingHero carousel with per-slide copy and media: autoplay runs on all devices except prefers-reduced-motion, hover pauses on desktop, touch supports hold-to-pause and tap-toggle, the pause/play control is available wherever autoplay runs, playback pauses while a video or iframe slide is active, and tapping a progress bar jumps to that slide while drag/swipe and keyboard navigation still work.',
 			href: '/landing/unical',
-			linkLabel: 'Open UNICAL IDID'
+			linkLabel: 'Open UNICAL IDID',
+			image: unicalHero,
+			alt: 'UNICAL IDID hero carousel with progress bars and copy on the right'
 		},
 		{
 			eyebrow: 'Docs',
@@ -638,7 +666,13 @@
 
 		<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
 			{#each capabilities as capability (capability.title)}
-				<Card eyebrow={capability.eyebrow} title={capability.title} class="h-full">
+				<Card
+				eyebrow={capability.eyebrow}
+				title={capability.title}
+				image={capability.image ?? ''}
+				alt={capability.alt ?? ''}
+				class="h-full"
+			>
 					{#snippet children()}
 						<p class="text-sm leading-relaxed text-ink-secondary">{capability.description}</p>
 						<a
