@@ -1,6 +1,483 @@
 <script lang="ts">
 	import BackNavigation from '$lib/sida/components/BackNavigation.svelte';
+	import Card from '$lib/sida/components/Card.svelte';
 	import CodeBlock from '../CodeBlock.svelte';
+
+	interface PropRow {
+		name: string;
+		type: string;
+		default: string;
+		required?: boolean;
+		description: string;
+	}
+
+	interface PropComponent {
+		name: string;
+		rows: PropRow[];
+	}
+
+	interface PropGroup {
+		id: string;
+		title: string;
+		components: PropComponent[];
+	}
+
+	const propGroups: PropGroup[] = [
+		{
+			id: 'frame',
+			title: 'Frame',
+			components: [
+				{
+					name: 'LandingShell',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content driving nav, footer, and the auth notice.'
+						},
+						{
+							name: 'children',
+							type: 'Snippet',
+							default: '—',
+							required: true,
+							description: 'Main page content snippet rendered inside the shell.'
+						}
+					]
+				},
+				{
+					name: 'SupportFab',
+					rows: [
+						{
+							name: 'name',
+							type: 'string',
+							default: "'the product'",
+							description: 'Product name shown in the support panel copy.'
+						}
+					]
+				},
+				{
+					name: 'AuthRedirectModal',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content used for the auth notice and FAQ link.'
+						}
+					]
+				}
+			]
+		},
+		{
+			id: 'hero',
+			title: 'Hero',
+			components: [
+				{
+					name: 'LandingHero',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content whose hero fields and media render.'
+						},
+						{
+							name: 'mediaPosition',
+							type: "'left' | 'right'",
+							default: "'right'",
+							description: 'Desktop side for the hero media.'
+						},
+						{
+							name: 'id',
+							type: 'string',
+							default: "'top'",
+							description: 'Anchor id on the hero section.'
+						}
+					]
+				},
+				{
+					name: 'HeroCarousel',
+					rows: [
+						{
+							name: 'media',
+							type: 'HeroMedia',
+							default: '—',
+							required: true,
+							description: 'Hero media data supplying the carousel slides and aspect.'
+						},
+						{
+							name: 'mobileMediaPosition',
+							type: 'MobileMediaPosition',
+							default: "'after-copy'",
+							description: 'Mobile position of media relative to copy.'
+						},
+						{
+							name: 'copyPosition',
+							type: 'CopyPosition',
+							default: "'center'",
+							description: 'Vertical anchor of the copy column on desktop.'
+						},
+						{
+							name: 'mediaPosition',
+							type: "'left' | 'right'",
+							default: "'right'",
+							description: 'Desktop side for the carousel media.'
+						}
+					]
+				},
+				{
+					name: 'HeroMedia',
+					rows: [
+						{
+							name: 'media',
+							type: 'HeroMedia',
+							default: '—',
+							description: 'Structured image or video media to render.'
+						},
+						{
+							name: 'children',
+							type: 'Snippet',
+							default: '—',
+							description: 'Arbitrary media snippet (video, iframe, image) overriding structured media.'
+						}
+					]
+				},
+				{
+					name: 'HeroCopyRegion',
+					rows: [
+						{
+							name: 'heading',
+							type: 'string',
+							default: '—',
+							required: true,
+							description: 'Hero heading.'
+						},
+						{
+							name: 'description',
+							type: 'string',
+							default: '—',
+							required: true,
+							description: 'Supporting hero paragraph.'
+						},
+						{
+							name: 'primaryCta',
+							type: 'LandingCTA',
+							default: '—',
+							description: 'Optional primary CTA button.'
+						},
+						{
+							name: 'secondaryCta',
+							type: 'LandingCTA',
+							default: '—',
+							description: 'Optional secondary CTA button.'
+						}
+					]
+				}
+			]
+		},
+		{
+			id: 'sections',
+			title: 'Sections',
+			components: [
+				{
+					name: 'LandingFeatureSplit',
+					rows: [
+						{
+							name: 'eyebrow',
+							type: 'string',
+							default: "''",
+							description: 'Small label above the title.'
+						},
+						{
+							name: 'title',
+							type: 'string',
+							default: '—',
+							required: true,
+							description: 'Section heading.'
+						},
+						{
+							name: 'body',
+							type: 'string',
+							default: "''",
+							description: 'Supporting paragraph.'
+						},
+						{
+							name: 'bullets',
+							type: 'string[]',
+							default: '[]',
+							description: 'Proof points rendered as a check list.'
+						},
+						{
+							name: 'action',
+							type: '{ label: string; href: string }',
+							default: '—',
+							description: 'Optional single action button.'
+						},
+						{
+							name: 'mediaPosition',
+							type: "'left' | 'right'",
+							default: "'left'",
+							description: 'Desktop side for the media.'
+						},
+						{
+							name: 'id',
+							type: 'string',
+							default: '—',
+							description: 'Anchor id on the root section.'
+						},
+						{
+							name: 'class',
+							type: 'string',
+							default: "''",
+							description: 'Extra classes on the root section.'
+						},
+						{
+							name: 'media',
+							type: 'Snippet',
+							default: '—',
+							description: 'Arbitrary media snippet (image, video, iframe).'
+						}
+					]
+				},
+				{
+					name: 'MediaCopy',
+					rows: [
+						{
+							name: 'mediaPosition',
+							type: "'left' | 'right'",
+							default: "'right'",
+							description: 'Desktop side for the media.'
+						},
+						{
+							name: 'id',
+							type: 'string',
+							default: '—',
+							description: 'Anchor id on the root section.'
+						},
+						{
+							name: 'class',
+							type: 'string',
+							default: "''",
+							description: 'Extra classes on the root section.'
+						},
+						{
+							name: 'media',
+							type: 'Snippet',
+							default: '—',
+							description: 'Arbitrary media snippet (image, video, iframe).'
+						},
+						{
+							name: 'copy',
+							type: 'Snippet',
+							default: '—',
+							description: 'Copy content snippet paired with the media.'
+						}
+					]
+				},
+				{
+					name: 'TrustStrip',
+					rows: [
+						{
+							name: 'items',
+							type: 'TrustItem[]',
+							default: '—',
+							required: true,
+							description: 'Proof metrics rendered in the strip.'
+						},
+						{
+							name: 'product',
+							type: 'string',
+							default: "''",
+							description: 'Product name for the group accessible label.'
+						},
+						{
+							name: 'id',
+							type: 'string',
+							default: '—',
+							description: 'Anchor id on the root section.'
+						},
+						{
+							name: 'class',
+							type: 'string',
+							default: "''",
+							description: 'Extra classes on the root section.'
+						}
+					]
+				}
+			]
+		},
+		{
+			id: 'nav-footer',
+			title: 'Nav & Footer',
+			components: [
+				{
+					name: 'LandingNav',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content supplying brand, nav links, and CTAs.'
+						},
+						{
+							name: 'onmenu',
+							type: '() => void',
+							default: '—',
+							description: 'Callback fired when the mobile menu trigger is pressed.'
+						}
+					]
+				},
+				{
+					name: 'LandingMobileNav',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content supplying brand, nav links, and CTAs.'
+						},
+						{
+							name: 'open',
+							type: 'boolean',
+							default: '—',
+							required: true,
+							description: 'Drawer open state; bindable.'
+						}
+					]
+				},
+				{
+					name: 'PublicFooter',
+					rows: [
+						{
+							name: 'content',
+							type: 'LandingContent',
+							default: '—',
+							required: true,
+							description: 'Landing content supplying brand and footer links.'
+						}
+					]
+				}
+			]
+		},
+		{
+			id: 'content',
+			title: 'Content',
+			components: [
+				{
+					name: 'PublicPage',
+					rows: [
+						{
+							name: 'page',
+							type: 'NavDestination',
+							default: '—',
+							required: true,
+							description: 'Page destination rendered with its body and sections or tabs.'
+						}
+					]
+				},
+				{
+					name: 'PublicWorkspace',
+					rows: [
+						{
+							name: 'title',
+							type: 'string',
+							default: '—',
+							required: true,
+							description: 'Page title.'
+						},
+						{
+							name: 'description',
+							type: 'string',
+							default: "''",
+							description: 'Optional intro paragraph.'
+						},
+						{
+							name: 'children',
+							type: 'Snippet',
+							default: '—',
+							required: true,
+							description: 'Workspace body content snippet.'
+						}
+					]
+				}
+			]
+		}
+	];
+
+	interface CapabilityCard {
+		eyebrow: string;
+		title: string;
+		description: string;
+		href: string;
+		linkLabel: string;
+	}
+
+	const capabilities: CapabilityCard[] = [
+		{
+			eyebrow: 'Hero',
+			title: 'Hero media left',
+			description: 'Landing hero with the media column on the left and copy on the right.',
+			href: '/landing/unical',
+			linkLabel: 'Open UNICAL IDID'
+		},
+		{
+			eyebrow: 'Mobile',
+			title: 'Mobile hero behavior',
+			description:
+				'Current mobile behavior: image heroes (ClinIQx) use full-bleed media with copy overlay; carousel heroes (UNICAL IDID) and the MediaCopy hero (1School) stack. Planned to become an opt-in variant in a future library pass; stacked becomes the default.',
+			href: '/landing/cliniqx',
+			linkLabel: 'Open ClinIQx (mobile viewport)'
+		},
+		{
+			eyebrow: 'Media',
+			title: 'Video in media slot',
+			description: 'A native HTML video inside a media snippet, with poster image and controls.',
+			href: '/landing/cliniqx#feature',
+			linkLabel: 'Open ClinIQx feature'
+		},
+		{
+			eyebrow: 'Media',
+			title: 'YouTube embed',
+			description: 'A YouTube iframe in the hero media slot via MediaCopy.',
+			href: '/landing/1school#hero',
+			linkLabel: 'Open 1School hero'
+		},
+		{
+			eyebrow: 'Sections',
+			title: 'Inverted feature split',
+			description: 'LandingFeatureSplit with media left and copy right, the inversion of the hero.',
+			href: '/landing/cliniqx#feature',
+			linkLabel: 'Open ClinIQx feature'
+		},
+		{
+			eyebrow: 'Anchors',
+			title: 'Deep-link anchors',
+			description: 'Section ids for hero, trust, and feature, with a nav anchor to #feature.',
+			href: '/landing/cliniqx#feature',
+			linkLabel: 'Open ClinIQx feature'
+		},
+		{
+			eyebrow: 'Hero',
+			title: 'Carousel hero',
+			description: 'LandingHero carousel with per-slide copy and image media.',
+			href: '/landing/unical',
+			linkLabel: 'Open UNICAL IDID'
+		},
+		{
+			eyebrow: 'Docs',
+			title: 'Per-route SEO meta',
+			description:
+				'Per-route svelte:head title, description, and Open Graph tags recipe. Not screenshot-able.',
+			href: '/docs/landing-seo#route-metadata',
+			linkLabel: 'Open SEO recipe'
+		}
+	];
 </script>
 
 <div class="mx-auto w-full max-w-4xl px-gutter py-8 md:px-8 lg:px-12 lg:py-10">
@@ -9,9 +486,8 @@
 		<h1 class="text-3xl font-semibold tracking-tight text-ink">Shells</h1>
 		<p class="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
 			The Shell contract from <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-design-system/kit</code>:
-			the app frame export, its props, and the registration it expects. Product
-			shell surfaces, landing, workflows, InfoNET and product-specific copy are
-			listed in the Kit reference callout at the bottom of this page.
+			the app frame export, its props, and the registration it expects. Props for the
+			Shell contract and every exported landing component are listed below.
 		</p>
 	</section>
 
@@ -64,6 +540,97 @@
 		</p>
 	</section>
 
+	<section id="kit-props" class="mb-12 scroll-mt-16">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Landing &amp; kit props</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Props for every component exported from the kit entry, grouped by function.
+			Required props are marked; snippets are typed as
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Snippet</code>.
+			An optional prop with no default shows “—”.
+		</p>
+
+		{#each propGroups as group (group.id)}
+			<div class="mt-8">
+				<h3 class="mb-4 text-base font-semibold tracking-tight text-ink">{group.title}</h3>
+				<div class="flex flex-col gap-6">
+					{#each group.components as component (component.name)}
+						<div>
+							<h4 class="mb-2 font-mono text-sm font-semibold text-ink">{component.name}</h4>
+							<div class="overflow-x-auto rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel">
+								<table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+									<thead>
+										<tr class="border-b border-line-subtle">
+											<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Name</th>
+											<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Type</th>
+											<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Default</th>
+											<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Description</th>
+										</tr>
+									</thead>
+									<tbody>
+										{#each component.rows as row (row.name)}
+											<tr class="border-b border-line-subtle align-top last:border-b-0">
+												<td class="px-4 py-2.5 align-top">
+													<span class="font-mono text-xs font-medium text-ink">{row.name}</span>
+													{#if row.required}
+														<span class="ml-1.5 text-[11px] font-medium text-accent-text">required</span>
+													{/if}
+												</td>
+												<td class="px-4 py-2.5 align-top font-mono text-xs text-ink-secondary">{row.type}</td>
+												<td class="px-4 py-2.5 align-top font-mono text-xs text-ink-secondary">{row.default}</td>
+												<td class="px-4 py-2.5 align-top text-xs leading-relaxed text-ink-secondary">{row.description}</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					{/each}
+				</div>
+			</div>
+		{/each}
+	</section>
+
+	<section id="capabilities" class="mb-12 scroll-mt-16">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">What you might miss</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Live demos:
+			<a
+				href="/landing/cliniqx"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				See the Z-pattern at /landing/cliniqx
+			</a>,
+			<a
+				href="/landing/unical"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				UNICAL IDID media-left hero
+			</a>, and
+			<a
+				href="/landing/1school"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				1School YouTube hero
+			</a>.
+		</p>
+
+		<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+			{#each capabilities as capability (capability.title)}
+				<Card eyebrow={capability.eyebrow} title={capability.title} class="h-full">
+					{#snippet children()}
+						<p class="text-sm leading-relaxed text-ink-secondary">{capability.description}</p>
+						<a
+							href={capability.href}
+							class="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-text underline-offset-4 transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+						>
+							{capability.linkLabel}
+						</a>
+					{/snippet}
+				</Card>
+			{/each}
+		</div>
+	</section>
+
 	<section id="reference" class="scroll-mt-16">
 		<div class="max-w-2xl rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel p-4">
 			<h2 class="mb-2 text-sm font-semibold text-ink">Kit reference</h2>
@@ -82,7 +649,7 @@
 				landing content helpers, product workflows, the InfoNET store/editor, and
 				product config/registration. Product shell regions, landing pages,
 				workflows, InfoNET data and YOUreka-specific copy are product-owned; this
-				page documents only the kit Shell contract.
+				page documents only the kit Shell contract and landing exports.
 			</p>
 		</div>
 	</section>

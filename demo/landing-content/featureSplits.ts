@@ -1,17 +1,36 @@
 import cliniqxConsultation from '$assets/youreka_hero_images_semantic/youreka_hero_images/ClinIQx/cliniqx_doctor_patient_consultation_02.png';
 
+// DEMO PLACEHOLDER: public CC0 sample clip, not ClinIQx footage.
+const CLINIQX_SAMPLE_VIDEO_URL =
+	'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+
+// DEMO PLACEHOLDER: public YouTube sample embed, not 1School footage.
+const ONESCHOOL_SAMPLE_YOUTUBE_EMBED = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ';
+
 /**
- * DEMO-ONLY landing feature-split content. LandingContent stays unchanged;
- * the demo landing route reads this map to show the inverted Z-pattern
- * section below the hero and trust strip.
+ * DEMO-ONLY landing capability config. LandingContent stays unchanged;
+ * the demo landing route reads this data to show feature splits, hero
+ * media overrides, and hero media positions.
  */
+export interface DemoFeatureSplitMedia {
+	kind: 'image' | 'video';
+	src: string;
+	alt: string;
+	poster?: string;
+}
+
 export interface DemoFeatureSplit {
 	eyebrow: string;
 	title: string;
 	body: string;
 	bullets: string[];
 	action: { label: string; href: string };
-	media: { src: string; alt: string };
+	media: DemoFeatureSplitMedia;
+}
+
+export interface DemoHeroEmbed {
+	src: string;
+	title: string;
 }
 
 export const demoFeatureSplits: Record<string, DemoFeatureSplit> = {
@@ -26,8 +45,21 @@ export const demoFeatureSplits: Record<string, DemoFeatureSplit> = {
 		],
 		action: { label: 'Explore services', href: '/landing/cliniqx/services' },
 		media: {
-			src: cliniqxConsultation,
-			alt: 'ClinIQx doctor talking with a patient during a consultation'
+			kind: 'video',
+			src: CLINIQX_SAMPLE_VIDEO_URL,
+			poster: cliniqxConsultation,
+			alt: 'ClinIQx sample feature video'
 		}
 	}
+};
+
+export const demoHeroEmbeds: Record<string, DemoHeroEmbed> = {
+	'1school': {
+		src: ONESCHOOL_SAMPLE_YOUTUBE_EMBED,
+		title: 'Sample YouTube embed'
+	}
+};
+
+export const demoHeroPositions: Record<string, 'left' | 'right'> = {
+	unical: 'left'
 };

@@ -165,6 +165,27 @@ Disallow:`}
 			label="Copy Z-pattern landing composition"
 			class="mt-4 max-w-2xl"
 		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Live demos:
+			<a
+				href="/landing/cliniqx"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				See the Z-pattern at /landing/cliniqx
+			</a>,
+			<a
+				href="/landing/unical"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				UNICAL IDID media-left hero
+			</a>, and
+			<a
+				href="/landing/1school"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				1School YouTube hero
+			</a>.
+		</p>
 	</section>
 
 	<section id="media" class="scroll-mt-16">
@@ -221,5 +242,21 @@ Disallow:`}
 			label="Copy YouTube iframe media example"
 			class="max-w-2xl"
 		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Live examples:
+			<a
+				href="/landing/cliniqx#feature"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				video in media slot
+			</a>
+			and
+			<a
+				href="/landing/1school#hero"
+				class="font-medium text-accent-text underline underline-offset-4 transition hover:text-accent"
+			>
+				YouTube embed
+			</a>.
+		</p>
 	</section>
 </div>
