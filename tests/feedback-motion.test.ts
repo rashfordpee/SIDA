@@ -38,7 +38,7 @@ describe('Carousel', () => {
 		expect(region.getAttribute('aria-label')).toBe('Featured');
 		expect(region.className).toContain('car');
 		expect(container.querySelector('.aspect-video')).toBeTruthy();
-		expect(container.querySelectorAll('.z-20 > div').length).toBe(3);
+		expect(container.querySelectorAll('.z-20 > button').length).toBe(3);
 		expect(container.textContent.match(/Slide/g)?.length).toBe(3);
 		const currentGroup = container.querySelector('[aria-roledescription="slide"]')!;
 		expect(currentGroup.getAttribute('aria-label')).toBe('Slide 1 of 3');

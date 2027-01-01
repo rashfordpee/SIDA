@@ -64,6 +64,8 @@ const region = (container: HTMLElement) =>
 	container.querySelector('[role="region"]')! as HTMLElement;
 const control = (container: HTMLElement) =>
 	container.querySelector('[data-carousel-playback-control] button') as HTMLButtonElement | null;
+const indicators = (container: HTMLElement) =>
+	Array.from(container.querySelectorAll('.z-20 > button')) as HTMLButtonElement[];
 
 async function dispatchPointer(
 	target: Element,
@@ -94,7 +96,7 @@ describe('Carousel autoplay and controls', () => {
 		expect(region(container).getAttribute('data-autoplay')).toBe('paused');
 		expect(slideLabel(container)).toBe('Slide 1 of 3');
 		expect(control(container)).toBeNull();
-		expect(container.querySelectorAll('.z-20 > div').length).toBe(3);
+		expect(container.querySelectorAll('.z-20 > button').length).toBe(3);
 	});
 
 	it('autoplays on touch (hover false) and renders the control', async () => {
@@ -107,16 +109,88 @@ describe('Carousel autoplay and controls', () => {
 		});
 	});
 
-	it('keeps the non-interactive progress bars on touch and desktop queries', () => {
+	it('keeps the clickable progress bar buttons on touch and desktop queries', () => {
 		for (const hover of [false, true]) {
 			mockMatchMedia({ hover, reduced: false });
 			const view = renderCarousel({ intervalMs: 5000 });
 			const bars = view.container.querySelector('.z-20')!;
-			expect(bars.getAttribute('aria-hidden')).toBe('true');
+			expect(bars.getAttribute('aria-hidden')).toBeNull();
 			expect(bars.className).toContain('pointer-events-none');
-			expect(view.container.querySelectorAll('.z-20 > div').length).toBe(3);
+			expect(view.container.querySelectorAll('.z-20 > button').length).toBe(3);
+			for (const button of indicators(view.container)) {
+				expect(button.className).toContain('pointer-events-auto');
+			}
 			view.unmount();
 		}
+	});
+
+	it('renders progress bars as labeled buttons with active aria-current and 24px hit area', () => {
+		mockMatchMedia({ hover: false, reduced: false });
+		const { container } = renderCarousel({ intervalMs: 5000 });
+		const buttons = indicators(container);
+		expect(buttons.length).toBe(3);
+		buttons.forEach((button, i) => {
+			expect(button.type).toBe('button');
+			expect(button.getAttribute('aria-label')).toBe(`Go to slide ${i + 1} of 3`);
+			expect(button.className).toContain('pointer-events-auto');
+			expect(button.className).toContain('h-6');
+			expect(button.querySelector('.h-0\\.5')).toBeTruthy();
+		});
+		expect(buttons[0].getAttribute('aria-current')).toBe('true');
+		expect(buttons[1].getAttribute('aria-current')).toBeNull();
+		expect(buttons[2].getAttribute('aria-current')).toBeNull();
+	});
+
+	it('clicking a bar jumps to that slide, resets the timer, and keeps autoplay running', async () => {
+		mockMatchMedia({ hover: false, reduced: false });
+		const { container } = renderCarousel({ intervalMs: 400 });
+		await wait(220);
+		await fireEvent.click(indicators(container)[1]);
+		expect(slideLabel(container)).toBe('Slide 2 of 3');
+		expect(indicators(container)[1].getAttribute('aria-current')).toBe('true');
+		expect(indicators(container)[0].getAttribute('aria-current')).toBeNull();
+		expect(control(container)!.getAttribute('aria-label')).toBe('Pause slideshow');
+		expect(region(container).getAttribute('data-autoplay')).toBe('running');
+
+		await fireEvent.focusIn(indicators(container)[1]);
+		expect(region(container).getAttribute('data-autoplay')).toBe('running');
+		await wait(170);
+		expect(slideLabel(container)).toBe('Slide 2 of 3');
+		await waitFor(() => expect(slideLabel(container)).toBe('Slide 3 of 3'), {
+			timeout: 900
+		});
+	});
+
+	it('activates indicator buttons with Enter and Space', async () => {
+		mockMatchMedia({ hover: false, reduced: false });
+		const { container } = renderCarousel({ intervalMs: 5000 });
+		const buttons = indicators(container);
+		buttons[2].focus();
+		await fireEvent.keyDown(buttons[2], { key: 'Enter' });
+		expect(slideLabel(container)).toBe('Slide 3 of 3');
+		expect(indicators(container)[2].getAttribute('aria-current')).toBe('true');
+
+		await fireEvent.keyUp(indicators(container)[0], { key: ' ' });
+		expect(slideLabel(container)).toBe('Slide 1 of 3');
+		expect(indicators(container)[0].getAttribute('aria-current')).toBe('true');
+	});
+
+	it('pointerdown on a bar does not start drag or hold, and bar click does not toggle pause', async () => {
+		mockMatchMedia({ hover: false, reduced: false });
+		const { container } = renderCarousel({ intervalMs: 5000 });
+		const bar = indicators(container)[1];
+		await dispatchPointer(bar, 'pointerdown', { pointerType: 'touch', clientX: 120 });
+		await wait(310);
+		expect(region(container).getAttribute('data-autoplay')).toBe('running');
+		expect(slideLabel(container)).toBe('Slide 1 of 3');
+		await dispatchPointer(bar, 'pointerup', { pointerType: 'touch', clientX: 120 });
+		expect(control(container)!.getAttribute('aria-label')).toBe('Pause slideshow');
+		expect(slideLabel(container)).toBe('Slide 1 of 3');
+
+		await fireEvent.click(bar);
+		expect(slideLabel(container)).toBe('Slide 2 of 3');
+		expect(control(container)!.getAttribute('aria-label')).toBe('Pause slideshow');
+		expect(region(container).getAttribute('data-autoplay')).toBe('running');
 	});
 
 	it('toggles manual pause with the control and updates its label', async () => {

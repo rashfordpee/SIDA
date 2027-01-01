@@ -212,10 +212,17 @@
 		}
 	}
 
+	function isFocusExemptTarget(target: EventTarget | null) {
+		return (
+			target instanceof Element &&
+			!!target.closest('[data-carousel-playback-control], [data-carousel-indicator]')
+		);
+	}
+
 	function onFocusIn(e: FocusEvent) {
 		const target = e.target as Node | null;
 		if (!region?.contains(target)) return;
-		if (target instanceof Element && target.closest('[data-carousel-playback-control]')) return;
+		if (isFocusExemptTarget(target)) return;
 		focusPaused = true;
 	}
 
@@ -225,9 +232,23 @@
 			focusPaused = false;
 			return;
 		}
-		if (next instanceof Element && next.closest('[data-carousel-playback-control]')) {
+		if (isFocusExemptTarget(next)) {
 			focusPaused = false;
 		}
+	}
+
+	function onIndicatorKeydown(e: KeyboardEvent, i: number) {
+		if (e.key !== 'Enter') return;
+		e.preventDefault();
+		e.stopPropagation();
+		go(i);
+	}
+
+	function onIndicatorKeyup(e: KeyboardEvent, i: number) {
+		if (e.key !== ' ') return;
+		e.preventDefault();
+		e.stopPropagation();
+		go(i);
 	}
 
 	/* ── click / tap ── */
@@ -370,17 +391,27 @@
 				aria-hidden="true"
 				class="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-gradient-to-b from-black/30 to-transparent"
 			></div>
-			<div
-				aria-hidden="true"
-				class="pointer-events-none absolute inset-x-0 top-0 z-20 flex gap-1 p-2"
-			>
+			<div class="pointer-events-none absolute inset-x-0 top-0 z-20 flex gap-1 px-2">
 				{#each slides as slide, i (slide.id)}
-					<div class="h-0.5 min-w-0 flex-1 overflow-hidden rounded-full bg-inverse/30">
-						<div
-							class="h-full rounded-full bg-white"
-							style:width={i < index ? '100%' : i === index ? `${Math.round(currentFill * 100)}%` : '0%'}
-						></div>
-					</div>
+					<button
+						type="button"
+						data-carousel-indicator
+						aria-label="Go to slide {i + 1} of {slides.length}"
+						aria-current={i === index ? 'true' : undefined}
+						class="pointer-events-auto relative h-6 min-w-0 flex-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+						onclick={() => go(i)}
+						onkeydown={(e) => onIndicatorKeydown(e, i)}
+						onkeyup={(e) => onIndicatorKeyup(e, i)}
+					>
+						<span
+							class="absolute inset-x-0 top-2 h-0.5 overflow-hidden rounded-full bg-inverse/30"
+						>
+							<span
+								class="block h-full rounded-full bg-white"
+								style:width={i < index ? '100%' : i === index ? `${Math.round(currentFill * 100)}%` : '0%'}
+							></span>
+						</span>
+					</button>
 				{/each}
 			</div>
 		{/if}

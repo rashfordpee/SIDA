@@ -478,7 +478,7 @@
 			eyebrow: 'Hero',
 			title: 'Carousel hero',
 			description:
-				'LandingHero carousel with per-slide copy and media: autoplay runs on all devices except prefers-reduced-motion, hover pauses on desktop, touch supports hold-to-pause and tap-toggle, the pause/play control is available wherever autoplay runs, and playback pauses while a video or iframe slide is active.',
+				'LandingHero carousel with per-slide copy and media: autoplay runs on all devices except prefers-reduced-motion, hover pauses on desktop, touch supports hold-to-pause and tap-toggle, the pause/play control is available wherever autoplay runs, playback pauses while a video or iframe slide is active, and tapping a progress bar jumps to that slide while drag/swipe and keyboard navigation still work.',
 			href: '/landing/unical',
 			linkLabel: 'Open UNICAL IDID'
 		},

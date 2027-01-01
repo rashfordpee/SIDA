@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Live demo links and demo route registration fallback.
 - `Carousel` pause/play control (accessibility — WCAG 2.2.2).
 - `Carousel` hold-to-pause on touch and pen pointers.
+- `Carousel` clickable indicators — progress bars are buttons (`aria-label="Go to slide X of Y"`) with a tap-friendly hit area and keyboard activation.
 
 ### Changed
 
