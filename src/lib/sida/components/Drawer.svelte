@@ -20,6 +20,8 @@
 		closeLabel?: string;
 		/** classes applied to the scrollable body (defaults to p-4) */
 		bodyClass?: string;
+		/** optional pinned footer below the scrolling body */
+		footer?: Snippet;
 		/** Extra classes on the root element. */
 		class?: string;
 	}
@@ -33,6 +35,7 @@
 		width = 'md',
 		closeLabel,
 		bodyClass = 'p-4',
+		footer,
 		class: klass = ''
 	}: Props = $props();
 
@@ -151,12 +154,15 @@
 				type="button"
 				aria-label={closeLabel ?? `Close ${title}`}
 				onclick={close}
-				class="flex size-11 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) -mr-3"
+				class="-mr-3 flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<X size={18} aria-hidden="true" />
 			</button>
 		</header>
 		<div class="drawer-body min-w-0 flex-1 overflow-y-auto overscroll-contain break-words [scrollbar-gutter:stable] {bodyClass}" data-sida-scroll-lock-allow>{@render children()}</div>
+		{#if footer}
+			<footer data-sida-drawer-footer class="shrink-0 border-t border-line-subtle bg-panel px-4 py-3">{@render footer()}</footer>
+		{/if}
 	</div>
 {/if}
 

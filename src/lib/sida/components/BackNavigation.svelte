@@ -32,7 +32,7 @@
 	const ariaLabel = $derived(label ?? (parent ? `Back to ${parent}` : 'Back to where you were'));
 	const text = $derived(label ?? (parent ? `Back to ${parent}` : 'Back'));
 	const baseClass = $derived(
-		`group -ml-2 inline-flex h-11 items-center gap-1.5 rounded-[var(--sida-radius-xs)] px-2 text-sm font-medium text-ink-secondary transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) hover:text-accent-text ${flush ? '' : 'mb-3'} ${klass}`
+		`group -ml-2 inline-flex h-11 items-center gap-1.5 rounded-[var(--sida-radius-xs)] px-2 text-sm font-medium text-ink-secondary transition active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) hover:text-accent-text ${flush ? '' : 'mb-3'} ${klass}`
 	);
 </script>
 

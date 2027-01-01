@@ -44,7 +44,7 @@
 	<a
 		{href}
 		onclick={handleRowClick}
-		class="flex items-center gap-3 text-left text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
+		class="flex items-center gap-3 text-left text-inherit no-underline active:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
 	>
 		{@render content()}
 	</a>
@@ -52,7 +52,7 @@
 	<button
 		type="button"
 		onclick={handleRowClick}
-		class="m-0 flex cursor-pointer appearance-none items-center gap-3 border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
+		class="m-0 flex cursor-pointer appearance-none items-center gap-3 border-0 bg-transparent p-0 text-left active:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
 	>
 		{@render content()}
 	</button>

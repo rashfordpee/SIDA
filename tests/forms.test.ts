@@ -354,6 +354,18 @@ describe('TextArea', () => {
 		expect(textarea.rows).toBe(3);
 		expect(textarea.placeholder).toBe('');
 	});
+
+	it('shows the placeholder only once the floating label moves out of the field', async () => {
+		const { container } = render(TextArea, {
+			props: { label: 'Message', placeholder: 'Type your message…' }
+		});
+		const textarea = container.querySelector('textarea') as HTMLTextAreaElement;
+		expect(textarea.placeholder).toBe('');
+		await fireEvent.focus(textarea);
+		expect(textarea.placeholder).toBe('Type your message…');
+		await fireEvent.blur(textarea);
+		expect(textarea.placeholder).toBe('');
+	});
 });
 
 describe('Toggle', () => {

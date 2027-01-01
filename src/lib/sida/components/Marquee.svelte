@@ -95,7 +95,7 @@
 			type="button"
 			aria-pressed={!held}
 			onclick={() => (held = false)}
-			class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] px-2.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {!held ? 'bg-accent text-accent-contrast' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}"
+			class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] px-2.5 text-xs font-semibold transition active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {!held ? 'bg-accent text-accent-contrast' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}"
 		>
 			Running
 		</button>
@@ -103,7 +103,7 @@
 			type="button"
 			aria-pressed={held}
 			onclick={() => (held = true)}
-			class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] px-2.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {held ? 'bg-accent text-accent-contrast' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}"
+			class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] px-2.5 text-xs font-semibold transition active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {held ? 'bg-accent text-accent-contrast' : 'text-ink-secondary hover:bg-elevated hover:text-ink'}"
 		>
 			Paused
 		</button>

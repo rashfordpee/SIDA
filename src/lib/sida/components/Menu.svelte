@@ -2,7 +2,7 @@
 	import { onDestroy, tick } from 'svelte';
 	import { Ellipsis } from '@lucide/svelte';
 	import type { IconComponent } from '../config/types';
-	import { resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
+	import { resolveMenuHorizontal, resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
 
 	export interface MenuItem {
 		id: string;
@@ -51,12 +51,13 @@
 
 	const triggerClass = $derived(
 		triggerVariant === 'icon'
-			? 'flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)'
-			: 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-3 text-sm font-medium text-ink transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)'
+			? 'flex size-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-elevated hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)'
+			: 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-3 text-sm font-medium text-ink transition hover:bg-elevated active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)'
 	);
 
 	const menuId = `sida-menu-${crypto.randomUUID()}`;
 	const PORTAL_GAP = 4;
+	const MENU_WIDTH = 224;
 
 	let open = $state(false);
 	let positioned = $state(false);
@@ -64,6 +65,7 @@
 	let panelHeightCap = $state(320);
 	let panelTop = $state(0);
 	let panelLeft = $state(0);
+	let panelWidth = $state(MENU_WIDTH);
 	let trigger = $state<HTMLButtonElement>();
 	let menuEl = $state<HTMLDivElement>();
 
@@ -86,11 +88,14 @@
 	function placeMenu() {
 		if (!open || !trigger || !menuEl) return;
 		const rect = trigger.getBoundingClientRect();
+		const vv = window.visualViewport;
+		const viewportHeight = vv?.height ?? window.innerHeight;
+		const viewportWidth = vv?.width ?? window.innerWidth;
 		const placement = resolveMenuPlacement({
 			direction,
 			triggerTop: rect.top,
 			triggerBottom: rect.bottom,
-			viewportHeight: window.innerHeight,
+			viewportHeight,
 			panelHeight: menuEl.scrollHeight,
 			maxHeight,
 			gap: PORTAL_GAP
@@ -98,9 +103,16 @@
 		openUp = placement.openUp;
 		panelHeightCap = placement.maxHeight;
 		panelTop = placement.openUp ? rect.top - PORTAL_GAP : rect.bottom + PORTAL_GAP;
-		const panelWidth = menuEl.offsetWidth || 224;
 		const alignLeft = align === 'left' || (align === 'responsive' && window.innerWidth < 1024);
-		panelLeft = alignLeft ? rect.left : rect.right - panelWidth;
+		const horizontal = resolveMenuHorizontal({
+			align: alignLeft ? 'left' : 'right',
+			triggerLeft: rect.left,
+			triggerRight: rect.right,
+			viewportWidth,
+			panelWidth: MENU_WIDTH
+		});
+		panelLeft = horizontal.left;
+		panelWidth = horizontal.width;
 		positioned = true;
 	}
 
@@ -175,13 +187,18 @@
 		function onViewportChange() {
 			placeMenu();
 		}
+		const vv = window.visualViewport;
 		window.addEventListener('mousedown', onClick);
 		window.addEventListener('resize', onViewportChange);
 		window.addEventListener('scroll', onViewportChange, true);
+		vv?.addEventListener('resize', onViewportChange);
+		vv?.addEventListener('scroll', onViewportChange);
 		return () => {
 			window.removeEventListener('mousedown', onClick);
 			window.removeEventListener('resize', onViewportChange);
 			window.removeEventListener('scroll', onViewportChange, true);
+			vv?.removeEventListener('resize', onViewportChange);
+			vv?.removeEventListener('scroll', onViewportChange);
 		};
 	});
 </script>
@@ -213,6 +230,7 @@
 			class="fixed z-50 w-56 overflow-y-auto overflow-x-hidden rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas py-1 shadow-md {openUp ? '-translate-y-full' : ''} {positioned ? '' : 'invisible'}"
 			style:top="{panelTop}px"
 			style:left="{panelLeft}px"
+			style:width="{panelWidth}px"
 			style:max-height="{panelHeightCap}px"
 			onkeydown={onMenuKeydown}
 		>
@@ -226,7 +244,7 @@
 						tabindex="-1"
 						disabled={item.disabled}
 						onclick={() => choose(item.id)}
-						class="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-40 {item.danger ? 'text-danger hover:bg-danger-subtle' : 'text-ink hover:bg-elevated'}"
+						class="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition active:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-40 {item.danger ? 'text-danger hover:bg-danger-subtle' : 'text-ink hover:bg-elevated'}"
 					>
 						{#if item.icon}<item.icon class="size-4 shrink-0" aria-hidden="true" />{/if}
 						{item.label}

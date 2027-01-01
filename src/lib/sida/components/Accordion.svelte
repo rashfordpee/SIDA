@@ -30,7 +30,7 @@
 				aria-expanded={expanded}
 				aria-controls={`faq-panel-${i}`}
 				onclick={() => toggle(i)}
-				class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ink transition hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ink transition hover:text-accent-text active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				{item.heading}
 				<ChevronDown

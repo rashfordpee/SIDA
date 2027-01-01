@@ -64,7 +64,7 @@
 				role="checkbox"
 				aria-checked={selected}
 				onclick={toggle}
-				class="inline-flex min-w-0 items-center gap-1 rounded-[var(--sida-radius-xs)] text-current focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="inline-flex min-w-0 items-center gap-1 rounded-[var(--sida-radius-xs)] text-current active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<span class="truncate">{label}</span>
 			</button>
@@ -73,7 +73,7 @@
 					type="button"
 					aria-label={`Remove ${label}`}
 					onclick={remove}
-					class="flex size-3.5 shrink-0 items-center justify-center rounded-full text-current opacity-60 transition hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--sida-focus-ring)"
+					class="flex size-3.5 shrink-0 items-center justify-center rounded-full text-current opacity-60 transition hover:opacity-100 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--sida-focus-ring)"
 				>
 					<X class="size-3" aria-hidden="true" />
 				</button>
@@ -87,7 +87,7 @@
 					type="button"
 					aria-label={`Remove ${label}`}
 					onclick={remove}
-					class="flex size-3.5 items-center justify-center rounded-full text-current opacity-60 transition hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--sida-focus-ring)"
+					class="flex size-3.5 items-center justify-center rounded-full text-current opacity-60 transition hover:opacity-100 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--sida-focus-ring)"
 				>
 					<X class="size-3" aria-hidden="true" />
 				</button>

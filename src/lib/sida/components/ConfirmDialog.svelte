@@ -137,7 +137,7 @@
 					type="button"
 					aria-label="Close dialog"
 					onclick={close}
-					class="flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+					class="flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-state-hover hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 				>
 					<X class="size-4" aria-hidden="true" />
 				</button>
@@ -168,17 +168,17 @@
 				<button
 					type="button"
 					onclick={close}
-					class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-4 text-sm font-medium text-ink transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+					class="inline-flex min-h-[44px] select-none items-center justify-center whitespace-nowrap rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas px-4 text-sm font-medium text-ink transition hover:bg-elevated active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 				>
-					{cancelLabel}
+					<span class="truncate">{cancelLabel}</span>
 				</button>
 				<button
 					type="button"
 					disabled={!match}
 					onclick={confirm}
-					class="inline-flex min-h-[44px] items-center rounded-[var(--sida-radius-xs)] bg-danger px-4 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+					class="inline-flex min-h-[44px] select-none items-center justify-center whitespace-nowrap rounded-[var(--sida-radius-xs)] bg-danger px-4 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 active:brightness-90 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 				>
-					{confirmLabel}
+					<span class="truncate">{confirmLabel}</span>
 				</button>
 			</footer>
 		</div>

@@ -53,7 +53,7 @@
 			aria-label="Previous page"
 			disabled={currentPage <= 1}
 			onclick={() => (page = Math.max(1, currentPage - 1))}
-			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated active:translate-y-px disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 		>
 			<ChevronLeft class="size-4" aria-hidden="true" />
 		</button>
@@ -65,7 +65,7 @@
 					type="button"
 					aria-current={currentPage === p ? 'page' : undefined}
 					onclick={() => (page = p)}
-					class="min-w-9 rounded-[var(--sida-radius-xs)] border px-2 py-2 text-sm font-medium transition-[background-color,color,border-color] duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {currentPage === p ? 'border-accent bg-accent text-accent-contrast' : 'border-line-default bg-canvas text-ink-secondary hover:bg-elevated'}"
+					class="min-w-9 rounded-[var(--sida-radius-xs)] border px-2 py-2 text-sm font-medium transition-[background-color,color,border-color] duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {currentPage === p ? 'border-accent bg-accent text-accent-contrast active:brightness-90' : 'border-line-default bg-canvas text-ink-secondary hover:bg-elevated active:translate-y-px'}"
 				>
 					{p}
 				</button>
@@ -76,7 +76,7 @@
 			aria-label="Next page"
 			disabled={currentPage >= pages}
 			onclick={() => (page = Math.min(pages, currentPage + 1))}
-			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+			class="flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] border border-line-default bg-canvas text-ink-secondary transition-[background-color,color,border-color] duration-base ease-standard hover:bg-elevated active:translate-y-px disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 		>
 			<ChevronRight class="size-4" aria-hidden="true" />
 		</button>

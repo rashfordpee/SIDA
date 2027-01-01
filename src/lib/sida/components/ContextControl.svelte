@@ -34,7 +34,7 @@
 <button
 	type="button"
 	onclick={onclick}
-	class="inline-flex {size === 'sm' ? 'min-h-9' : 'min-h-11'} max-w-full items-center gap-2 rounded-[var(--sida-radius-sm)] px-3 text-left transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) {klass}"
+	class="inline-flex {size === 'sm' ? 'min-h-9' : 'min-h-11'} max-w-full items-center gap-2 rounded-[var(--sida-radius-sm)] px-3 text-left transition hover:bg-elevated active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) {klass}"
 >
 	{#if icon}
 		<span aria-hidden="true" class="shrink-0 text-ink-secondary">{@render icon()}</span>

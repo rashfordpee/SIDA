@@ -18,7 +18,7 @@
 <a
 	{href}
 	{onclick}
-	class="break-words font-semibold text-accent-text underline underline-offset-2 [text-decoration-skip-ink:auto] [text-underline-position:from-font] transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
+	class="break-words font-semibold text-accent-text underline underline-offset-2 [text-decoration-skip-ink:auto] [text-underline-position:from-font] transition hover:text-accent active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) {klass}"
 >
 	{@render children()}
 </a>

@@ -222,7 +222,7 @@
 			aria-disabled={disabled ? 'true' : undefined}
 			tabindex={disabled ? -1 : undefined}
 			data-sida-nav-item={isRoot ? '' : undefined}
-			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm no-underline transition {
+			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm no-underline transition active:bg-state-hover {
 				disabled ? 'pointer-events-none opacity-40' :
 				active ? 'bg-accent-subtle text-accent-text font-semibold' :
 				'text-ink-secondary hover:bg-state-hover hover:text-ink'
@@ -250,7 +250,7 @@
 			aria-controls={expandable ? childListId : undefined}
 			aria-current={active ? 'page' : undefined}
 			data-sida-nav-item={isRoot ? '' : undefined}
-			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition {
+			class="group relative flex h-11 w-full items-center gap-3 rounded-[var(--sida-radius-sm)] px-3 text-sm transition active:bg-state-hover {
 				disabled ? 'pointer-events-none opacity-40' :
 				active ? 'bg-accent-subtle text-accent-text font-semibold' :
 				'text-ink-secondary hover:bg-state-hover hover:text-ink'

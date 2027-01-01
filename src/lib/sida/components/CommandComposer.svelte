@@ -228,7 +228,7 @@
 			type="submit"
 			aria-label="Send command"
 			disabled={disabled || submitting || !(value ?? '').trim()}
-			class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-contrast shadow-sm transition outline-none hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-40"
+			class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-contrast shadow-sm transition outline-none hover:bg-accent-hover active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:opacity-40"
 		>
 			<ArrowUp size={18} />
 		</button>

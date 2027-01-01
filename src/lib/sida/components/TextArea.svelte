@@ -68,6 +68,7 @@
 	let focused = $state(false);
 	const hasValue = $derived(!!value);
 	const floating = $derived(focused || hasValue);
+	const shownPlaceholder = $derived(floating ? placeholder : '');
 	const heightClass = $derived(size === 'sm' ? 'min-h-20' : 'min-h-24');
 	const count = $derived((value ?? '').length);
 	const overLimit = $derived(maxlength !== undefined && count > maxlength);
@@ -92,7 +93,7 @@
 					<button
 						type="button"
 						aria-label="More information"
-						class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+						class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
 					>
 						<Info class={floating ? 'size-3' : 'size-3.5'} aria-hidden="true" />
 					</button>
@@ -112,7 +113,7 @@
 			bind:this={element}
 			bind:value
 			{rows}
-			{placeholder}
+			placeholder={shownPlaceholder}
 			{disabled}
 			maxlength={maxlength}
 			aria-invalid={error || overLimit ? 'true' : undefined}
@@ -147,7 +148,7 @@
 								<button
 									type="button"
 									aria-label="More information"
-									class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
+									class="-m-4 flex shrink-0 items-center justify-center p-4 text-ink-tertiary transition hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring)"
 								>
 									<Info class="size-3" aria-hidden="true" />
 								</button>

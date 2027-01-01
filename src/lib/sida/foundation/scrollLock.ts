@@ -39,6 +39,10 @@ function onWheel(e: WheelEvent) {
 }
 
 function onTouchMove(e: TouchEvent) {
+	// Native range inputs own horizontal touch dragging (slider knobs). Letting
+	// the browser handle the gesture does not scroll the background, and
+	// cancelling touchmove here would freeze the thumb after touchstart.
+	if (e.target instanceof Element && e.target.closest('input[type="range"]')) return;
 	const allowed = findAllowed(e.target);
 	if (!allowed || !isScrollable(allowed)) e.preventDefault();
 }

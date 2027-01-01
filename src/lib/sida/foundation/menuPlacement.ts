@@ -18,6 +18,23 @@ export interface MenuPlacement {
 	maxHeight: number;
 }
 
+export interface MenuHorizontalInput {
+	/** Preferred alignment relative to the trigger. */
+	align: 'left' | 'right';
+	triggerLeft: number;
+	triggerRight: number;
+	viewportWidth: number;
+	/** Preferred panel width before viewport narrowing. */
+	panelWidth: number;
+	/** Minimum space kept at each viewport edge. Defaults to 8px. */
+	margin?: number;
+}
+
+export interface MenuHorizontalPlacement {
+	left: number;
+	width: number;
+}
+
 /**
  * Resolve the Menu panel side and max-height.
  *
@@ -39,4 +56,21 @@ export function resolveMenuPlacement(input: MenuPlacementInput): MenuPlacement {
 	const openUp = below < needed && above >= below;
 	const available = openUp ? above : below;
 	return { openUp, maxHeight: Math.min(cap, available) };
+}
+
+/**
+ * Resolve the Menu panel's horizontal position and width.
+ *
+ * - Keep an 8px viewport margin on both sides.
+ * - Narrow the panel when the viewport is too narrow for the preferred width.
+ * - Clamp the aligned left edge so neither trigger-edge placement ever clips.
+ */
+export function resolveMenuHorizontal(input: MenuHorizontalInput): MenuHorizontalPlacement {
+	const margin = input.margin ?? 8;
+	const availableWidth = Math.max(0, input.viewportWidth - margin * 2);
+	const width = Math.min(input.panelWidth, availableWidth);
+	const desiredLeft = input.align === 'left' ? input.triggerLeft : input.triggerRight - width;
+	const maxLeft = Math.max(margin, input.viewportWidth - margin - width);
+	const left = Math.min(Math.max(desiredLeft, margin), maxLeft);
+	return { left, width };
 }

@@ -76,7 +76,7 @@
 			disabled={option.disabled}
 			bind:this={optionRefs[i]}
 			onclick={() => select(option.id)}
-			class="whitespace-nowrap rounded-[var(--sida-radius-xs)] px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:text-ink'}"
+			class="whitespace-nowrap rounded-[var(--sida-radius-xs)] px-3 py-1.5 text-sm font-medium transition active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {active ? 'bg-accent-subtle text-accent-text' : 'text-ink-tertiary hover:text-ink'}"
 		>
 			{option.label}
 		</button>

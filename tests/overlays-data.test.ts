@@ -78,8 +78,15 @@ describe('ConfirmDialog', () => {
 		expect(container.textContent).toContain('This action cannot be undone.');
 		expect(container.querySelector('.cd')).toBeTruthy();
 		expect(container.querySelector('footer')?.className).toContain('sm:justify-center');
+		const footerButtons = container.querySelectorAll('footer button');
+		for (const btn of footerButtons) {
+			expect(btn.className).toContain('justify-center');
+			expect(btn.className).toContain('whitespace-nowrap');
+			expect(btn.className).toContain('select-none');
+			expect(btn.querySelector('span.truncate')).toBeTruthy();
+		}
 		const input = container.querySelector('input') as HTMLInputElement;
-		const confirmBtn = container.querySelectorAll('footer button')[1] as HTMLButtonElement;
+		const confirmBtn = footerButtons[1] as HTMLButtonElement;
 		expect(confirmBtn.disabled).toBe(true);
 		await fireEvent.input(input, { target: { value: 'delete' } });
 		expect(confirmBtn.disabled).toBe(false);
@@ -162,6 +169,7 @@ describe('Drawer', () => {
 		expect(container.textContent).toContain('Drawer body');
 		expect(container.querySelector('.dw')?.className).toContain('w-[min(20rem,92vw)]');
 		expect(container.querySelector('.custom-body')).toBeTruthy();
+		expect(container.querySelector('[data-sida-drawer-footer]')).toBeNull();
 		await fireEvent.click(container.querySelector('[aria-label="Close menu"]')!);
 		expect(onclose).toHaveBeenCalledTimes(1);
 
@@ -169,6 +177,28 @@ describe('Drawer', () => {
 		expect(container.querySelector('[role="dialog"]')?.className).toContain('bottom-0');
 		await fireEvent.keyDown(window, { key: 'Escape' });
 		expect(onclose).toHaveBeenCalledTimes(2);
+	});
+
+	it('renders an optional pinned footer outside the scrolling body', () => {
+		const { container } = render(Drawer, {
+			props: {
+				open: true,
+				title: 'Details',
+				children: snippet('<p>Body content</p>'),
+				footer: snippet('<button type="button">Done</button>')
+			}
+		});
+		const dialog = container.querySelector('[role="dialog"]') as HTMLElement;
+		const body = container.querySelector('.drawer-body') as HTMLElement;
+		const footer = container.querySelector('[data-sida-drawer-footer]') as HTMLElement;
+		expect(dialog).toBeTruthy();
+		expect(body.className).toContain('flex-1');
+		expect(body.className).toContain('overflow-y-auto');
+		expect(footer).toBeTruthy();
+		expect(footer.parentElement).toBe(dialog);
+		expect(body.contains(footer)).toBe(false);
+		expect(footer.className).toContain('shrink-0');
+		expect(footer.textContent).toContain('Done');
 	});
 });
 

@@ -37,11 +37,11 @@
 
 	const variantClass = $derived(
 		{
-			default: 'text-ink-secondary hover:bg-elevated hover:text-ink',
-			subtle: 'text-accent-text hover:bg-accent-subtle',
+			default: 'text-ink-secondary hover:bg-elevated hover:text-ink active:translate-y-px',
+			subtle: 'text-accent-text hover:bg-accent-subtle active:translate-y-px',
 			ghost: 'bg-transparent text-ink-secondary hover:bg-elevated hover:text-ink active:translate-y-px',
-			danger: 'text-danger hover:bg-danger-subtle',
-			accent: 'bg-accent text-accent-contrast hover:bg-accent-hover shadow-sm'
+			danger: 'text-danger hover:bg-danger-subtle active:translate-y-px',
+			accent: 'bg-accent text-accent-contrast hover:bg-accent-hover shadow-sm active:brightness-90'
 		}[variant]
 	);
 

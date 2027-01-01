@@ -398,7 +398,7 @@
 						data-carousel-indicator
 						aria-label="Go to slide {i + 1} of {slides.length}"
 						aria-current={i === index ? 'true' : undefined}
-						class="pointer-events-auto relative h-6 min-w-0 flex-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+						class="pointer-events-auto relative h-6 min-w-0 flex-1 cursor-pointer active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 						onclick={() => go(i)}
 						onkeydown={(e) => onIndicatorKeydown(e, i)}
 						onkeyup={(e) => onIndicatorKeyup(e, i)}

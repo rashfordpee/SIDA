@@ -48,7 +48,7 @@
 						type="button"
 						aria-label={`Copy ${row.label}`}
 						onclick={() => copy(row.value)}
-						class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+						class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 					>
 						{#if copied === row.value}
 							<Check class="size-3.5 text-success" aria-hidden="true" />

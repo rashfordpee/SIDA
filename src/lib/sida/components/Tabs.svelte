@@ -108,7 +108,7 @@
 				disabled={item.disabled}
 				bind:this={tabRefs[i]}
 				onclick={() => select(item.id)}
-				class="relative flex shrink-0 items-center font-medium transition duration-base ease-standard focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {tabClass} {active ? activeClass : 'text-ink-tertiary hover:text-ink'}"
+				class="relative flex shrink-0 items-center font-medium transition duration-base ease-standard active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring) disabled:pointer-events-none disabled:text-ink-disabled {tabClass} {active ? activeClass : 'text-ink-tertiary hover:text-ink'}"
 			>
 				<span class="whitespace-nowrap">{item.label}</span>
 				{#if active && activeIndicator === 'underline'}

@@ -53,7 +53,7 @@
 				<button
 					type="button"
 					onclick={onAction}
-					class="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-danger transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+					class="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-danger transition hover:opacity-80 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 				>
 					{#if ActionIcon}<ActionIcon class="size-3.5" aria-hidden="true" />{/if}
 					{actionLabel}
@@ -68,7 +68,7 @@
 					dismissed = true;
 					onDismiss?.();
 				}}
-				class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<X class="size-4" aria-hidden="true" />
 			</button>

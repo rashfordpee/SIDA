@@ -38,7 +38,7 @@
 			<button
 				type="button"
 				onclick={onAction}
-				class="inline-flex min-h-11 items-center gap-2 rounded-[var(--sida-radius-xs)] bg-accent px-4 text-sm font-semibold text-accent-contrast shadow-sm transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+				class="inline-flex min-h-11 items-center gap-2 rounded-[var(--sida-radius-xs)] bg-accent px-4 text-sm font-semibold text-accent-contrast shadow-sm transition hover:bg-accent-hover active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 			>
 				<ArrowLeft class="size-4" aria-hidden="true" />
 				{actionLabel}

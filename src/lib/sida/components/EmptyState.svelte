@@ -62,7 +62,7 @@
 			<button
 				type="button"
 				onclick={onAction}
-				class="shrink-0 text-sm font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="shrink-0 text-sm font-semibold text-accent-text transition hover:text-accent active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				{actionLabel}
 			</button>
@@ -79,7 +79,7 @@
 			<button
 				type="button"
 				onclick={onAction}
-				class="mt-1 inline-flex min-h-9 items-center rounded-[var(--sida-radius-xs)] px-3 text-sm font-semibold text-accent-text transition hover:bg-accent-subtle focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+				class="mt-1 inline-flex min-h-9 items-center rounded-[var(--sida-radius-xs)] px-3 text-sm font-semibold text-accent-text transition hover:bg-accent-subtle active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 			>
 				{actionLabel}
 			</button>

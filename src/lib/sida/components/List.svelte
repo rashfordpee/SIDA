@@ -70,7 +70,7 @@
 					type="button"
 					bind:this={itemEls[i]}
 					onclick={() => select(item)}
-					class="flex w-full items-center gap-3 px-4 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle' : 'hover:bg-elevated'}"
+					class="flex w-full items-center gap-3 px-4 py-3 text-left transition active:bg-state-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--sida-focus-ring) {active ? 'bg-accent-subtle' : 'hover:bg-elevated'}"
 				>
 					{#if row}
 						{@render row(item, active)}

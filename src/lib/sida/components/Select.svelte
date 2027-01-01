@@ -183,7 +183,7 @@
 			onkeydown={onKeydown}
 			onfocus={() => (focused = true)}
 			onblur={() => (focused = false)}
-			class="{fieldSurfaceClass} relative z-0 flex items-center gap-2 text-left pl-4 pr-3 {heightClass} {value ? '' : 'text-ink-tertiary'}"
+			class="{fieldSurfaceClass} relative z-0 flex items-center gap-2 text-left pl-4 pr-3 active:translate-y-px {heightClass} {value ? '' : 'text-ink-tertiary'}"
 		>
 			<span class="min-w-0 flex-1 truncate">{value ? selectedLabel : ''}</span>
 			<ChevronDown aria-hidden="true" class="size-4 shrink-0 text-ink-tertiary transition-transform {open ? 'rotate-180' : ''}" />
@@ -218,7 +218,7 @@
 									if (!opt.disabled) selectOption(opt.value);
 								}
 							}}
-							class="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm {opt.disabled ? 'cursor-not-allowed opacity-50' : ''} {i === active ? 'bg-elevated' : ''} {opt.value === value ? 'font-medium text-accent-text' : 'text-ink'}"
+							class="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm active:bg-state-hover {opt.disabled ? 'cursor-not-allowed opacity-50' : ''} {i === active ? 'bg-elevated' : ''} {opt.value === value ? 'font-medium text-accent-text' : 'text-ink'}"
 						>
 							<span class="min-w-0 flex-1 truncate">{opt.label}</span>
 							{#if opt.value === value}

@@ -29,7 +29,7 @@
 					<button
 						type="button"
 						onclick={() => onNavigate?.(i)}
-						class="truncate rounded-[var(--sida-radius-xs)] px-1 py-1 font-medium text-ink-secondary transition hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+						class="truncate rounded-[var(--sida-radius-xs)] px-1 py-1 font-medium text-ink-secondary transition hover:text-accent-text active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 					>
 						{crumb.label}
 					</button>

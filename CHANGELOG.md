@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Carousel` pause/play control (accessibility — WCAG 2.2.2).
 - `Carousel` hold-to-pause on touch and pen pointers.
 - `Carousel` clickable indicators — progress bars are buttons (`aria-label="Go to slide X of Y"`) with a tap-friendly hit area and keyboard activation.
+- `Drawer` optional `footer` snippet — pinned below the scrolling body.
 
 ### Changed
 
@@ -26,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `PublicWorkspace` top padding and `PublicPage` section heading size are consumer-visible style changes.
 - 1School demo now uses a carousel hero with a YouTube slide; UNICAL IDID shows the media-left hero flip.
 - `Carousel` autoplay is gated only by `prefers-reduced-motion` (mobile autoplay restored); the pause/play control shows wherever autoplay runs.
+- Active/pressed states applied consistently across catalog interactive components: `IconButton` (all variants), `Accordion`, `BackNavigation`, `Breadcrumb`, `Card`, `Carousel` indicators, `Chip`, `CommandComposer`, `ConfirmDialog`, `ContextControl`, `Dialog`, `Drawer`, `EmptyState`, `EntityRow`, `FloatingInput` hint buttons, `Hyperlink`, `InfoNETCard`, `InlineError`, `KeyValue`, `List`, `Marquee`, `Menu`, `NavItem`, `NotFound`, `PageError`, `Pagination`, `ReviewSummary`, `SearchField` clear, `SegmentedControl`, `Select`, `Table`, `Tabs`, `TextArea` hint buttons, and `Toast` actions/close.
 
 ### Fixed
 
@@ -37,6 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Carousel` no longer advances while the active slide is a video or iframe.
 - `Carousel` tap toggles autoplay instead of restarting the timer, and manual pause persists.
 - `Carousel` drag/swipe and keyboard navigation reset the timer; hold release does not override a manual pause.
+- `TextArea` placeholder and floating label no longer render at the same time; the placeholder appears once the label floats.
+- `Slider` inside `ImageEditor` (and other dialogs/drawers) tracks touch drags instead of freezing after touchstart.
+- `Menu` stays inside viewport edges on mobile, narrows on very narrow screens, and reacts to visual viewport changes.
+- `Dialog` close button optically aligns with content padding on desktop and mobile.
+- `ConfirmDialog` footer buttons match SIDA Button text alignment and layout.
 
 ## [0.7.0] - 2026-12-31
 

@@ -240,7 +240,7 @@ meta['CommandComposer'] = m('CommandComposer', 'The chat-style message box with 
 	{ origin: 'organic' });
 
 meta['ConfirmDialog'] = m('ConfirmDialog', 'A ready-made "are you sure?" dialog.', 'overlays',
-	'A Dialog pre-built for confirmations: title, description, warning note, and a confirm button that stays locked until the user types the confirm word.',
+	'A Dialog pre-built for confirmations: title, description, warning note, and footer actions using SIDA Button text alignment. The confirm button stays locked until the user types the confirm word.',
 	['Confirming destructive actions', 'Any moment the user must type to prove intent'],
 	['Custom dialog content - use Dialog directly'],
 	[
@@ -304,7 +304,7 @@ meta['DisintegrationEffect'] = m('DisintegrationEffect', 'An item dissolving int
 	{ origin: 'lab' });
 
 meta['Drawer'] = m('Drawer', 'A panel that slides in from the edge.', 'overlays',
-	'A panel sliding in from the left, right, or bottom, with a title, a close button, and a dimmed backdrop. Bottom sheet on phones.',
+	'A panel sliding in from the left, right, or bottom, with a title, a close button, an optional pinned footer, and a dimmed backdrop. Bottom sheet on phones.',
 	['Extra content beside the main view', 'Mobile navigation menus'],
 	['Blocking must-answer moments - use Dialog'],
 	[
@@ -316,6 +316,7 @@ meta['Drawer'] = m('Drawer', 'A panel that slides in from the edge.', 'overlays'
 	{ name: "width", type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: "How wide: small, medium, or large (left/right placements)" },
 	{ name: "closeLabel", type: "string", required: false, description: "Accessible label for the close button" },
 	{ name: "bodyClass", type: "string", required: false, default: "'p-4'", description: "classes applied to the scrollable body (defaults to p-4)" },
+	{ name: "footer", type: "Snippet", required: false, description: "optional pinned footer below the scrolling body" },
 	{ name: "class", type: "string", required: false, description: "Extra classes on the root element." }],
 	{ origin: 'lab' });
 
@@ -416,7 +417,7 @@ meta['IconButton'] = m('IconButton', 'A button that shows only an icon.', 'butto
 	{ origin: 'organic' });
 
 meta['ImageEditor'] = m('ImageEditor', 'Crop and zoom a picked image before upload.', 'data-entry',
-	'A dialog with canvas preview, zoom slider, and drag-to-pan: avatar (1:1), banner (3:1), or free presets. Confirm returns the cropped blob and object URL. Deferred Lab review — organic approval here is not a permanent waiver.',
+	'A dialog with canvas preview, touch-friendly zoom slider, and drag-to-pan: avatar (1:1), banner (3:1), or free presets. Confirm returns the cropped blob and object URL. Deferred Lab review — organic approval here is not a permanent waiver.',
 	['Avatar and banner uploads', 'Any picked image that needs a crop before upload'],
 	['Viewing images - just render an img element'],
 	[
@@ -513,7 +514,7 @@ meta['Marquee'] = m('Marquee', 'A slow ambient announcement ticker.', 'motion',
 	{ origin: 'lab' });
 
 meta['Menu'] = m('Menu', 'A dropdown list of actions behind one trigger.', 'overlays',
-	'Actions hidden behind a trigger: an icon-only 3-dot overflow button or a labelled button. Auto-flips up when there is not enough viewport room below, scrolls internally at its max-height, and keeps full keyboard support (arrows, Home/End, Escape) and closes on outside click. Approved from Lab candidate OVL-03.',
+	'Actions hidden behind a trigger: an icon-only 3-dot overflow button or a labelled button. Auto-flips up when there is not enough viewport room below, stays inside the left and right viewport edges, narrows on very narrow screens, scrolls internally at its max-height, and keeps full keyboard support (arrows, Home/End, Escape) and closes on outside click. Approved from Lab candidate OVL-03.',
 	['Action menus (edit, delete, share)', 'Hiding 3+ actions behind a 3-dot button'],
 	['Plain page navigation - use a NavItem list', 'Always-visible option sets - use Radio or SegmentedControl'],
 	[
@@ -705,7 +706,7 @@ meta['Skeleton'] = m('Skeleton', 'A shimmering stand-in while content loads.', '
 	{ origin: 'lab' });
 
 meta['Slider'] = m('Slider', 'Drag to pick a number in a range.', 'selection',
-	'A draggable control for picking a number between a minimum and maximum — volume, brightness, and threshold controls.',
+	'A draggable control for picking a number between a minimum and maximum — volume, brightness, and threshold controls. Touch dragging works inside dialogs and drawers.',
 	['Picking a number from a continuous range'],
 	['Typing an exact number - use FloatingInput', 'A few fixed steps - use SegmentedControl'],
 	[
@@ -791,7 +792,7 @@ meta['TextArea'] = m('TextArea', 'A multi-line text box.', 'forms',
 	[
 	{ name: "label", type: "string", required: true, description: "The visible field label" },
 	{ name: "value", type: "string", required: false, description: "The field value (two-way)", bindable: true },
-	{ name: "placeholder", type: "string", required: false, default: "''", description: "Greyed-out hint text" },
+	{ name: "placeholder", type: "string", required: false, default: "''", description: "Greyed-out hint shown once the label floats (focused or populated)" },
 	{ name: "rows", type: "number", required: false, default: "3", description: "How many lines tall it starts" },
 	{ name: "error", type: "string", required: false, default: "''", description: "Error message (empty means valid)" },
 	{ name: "helper", type: "string", required: false, default: "''", description: "Helper text shown below the field when there is no error" },

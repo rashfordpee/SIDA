@@ -149,7 +149,7 @@
 							<button
 								type="button"
 								onclick={() => toggleSort(column.id)}
-								class="inline-flex items-center gap-1 rounded-[var(--sida-radius-xs)] text-left font-medium uppercase tracking-wide text-ink-tertiary transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+								class="inline-flex items-center gap-1 rounded-[var(--sida-radius-xs)] text-left font-medium uppercase tracking-wide text-ink-tertiary transition hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 							>
 								{column.label}
 								<Icon class="size-3.5" aria-hidden="true" />
@@ -205,7 +205,7 @@
 								aria-label={isExpanded ? 'Hide details' : 'Show details'}
 								aria-expanded={isExpanded}
 								onclick={() => (expandedId = isExpanded ? null : rowId)}
-								class="inline-flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
+								class="inline-flex size-9 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-tertiary transition hover:bg-elevated hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--sida-focus-ring)"
 							>
 								<ChevronDown class="size-4 transition-transform {isExpanded ? 'rotate-180' : ''}" aria-hidden="true" />
 							</button>

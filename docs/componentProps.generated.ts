@@ -982,6 +982,12 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "classes applied to the scrollable body (defaults to p-4)"
 		},
 		{
+			"name": "footer",
+			"type": "Snippet",
+			"required": false,
+			"description": "optional pinned footer below the scrolling body"
+		},
+		{
 			"name": "class",
 			"type": "string",
 			"required": false,

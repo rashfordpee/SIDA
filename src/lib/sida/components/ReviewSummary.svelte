@@ -48,7 +48,7 @@
 						type="button"
 						onclick={field.onedit}
 						aria-label={`${editLabel} ${field.label}`}
-						class="flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] text-ink-tertiary transition hover:bg-state-hover hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+						class="flex size-11 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] text-ink-tertiary transition hover:bg-state-hover hover:text-accent-text active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 					>
 						<EditIcon size={15} />
 					</button>

@@ -94,7 +94,7 @@
 				<button
 					type="button"
 					onclick={onaction}
-					class="inline-flex items-center gap-1 text-xs font-semibold text-accent-text transition hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+					class="inline-flex items-center gap-1 text-xs font-semibold text-accent-text transition hover:text-accent active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 				>
 					{actionLabel}
 					<ArrowUpRight size={13} />
@@ -112,7 +112,7 @@
 			onclick={onclick}
 			aria-label={headline}
 			tabindex="0"
-			class="absolute inset-0 z-0 rounded-[var(--sida-radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+			class="absolute inset-0 z-0 rounded-[var(--sida-radius-sm)] active:bg-state-hover/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
 		></button>
 	{/if}
 </article>
