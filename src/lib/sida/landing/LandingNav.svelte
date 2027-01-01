@@ -22,11 +22,23 @@
 <header class="sticky top-0 z-30 border-b border-line-subtle bg-canvas">
 	<div class="relative mx-auto flex h-16 w-full max-w-[76rem] items-center gap-4 px-gutter md:px-8">
 		<a href={homeHref} class="flex min-w-0 items-center gap-2.5" aria-label="{content.name} home">
-			<span
-				class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] bg-accent-subtle text-sm font-bold text-accent-text"
-			>
-				{content.monogram}
-			</span>
+			{#if content.logo}
+				<span
+					class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[var(--sida-radius-sm)] bg-accent-subtle"
+				>
+					<img
+						src={content.logo.src}
+						alt={content.logo.alt}
+						class="h-full w-full object-contain"
+					/>
+				</span>
+			{:else}
+				<span
+					class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] bg-accent-subtle text-sm font-bold text-accent-text"
+				>
+					{content.monogram}
+				</span>
+			{/if}
 			<span class="flex min-w-0 flex-col leading-tight">
 				<span class="truncate text-[15px] font-semibold text-ink">{content.name}</span>
 				<span class="hidden truncate text-xs text-ink-tertiary md:block">{content.byline}</span>

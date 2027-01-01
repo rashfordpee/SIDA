@@ -54,7 +54,29 @@
 	<div class="{mediaFirst ? 'order-1' : 'order-2 mt-8'} lg:mt-0 {mediaLeft ? 'lg:order-1' : 'lg:order-2'}">
 		<Carousel {slides} {intervalMs} {aspect} ariaLabel="Product highlights" bind:index>
 			{#snippet children(item, i)}
-				{#if broken[item.id]}
+				<!-- Shape detection: poster → video, title without alt → iframe, else image. -->
+				{#if 'poster' in item.media}
+					<video
+						src={item.media.src}
+						poster={item.media.poster}
+						controls
+						muted
+						playsinline
+						loop
+						preload="metadata"
+						aria-label={item.media.alt}
+						class="absolute inset-0 h-full w-full object-cover"
+					></video>
+				{:else if 'title' in item.media}
+					<iframe
+						src={item.media.src}
+						title={item.media.title}
+						loading={i === 0 ? 'eager' : 'lazy'}
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+						allowfullscreen
+						class="absolute inset-0 h-full w-full border-0"
+					></iframe>
+				{:else if broken[item.id]}
 					<div class="absolute inset-0 flex items-center justify-center">
 						<div
 							aria-hidden="true"

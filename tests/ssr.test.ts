@@ -174,11 +174,22 @@ describe('landing component SSR renders', () => {
 		const { body } = ssr(LandingNav, { content: makeContent() });
 		expect(body).toContain('href="/landing/acme/about"');
 		expect(body).toContain('href="#feature"');
+		const logo = ssr(LandingNav, {
+			content: { ...makeContent(), logo: { src: '/acme-logo.svg', alt: 'Acme logo' } }
+		});
+		expect(logo.body).toContain('src="/acme-logo.svg"');
+		expect(logo.body).toContain('alt="Acme logo"');
 	});
 
 	it('LandingMobileNav renders on the server', () => {
 		const { body } = ssr(LandingMobileNav, { content: makeContent(), open: true });
 		expect(body).toContain('About');
+		const logo = ssr(LandingMobileNav, {
+			content: { ...makeContent(), logo: { src: '/acme-logo.svg', alt: 'Acme logo' } },
+			open: true
+		});
+		expect(logo.body).toContain('src="/acme-logo.svg"');
+		expect(logo.body).toContain('alt="Acme logo"');
 	});
 
 	it('TrustStrip renders id and metrics on the server', () => {
@@ -214,6 +225,41 @@ describe('landing component SSR renders', () => {
 	it('HeroCarousel renders on the server', () => {
 		const { body } = ssr(HeroCarousel, { media: makeHeroMedia('carousel') });
 		expect(body).toContain('Product highlights');
+		const mixed = ssr(HeroCarousel, {
+			media: {
+				mode: 'carousel',
+				aspect: 'aspect-video',
+				slides: [
+					{
+						id: 'image',
+						heading: 'Image slide',
+						copy: 'Image copy',
+						media: { src: '/image.jpg', alt: 'Image alt' }
+					},
+					{
+						id: 'video',
+						heading: 'Video slide',
+						copy: 'Video copy',
+						media: { src: '/video.mp4', poster: '/poster.jpg', alt: 'Video alt' }
+					},
+					{
+						id: 'iframe',
+						heading: 'Iframe slide',
+						copy: 'Iframe copy',
+						media: {
+							src: 'https://www.youtube-nocookie.com/embed/abc',
+							title: 'Video embed'
+						}
+					}
+				]
+			}
+		});
+		expect(mixed.body).toContain('<img');
+		expect(mixed.body).toContain('src="/image.jpg"');
+		expect(mixed.body).toContain('<video');
+		expect(mixed.body).toContain('poster="/poster.jpg"');
+		expect(mixed.body).toContain('<iframe');
+		expect(mixed.body).toContain('title="Video embed"');
 	});
 
 	it('HeroCopyRegion renders on the server', () => {

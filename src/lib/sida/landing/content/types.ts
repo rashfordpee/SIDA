@@ -50,18 +50,25 @@ export type MobileMediaPosition = 'after-copy' | 'before-copy';
 /** Vertical anchor of the hero copy block. Defaults to 'center'. */
 export type CopyPosition = 'center' | 'lower';
 
+export interface HeroVideo {
+	src: string;
+	poster: string;
+	alt: string;
+}
+
+export interface HeroIframe {
+	src: string;
+	title: string;
+}
+
+export type HeroSlideMedia = HeroImage | HeroVideo | HeroIframe;
+
 export interface HeroSlide {
 	id: string;
 	heading: string;
 	copy: string;
 	cta?: LandingCTA;
-	media: HeroImage;
-}
-
-export interface HeroVideo {
-	src: string;
-	poster: string;
-	alt: string;
+	media: HeroSlideMedia;
 }
 
 export interface HeroMedia {
@@ -101,6 +108,8 @@ export interface LandingContent {
 	product: string;
 	name: string;
 	monogram: string;
+	/** Optional brand logo image; LandingNav falls back to monogram when absent. */
+	logo?: { src: string; alt: string };
 	brand: string;
 	byline: string;
 	accentClass: string;

@@ -35,7 +35,7 @@
 							type: 'LandingContent',
 							default: '—',
 							required: true,
-							description: 'Landing content driving nav, footer, and the auth notice.'
+							description: 'Landing content driving nav, footer, auth notice, and optional logo image.'
 						},
 						{
 							name: 'children',
@@ -90,6 +90,12 @@
 							type: "'left' | 'right'",
 							default: "'right'",
 							description: 'Desktop side for the hero media.'
+						},
+						{
+							name: 'mobileLayout',
+							type: "'stacked' | 'full-bleed'",
+							default: "'stacked'",
+							description: 'Mobile layout for image heroes: stacked or full-bleed media behind copy.'
 						},
 						{
 							name: 'id',
@@ -253,6 +259,12 @@
 							description: 'Desktop side for the media.'
 						},
 						{
+							name: 'mobileLayout',
+							type: "'stacked' | 'full-bleed'",
+							default: "'stacked'",
+							description: 'Mobile layout: stacked or full-bleed media behind copy.'
+						},
+						{
 							name: 'id',
 							type: 'string',
 							default: '—',
@@ -322,7 +334,7 @@
 							type: 'LandingContent',
 							default: '—',
 							required: true,
-							description: 'Landing content supplying brand, nav links, and CTAs.'
+							description: 'Landing content supplying brand, nav links, CTAs, and optional logo image.'
 						},
 						{
 							name: 'onmenu',
@@ -340,7 +352,7 @@
 							type: 'LandingContent',
 							default: '—',
 							required: true,
-							description: 'Landing content supplying brand, nav links, and CTAs.'
+							description: 'Landing content supplying brand, nav links, CTAs, and optional logo image.'
 						},
 						{
 							name: 'open',
@@ -430,7 +442,7 @@
 			eyebrow: 'Mobile',
 			title: 'Mobile hero behavior',
 			description:
-				'Current mobile behavior: image heroes (ClinIQx) use full-bleed media with copy overlay; carousel heroes (UNICAL IDID) and the MediaCopy hero (1School) stack. Planned to become an opt-in variant in a future library pass; stacked becomes the default.',
+				'Full-bleed mobile hero is opt-in via mobileLayout="full-bleed" on LandingHero or MediaCopy; the default is stacked copy and media. ClinIQx demonstrates the opt-in treatment.',
 			href: '/landing/cliniqx',
 			linkLabel: 'Open ClinIQx (mobile viewport)'
 		},
@@ -444,7 +456,7 @@
 		{
 			eyebrow: 'Media',
 			title: 'YouTube embed',
-			description: 'A YouTube iframe in the hero media slot via MediaCopy.',
+			description: 'A YouTube iframe slide in the LandingHero carousel.',
 			href: '/landing/1school#hero',
 			linkLabel: 'Open 1School hero'
 		},
@@ -465,7 +477,7 @@
 		{
 			eyebrow: 'Hero',
 			title: 'Carousel hero',
-			description: 'LandingHero carousel with per-slide copy and image media.',
+			description: 'LandingHero carousel with per-slide copy and media; UNICAL displays the media-left flip.',
 			href: '/landing/unical',
 			linkLabel: 'Open UNICAL IDID'
 		},
@@ -547,6 +559,15 @@
 			Required props are marked; snippets are typed as
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">Snippet</code>.
 			An optional prop with no default shows “—”.
+		</p>
+		<p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">LandingContent</code>
+			includes optional
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">logo?: &#123; src: string; alt: string &#125;</code>;
+			nav falls back to
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">monogram</code>.
+			Carousel slides use
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">HeroSlideMedia = HeroImage | HeroVideo | HeroIframe</code>.
 		</p>
 
 		{#each propGroups as group (group.id)}

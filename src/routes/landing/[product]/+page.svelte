@@ -3,11 +3,10 @@
 	import LandingHero from '$lib/sida/landing/LandingHero.svelte';
 	import TrustStrip from '$lib/sida/landing/TrustStrip.svelte';
 	import LandingFeatureSplit from '$lib/sida/landing/LandingFeatureSplit.svelte';
-	import MediaCopy from '$lib/sida/landing/MediaCopy.svelte';
-	import HeroCopyRegion from '$lib/sida/landing/HeroCopyRegion.svelte';
 	import {
 		demoFeatureSplits,
-		demoHeroEmbeds,
+		demoHeroIds,
+		demoHeroMobileLayouts,
 		demoHeroPositions
 	} from '$demo/landing-content/featureSplits';
 
@@ -15,35 +14,17 @@
 
 	const content = $derived(data.content);
 	const feature = $derived(demoFeatureSplits[content.product]);
-	const heroEmbed = $derived(demoHeroEmbeds[content.product]);
+	const heroId = $derived(demoHeroIds[content.product] ?? 'top');
 	const heroPosition = $derived(demoHeroPositions[content.product] ?? 'right');
-	const heroId = $derived(feature || heroEmbed ? 'hero' : 'top');
+	const heroMobileLayout = $derived(demoHeroMobileLayouts[content.product] ?? 'stacked');
 </script>
 
-{#if heroEmbed}
-	<MediaCopy id="hero" mediaPosition="right" class="flex-1">
-		{#snippet media()}
-			<iframe
-				src={heroEmbed.src}
-				title={heroEmbed.title}
-				loading="lazy"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-				allowfullscreen
-				class="aspect-video w-full rounded-[var(--sida-radius-sm)] border border-line-subtle"
-			></iframe>
-		{/snippet}
-		{#snippet copy()}
-			<HeroCopyRegion
-				heading={content.hero.title}
-				description={content.hero.description}
-				primaryCta={content.hero.primaryCta}
-				secondaryCta={content.hero.secondaryCta}
-			/>
-		{/snippet}
-	</MediaCopy>
-{:else}
-	<LandingHero {content} id={heroId} mediaPosition={heroPosition} />
-{/if}
+<LandingHero
+	{content}
+	id={heroId}
+	mediaPosition={heroPosition}
+	mobileLayout={heroMobileLayout}
+/>
 {#if content.trust?.items.length}
 	<TrustStrip
 		id={feature ? 'trust' : undefined}

@@ -4,13 +4,10 @@ import cliniqxConsultation from '$assets/youreka_hero_images_semantic/youreka_he
 const CLINIQX_SAMPLE_VIDEO_URL =
 	'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-// DEMO PLACEHOLDER: public YouTube sample embed, not 1School footage.
-const ONESCHOOL_SAMPLE_YOUTUBE_EMBED = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ';
-
 /**
  * DEMO-ONLY landing capability config. LandingContent stays unchanged;
  * the demo landing route reads this data to show feature splits, hero
- * media overrides, and hero media positions.
+ * mobile layout, hero ids, and hero media positions.
  */
 export interface DemoFeatureSplitMedia {
 	kind: 'image' | 'video';
@@ -28,11 +25,6 @@ export interface DemoFeatureSplit {
 	media: DemoFeatureSplitMedia;
 }
 
-export interface DemoHeroEmbed {
-	src: string;
-	title: string;
-}
-
 export const demoFeatureSplits: Record<string, DemoFeatureSplit> = {
 	cliniqx: {
 		eyebrow: 'Built for the whole care team',
@@ -48,13 +40,15 @@ export const demoFeatureSplits: Record<string, DemoFeatureSplit> = {
 	}
 };
 
-export const demoHeroEmbeds: Record<string, DemoHeroEmbed> = {
-	'1school': {
-		src: ONESCHOOL_SAMPLE_YOUTUBE_EMBED,
-		title: 'Sample YouTube embed'
-	}
-};
-
 export const demoHeroPositions: Record<string, 'left' | 'right'> = {
 	unical: 'left'
+};
+
+export const demoHeroMobileLayouts: Record<string, 'stacked' | 'full-bleed'> = {
+	cliniqx: 'full-bleed'
+};
+
+export const demoHeroIds: Record<string, string> = {
+	cliniqx: 'hero',
+	'1school': 'hero'
 };

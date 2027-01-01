@@ -19,6 +19,26 @@
 </script>
 
 <Drawer bind:open title="{content.name} menu" position="left" bodyClass="flex flex-col gap-2 p-4">
+	<div class="flex items-center gap-2.5 pb-2">
+		{#if content.logo}
+			<span
+				class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[var(--sida-radius-sm)] bg-accent-subtle"
+			>
+				<img
+					src={content.logo.src}
+					alt={content.logo.alt}
+					class="h-full w-full object-contain"
+				/>
+			</span>
+		{:else}
+			<span
+				class="flex size-8 shrink-0 items-center justify-center rounded-[var(--sida-radius-sm)] bg-accent-subtle text-sm font-bold text-accent-text"
+			>
+				{content.monogram}
+			</span>
+		{/if}
+		<span class="min-w-0 truncate text-[15px] font-semibold text-ink">{content.name}</span>
+	</div>
 	<nav class="flex flex-col gap-1" aria-label="Product">
 		{#each links as link (link.href + link.label)}
 			{@const active = page.url.pathname === link.href}

@@ -3,6 +3,9 @@ import { authRedirectFaq } from '$lib/sida/landing/content/shared';
 
 const base = '/landing/1school';
 
+// DEMO PLACEHOLDER: public YouTube sample embed, not 1School footage.
+const SAMPLE_YOUTUBE_EMBED = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ';
+
 // 1School is a YOUreka product. It is scaffolded minimally in the authenticated
 // shell (home + governance, no hot actions) so the shared redirect-to-YOUreka-Auth
 // flow works uniformly with the other products.
@@ -31,6 +34,16 @@ export const oneSchoolContent: LandingContent = {
 			mode: 'carousel',
 			aspect: 'aspect-[4/3] md:aspect-[16/10]',
 			slides: [
+				{
+					id: 'tour',
+					heading: 'See 1School in action.',
+					copy: 'A quick look at how 1School brings learning, teaching and school management together in one connected place.',
+					cta: { label: 'Explore features', href: `${base}/features`, variant: 'secondary' },
+					media: {
+						src: SAMPLE_YOUTUBE_EMBED,
+						title: 'Sample 1School YouTube embed'
+					}
+				},
 				{
 					id: 'future',
 					heading: 'Building the future of education for every child.',

@@ -9,11 +9,18 @@
 		content: LandingContent;
 		/** Which side the media sits on at desktop width. */
 		mediaPosition?: 'left' | 'right';
+		/** Mobile layout for image heroes: stacked by default, or full-bleed media behind copy. */
+		mobileLayout?: 'stacked' | 'full-bleed';
 		/** Optional anchor id for the hero section (defaults to the legacy `top`). */
 		id?: string;
 	}
 
-	let { content, mediaPosition = 'right', id = 'top' }: Props = $props();
+	let {
+		content,
+		mediaPosition = 'right',
+		mobileLayout = 'stacked',
+		id = 'top'
+	}: Props = $props();
 
 	const carousel = $derived(
 		content.hero.media.mode === 'carousel' && (content.hero.media.slides?.length ?? 0) > 0
@@ -35,7 +42,9 @@
 	<MediaCopy
 		{id}
 		{mediaPosition}
-		class="hero-media-copy flex flex-1 flex-col {content.hero.copyPosition === 'lower'
+		{mobileLayout}
+		class="flex flex-1 flex-col {mobileLayout === 'full-bleed' &&
+		content.hero.copyPosition === 'lower'
 			? 'hero-media-copy-lower'
 			: ''}"
 	>

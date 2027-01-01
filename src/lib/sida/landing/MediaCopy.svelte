@@ -4,6 +4,8 @@
 	interface Props {
 		/** Which side the media sits on at desktop width. */
 		mediaPosition?: 'left' | 'right';
+		/** Mobile layout: stacked by default, or full-bleed media behind copy. */
+		mobileLayout?: 'stacked' | 'full-bleed';
 		/** Optional anchor id applied to the root section. */
 		id?: string;
 		/** Extra classes on the root section. */
@@ -16,6 +18,7 @@
 
 	let {
 		mediaPosition = 'right',
+		mobileLayout = 'stacked',
 		id,
 		class: klass = '',
 		media,
@@ -23,7 +26,12 @@
 	}: Props = $props();
 </script>
 
-<section {id} data-media-position={mediaPosition} class="w-full {klass}">
+<section
+	{id}
+	data-media-position={mediaPosition}
+	data-mobile-layout={mobileLayout}
+	class="w-full {mobileLayout === 'full-bleed' ? 'hero-media-copy' : ''} {klass}"
+>
 	<div
 		class="media-copy-grid mx-auto grid w-full max-w-[76rem] grid-cols-1 items-center gap-8 px-gutter py-10 md:px-8 lg:gap-12 lg:py-16 {mediaPosition === 'left'
 			? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
@@ -60,7 +68,7 @@
 			padding: 0;
 		}
 
-		.hero-media-copy-lower .media-copy-grid {
+		.hero-media-copy.hero-media-copy-lower .media-copy-grid {
 			justify-content: flex-end;
 		}
 
@@ -78,7 +86,7 @@
 			padding: var(--sida-space-8) var(--sida-page-gutter-mobile);
 		}
 
-		.hero-media-copy-lower .media-copy-copy {
+		.hero-media-copy.hero-media-copy-lower .media-copy-copy {
 			padding-top: 18svh;
 			padding-bottom: var(--sida-space-12);
 		}
@@ -106,7 +114,7 @@
 			padding: var(--sida-space-16) var(--sida-space-8) var(--sida-space-9);
 		}
 
-		.hero-media-copy-lower .media-copy-grid {
+		.hero-media-copy.hero-media-copy-lower .media-copy-grid {
 			align-items: end;
 			padding-bottom: var(--sida-space-16);
 		}

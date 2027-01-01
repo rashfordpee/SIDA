@@ -47,10 +47,24 @@ export function resolveContentImages(
 		};
 	}
 	if (media.slides) {
-		resolved.hero.media.slides = media.slides.map((s) => ({
-			...s,
-			media: { ...s.media, src: imageUrls[s.media.src] ?? s.media.src }
-		}));
+		resolved.hero.media.slides = media.slides.map((s) => {
+			if ('poster' in s.media) {
+				return {
+					...s,
+					media: {
+						...s.media,
+						poster: imageUrls[s.media.poster] ?? s.media.poster
+					}
+				};
+			}
+			if ('title' in s.media) {
+				return { ...s };
+			}
+			return {
+				...s,
+				media: { ...s.media, src: imageUrls[s.media.src] ?? s.media.src }
+			};
+		});
 	}
 	return resolved;
 }

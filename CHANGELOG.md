@@ -5,6 +5,32 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- SSR test suite (72 tests) covering landing and catalog components on the server.
+- Landing/kit props tables on Shells and "What you might miss" capability cards.
+- `MediaCopy` and `LandingHero` `mobileLayout` prop: `'stacked'` default, `'full-bleed'` opt-in.
+- `HeroSlideMedia` union and `HeroIframe`: carousel slides accept image, video, and iframe media.
+- `LandingContent.logo` and logo rendering in `LandingNav` and `LandingMobileNav` with monogram fallback.
+- Live demo links and demo route registration fallback.
+
+### Changed
+
+- `LandingHero` image hero mobile default is now stacked (was full-bleed); pass `mobileLayout="full-bleed"` for the previous behavior.
+- `MediaCopy` media-left grid column swap also affects `LandingFeatureSplit`.
+- `PublicWorkspace` top padding and `PublicPage` section heading size are consumer-visible style changes.
+- 1School demo now uses a carousel hero with a YouTube slide; UNICAL IDID shows the media-left hero flip.
+
+### Fixed
+
+- `LandingFeatureSplit` SSR recursion fixed by aliasing the `media` prop inside the internal snippet.
+- Landing grid columns when `mediaPosition="left"` (HeroCarousel and MediaCopy).
+- `PublicWorkspace` top padding reduced.
+- `PublicPage` section heading size reduced.
+- ClinIQx feature-split bullets removed.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
