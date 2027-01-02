@@ -28,6 +28,8 @@ export interface MenuHorizontalInput {
 	viewportWidth: number;
 	/** Preferred panel width before viewport narrowing. */
 	panelWidth: number;
+	/** Keep the requested width and clamp only the position, even on narrow viewports. */
+	preserveWidth?: boolean;
 	/** Minimum space kept at each viewport edge. Defaults to 8px. */
 	margin?: number;
 }
@@ -65,13 +67,14 @@ export function resolveMenuPlacement(input: MenuPlacementInput): MenuPlacement {
  * Resolve the Menu panel's horizontal position and width.
  *
  * - Keep an 8px viewport margin on both sides.
- * - Narrow the panel when the viewport is too narrow for the preferred width.
+ * - Narrow the panel when the viewport is too narrow for the preferred width,
+ *   unless `preserveWidth` is set (Tooltip sizes to max-content).
  * - Clamp the aligned left edge so neither trigger-edge placement ever clips.
  */
 export function resolveMenuHorizontal(input: MenuHorizontalInput): MenuHorizontalPlacement {
 	const margin = input.margin ?? 8;
 	const availableWidth = Math.max(0, input.viewportWidth - margin * 2);
-	const width = Math.min(input.panelWidth, availableWidth);
+	const width = input.preserveWidth ? input.panelWidth : Math.min(input.panelWidth, availableWidth);
 	const desiredLeft =
 		input.align === 'left'
 			? input.triggerLeft

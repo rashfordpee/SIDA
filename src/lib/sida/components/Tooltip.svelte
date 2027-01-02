@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick, untrack } from 'svelte';
+	import { onDestroy, tick, untrack } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import { resolveMenuHorizontal, resolveMenuPlacement } from '$lib/sida/foundation/menuPlacement';
 
@@ -14,9 +14,11 @@
 		direction?: Direction;
 		/** set false to suppress the tooltip (e.g. while a related menu is open) */
 		show?: boolean;
-		/** optional id on the tooltip element (e.g. for aria-describedby linkage) */
+		/** Hover-enter delay in milliseconds (default 100); focus and touch open immediately */
+		enterDelayMs?: number;
+		/** optional id override for the tooltip element (also used by aria-describedby) */
 		tooltipId?: string;
-		/** allow multi-line tooltip content (retained for API compat — content now always wraps) */
+		/** allow multi-line tooltip content (retained for API compat — bubble sizes to max-content) */
 		wrap?: boolean;
 		/** How big: small or medium */
 		size?: 'sm' | 'md';
@@ -31,6 +33,7 @@
 		placement = 'center',
 		direction = 'top',
 		show = true,
+		enterDelayMs = 100,
 		tooltipId,
 		size = 'sm',
 		class: klass = '',
@@ -41,6 +44,9 @@
 	const VERTICAL_GAP = 8;
 	const SIDE_GAP = 10;
 	const CLOSE_DELAY = 150;
+	const CARET_INSET = 8;
+	const autoId = `sida-tooltip-${crypto.randomUUID()}`;
+	const resolvedId = $derived(tooltipId ?? autoId);
 
 	let wrapEl = $state<HTMLElement>();
 	let tipEl = $state<HTMLElement>();
@@ -50,6 +56,7 @@
 	let panelTop = $state(0);
 	let panelWidth = $state(0);
 	let panelMaxHeight = $state(0);
+	let caretLeft = $state<number | null>(null);
 
 	let hoverActive = $state(false);
 	let hoverTrigger = $state(false);
@@ -59,10 +66,19 @@
 	let dismissed = $state(false);
 
 	let closeTimer: ReturnType<typeof setTimeout> | null = null;
+	let openTimer: ReturnType<typeof setTimeout> | null = null;
 	let lastTouchAt = 0;
 	let measureSeq = 0;
+	let ariaSeq = 0;
+	let restoreAria: (() => void) | null = null;
+	let focusFromMouse = false;
 
 	const open = $derived(show && !dismissed && (hoverActive || focused || touchOpen));
+
+	onDestroy(() => {
+		clearCloseTimer();
+		clearOpenTimer();
+	});
 
 	function portal(node: HTMLElement) {
 		if (typeof document === 'undefined') return;
@@ -81,6 +97,13 @@
 		}
 	}
 
+	function clearOpenTimer() {
+		if (openTimer !== null) {
+			clearTimeout(openTimer);
+			openTimer = null;
+		}
+	}
+
 	function scheduleClose() {
 		clearCloseTimer();
 		closeTimer = setTimeout(() => {
@@ -89,23 +112,33 @@
 		}, CLOSE_DELAY);
 	}
 
+	function scheduleOpen() {
+		clearOpenTimer();
+		openTimer = setTimeout(() => {
+			openTimer = null;
+			if (hoverTrigger) hoverActive = true;
+		}, Math.max(0, enterDelayMs));
+	}
+
 	function onWrapEnter() {
 		if (Date.now() - lastTouchAt < 500) return;
 		clearCloseTimer();
 		hoverTrigger = true;
-		hoverActive = true;
 		dismissed = false;
+		if (!hoverActive) scheduleOpen();
 	}
 
 	function onWrapLeave(event: MouseEvent) {
 		const related = event.relatedTarget;
 		if (wrapEl && related instanceof Node && wrapEl.contains(related)) return;
+		clearOpenTimer();
 		hoverTrigger = false;
-		if (!hoverTip) scheduleClose();
+		if (!hoverTip && hoverActive) scheduleClose();
 	}
 
 	function onTipEnter() {
 		clearCloseTimer();
+		clearOpenTimer();
 		hoverTip = true;
 		hoverActive = true;
 		dismissed = false;
@@ -121,10 +154,14 @@
 		}
 		hoverTip = false;
 		hoverTrigger = false;
-		scheduleClose();
+		if (hoverActive) scheduleClose();
 	}
 
 	function onFocusIn() {
+		if (focusFromMouse) {
+			focusFromMouse = false;
+			return;
+		}
 		if (Date.now() - lastTouchAt < 500) return;
 		focused = true;
 		dismissed = false;
@@ -132,9 +169,14 @@
 	}
 
 	function onFocusOut(event: FocusEvent) {
+		focusFromMouse = false;
 		const related = event.relatedTarget;
 		if (wrapEl && related instanceof Node && wrapEl.contains(related)) return;
 		focused = false;
+	}
+
+	function onMouseDown(event: MouseEvent) {
+		if (event.button === 0) focusFromMouse = true;
 	}
 
 	function onPointerDown(event: PointerEvent) {
@@ -152,6 +194,7 @@
 			hoverTrigger = false;
 			hoverTip = false;
 			clearCloseTimer();
+			clearOpenTimer();
 		}
 	}
 
@@ -162,10 +205,12 @@
 		hoverTip = false;
 		touchOpen = false;
 		clearCloseTimer();
+		clearOpenTimer();
 	}
 
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key !== 'Escape' || !open) return;
+		if (event.isComposing || event.keyCode === 229) return;
 		event.preventDefault();
 		event.stopPropagation();
 		dismiss();
@@ -176,13 +221,13 @@
 	function caretClass(): string {
 		switch (live) {
 			case 'bottom':
-				return 'left-1/2 bottom-full -ml-1 border-x-4 border-b-4 border-x-transparent border-b-inverse';
+				return 'bottom-full border-x-4 border-b-4 border-x-transparent border-b-inverse';
 			case 'left':
 				return 'top-1/2 right-0 -mr-1 border-y-4 border-r-4 border-y-transparent border-r-inverse';
 			case 'right':
 				return 'top-1/2 left-0 -ml-1 border-y-4 border-l-4 border-y-transparent border-l-inverse';
 			default:
-				return 'left-1/2 top-full -ml-1 border-x-4 border-t-4 border-x-transparent border-t-inverse';
+				return 'top-full border-x-4 border-t-4 border-x-transparent border-t-inverse';
 		}
 	}
 
@@ -194,18 +239,19 @@
 		const panelNaturalHeight = tipRect.height || tipEl.offsetHeight;
 		const viewportWidth = window.innerWidth;
 		const viewportHeight = window.innerHeight;
-		const maxPanelWidth = Math.max(0, viewportWidth - MARGIN * 2);
 		const maxPanelHeight = Math.max(0, viewportHeight - MARGIN * 2);
+		const triggerCenterX = wrapRect.left + wrapRect.width / 2;
 
 		let side: Direction = direction;
 		let left = 0;
 		let top = 0;
-		let width = Math.min(panelNaturalWidth, maxPanelWidth);
+		let width = panelNaturalWidth;
 		let maxHeight = maxPanelHeight;
+		let caret: number | null = null;
 
-		if (direction === 'top' || direction === 'bottom') {
+		const placeVertical = (preferred: 'up' | 'down') => {
 			const placementResult = resolveMenuPlacement({
-				prefer: direction === 'top' ? 'up' : 'down',
+				prefer: preferred,
 				triggerTop: wrapRect.top,
 				triggerBottom: wrapRect.bottom,
 				viewportHeight,
@@ -222,7 +268,8 @@
 				triggerRight: wrapRect.right,
 				viewportWidth,
 				panelWidth: panelNaturalWidth,
-				margin: MARGIN
+				margin: MARGIN,
+				preserveWidth: true
 			});
 			width = horizontal.width;
 			const viewportTop =
@@ -231,41 +278,41 @@
 					: wrapRect.bottom + VERTICAL_GAP;
 			left = horizontal.left;
 			top = viewportTop;
+			const maxCaret = Math.max(CARET_INSET, width - CARET_INSET);
+			caret = Math.min(Math.max(triggerCenterX - left, CARET_INSET), maxCaret) - 4;
+		};
+
+		if (direction === 'top' || direction === 'bottom') {
+			placeVertical(direction === 'top' ? 'up' : 'down');
 		} else {
-			const widthCap = Math.min(panelNaturalWidth, maxPanelWidth);
-			const leftSpace = Math.max(0, wrapRect.left - SIDE_GAP - MARGIN);
-			const rightSpace = Math.max(0, viewportWidth - MARGIN - wrapRect.right - SIDE_GAP);
-			const preferLeft = direction === 'left';
-			const preferSpace = preferLeft ? leftSpace : rightSpace;
-			const otherSpace = preferLeft ? rightSpace : leftSpace;
-			if (preferSpace < widthCap && otherSpace > preferSpace) {
-				side = preferLeft ? 'right' : 'left';
+			const preferredLeft = direction === 'left';
+			const leftPos = wrapRect.left - SIDE_GAP - panelNaturalWidth;
+			const rightPos = wrapRect.right + SIDE_GAP;
+			const fitsLeft = leftPos >= MARGIN;
+			const fitsRight = rightPos + panelNaturalWidth <= viewportWidth - MARGIN;
+			const preferredFits = preferredLeft ? fitsLeft : fitsRight;
+			const otherFits = preferredLeft ? fitsRight : fitsLeft;
+
+			if (preferredFits || otherFits) {
+				side = preferredFits ? direction : preferredLeft ? 'right' : 'left';
+				width = panelNaturalWidth;
+				left = side === 'left' ? leftPos : rightPos;
+				const height = Math.min(panelNaturalHeight, maxPanelHeight);
+				const rawTop = wrapRect.top + (wrapRect.height - height) / 2;
+				const vertical = resolveMenuHorizontal({
+					align: 'left',
+					triggerLeft: rawTop,
+					triggerRight: rawTop + height,
+					viewportWidth: viewportHeight,
+					panelWidth: height,
+					margin: MARGIN
+				});
+				top = vertical.left;
+				caret = null;
+			} else {
+				// Neither side fits: fall back below, or above when that has more room.
+				placeVertical('down');
 			}
-			const available = side === 'left' ? leftSpace : rightSpace;
-			width = Math.min(widthCap, available > 0 ? available : widthCap);
-			const rawLeft =
-				side === 'left' ? wrapRect.left - SIDE_GAP - width : wrapRect.right + SIDE_GAP;
-			const horizontal = resolveMenuHorizontal({
-				align: 'left',
-				triggerLeft: rawLeft,
-				triggerRight: rawLeft + width,
-				viewportWidth,
-				panelWidth: width,
-				margin: MARGIN
-			});
-			left = horizontal.left;
-			const height = Math.min(panelNaturalHeight, maxPanelHeight);
-			const rawTop = wrapRect.top + (wrapRect.height - height) / 2;
-			const vertical = resolveMenuHorizontal({
-				align: 'left',
-				triggerLeft: rawTop,
-				triggerRight: rawTop + height,
-				viewportWidth: viewportHeight,
-				panelWidth: height,
-				margin: MARGIN
-			});
-			top = vertical.left;
-			width = horizontal.width;
 		}
 
 		live = side;
@@ -273,6 +320,7 @@
 		panelTop = top;
 		panelWidth = width;
 		panelMaxHeight = maxHeight;
+		caretLeft = caret;
 	}
 
 	$effect(() => {
@@ -293,10 +341,67 @@
 			if (seq !== measureSeq || !open) return;
 			place();
 			positioned = true;
+			if (typeof document !== 'undefined' && document.fonts?.ready) {
+				void document.fonts.ready.then(() => {
+					if (seq === measureSeq && open) place();
+				});
+			}
 		})();
 		return () => {
 			if (measureSeq === seq) measureSeq += 1;
 		};
+	});
+
+	$effect(() => {
+		const isOpen = open;
+		const id = resolvedId;
+		if (!wrapEl) return;
+		const seq = ++ariaSeq;
+		void tick().then(() => {
+			if (seq !== ariaSeq || !wrapEl) return;
+			const controls = Array.from(
+				wrapEl.querySelectorAll<HTMLElement>(
+					'button, a[href], input, select, textarea, [tabindex], [role="button"], [role="link"]'
+				)
+			);
+			const targets = controls.length
+				? controls
+				: Array.from(wrapEl.children).filter(
+						(child): child is HTMLElement => child instanceof HTMLElement
+					);
+			const restores: Array<() => void> = [];
+			for (const el of targets) {
+				const describedby = el.getAttribute('aria-describedby');
+				const tokens = (describedby ?? '')
+					.split(/\s+/)
+					.filter((token) => token && token !== id);
+				if (isOpen) tokens.push(id);
+				if (tokens.length) el.setAttribute('aria-describedby', tokens.join(' '));
+				else el.removeAttribute('aria-describedby');
+				restores.push(() => {
+					if (describedby === null) el.removeAttribute('aria-describedby');
+					else el.setAttribute('aria-describedby', describedby);
+				});
+				if (!el.hasAttribute('aria-expanded')) {
+					el.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+					restores.push(() => el.removeAttribute('aria-expanded'));
+				}
+			}
+			restoreAria = () => {
+				for (const restore of restores) restore();
+			};
+		});
+		return () => {
+			ariaSeq += 1;
+			restoreAria?.();
+			restoreAria = null;
+		};
+	});
+
+	$effect(() => {
+		if (!open) return;
+		window.addEventListener('keydown', onKeydown, true);
+		return () => window.removeEventListener('keydown', onKeydown, true);
 	});
 
 	$effect(() => {
@@ -325,8 +430,6 @@
 	});
 </script>
 
-<svelte:window onkeydown={onKeydown} />
-
 <!-- svelte-ignore a11y_no_static_element_interactions: the wrapper relays
      hover/focus for varied trigger content; the trigger keeps its own
      semantics and the bubble is role=tooltip -->
@@ -337,6 +440,7 @@
 	class="group relative inline-flex {klass}"
 	onmouseenter={onWrapEnter}
 	onmouseleave={onWrapLeave}
+	onmousedown={onMouseDown}
 	onfocusin={onFocusIn}
 	onfocusout={onFocusOut}
 	onpointerdown={onPointerDown}
@@ -346,7 +450,7 @@
 	{#if open}
 		<span
 			role="tooltip"
-			id={tooltipId}
+			id={resolvedId}
 			data-direction={live}
 			bind:this={tipEl}
 			use:portal
@@ -357,11 +461,14 @@
 				: 'invisible opacity-0'}"
 			style:left={panelWidth > 0 ? `${panelLeft}px` : undefined}
 			style:top={panelWidth > 0 ? `${panelTop}px` : undefined}
-			style:width={panelWidth > 0 ? `${panelWidth}px` : undefined}
 			style:max-height={panelMaxHeight > 0 ? `${panelMaxHeight}px` : undefined}
 		>
 			{content}
-			<span aria-hidden="true" class="absolute {caretClass()}"></span>
+			<span
+				aria-hidden="true"
+				class="absolute {caretClass()}"
+				style:left={caretLeft !== null ? `${caretLeft}px` : undefined}
+			></span>
 		</span>
 	{/if}
 </span>

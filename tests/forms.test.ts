@@ -415,6 +415,7 @@ describe('Tooltip', () => {
 		const trigger = container.querySelector('button')!;
 		expect(container.querySelector('.tip-wrap')).toBeTruthy();
 		await fireEvent.mouseEnter(container.querySelector('.group')!);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
 		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
 		expect(tip).toBeTruthy();
 		expect(tip.id).toBe('tip-1');
@@ -428,9 +429,9 @@ describe('Tooltip', () => {
 		});
 
 		await fireEvent.focusIn(trigger);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
 		await fireEvent.focusOut(trigger);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
 
 		await rerender({ content: 'Hidden', show: false, children: snippet('<button>Trigger</button>') });
 		await fireEvent.mouseEnter(container.querySelector('.group')!);
@@ -683,6 +684,7 @@ describe('Tooltip', () => {
 		});
 		const wrapper = container.querySelector('.group')!;
 		await fireEvent.mouseEnter(wrapper);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
 		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
 		expect(tip.parentElement).toBe(document.body);
 		await fireEvent.mouseLeave(wrapper);
@@ -754,5 +756,322 @@ describe('Tooltip', () => {
 		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
 		await unmount();
 		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+	});
+
+	it('delays hover opening by enterDelayMs, cancels on early leave, and opens immediately on focus', async () => {
+		const { container } = render(Tooltip, {
+			props: {
+				content: 'Delayed',
+				enterDelayMs: 250,
+				children: snippet('<button>Trigger</button>')
+			}
+		});
+		const wrapper = container.querySelector('.group')!;
+		const trigger = container.querySelector('button')!;
+		await fireEvent.mouseEnter(wrapper);
+		await new Promise((resolve) => setTimeout(resolve, 40));
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		await fireEvent.mouseLeave(wrapper);
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+
+		await fireEvent.mouseEnter(wrapper);
+		await new Promise((resolve) => setTimeout(resolve, 40));
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy(), {
+			timeout: 600
+		});
+		await fireEvent.mouseLeave(wrapper);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull(), {
+			timeout: 500
+		});
+
+		await fireEvent.focusIn(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy(), {
+			timeout: 120
+		});
+		await fireEvent.focusOut(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+	});
+
+	it('does not open on mouse focus, but opens on keyboard focus', async () => {
+		const { container } = render(Tooltip, {
+			props: {
+				content: 'Focus by mouse',
+				enterDelayMs: 250,
+				children: snippet('<button>Trigger</button>')
+			}
+		});
+		const trigger = container.querySelector('button')!;
+		await fireEvent.mouseDown(trigger, { button: 0 });
+		await fireEvent.focusIn(trigger);
+		await new Promise((resolve) => setTimeout(resolve, 30));
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		await fireEvent.focusOut(trigger);
+
+		await fireEvent.focusIn(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy(), {
+			timeout: 120
+		});
+		await fireEvent.focusOut(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+	});
+
+	it('closes on capture-phase Escape, stops propagation, ignores IME, and keeps focus', async () => {
+		const { container } = render(Tooltip, {
+			props: { content: 'Escape', children: snippet('<button>Trigger</button>') }
+		});
+		const trigger = container.querySelector('button') as HTMLButtonElement;
+		const parentListener = vi.fn();
+		document.addEventListener('keydown', parentListener);
+		try {
+			trigger.focus();
+			await fireEvent.focusIn(trigger);
+			await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+			const ime = new KeyboardEvent('keydown', {
+				key: 'Escape',
+				bubbles: true,
+				cancelable: true,
+				isComposing: true
+			});
+			document.body.dispatchEvent(ime);
+			expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+			expect(parentListener).toHaveBeenCalledTimes(1);
+
+			await fireEvent.keyDown(document.body, { key: 'Escape' });
+			expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+			expect(parentListener).toHaveBeenCalledTimes(1);
+			expect(document.activeElement).toBe(trigger);
+
+			await fireEvent.keyDown(document.body, { key: 'Escape' });
+			expect(parentListener).toHaveBeenCalledTimes(2);
+		} finally {
+			document.removeEventListener('keydown', parentListener);
+		}
+	});
+
+	it('auto-generates an id and wires aria-describedby and aria-expanded while open', async () => {
+		const { container } = render(Tooltip, {
+			props: { content: 'Auto id', children: snippet('<button>Trigger</button>') }
+		});
+		const trigger = container.querySelector('button') as HTMLButtonElement;
+		await waitFor(() => expect(trigger.getAttribute('aria-expanded')).toBe('false'));
+		await fireEvent.focusIn(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		expect(tip.id).toMatch(/^sida-tooltip-/);
+		expect(trigger.getAttribute('aria-describedby')).toBe(tip.id);
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+		await fireEvent.focusOut(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+		expect(trigger.getAttribute('aria-describedby')).toBeNull();
+		expect(trigger.getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('merges consumer aria-describedby and preserves a custom tooltipId', async () => {
+		const { container } = render(Tooltip, {
+			props: {
+				content: 'Merged',
+				tooltipId: 'custom-tip',
+				children: snippet('<button aria-describedby="consumer-hint" aria-expanded="true">Trigger</button>')
+			}
+		});
+		const trigger = container.querySelector('button') as HTMLButtonElement;
+		await fireEvent.focusIn(trigger);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		expect(tip.id).toBe('custom-tip');
+		expect(trigger.getAttribute('aria-describedby')).toBe('consumer-hint custom-tip');
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+		await fireEvent.keyDown(document.body, { key: 'Escape' });
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+		expect(trigger.getAttribute('aria-describedby')).toBe('consumer-hint');
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+	});
+
+	it('shifts the caret to keep pointing at a horizontally clamped trigger', async () => {
+		const originalRect = HTMLElement.prototype.getBoundingClientRect;
+		const originalWidth = window.innerWidth;
+		const rect = (left: number, top: number, width: number, height: number) =>
+			({
+				left,
+				top,
+				width,
+				height,
+				right: left + width,
+				bottom: top + height,
+				x: left,
+				y: top,
+				toJSON() {
+					return this;
+				}
+			}) as DOMRect;
+		try {
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+			HTMLElement.prototype.getBoundingClientRect = function () {
+				if (this.matches?.('.group')) return rect(320, 100, 60, 40);
+				if (this.getAttribute?.('role') === 'tooltip') return rect(0, 0, 200, 60);
+				return originalRect.call(this);
+			};
+			const { container } = render(Tooltip, {
+				props: {
+					content: 'Caret shift',
+					direction: 'bottom',
+					children: snippet('<button>Trigger</button>')
+				}
+			});
+			await fireEvent.mouseEnter(container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.style.left).toBe('182px');
+			});
+			const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			const caret = tip.querySelector('span[aria-hidden="true"]') as HTMLElement;
+			expect(caret.style.left).toBe('164px');
+		} finally {
+			HTMLElement.prototype.getBoundingClientRect = originalRect;
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
+		}
+	});
+
+	it('flips side tooltips and falls back below or above when neither side fits', async () => {
+		const originalRect = HTMLElement.prototype.getBoundingClientRect;
+		const originalWidth = window.innerWidth;
+		const originalHeight = window.innerHeight;
+		const rect = (left: number, top: number, width: number, height: number) =>
+			({
+				left,
+				top,
+				width,
+				height,
+				right: left + width,
+				bottom: top + height,
+				x: left,
+				y: top,
+				toJSON() {
+					return this;
+				}
+			}) as DOMRect;
+		let triggerRect = rect(0, 0, 0, 0);
+		let tipRect = rect(0, 0, 0, 0);
+		try {
+			HTMLElement.prototype.getBoundingClientRect = function () {
+				if (this.matches?.('.group')) return triggerRect;
+				if (this.getAttribute?.('role') === 'tooltip') return tipRect;
+				return originalRect.call(this);
+			};
+
+			// Preferred left near left edge flips right.
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 800 });
+			Object.defineProperty(window, 'innerHeight', { configurable: true, value: 600 });
+			triggerRect = rect(20, 300, 40, 40);
+			tipRect = rect(0, 0, 120, 40);
+			const flipRight = render(Tooltip, {
+				props: { content: 'Flip right', direction: 'left', children: snippet('<button>Trigger</button>') }
+			});
+			await fireEvent.mouseEnter(flipRight.container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.getAttribute('data-direction')).toBe('right');
+			});
+			let tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(tip.style.left).toBe('70px');
+			flipRight.unmount();
+
+			// Preferred right near right edge flips left.
+			triggerRect = rect(700, 300, 40, 40);
+			const flipLeft = render(Tooltip, {
+				props: { content: 'Flip left', direction: 'right', children: snippet('<button>Trigger</button>') }
+			});
+			await fireEvent.mouseEnter(flipLeft.container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.getAttribute('data-direction')).toBe('left');
+			});
+			tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(tip.style.left).toBe('570px');
+			flipLeft.unmount();
+
+			// Neither side fits near the top: falls back below.
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 300 });
+			Object.defineProperty(window, 'innerHeight', { configurable: true, value: 400 });
+			triggerRect = rect(80, 100, 140, 40);
+			tipRect = rect(0, 0, 140, 40);
+			const fallBelow = render(Tooltip, {
+				props: { content: 'Fall below', direction: 'right', children: snippet('<button>Trigger</button>') }
+			});
+			await fireEvent.mouseEnter(fallBelow.container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.getAttribute('data-direction')).toBe('bottom');
+			});
+			tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(tip.style.top).toBe('148px');
+			expect(tip.style.left).toBe('80px');
+			fallBelow.unmount();
+
+			// No side room near bottom: falls back above.
+			triggerRect = rect(80, 340, 140, 40);
+			const fallAbove = render(Tooltip, {
+				props: { content: 'Fall above', direction: 'right', children: snippet('<button>Trigger</button>') }
+			});
+			await fireEvent.mouseEnter(fallAbove.container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.getAttribute('data-direction')).toBe('top');
+			});
+			tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(tip.style.top).toBe('292px');
+			expect(tip.style.left).toBe('80px');
+		} finally {
+			HTMLElement.prototype.getBoundingClientRect = originalRect;
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
+			Object.defineProperty(window, 'innerHeight', { configurable: true, value: originalHeight });
+		}
+	});
+
+	it('uses max-content width and clamps position without narrowing the bubble', async () => {
+		const originalRect = HTMLElement.prototype.getBoundingClientRect;
+		const originalWidth = window.innerWidth;
+		const rect = (left: number, top: number, width: number, height: number) =>
+			({
+				left,
+				top,
+				width,
+				height,
+				right: left + width,
+				bottom: top + height,
+				x: left,
+				y: top,
+				toJSON() {
+					return this;
+				}
+			}) as DOMRect;
+		try {
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 120 });
+			HTMLElement.prototype.getBoundingClientRect = function () {
+				if (this.matches?.('.group')) return rect(60, 100, 40, 40);
+				if (this.getAttribute?.('role') === 'tooltip') return rect(0, 0, 200, 40);
+				return originalRect.call(this);
+			};
+			const { container } = render(Tooltip, {
+				props: {
+					content: 'A long max content tooltip label',
+					direction: 'bottom',
+					children: snippet('<button>Trigger</button>')
+				}
+			});
+			await fireEvent.mouseEnter(container.querySelector('.group')!);
+			await waitFor(() => {
+				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				expect(tip?.style.left).toBe('8px');
+			});
+			const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(tip.className).toContain('w-max');
+			expect(tip.style.width).toBe('');
+		} finally {
+			HTMLElement.prototype.getBoundingClientRect = originalRect;
+			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
+		}
 	});
 });

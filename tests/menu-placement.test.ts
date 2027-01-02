@@ -124,4 +124,24 @@ describe('menuPlacement tooltip extensions', () => {
 		});
 		expect(clamped).toEqual({ left: 182, width: 200 });
 	});
+
+	it('preserves width and clamps position only when preserveWidth is set', () => {
+		const preserved = resolveMenuHorizontal({
+			align: 'center',
+			triggerLeft: 60,
+			triggerRight: 100,
+			viewportWidth: 120,
+			panelWidth: 200,
+			preserveWidth: true
+		});
+		expect(preserved).toEqual({ left: 8, width: 200 });
+		const narrowed = resolveMenuHorizontal({
+			align: 'center',
+			triggerLeft: 60,
+			triggerRight: 100,
+			viewportWidth: 120,
+			panelWidth: 200
+		});
+		expect(narrowed).toEqual({ left: 8, width: 104 });
+	});
 });

@@ -2880,16 +2880,23 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"description": "set false to suppress the tooltip (e.g. while a related menu is open)"
 		},
 		{
+			"name": "enterDelayMs",
+			"type": "number",
+			"required": false,
+			"default": "100",
+			"description": "Hover-enter delay in milliseconds (default 100); focus and touch open immediately"
+		},
+		{
 			"name": "tooltipId",
 			"type": "string",
 			"required": false,
-			"description": "optional id on the tooltip element (e.g. for aria-describedby linkage)"
+			"description": "optional id override for the tooltip element (also used by aria-describedby)"
 		},
 		{
 			"name": "wrap",
 			"type": "boolean",
 			"required": false,
-			"description": "allow multi-line tooltip content (retained for API compat — content now always wraps)"
+			"description": "allow multi-line tooltip content (retained for API compat — bubble sizes to max-content)"
 		},
 		{
 			"name": "size",

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AppShell` right pane (`aside`), `navFooter`, built-in nav/aside collapse toggles with localStorage persistence, skip link, and `profileSlot` (default `navFooter`) with auto profile row.
 - `AppShell` mobile aside Drawer with `asideTitle`, plus context `asideDrawerOpen`, `openAsideDrawer()`, and `closeAsideDrawer()`, separate from desktop `asideOpen`.
 - `AppHeader` `asideIcon` prop (default `Bell`) for the closed aside toggle; desktop swaps to `PanelRight` when open, while mobile keeps `asideIcon`.
+- `Tooltip` `enterDelayMs` prop (default 100ms) delays hover opening; focus and touch remain immediate.
 
 ### Changed
 
@@ -21,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Tooltip` uses max-content width so clamped bubbles no longer wrap; clamping shifts position instead.
+- `Tooltip` auto-wires `aria-describedby` to the trigger, preserving consumer values, and tracks open state with `aria-expanded`.
+- `Tooltip` Escape handling is capture-phase with IME composition guard and stops propagation to parent dialogs.
+- `Tooltip` caret shifts to keep pointing at the trigger when the bubble is clamped.
+- `Tooltip` side placement flips left/right when room is available, falling back below/above when neither side fits.
 - `Tooltip` portals to `document.body` with fixed viewport positioning so overflow ancestors cannot clip it.
 - `SideNav` collapsed-rail items show label tooltips automatically, with optional `SideNavItem.tooltip` override.
 - `Tooltip` placement now flips/clamps to the viewport (uses `menuPlacement`).
