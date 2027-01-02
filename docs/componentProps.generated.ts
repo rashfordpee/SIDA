@@ -2863,14 +2863,14 @@ export const componentProps: Record<string, PropMeta[]> = {
 			"type": "'center' | 'right' | 'left'",
 			"required": false,
 			"default": "'center'",
-			"description": "horizontal alignment for top/bottom bubbles; forced center for side bubbles"
+			"description": "preferred horizontal alignment for top/bottom bubbles; clamped inside the viewport"
 		},
 		{
 			"name": "direction",
 			"type": "Direction",
 			"required": false,
 			"default": "'top'",
-			"description": "side of the trigger the bubble appears on"
+			"description": "preferred side of the trigger; flips when there is no viewport room"
 		},
 		{
 			"name": "show",

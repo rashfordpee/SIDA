@@ -844,14 +844,14 @@ meta['Toggle'] = m('Toggle', 'An on/off switch. Flipping it applies immediately.
 	{ name: "class", type: "string", required: false, description: "Extra classes on the root element." }],
 	{ origin: 'lab' });
 
-meta['Tooltip'] = m('Tooltip', 'A small hint on hover or keyboard focus.', 'overlays',
-	'A floating hint attached to a control. Hidden entirely on touch devices — never put anything essential in one.',
+meta['Tooltip'] = m('Tooltip', 'A small hint on hover, focus, or tap.', 'overlays',
+	'A floating hint attached to a control. Automatically flips and clamps to stay inside the viewport; supports hover, keyboard focus, and touch tap.',
 	['Extra context for icon-only buttons', 'Hints for cramped or truncated content'],
 	['Must-know information - it never appears on touch'],
 	[
 	{ name: "content", type: "string", required: true, description: "The hint text" },
-	{ name: "placement", type: "'center' | 'right' | 'left'", required: false, default: "'center'", description: "horizontal alignment for top/bottom bubbles; forced center for side bubbles" },
-	{ name: "direction", type: "Direction", required: false, default: "'top'", description: "side of the trigger the bubble appears on" },
+	{ name: "placement", type: "'center' | 'right' | 'left'", required: false, default: "'center'", description: "preferred horizontal alignment for top/bottom bubbles; clamped inside the viewport" },
+	{ name: "direction", type: "Direction", required: false, default: "'top'", description: "preferred side of the trigger; flips when there is no viewport room" },
 	{ name: "show", type: "boolean", required: false, default: "true", description: "set false to suppress the tooltip (e.g. while a related menu is open)" },
 	{ name: "tooltipId", type: "string", required: false, description: "optional id on the tooltip element (e.g. for aria-describedby linkage)" },
 	{ name: "wrap", type: "boolean", required: false, description: "allow multi-line tooltip content (retained for API compat — content now always wraps)" },

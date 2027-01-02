@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `defineProduct` simplified identity overload and `applyProductTheme` helper; the legacy product registry API remains available.
 - `AppShell` right pane (`aside`), `navFooter`, built-in nav/aside collapse toggles with localStorage persistence, skip link, and `profileSlot` (default `navFooter`) with auto profile row.
 
+
+### Fixed
+
+- `Tooltip` placement now flips/clamps to the viewport (uses `menuPlacement`).
+- `Tooltip` stays open when the pointer moves onto it (WCAG 1.4.13 hoverable/persistent/dismissible).
+
 ## [0.8.0] - 2027-01-01
 
 ### Added

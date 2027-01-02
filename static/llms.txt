@@ -68,7 +68,7 @@
 - [Dialog](https://sida-three.vercel.app/docs/components/Dialog): A modal box for focused tasks.
 - [Drawer](https://sida-three.vercel.app/docs/components/Drawer): A panel that slides in from the edge.
 - [Menu](https://sida-three.vercel.app/docs/components/Menu): A trigger-invoked action menu (dropdown) — not a right-click context menu or arbitrary-content popover.
-- [Tooltip](https://sida-three.vercel.app/docs/components/Tooltip): A small hint on hover or keyboard focus.
+- [Tooltip](https://sida-three.vercel.app/docs/components/Tooltip): A small hint on hover, focus, or tap.
 
 ### Feedback & Status
 

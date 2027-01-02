@@ -90,3 +90,38 @@ describe('menuPlacement', () => {
 		expect(narrow).toEqual({ left: 8, width: 184 });
 	});
 });
+
+
+describe('menuPlacement tooltip extensions', () => {
+	it('supports a preferred up placement and flips down when above lacks room', () => {
+		const preferredUp = resolveMenuPlacement({
+			prefer: 'up',
+			triggerTop: 500,
+			triggerBottom: 544,
+			viewportHeight: 600,
+			panelHeight: 100,
+			maxHeight: 320
+		});
+		expect(preferredUp.openUp).toBe(true);
+		const flipDown = resolveMenuPlacement({
+			prefer: 'up',
+			triggerTop: 30,
+			triggerBottom: 74,
+			viewportHeight: 600,
+			panelHeight: 100,
+			maxHeight: 320
+		});
+		expect(flipDown.openUp).toBe(false);
+	});
+
+	it('clamps a centre-aligned panel inside the viewport margin', () => {
+		const clamped = resolveMenuHorizontal({
+			align: 'center',
+			triggerLeft: 370,
+			triggerRight: 430,
+			viewportWidth: 390,
+			panelWidth: 200
+		});
+		expect(clamped).toEqual({ left: 182, width: 200 });
+	});
+});

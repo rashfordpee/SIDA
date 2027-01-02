@@ -3,6 +3,8 @@ export type MenuDirection = 'down' | 'up';
 export interface MenuPlacementInput {
 	/** Explicit direction override. When present, auto-flip never engages. */
 	direction?: MenuDirection;
+	/** Preferred side for auto placement (default 'down'). Flips only when preferred side has no room. */
+	prefer?: MenuDirection;
 	triggerTop: number;
 	triggerBottom: number;
 	viewportHeight: number;
@@ -20,7 +22,7 @@ export interface MenuPlacement {
 
 export interface MenuHorizontalInput {
 	/** Preferred alignment relative to the trigger. */
-	align: 'left' | 'right';
+	align: 'left' | 'right' | 'center';
 	triggerLeft: number;
 	triggerRight: number;
 	viewportWidth: number;
@@ -53,7 +55,8 @@ export function resolveMenuPlacement(input: MenuPlacementInput): MenuPlacement {
 	const below = Math.max(0, input.viewportHeight - input.triggerBottom - gap);
 	const above = Math.max(0, input.triggerTop - gap);
 	const needed = Math.min(Math.max(0, input.panelHeight), cap);
-	const openUp = below < needed && above >= below;
+	const preferUp = input.prefer === 'up';
+	const openUp = preferUp ? above >= needed || above >= below : below < needed && above >= below;
 	const available = openUp ? above : below;
 	return { openUp, maxHeight: Math.min(cap, available) };
 }
@@ -69,7 +72,12 @@ export function resolveMenuHorizontal(input: MenuHorizontalInput): MenuHorizonta
 	const margin = input.margin ?? 8;
 	const availableWidth = Math.max(0, input.viewportWidth - margin * 2);
 	const width = Math.min(input.panelWidth, availableWidth);
-	const desiredLeft = input.align === 'left' ? input.triggerLeft : input.triggerRight - width;
+	const desiredLeft =
+		input.align === 'left'
+			? input.triggerLeft
+			: input.align === 'right'
+				? input.triggerRight - width
+				: input.triggerLeft + (input.triggerRight - input.triggerLeft - width) / 2;
 	const maxLeft = Math.max(margin, input.viewportWidth - margin - width);
 	const left = Math.min(Math.max(desiredLeft, margin), maxLeft);
 	return { left, width };
