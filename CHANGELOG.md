@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Tooltip` portals to `document.body` with fixed viewport positioning so overflow ancestors cannot clip it.
+- `SideNav` collapsed-rail items show label tooltips automatically, with optional `SideNavItem.tooltip` override.
 - `Tooltip` placement now flips/clamps to the viewport (uses `menuPlacement`).
 - `Tooltip` stays open when the pointer moves onto it (WCAG 1.4.13 hoverable/persistent/dismissible).
 

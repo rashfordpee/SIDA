@@ -8,6 +8,8 @@ export interface SideNavItem {
 	icon?: IconComponent;
 	/** Optional row badge text. */
 	badge?: string;
+	/** Optional tooltip override when the rail is collapsed (defaults to label). */
+	tooltip?: string;
 	/** Child rows; presence makes this item an expandable group. */
 	children?: SideNavItem[];
 }

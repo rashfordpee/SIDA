@@ -463,7 +463,7 @@
 				{
 					name: 'SideNav',
 					rows: [
-						{ name: 'items', type: 'SideNavItem[]', default: '—', required: true, description: 'Rows shaped { href, label, icon?, badge?, children? } (Lucide IconComponent for icon).' },
+						{ name: 'items', type: 'SideNavItem[]', default: '—', required: true, description: 'Rows shaped { href, label, icon?, badge?, tooltip?, children? } (Lucide IconComponent for icon; tooltip overrides the collapsed-rail label).' },
 						{ name: 'active', type: 'string', default: '—', description: 'Active href override; defaults to the current SvelteKit pathname.' },
 						{ name: 'collapsed', type: 'boolean', default: 'false', description: 'Render icon-only rows for a narrow rail.' },
 						{ name: 'label', type: 'string', default: "'Main navigation'", description: 'Accessible label for the nav landmark.' },
@@ -622,6 +622,9 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openAsideDrawer()</code>, and
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">closeAsideDrawer()</code>
 			for the mobile aside Drawer, separate from desktop <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">asideOpen</code>.
+			When the desktop rail is collapsed, SideNav automatically shows each item's label (or
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">item.tooltip</code>)
+			in a catalog Tooltip on hover and focus; no extra wiring is required.
 		</p>
 		<h3 class="mb-3 mt-8 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">AppShell regions</h3>
 		<div class="overflow-x-auto rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel">
@@ -636,7 +639,7 @@
 				<tbody>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Skip link</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">built-in</td><td class="px-4 py-2.5 text-xs text-ink-secondary">First element; href #main, visible on keyboard focus; main has id="main" tabindex="-1".</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Header</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">header</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Top bar; usually AppHeader (title/brand, actions, aside toggle, mobile menu).</td></tr>
-					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (272px expanded, 72px collapsible icon rail) and mobile Drawer below lg.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (272px expanded, 72px collapsible icon rail with automatic item label tooltips) and mobile Drawer below lg.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Rail toggle</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">built-in (desktop)</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Bottom of the desktop nav rail; full-width PanelLeftClose + Collapse when expanded, centered icon-only PanelLeftOpen with Tooltip when collapsed. Toggles navCollapsed.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Nav footer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Pinned sidebar footer below the rail toggle and Drawer footer. Custom snippet overrides the auto profile row.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Main</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">children</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Independently scrolling main content; id="main".</td></tr>

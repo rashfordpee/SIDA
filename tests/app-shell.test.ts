@@ -436,6 +436,64 @@ describe('SideNav', () => {
 			pageMock.url = previous;
 		}
 	});
+
+	it('shows collapsed item label tooltips on hover and focus in a body portal', async () => {
+		const { container } = render(SideNav, { props: { items, active: '/', collapsed: true } });
+		const overview = container.querySelector('a[href="/"]') as HTMLElement;
+		const projects = container.querySelector('a[href="/projects"]') as HTMLElement;
+		const workspace = container.querySelector('button[aria-label="Workspace"]') as HTMLElement;
+		expect(overview.getAttribute('aria-label')).toBe('Overview');
+		expect(projects.getAttribute('aria-label')).toBe('Projects');
+		expect(workspace).toBeTruthy();
+		for (const control of [overview, projects, workspace]) {
+			expect(control.parentElement?.className).toContain('w-full');
+		}
+
+		const overviewWrap = overview.parentElement as HTMLElement;
+		await fireEvent.mouseEnter(overviewWrap);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		let tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		expect(tip.textContent).toContain('Overview');
+		expect(tip.className).toContain('fixed');
+		expect(tip.parentElement).toBe(document.body);
+		await fireEvent.mouseLeave(overviewWrap);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull(), {
+			timeout: 500
+		});
+
+		await fireEvent.focusIn(workspace);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		expect(tip.textContent).toContain('Workspace');
+		expect(tip.parentElement).toBe(document.body);
+		await fireEvent.focusOut(workspace);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+	});
+
+	it('does not wrap expanded SideNav items in tooltips', async () => {
+		const { container } = render(SideNav, { props: { items, active: '/' } });
+		const overview = container.querySelector('a[href="/"]') as HTMLElement;
+		expect(overview.parentElement?.tagName).toBe('NAV');
+		await fireEvent.mouseEnter(overview);
+		await new Promise((resolve) => setTimeout(resolve, 200));
+		expect(container.querySelector('[role="tooltip"]')).toBeNull();
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+	});
+
+	it('supports a per-item tooltip override on collapsed items', async () => {
+		const customItems = [
+			{ href: '/reports', label: 'Reports', tooltip: 'Open reports' }
+		];
+		const { container } = render(SideNav, {
+			props: { items: customItems, active: '/reports', collapsed: true }
+		});
+		const reports = container.querySelector('a[href="/reports"]') as HTMLElement;
+		const wrap = reports.parentElement as HTMLElement;
+		await fireEvent.mouseEnter(wrap);
+		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		expect(tip.textContent).toContain('Open reports');
+	});
 });
 
 describe('PageHeader', () => {

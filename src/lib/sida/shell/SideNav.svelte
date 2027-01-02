@@ -2,6 +2,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import NavItem from '$lib/sida/components/NavItem.svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import type { IconComponent } from '../config/types';
 	import type { SideNavItem } from './sideNav';
 	import { getAppShellContext } from './appShellContext';
@@ -92,7 +93,7 @@
 	}
 </script>
 
-{#snippet navItem(item: SideNavItem)}
+{#snippet itemControl(item: SideNavItem)}
 	{#if item.children?.length}
 		{#if item.icon}
 			{@const Icon = item.icon}
@@ -146,6 +147,16 @@
 				onclick={handleNavigate}
 			/>
 		{/if}
+	{/if}
+{/snippet}
+
+{#snippet navItem(item: SideNavItem)}
+	{#if isCollapsed}
+		<Tooltip content={item.tooltip ?? item.label} class="w-full">
+			{@render itemControl(item)}
+		</Tooltip>
+	{:else}
+		{@render itemControl(item)}
 	{/if}
 {/snippet}
 
