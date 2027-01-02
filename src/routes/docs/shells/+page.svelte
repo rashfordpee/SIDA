@@ -438,8 +438,9 @@
 						{ name: 'header', type: 'Snippet', default: '—', description: 'Top bar content (usually AppHeader).' },
 						{ name: 'nav', type: 'Snippet', default: '—', description: 'Navigation rendered in the desktop rail and mobile Drawer.' },
 						{ name: 'navFooter', type: 'Snippet', default: '—', description: 'Custom footer pinned at the bottom of the sidebar and mobile Drawer; overrides the auto profile row.' },
-						{ name: 'aside', type: 'Snippet', default: '—', description: 'Right-hand pane content (xl+ only; hidden below xl, never a mobile drawer).' },
-						{ name: 'asideOpen', type: 'boolean', default: 'true', description: 'Whether the right pane is open; persisted as sida:shell:asideOpen.' },
+						{ name: 'aside', type: 'Snippet', default: '—', description: 'Right-hand pane content on desktop (xl+) and right-side mobile Drawer below xl.' },
+						{ name: 'asideTitle', type: 'string', default: "'Panel'", description: 'Title for the mobile aside Drawer.' },
+						{ name: 'asideOpen', type: 'boolean', default: 'true', description: 'Whether the desktop right pane is open; persisted as sida:shell:asideOpen.' },
 						{ name: 'navCollapsed', type: 'boolean', default: 'false', description: 'Whether the desktop nav is collapsed to an icon rail; persisted as sida:shell:navCollapsed.' },
 						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Signed-in user; rendered once in the location chosen by profileSlot.' },
 						{ name: 'profileSlot', type: "'header' | 'navFooter'", default: "'navFooter'", description: 'Where the AppShell user profile renders (default navFooter; header moves it to AppHeader).' },
@@ -455,6 +456,7 @@
 						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Standalone signed-in user; when AppShell provides a context user, profileSlot governs display and this prop is ignored.' },
 						{ name: 'actions', type: 'Snippet', default: '—', description: 'Trailing actions rendered before the user block.' },
 						{ name: 'onmenu', type: '() => void', default: '—', description: 'Mobile nav toggle override; defaults to the AppShell drawer.' },
+						{ name: 'asideIcon', type: 'IconComponent', default: 'Bell', description: 'Mobile closed-state icon (default Bell); desktop always uses PanelRight, and mobile open swaps to PanelRight.' },
 						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the header element.' }
 					]
 				},
@@ -608,10 +610,16 @@
 			class="mt-4 max-w-2xl"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			AppHeader automatically renders the nav collapse toggle (lg+) and aside toggle (xl+) when
-			the corresponding region exists in AppShell; no wiring is required. Collapse state persists
-			under <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
+			AppHeader automatically renders the nav collapse toggle (lg+) and aside toggle when the
+			corresponding region exists in AppShell; no wiring is required. The aside toggle stays
+			visible on mobile: below xl it opens the right-side aside Drawer (Bell closed, PanelRight
+			open); at xl+ it collapses and expands the desktop aside pane. Nav and desktop aside state
+			persists under <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
 			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:asideOpen</code>.
+			The shell context exposes <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">asideDrawerOpen</code>,
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openAsideDrawer()</code>, and
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">closeAsideDrawer()</code>
+			for the mobile aside Drawer, separate from desktop <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">asideOpen</code>.
 		</p>
 		<h3 class="mb-3 mt-8 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">AppShell regions</h3>
 		<div class="overflow-x-auto rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel">
@@ -629,7 +637,7 @@
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (collapsible icon rail at 72px) and mobile Drawer below lg.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Nav footer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Pinned sidebar footer and Drawer footer. Custom snippet overrides the auto profile row.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Main</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">children</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Independently scrolling main content; id="main".</td></tr>
-					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Right pane</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">aside</td><td class="px-4 py-2.5 text-xs text-ink-secondary">xl+ only right panel; hidden below xl (never a mobile drawer); collapsible to width 0.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Right pane</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">aside</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop xl+ panel collapsible to width 0 via asideOpen; below xl, right-side Drawer titled by asideTitle, opened from the AppHeader aside toggle and closed on route change.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Mobile drawer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav + navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Below lg; opened from AppHeader menu; auto-closes on route change; pinned footer shows profile row by default.</td></tr>
 					<tr class="align-top"><td class="px-4 py-2.5 font-medium text-ink">Profile</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">profileSlot</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Default 'navFooter' renders Avatar + name in the fixed footer; 'header' moves it to AppHeader. Custom navFooter wins over the auto row.</td></tr>
 				</tbody>

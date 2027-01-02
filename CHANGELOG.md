@@ -12,11 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AppShell`, `AppHeader`, `SideNav`, and `PageHeader` props-driven shell components exported from the kit entry.
 - `defineProduct` simplified identity overload and `applyProductTheme` helper; the legacy product registry API remains available.
 - `AppShell` right pane (`aside`), `navFooter`, built-in nav/aside collapse toggles with localStorage persistence, skip link, and `profileSlot` (default `navFooter`) with auto profile row.
+- `AppShell` mobile aside Drawer with `asideTitle`, plus context `asideDrawerOpen`, `openAsideDrawer()`, and `closeAsideDrawer()`, separate from desktop `asideOpen`.
+- `AppHeader` `asideIcon` prop (default `Bell`) for the closed mobile aside toggle; the open state swaps to `PanelRight`.
 
 ### Changed
 
-- `AppHeader` desktop nav-collapse toggle moved from the leading brand side to the trailing control cluster.
-
+- `AppHeader` desktop nav-collapse toggle sits immediately to the right of the brand/title.
 
 ### Fixed
 

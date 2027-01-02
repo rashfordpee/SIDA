@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
-import { LayoutDashboard } from '@lucide/svelte';
+import { LayoutDashboard, Settings } from '@lucide/svelte';
 import { page } from '$app/state';
 import AppShell from '$lib/sida/shell/AppShell.svelte';
 import AppHeader from '$lib/sida/shell/AppHeader.svelte';
@@ -23,8 +23,29 @@ const ACCENT = {
 	accentSubtle40: 'rgba(228, 245, 236, 0.4)'
 };
 
-beforeEach(() => localStorage.clear());
-afterEach(() => localStorage.clear());
+const originalMatchMedia = window.matchMedia;
+
+function setMatchMedia(desktop: boolean) {
+	window.matchMedia = vi.fn((query: string) => ({
+		matches: query.includes('min-width') ? desktop : false,
+		media: query,
+		onchange: null,
+		addListener: vi.fn(),
+		removeListener: vi.fn(),
+		addEventListener: vi.fn(),
+		removeEventListener: vi.fn(),
+		dispatchEvent: vi.fn()
+	})) as unknown as typeof window.matchMedia;
+}
+
+beforeEach(() => {
+	localStorage.clear();
+	setMatchMedia(true);
+});
+afterEach(() => {
+	localStorage.clear();
+	window.matchMedia = originalMatchMedia;
+});
 
 describe('AppShell', () => {
 	it('renders header, nav and children snippets', () => {
@@ -86,7 +107,7 @@ describe('AppShell', () => {
 		expect(screen.getByRole('button', { name: 'Expand aside' }).getAttribute('aria-expanded')).toBe('false');
 	});
 
-	it('places the desktop nav toggle in the right cluster after the brand/title', () => {
+	it('places the desktop nav toggle immediately after the brand/title and keeps aside in the right cluster', () => {
 		const { container } = render(AppShellFixture, {
 			props: {
 				user: { name: 'Ada Lovelace' },
@@ -97,14 +118,14 @@ describe('AppShell', () => {
 		});
 		const header = container.querySelector('header') as HTMLElement;
 		const rightCluster = header.lastElementChild as HTMLElement;
+		const navToggle = screen.getByRole('button', { name: 'Collapse navigation' });
 		expect(header.children[0].getAttribute('aria-label')).toBe('Open navigation');
 		expect(header.children[1].textContent).toContain('Demo App');
+		expect(header.children[2].contains(navToggle)).toBe(true);
+		expect(rightCluster.contains(navToggle)).toBe(false);
 		expect(rightCluster.className).toContain('ml-auto');
-		expect(header.children[0].contains(screen.getByRole('button', { name: 'Collapse navigation' }))).toBe(false);
-		expect(header.children[1].contains(screen.getByRole('button', { name: 'Collapse navigation' }))).toBe(false);
 		const ordered = [
 			within(rightCluster).getByRole('button', { name: 'Action' }),
-			within(rightCluster).getByRole('button', { name: 'Collapse navigation' }),
 			within(rightCluster).getByRole('button', { name: 'Collapse aside' }),
 			within(rightCluster).getByText('Ada Lovelace')
 		];
@@ -113,8 +134,90 @@ describe('AppShell', () => {
 				ordered[i].compareDocumentPosition(ordered[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING
 			).toBeTruthy();
 		}
-		expect(screen.getByRole('button', { name: 'Collapse navigation' }).getAttribute('aria-expanded')).toBe('true');
+		expect(navToggle.getAttribute('aria-expanded')).toBe('true');
 		expect(screen.getByRole('button', { name: 'Collapse aside' }).getAttribute('aria-expanded')).toBe('true');
+	});
+
+	it('opens the mobile aside drawer with Bell closed and PanelRight open states', async () => {
+		setMatchMedia(false);
+		render(AppShellFixture, {
+			props: {
+				aside: snippet('<p>Notifications content</p>'),
+				asideTitle: 'Notifications'
+			}
+		});
+		const openToggle = await waitFor(() => screen.getByRole('button', { name: 'Open aside' }));
+		expect(openToggle.getAttribute('aria-expanded')).toBe('false');
+		expect(openToggle.querySelector('svg.lucide-bell')).toBeTruthy();
+		expect(openToggle.querySelector('svg.lucide-panel-right')).toBeNull();
+		await fireEvent.click(openToggle);
+		const dialog = await waitFor(() => screen.getByRole('dialog', { name: 'Notifications' }));
+		expect(dialog.textContent).toContain('Notifications content');
+		expect(dialog.className).toContain('right-0');
+		const closeToggle = screen.getByRole('button', { name: 'Close aside' });
+		expect(closeToggle.getAttribute('aria-expanded')).toBe('true');
+		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeTruthy();
+		expect(closeToggle.querySelector('svg.lucide-bell')).toBeNull();
+		await fireEvent.click(closeToggle);
+		await waitFor(() =>
+			expect(screen.getByRole('button', { name: 'Open aside' }).getAttribute('aria-expanded')).toBe('false')
+		);
+		expect(screen.getByRole('button', { name: 'Open aside' }).querySelector('svg.lucide-bell')).toBeTruthy();
+		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull(), {
+			timeout: 1200
+		});
+	});
+
+	it('supports a custom mobile closed-state asideIcon', async () => {
+		setMatchMedia(false);
+		render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside</p>'), asideIcon: Settings }
+		});
+		const toggle = await waitFor(() => screen.getByRole('button', { name: 'Open aside' }));
+		expect(toggle.querySelector('svg.lucide-settings')).toBeTruthy();
+		expect(toggle.querySelector('svg.lucide-bell')).toBeNull();
+	});
+
+	it('closes the mobile aside drawer via backdrop, Escape and route change', async () => {
+		setMatchMedia(false);
+		render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside content</p>') }
+		});
+		const openDrawer = async () => {
+			await fireEvent.click(await waitFor(() => screen.getByRole('button', { name: 'Open aside' })));
+			return waitFor(() => screen.getByRole('dialog', { name: 'Panel' }));
+		};
+		const waitClosed = async () => {
+			await waitFor(() =>
+				expect(screen.getByRole('button', { name: 'Open aside' }).getAttribute('aria-expanded')).toBe('false')
+			);
+			await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Panel' })).toBeNull(), {
+				timeout: 1200
+			});
+		};
+
+		let dialog = await openDrawer();
+		await fireEvent.click(dialog.previousElementSibling as HTMLElement);
+		await waitClosed();
+
+		dialog = await openDrawer();
+		expect(dialog.textContent).toContain('Aside content');
+		await fireEvent.keyDown(window, { key: 'Escape' });
+		await waitClosed();
+
+		await openDrawer();
+		__triggerAfterNavigate();
+		await waitClosed();
+	});
+
+	it('keeps the mobile nav drawer labels expanded when the desktop nav is collapsed', async () => {
+		localStorage.setItem('sida:shell:navCollapsed', 'true');
+		setMatchMedia(false);
+		render(AppShellFixture);
+		await fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+		const dialog = await waitFor(() => screen.getByRole('dialog', { name: 'Navigation' }));
+		expect(within(dialog).getByText('Overview')).toBeTruthy();
+		expect(within(dialog).getByText('Projects')).toBeTruthy();
 	});
 
 	it('collapses the desktop nav to an icon rail via AppHeader', async () => {

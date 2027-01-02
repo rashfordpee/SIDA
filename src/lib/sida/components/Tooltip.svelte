@@ -64,16 +64,6 @@
 
 	const open = $derived(show && !dismissed && (hoverActive || focused || touchOpen));
 
-	function portal(node: HTMLElement) {
-		if (typeof document === 'undefined') return;
-		document.body.appendChild(node);
-		return {
-			destroy() {
-				node.remove();
-			}
-		};
-	}
-
 	function clearCloseTimer() {
 		if (closeTimer !== null) {
 			clearTimeout(closeTimer);
@@ -230,8 +220,8 @@
 				side === 'top'
 					? wrapRect.top - VERTICAL_GAP - height
 					: wrapRect.bottom + VERTICAL_GAP;
-			left = horizontal.left;
-			top = viewportTop;
+			left = horizontal.left - wrapRect.left;
+			top = viewportTop - wrapRect.top;
 		} else {
 			const widthCap = Math.min(panelNaturalWidth, maxPanelWidth);
 			const leftSpace = Math.max(0, wrapRect.left - SIDE_GAP - MARGIN);
@@ -254,7 +244,7 @@
 				panelWidth: width,
 				margin: MARGIN
 			});
-			left = horizontal.left;
+			left = horizontal.left - wrapRect.left;
 			const height = Math.min(panelNaturalHeight, maxPanelHeight);
 			const rawTop = wrapRect.top + (wrapRect.height - height) / 2;
 			const vertical = resolveMenuHorizontal({
@@ -265,7 +255,7 @@
 				panelWidth: height,
 				margin: MARGIN
 			});
-			top = vertical.left;
+			top = vertical.left - wrapRect.top;
 			width = horizontal.width;
 		}
 
@@ -301,30 +291,10 @@
 	});
 
 	$effect(() => {
-		if (!open) return;
-		function reposition() {
-			if (!tipEl || !wrapEl) return;
-			place();
-		}
-		const vv = window.visualViewport;
-		window.addEventListener('resize', reposition);
-		window.addEventListener('scroll', reposition, true);
-		vv?.addEventListener('resize', reposition);
-		vv?.addEventListener('scroll', reposition);
-		return () => {
-			window.removeEventListener('resize', reposition);
-			window.removeEventListener('scroll', reposition, true);
-			vv?.removeEventListener('resize', reposition);
-			vv?.removeEventListener('scroll', reposition);
-		};
-	});
-
-	$effect(() => {
 		if (!touchOpen) return;
 		function onOutside(event: PointerEvent) {
 			const target = event.target;
 			if (wrapEl && target instanceof Node && wrapEl.contains(target)) return;
-			if (tipEl && target instanceof Node && tipEl.contains(target)) return;
 			touchOpen = false;
 		}
 		document.addEventListener('pointerdown', onOutside, true);
@@ -356,10 +326,9 @@
 			id={tooltipId}
 			data-direction={live}
 			bind:this={tipEl}
-			use:portal
 			onmouseenter={onTipEnter}
 			onmouseleave={onTipLeave}
-			class="pointer-events-auto fixed z-50 w-max overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md transition-opacity duration-fast {positioned
+			class="pointer-events-auto absolute z-50 w-max overflow-hidden rounded-[var(--sida-radius-xs)] bg-inverse {sizeClass} font-medium break-words text-pretty text-on-contrast shadow-md transition-opacity duration-fast {positioned
 				? 'opacity-100'
 				: 'opacity-0'}"
 			style:left={panelWidth > 0 ? `${panelLeft}px` : undefined}

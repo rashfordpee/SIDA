@@ -5,6 +5,7 @@
 	import SideNav from '$lib/sida/shell/SideNav.svelte';
 	import type { SideNavItem } from '$lib/sida/shell/sideNav';
 	import type { AppShellUser, ProfileSlot } from '$lib/sida/shell/appShellContext';
+	import type { IconComponent } from '$lib/sida/config/types';
 
 	interface Props {
 		items?: SideNavItem[];
@@ -13,6 +14,8 @@
 		headerUser?: AppShellUser;
 		navFooter?: Snippet;
 		aside?: Snippet;
+		asideTitle?: string;
+		asideIcon?: IconComponent;
 		actions?: Snippet;
 	}
 
@@ -26,13 +29,15 @@
 		headerUser,
 		navFooter,
 		aside,
+		asideTitle,
+		asideIcon,
 		actions
 	}: Props = $props();
 </script>
 
-<AppShell {user} {profileSlot} {navFooter} {aside}>
+<AppShell {user} {profileSlot} {navFooter} {aside} {asideTitle}>
 	{#snippet header()}
-		<AppHeader title="Demo App" user={headerUser} {actions} />
+		<AppHeader title="Demo App" user={headerUser} {actions} {asideIcon} />
 	{/snippet}
 	{#snippet nav()}
 		<SideNav {items} active="/" />

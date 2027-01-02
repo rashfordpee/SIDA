@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import NavItem from '$lib/sida/components/NavItem.svelte';
 	import type { IconComponent } from '../config/types';
@@ -30,9 +30,23 @@
 		class: klass = ''
 	}: Props = $props();
 
+	const DESKTOP_QUERY = '(min-width: 64rem)';
 	const shell = getAppShellContext();
 	const activeHref = $derived(active ?? page.url.pathname);
-	const isCollapsed = $derived(collapsed || !!shell?.navCollapsed);
+	let isDesktop = $state(false);
+
+	onMount(() => {
+		if (typeof window.matchMedia !== 'function') return;
+		const mq = window.matchMedia(DESKTOP_QUERY);
+		isDesktop = mq.matches;
+		const onChange = (event: MediaQueryListEvent) => {
+			isDesktop = event.matches;
+		};
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
+	});
+
+	const isCollapsed = $derived(collapsed || (isDesktop && !!shell?.navCollapsed));
 
 	function hasActive(itemsToCheck: SideNavItem[] | undefined, href: string): boolean {
 		if (!itemsToCheck) return false;

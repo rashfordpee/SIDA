@@ -53,7 +53,7 @@
 	});
 </script>
 
-<AppShell user={{ name: 'Ada Lovelace' }}>
+<AppShell user={{ name: 'Ada Lovelace' }} asideTitle="Notifications">
 	{#snippet header()}
 		<AppHeader title="SIDA Demo" />
 	{/snippet}

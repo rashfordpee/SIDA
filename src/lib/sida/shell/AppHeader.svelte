@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { Menu, PanelLeft, PanelRight } from '@lucide/svelte';
+	import { Bell, Menu, PanelLeft, PanelRight } from '@lucide/svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
+	import type { IconComponent } from '../config/types';
 	import { getAppShellContext } from './appShellContext';
 
 	interface Props {
@@ -17,21 +19,70 @@
 		actions?: Snippet;
 		/** Mobile navigation toggle callback; defaults to the AppShell drawer. */
 		onmenu?: () => void;
+		/** Mobile closed-state aside icon (default Bell); desktop always uses PanelRight. */
+		asideIcon?: IconComponent;
 		/** Extra classes on the header element. */
 		class?: string;
 	}
 
-	let { title = '', brand, user, actions, onmenu, class: klass = '' }: Props = $props();
+	let {
+		title = '',
+		brand,
+		user,
+		actions,
+		onmenu,
+		asideIcon = Bell,
+		class: klass = ''
+	}: Props = $props();
 
+	const DESKTOP_QUERY = '(min-width: 80rem)';
 	const shell = getAppShellContext();
 	const showMenu = $derived(!!onmenu || !!shell?.hasNav);
 	const displayUser = $derived(
 		shell && shell.user ? (shell.profileSlot === 'header' ? shell.user : undefined) : user
 	);
 
+	let isDesktop = $state(false);
+
+	onMount(() => {
+		if (typeof window.matchMedia !== 'function') return;
+		const mq = window.matchMedia(DESKTOP_QUERY);
+		isDesktop = mq.matches;
+		const onChange = (event: MediaQueryListEvent) => {
+			isDesktop = event.matches;
+		};
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
+	});
+
+	const asideLabel = $derived(
+		isDesktop
+			? shell?.asideOpen
+				? 'Collapse aside'
+				: 'Expand aside'
+			: shell?.asideDrawerOpen
+				? 'Close aside'
+				: 'Open aside'
+	);
+	const asideExpanded = $derived(
+		isDesktop ? !!shell?.asideOpen : !!shell?.asideDrawerOpen
+	);
+	const ClosedAsideIcon = $derived(asideIcon);
+
 	function handleMenu() {
 		if (onmenu) onmenu();
 		else shell?.openNav();
+	}
+
+	function handleAside() {
+		if (!shell) return;
+		if (isDesktop) {
+			shell.toggleAside();
+		} else if (shell.asideDrawerOpen) {
+			shell.closeAsideDrawer();
+		} else {
+			shell.openAsideDrawer();
+		}
 	}
 </script>
 
@@ -58,34 +109,39 @@
 		{/if}
 	</div>
 
+	{#if shell?.hasNav}
+		<span class="hidden lg:inline-flex">
+			<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
+				<IconButton
+					label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
+					variant="ghost"
+					aria-expanded={!shell.navCollapsed}
+					onclick={() => shell.toggleNav()}
+				>
+					<PanelLeft size={18} aria-hidden="true" />
+				</IconButton>
+			</Tooltip>
+		</span>
+	{/if}
+
 	<div class="ml-auto flex min-w-0 items-center gap-2">
 		{#if actions}
 			{@render actions()}
 		{/if}
-		{#if shell?.hasNav}
-			<span class="hidden lg:inline-flex">
-				<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
-					<IconButton
-						label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
-						variant="ghost"
-						aria-expanded={!shell.navCollapsed}
-						onclick={() => shell.toggleNav()}
-					>
-						<PanelLeft size={18} aria-hidden="true" />
-					</IconButton>
-				</Tooltip>
-			</span>
-		{/if}
 		{#if shell?.hasAside}
-			<span class="hidden xl:inline-flex">
-				<Tooltip content={shell.asideOpen ? 'Collapse aside' : 'Expand aside'}>
+			<span class="inline-flex">
+				<Tooltip content={asideLabel}>
 					<IconButton
-						label={shell.asideOpen ? 'Collapse aside' : 'Expand aside'}
+						label={asideLabel}
 						variant="ghost"
-						aria-expanded={shell.asideOpen}
-						onclick={() => shell.toggleAside()}
+						aria-expanded={asideExpanded}
+						onclick={handleAside}
 					>
-						<PanelRight size={18} aria-hidden="true" />
+						{#if isDesktop || shell.asideDrawerOpen}
+							<PanelRight size={18} aria-hidden="true" />
+						{:else}
+							<ClosedAsideIcon size={18} aria-hidden="true" />
+						{/if}
 					</IconButton>
 				</Tooltip>
 			</span>

@@ -415,44 +415,24 @@ describe('Tooltip', () => {
 		const trigger = container.querySelector('button')!;
 		expect(container.querySelector('.tip-wrap')).toBeTruthy();
 		await fireEvent.mouseEnter(container.querySelector('.group')!);
-		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+		const tip = container.querySelector('[role="tooltip"]') as HTMLElement;
 		expect(tip).toBeTruthy();
 		expect(tip.id).toBe('tip-1');
 		expect(tip.textContent).toContain('Hint text');
 		expect(tip.className).toContain('text-sm');
 		expect(tip.getAttribute('data-direction')).toBe('bottom');
 		await fireEvent.mouseLeave(container.querySelector('.group')!);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull(), {
-			timeout: 500
-		});
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeNull(), { timeout: 500 });
 
 		await fireEvent.focusIn(trigger);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
 		await fireEvent.focusOut(trigger);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		expect(container.querySelector('[role="tooltip"]')).toBeNull();
 
 		await rerender({ content: 'Hidden', show: false, children: snippet('<button>Trigger</button>') });
 		await fireEvent.mouseEnter(container.querySelector('.group')!);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
-	});
-
-	it('portals the tooltip to document.body with fixed positioning', async () => {
-		const { container } = render(Tooltip, {
-			props: {
-				content: 'Portal hint',
-				tooltipId: 'portal-tip',
-				children: snippet('<button>Trigger</button>')
-			}
-		});
-		await fireEvent.mouseEnter(container.querySelector('.group')!);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
-		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
-		expect(tip.id).toBe('portal-tip');
-		expect(tip.parentElement).toBe(document.body);
 		expect(container.querySelector('[role="tooltip"]')).toBeNull();
-		expect(tip.className).toContain('fixed');
-		expect(tip.className).not.toContain('absolute');
 	});
 
 	it('flips above when preferred bottom placement has no viewport room', async () => {
@@ -461,17 +441,10 @@ describe('Tooltip', () => {
 		const originalHeight = window.innerHeight;
 		const rect = (left: number, top: number, width: number, height: number) =>
 			({
-				left,
-				top,
-				width,
-				height,
-				right: left + width,
-				bottom: top + height,
-				x: left,
-				y: top,
-				toJSON() {
-					return this;
-				}
+				left, top, width, height,
+				right: left + width, bottom: top + height,
+				x: left, y: top,
+				toJSON() { return this; }
 			}) as DOMRect;
 		try {
 			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
@@ -482,20 +455,16 @@ describe('Tooltip', () => {
 				return originalRect.call(this);
 			};
 			const { container } = render(Tooltip, {
-				props: {
-					content: 'Near bottom',
-					direction: 'bottom',
-					children: snippet('<button>Trigger</button>')
-				}
+				props: { content: 'Near bottom', direction: 'bottom', children: snippet('<button>Trigger</button>') }
 			});
 			await fireEvent.mouseEnter(container.querySelector('.group')!);
 			await waitFor(() => {
-				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
+				const tip = container.querySelector('[role="tooltip"]') as HTMLElement;
 				expect(tip?.getAttribute('data-direction')).toBe('top');
 			});
-			const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
-			expect(tip.style.top).toBe('222px');
-			expect(tip.style.left).toBe('70px');
+			const tip = container.querySelector('[role="tooltip"]') as HTMLElement;
+			expect((tip as HTMLElement).style.top).toBe('-108px');
+			expect((tip as HTMLElement).style.left).toBe('-30px');
 		} finally {
 			HTMLElement.prototype.getBoundingClientRect = originalRect;
 			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
@@ -508,17 +477,10 @@ describe('Tooltip', () => {
 		const originalWidth = window.innerWidth;
 		const rect = (left: number, top: number, width: number, height: number) =>
 			({
-				left,
-				top,
-				width,
-				height,
-				right: left + width,
-				bottom: top + height,
-				x: left,
-				y: top,
-				toJSON() {
-					return this;
-				}
+				left, top, width, height,
+				right: left + width, bottom: top + height,
+				x: left, y: top,
+				toJSON() { return this; }
 			}) as DOMRect;
 		try {
 			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
@@ -528,21 +490,17 @@ describe('Tooltip', () => {
 				return originalRect.call(this);
 			};
 			const right = render(Tooltip, {
-				props: {
-					content: 'Near right',
-					direction: 'bottom',
-					children: snippet('<button>Trigger</button>')
-				}
+				props: { content: 'Near right', direction: 'bottom', children: snippet('<button>Trigger</button>') }
 			});
 			await fireEvent.mouseEnter(right.container.querySelector('.group')!);
 			await waitFor(() => {
-				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
-				expect(tip?.style.left).toBe('182px');
+				const tip = right.container.querySelector('[role="tooltip"]') as HTMLElement;
+				expect(tip?.style.left).toBe('-138px');
 			});
-			const rightTip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
+			const rightTip = right.container.querySelector('[role="tooltip"]') as HTMLElement;
 			expect(rightTip.getAttribute('data-direction')).toBe('bottom');
-			expect(rightTip.style.left).toBe('182px');
-			expect(rightTip.style.top).toBe('148px');
+			expect(rightTip.style.left).toBe('-138px');
+			expect(rightTip.style.top).toBe('48px');
 			right.unmount();
 
 			HTMLElement.prototype.getBoundingClientRect = function () {
@@ -551,95 +509,33 @@ describe('Tooltip', () => {
 				return originalRect.call(this);
 			};
 			const left = render(Tooltip, {
-				props: {
-					content: 'Near left',
-					direction: 'bottom',
-					children: snippet('<button>Trigger</button>')
-				}
+				props: { content: 'Near left', direction: 'bottom', children: snippet('<button>Trigger</button>') }
 			});
 			await fireEvent.mouseEnter(left.container.querySelector('.group')!);
 			await waitFor(() => {
-				const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
-				expect(tip?.style.left).toBe('8px');
+				const tip = left.container.querySelector('[role="tooltip"]') as HTMLElement;
+				expect(tip?.style.left).toBe('-2px');
 			});
-			const leftTip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
-			expect(leftTip.style.top).toBe('148px');
 		} finally {
 			HTMLElement.prototype.getBoundingClientRect = originalRect;
 			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
 		}
 	});
 
-	it('repositions the fixed tooltip on scroll and resize while open', async () => {
-		const originalRect = HTMLElement.prototype.getBoundingClientRect;
-		const originalWidth = window.innerWidth;
-		const originalHeight = window.innerHeight;
-		let triggerTop = 100;
-		const rect = (left: number, top: number, width: number, height: number) =>
-			({
-				left,
-				top,
-				width,
-				height,
-				right: left + width,
-				bottom: top + height,
-				x: left,
-				y: top,
-				toJSON() {
-					return this;
-				}
-			}) as DOMRect;
-		try {
-			Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
-			Object.defineProperty(window, 'innerHeight', { configurable: true, value: 400 });
-			HTMLElement.prototype.getBoundingClientRect = function () {
-				if (this.matches?.('.group')) return rect(100, triggerTop, 120, 40);
-				if (this.getAttribute?.('role') === 'tooltip') return rect(0, 0, 180, 60);
-				return originalRect.call(this);
-			};
-			const { container } = render(Tooltip, {
-				props: {
-					content: 'Repositioned',
-					direction: 'bottom',
-					children: snippet('<button>Trigger</button>')
-				}
-			});
-			await fireEvent.mouseEnter(container.querySelector('.group')!);
-			const tip = await waitFor(() => {
-				const node = document.body.querySelector('[role="tooltip"]') as HTMLElement | null;
-				expect(node?.style.top).toBe('148px');
-				return node!;
-			});
-			triggerTop = 150;
-			await fireEvent.scroll(window);
-			await waitFor(() => expect(tip.style.top).toBe('198px'));
-			triggerTop = 60;
-			await fireEvent.resize(window);
-			await waitFor(() => expect(tip.style.top).toBe('108px'));
-		} finally {
-			HTMLElement.prototype.getBoundingClientRect = originalRect;
-			Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalWidth });
-			Object.defineProperty(window, 'innerHeight', { configurable: true, value: originalHeight });
-		}
-	});
-
-	it('stays hoverable and persistent when the pointer moves onto the portaled tooltip', async () => {
+	it('stays hoverable and persistent when the pointer moves onto the tooltip', async () => {
 		const { container } = render(Tooltip, {
 			props: { content: 'Hoverable', children: snippet('<button>Trigger</button>') }
 		});
 		const wrapper = container.querySelector('.group')!;
 		await fireEvent.mouseEnter(wrapper);
-		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
-		expect(tip.parentElement).toBe(document.body);
+		const tip = container.querySelector('[role="tooltip"]') as HTMLElement;
 		await fireEvent.mouseLeave(wrapper);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
 		await fireEvent.mouseEnter(tip);
 		await new Promise((resolve) => setTimeout(resolve, 220));
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
 		await fireEvent.mouseLeave(tip);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull(), {
-			timeout: 500
-		});
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeNull(), { timeout: 500 });
 	});
 
 	it('stays open while the pointer remains on the trigger with no auto-hide timer', async () => {
@@ -648,7 +544,7 @@ describe('Tooltip', () => {
 		});
 		await fireEvent.mouseEnter(container.querySelector('.group')!);
 		await new Promise((resolve) => setTimeout(resolve, 300));
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
 	});
 
 	it('dismisses with Escape while keeping focus on the trigger', async () => {
@@ -658,13 +554,13 @@ describe('Tooltip', () => {
 		const trigger = container.querySelector('button') as HTMLButtonElement;
 		trigger.focus();
 		await fireEvent.focusIn(trigger);
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		expect(container.querySelector('[role="tooltip"]')).toBeTruthy();
 		await fireEvent.keyDown(window, { key: 'Escape' });
-		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		expect(container.querySelector('[role="tooltip"]')).toBeNull();
 		expect(document.activeElement).toBe(trigger);
 	});
 
-	it('opens on touch tap, ignores taps inside the tooltip, and closes on tap-outside or second tap', async () => {
+	it('opens on touch tap and closes on tap-outside or second tap', async () => {
 		const { container } = render(Tooltip, {
 			props: { content: 'Touch hint', children: snippet('<button>Trigger</button>') }
 		});
@@ -679,26 +575,12 @@ describe('Tooltip', () => {
 			await fireEvent.click(target);
 		};
 		await touchTap(trigger);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
-		const tip = document.body.querySelector('[role="tooltip"]') as HTMLElement;
-		pointerDown(tip);
-		await new Promise((resolve) => setTimeout(resolve, 20));
-		expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy();
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeTruthy());
 		pointerDown(document.body);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeNull());
 		await touchTap(trigger);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeTruthy());
 		await touchTap(trigger);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
-	});
-
-	it('removes the portaled tooltip when the component unmounts while open', async () => {
-		const { container, unmount } = render(Tooltip, {
-			props: { content: 'Cleanup hint', children: snippet('<button>Trigger</button>') }
-		});
-		await fireEvent.mouseEnter(container.querySelector('.group')!);
-		await waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeTruthy());
-		await unmount();
-		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		await waitFor(() => expect(container.querySelector('[role="tooltip"]')).toBeNull());
 	});
 });

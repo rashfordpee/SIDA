@@ -12,6 +12,7 @@ export interface AppShellContext {
 	readonly hasNav: boolean;
 	readonly navCollapsed: boolean;
 	readonly asideOpen: boolean;
+	readonly asideDrawerOpen: boolean;
 	readonly hasAside: boolean;
 	readonly user?: AppShellUser;
 	readonly profileSlot: ProfileSlot;
@@ -19,6 +20,8 @@ export interface AppShellContext {
 	closeNav: () => void;
 	toggleNav: () => void;
 	toggleAside: () => void;
+	openAsideDrawer: () => void;
+	closeAsideDrawer: () => void;
 }
 
 const APP_SHELL_CONTEXT = Symbol('sida-app-shell');

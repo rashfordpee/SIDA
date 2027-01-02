@@ -12,8 +12,10 @@
 		header?: Snippet;
 		/** Navigation rendered in the desktop rail and mobile drawer. */
 		nav?: Snippet;
-		/** Right-hand pane content (xl+ only; hidden on smaller screens). */
+		/** Right-hand pane content on desktop (xl+) and right-side mobile Drawer below xl. */
 		aside?: Snippet;
+		/** Mobile aside Drawer title. */
+		asideTitle?: string;
 		/** Custom footer pinned at the bottom of the nav rail and mobile drawer. */
 		navFooter?: Snippet;
 		/** Main page content. */
@@ -36,6 +38,7 @@
 		header,
 		nav,
 		aside,
+		asideTitle = 'Panel',
 		navFooter,
 		children,
 		navTitle = 'Navigation',
@@ -47,6 +50,7 @@
 	}: Props = $props();
 
 	let navOpen = $state(false);
+	let asideDrawerOpen = $state(false);
 	let hydrated = $state(false);
 
 	const hasFooterContent = $derived(!!navFooter || (!!user && profileSlot === 'navFooter'));
@@ -82,13 +86,15 @@
 		}
 	});
 
-	// Route change closes the mobile nav drawer.
+	// Route change closes the mobile nav and aside drawers.
 	$effect(() => {
 		void page.url.pathname;
 		navOpen = false;
+		asideDrawerOpen = false;
 	});
 	afterNavigate(() => {
 		navOpen = false;
+		asideDrawerOpen = false;
 	});
 
 	setAppShellContext({
@@ -103,6 +109,9 @@
 		},
 		get asideOpen() {
 			return asideOpen;
+		},
+		get asideDrawerOpen() {
+			return asideDrawerOpen;
 		},
 		get hasAside() {
 			return !!aside;
@@ -124,6 +133,12 @@
 		},
 		toggleAside() {
 			asideOpen = !asideOpen;
+		},
+		openAsideDrawer() {
+			asideDrawerOpen = true;
+		},
+		closeAsideDrawer() {
+			asideDrawerOpen = false;
 		}
 	});
 </script>
@@ -234,5 +249,17 @@
 				{@render nav()}
 			</Drawer>
 		{/if}
+	{/if}
+
+	{#if aside}
+		<Drawer
+			bind:open={asideDrawerOpen}
+			position="right"
+			width="md"
+			title={asideTitle}
+			class="xl:hidden"
+		>
+			{@render aside()}
+		</Drawer>
 	{/if}
 </div>
