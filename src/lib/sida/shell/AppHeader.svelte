@@ -50,21 +50,6 @@
 		</button>
 	{/if}
 
-	{#if shell?.hasNav}
-		<span class="hidden lg:inline-flex">
-			<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
-				<IconButton
-					label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
-					variant="ghost"
-					aria-expanded={!shell.navCollapsed}
-					onclick={() => shell.toggleNav()}
-				>
-					<PanelLeft size={18} aria-hidden="true" />
-				</IconButton>
-			</Tooltip>
-		</span>
-	{/if}
-
 	<div class="flex min-w-0 items-center gap-2">
 		{#if brand}
 			{@render brand()}
@@ -76,6 +61,20 @@
 	<div class="ml-auto flex min-w-0 items-center gap-2">
 		{#if actions}
 			{@render actions()}
+		{/if}
+		{#if shell?.hasNav}
+			<span class="hidden lg:inline-flex">
+				<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
+					<IconButton
+						label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
+						variant="ghost"
+						aria-expanded={!shell.navCollapsed}
+						onclick={() => shell.toggleNav()}
+					>
+						<PanelLeft size={18} aria-hidden="true" />
+					</IconButton>
+				</Tooltip>
+			</span>
 		{/if}
 		{#if shell?.hasAside}
 			<span class="hidden xl:inline-flex">

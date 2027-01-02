@@ -13,6 +13,7 @@
 		headerUser?: AppShellUser;
 		navFooter?: Snippet;
 		aside?: Snippet;
+		actions?: Snippet;
 	}
 
 	let {
@@ -24,13 +25,14 @@
 		profileSlot,
 		headerUser,
 		navFooter,
-		aside
+		aside,
+		actions
 	}: Props = $props();
 </script>
 
 <AppShell {user} {profileSlot} {navFooter} {aside}>
 	{#snippet header()}
-		<AppHeader title="Demo App" user={headerUser} />
+		<AppHeader title="Demo App" user={headerUser} {actions} />
 	{/snippet}
 	{#snippet nav()}
 		<SideNav {items} active="/" />

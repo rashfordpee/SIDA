@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `defineProduct` simplified identity overload and `applyProductTheme` helper; the legacy product registry API remains available.
 - `AppShell` right pane (`aside`), `navFooter`, built-in nav/aside collapse toggles with localStorage persistence, skip link, and `profileSlot` (default `navFooter`) with auto profile row.
 
+### Changed
+
+- `AppHeader` desktop nav-collapse toggle moved from the leading brand side to the trailing control cluster.
+
 
 ### Fixed
 

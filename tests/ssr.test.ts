@@ -23,6 +23,7 @@ import AppHeader from '$lib/sida/shell/AppHeader.svelte';
 import SideNav from '$lib/sida/shell/SideNav.svelte';
 import PageHeader from '$lib/sida/shell/PageHeader.svelte';
 import { applyProductTheme, defineProduct } from '$lib/sida/config/register';
+import Tooltip from '$lib/sida/components/Tooltip.svelte';
 import { smokeCases } from './catalogSmokeCases';
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
@@ -297,6 +298,21 @@ describe('landing component SSR renders', () => {
 
 	it('AuthRedirectModal renders without throwing on the server', () => {
 		expect(() => render(AuthRedirectModal, { props: { content: makeContent() } })).not.toThrow();
+	});
+});
+
+describe('Tooltip SSR', () => {
+	it('renders the trigger without a portal or tooltip element on the server', () => {
+		const result = render(Tooltip, {
+			props: {
+				content: 'Server hint',
+				tooltipId: 'ssr-tip',
+				children: html('<button>Trigger</button>')
+			}
+		});
+		expect(result.body).toContain('Trigger');
+		expect(result.body).not.toContain('role="tooltip"');
+		expect(result.body).not.toContain('ssr-tip');
 	});
 });
 

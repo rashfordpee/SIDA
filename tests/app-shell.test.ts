@@ -86,6 +86,37 @@ describe('AppShell', () => {
 		expect(screen.getByRole('button', { name: 'Expand aside' }).getAttribute('aria-expanded')).toBe('false');
 	});
 
+	it('places the desktop nav toggle in the right cluster after the brand/title', () => {
+		const { container } = render(AppShellFixture, {
+			props: {
+				user: { name: 'Ada Lovelace' },
+				profileSlot: 'header',
+				actions: snippet('<button type="button">Action</button>'),
+				aside: snippet('<p>Aside panel</p>')
+			}
+		});
+		const header = container.querySelector('header') as HTMLElement;
+		const rightCluster = header.lastElementChild as HTMLElement;
+		expect(header.children[0].getAttribute('aria-label')).toBe('Open navigation');
+		expect(header.children[1].textContent).toContain('Demo App');
+		expect(rightCluster.className).toContain('ml-auto');
+		expect(header.children[0].contains(screen.getByRole('button', { name: 'Collapse navigation' }))).toBe(false);
+		expect(header.children[1].contains(screen.getByRole('button', { name: 'Collapse navigation' }))).toBe(false);
+		const ordered = [
+			within(rightCluster).getByRole('button', { name: 'Action' }),
+			within(rightCluster).getByRole('button', { name: 'Collapse navigation' }),
+			within(rightCluster).getByRole('button', { name: 'Collapse aside' }),
+			within(rightCluster).getByText('Ada Lovelace')
+		];
+		for (let i = 0; i < ordered.length - 1; i++) {
+			expect(
+				ordered[i].compareDocumentPosition(ordered[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING
+			).toBeTruthy();
+		}
+		expect(screen.getByRole('button', { name: 'Collapse navigation' }).getAttribute('aria-expanded')).toBe('true');
+		expect(screen.getByRole('button', { name: 'Collapse aside' }).getAttribute('aria-expanded')).toBe('true');
+	});
+
 	it('collapses the desktop nav to an icon rail via AppHeader', async () => {
 		const { container } = render(AppShellFixture);
 		const sidebar = container.querySelector('aside') as HTMLElement;
