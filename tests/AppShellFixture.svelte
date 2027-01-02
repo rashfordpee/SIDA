@@ -16,6 +16,7 @@
 		aside?: Snippet;
 		asideTitle?: string;
 		asideIcon?: IconComponent;
+		asideOpen?: boolean;
 		actions?: Snippet;
 	}
 
@@ -31,11 +32,12 @@
 		aside,
 		asideTitle,
 		asideIcon,
+		asideOpen,
 		actions
 	}: Props = $props();
 </script>
 
-<AppShell {user} {profileSlot} {navFooter} {aside} {asideTitle}>
+<AppShell {user} {profileSlot} {navFooter} {aside} {asideTitle} {asideOpen}>
 	{#snippet header()}
 		<AppHeader title="Demo App" user={headerUser} {actions} {asideIcon} />
 	{/snippet}

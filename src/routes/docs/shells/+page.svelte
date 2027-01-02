@@ -456,7 +456,7 @@
 						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Standalone signed-in user; when AppShell provides a context user, profileSlot governs display and this prop is ignored.' },
 						{ name: 'actions', type: 'Snippet', default: '—', description: 'Trailing actions rendered before the user block.' },
 						{ name: 'onmenu', type: '() => void', default: '—', description: 'Mobile nav toggle override; defaults to the AppShell drawer.' },
-						{ name: 'asideIcon', type: 'IconComponent', default: 'Bell', description: 'Mobile closed-state icon (default Bell); desktop always uses PanelRight, and mobile open swaps to PanelRight.' },
+						{ name: 'asideIcon', type: 'IconComponent', default: 'Bell', description: 'Closed-state aside icon (default Bell); desktop swaps to PanelRight when open, while mobile keeps this icon because the Drawer covers the toggle.' },
 						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the header element.' }
 					]
 				},
@@ -612,8 +612,9 @@
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
 			AppHeader automatically renders the nav collapse toggle (lg+) and aside toggle when the
 			corresponding region exists in AppShell; no wiring is required. The aside toggle stays
-			visible on mobile: below xl it opens the right-side aside Drawer (Bell closed, PanelRight
-			open); at xl+ it collapses and expands the desktop aside pane. Nav and desktop aside state
+			visible on mobile: below xl it opens the right-side aside Drawer and keeps asideIcon
+			(Bell by default) because the Drawer covers the toggle; at xl+ it opens and closes the
+			desktop aside pane, swapping from asideIcon closed to PanelRight open. Nav and desktop aside state
 			persists under <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
 			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:asideOpen</code>.
 			The shell context exposes <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">asideDrawerOpen</code>,

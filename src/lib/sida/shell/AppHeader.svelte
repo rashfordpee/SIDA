@@ -19,7 +19,7 @@
 		actions?: Snippet;
 		/** Mobile navigation toggle callback; defaults to the AppShell drawer. */
 		onmenu?: () => void;
-		/** Mobile closed-state aside icon (default Bell); desktop always uses PanelRight. */
+		/** Closed-state aside icon (default Bell); desktop swaps to PanelRight when open, mobile keeps this icon. */
 		asideIcon?: IconComponent;
 		/** Extra classes on the header element. */
 		class?: string;
@@ -55,18 +55,10 @@
 		return () => mq.removeEventListener('change', onChange);
 	});
 
-	const asideLabel = $derived(
-		isDesktop
-			? shell?.asideOpen
-				? 'Collapse aside'
-				: 'Expand aside'
-			: shell?.asideDrawerOpen
-				? 'Close aside'
-				: 'Open aside'
-	);
 	const asideExpanded = $derived(
 		isDesktop ? !!shell?.asideOpen : !!shell?.asideDrawerOpen
 	);
+	const asideLabel = $derived(asideExpanded ? 'Close aside' : 'Open aside');
 	const ClosedAsideIcon = $derived(asideIcon);
 
 	function handleMenu() {
@@ -137,7 +129,7 @@
 						aria-expanded={asideExpanded}
 						onclick={handleAside}
 					>
-						{#if isDesktop || shell.asideDrawerOpen}
+						{#if isDesktop && shell.asideOpen}
 							<PanelRight size={18} aria-hidden="true" />
 						{:else}
 							<ClosedAsideIcon size={18} aria-hidden="true" />

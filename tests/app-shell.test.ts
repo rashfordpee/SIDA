@@ -98,13 +98,16 @@ describe('AppShell', () => {
 		expect(aside.textContent).toContain('Aside panel content');
 		expect(aside.className).toContain('w-80');
 		expect(aside.getAttribute('aria-hidden')).toBe('false');
-		const toggle = screen.getByRole('button', { name: 'Collapse aside' });
+		const toggle = screen.getByRole('button', { name: 'Close aside' });
 		expect(toggle.getAttribute('aria-expanded')).toBe('true');
+		expect(toggle.querySelector('svg.lucide-panel-right')).toBeTruthy();
 		await fireEvent.click(toggle);
 		expect(aside.className).toContain('w-0');
 		expect(aside.getAttribute('aria-hidden')).toBe('true');
 		expect((aside as HTMLElement & { inert: boolean }).inert).toBe(true);
-		expect(screen.getByRole('button', { name: 'Expand aside' }).getAttribute('aria-expanded')).toBe('false');
+		const closedToggle = screen.getByRole('button', { name: 'Open aside' });
+		expect(closedToggle.getAttribute('aria-expanded')).toBe('false');
+		expect(closedToggle.querySelector('svg.lucide-bell')).toBeTruthy();
 	});
 
 	it('places the desktop nav toggle immediately after the brand/title and keeps aside in the right cluster', () => {
@@ -126,7 +129,7 @@ describe('AppShell', () => {
 		expect(rightCluster.className).toContain('ml-auto');
 		const ordered = [
 			within(rightCluster).getByRole('button', { name: 'Action' }),
-			within(rightCluster).getByRole('button', { name: 'Collapse aside' }),
+			within(rightCluster).getByRole('button', { name: 'Close aside' }),
 			within(rightCluster).getByText('Ada Lovelace')
 		];
 		for (let i = 0; i < ordered.length - 1; i++) {
@@ -135,10 +138,10 @@ describe('AppShell', () => {
 			).toBeTruthy();
 		}
 		expect(navToggle.getAttribute('aria-expanded')).toBe('true');
-		expect(screen.getByRole('button', { name: 'Collapse aside' }).getAttribute('aria-expanded')).toBe('true');
+		expect(screen.getByRole('button', { name: 'Close aside' }).getAttribute('aria-expanded')).toBe('true');
 	});
 
-	it('opens the mobile aside drawer with Bell closed and PanelRight open states', async () => {
+	it('opens the mobile aside drawer while keeping asideIcon (Bell) on open', async () => {
 		setMatchMedia(false);
 		render(AppShellFixture, {
 			props: {
@@ -156,8 +159,8 @@ describe('AppShell', () => {
 		expect(dialog.className).toContain('right-0');
 		const closeToggle = screen.getByRole('button', { name: 'Close aside' });
 		expect(closeToggle.getAttribute('aria-expanded')).toBe('true');
-		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeTruthy();
-		expect(closeToggle.querySelector('svg.lucide-bell')).toBeNull();
+		expect(closeToggle.querySelector('svg.lucide-bell')).toBeTruthy();
+		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeNull();
 		await fireEvent.click(closeToggle);
 		await waitFor(() =>
 			expect(screen.getByRole('button', { name: 'Open aside' }).getAttribute('aria-expanded')).toBe('false')
@@ -168,7 +171,7 @@ describe('AppShell', () => {
 		});
 	});
 
-	it('supports a custom mobile closed-state asideIcon', async () => {
+	it('uses asideIcon on mobile closed and keeps it on open', async () => {
 		setMatchMedia(false);
 		render(AppShellFixture, {
 			props: { aside: snippet('<p>Aside</p>'), asideIcon: Settings }
@@ -176,6 +179,45 @@ describe('AppShell', () => {
 		const toggle = await waitFor(() => screen.getByRole('button', { name: 'Open aside' }));
 		expect(toggle.querySelector('svg.lucide-settings')).toBeTruthy();
 		expect(toggle.querySelector('svg.lucide-bell')).toBeNull();
+		await fireEvent.click(toggle);
+		const closeToggle = screen.getByRole('button', { name: 'Close aside' });
+		expect(closeToggle.querySelector('svg.lucide-settings')).toBeTruthy();
+		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeNull();
+	});
+
+	it('uses asideIcon closed and PanelRight open on desktop, tracking the pane state', async () => {
+		const { container } = render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside</p>'), asideOpen: false }
+		});
+		const aside = container.querySelector('aside[aria-label="Aside"]') as HTMLElement;
+		const openToggle = await waitFor(() => screen.getByRole('button', { name: 'Open aside' }));
+		expect(openToggle.getAttribute('aria-expanded')).toBe('false');
+		expect(openToggle.querySelector('svg.lucide-bell')).toBeTruthy();
+		expect(openToggle.querySelector('svg.lucide-panel-right')).toBeNull();
+		expect(aside.className).toContain('w-0');
+		await fireEvent.click(openToggle);
+		const closeToggle = screen.getByRole('button', { name: 'Close aside' });
+		expect(closeToggle.getAttribute('aria-expanded')).toBe('true');
+		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeTruthy();
+		expect(closeToggle.querySelector('svg.lucide-bell')).toBeNull();
+		expect(aside.className).toContain('w-80');
+		await fireEvent.click(closeToggle);
+		const reopened = screen.getByRole('button', { name: 'Open aside' });
+		expect(reopened.getAttribute('aria-expanded')).toBe('false');
+		expect(reopened.querySelector('svg.lucide-bell')).toBeTruthy();
+	});
+
+	it('overrides the desktop closed asideIcon and swaps to PanelRight when open', async () => {
+		render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside</p>'), asideIcon: Settings, asideOpen: false }
+		});
+		const openToggle = await waitFor(() => screen.getByRole('button', { name: 'Open aside' }));
+		expect(openToggle.querySelector('svg.lucide-settings')).toBeTruthy();
+		expect(openToggle.querySelector('svg.lucide-bell')).toBeNull();
+		await fireEvent.click(openToggle);
+		const closeToggle = screen.getByRole('button', { name: 'Close aside' });
+		expect(closeToggle.querySelector('svg.lucide-panel-right')).toBeTruthy();
+		expect(closeToggle.querySelector('svg.lucide-settings')).toBeNull();
 	});
 
 	it('closes the mobile aside drawer via backdrop, Escape and route change', async () => {
@@ -294,7 +336,7 @@ describe('AppShell', () => {
 		await waitFor(() => expect(aside.className).toContain('w-0'));
 		await fireEvent.click(screen.getByRole('button', { name: 'Expand navigation' }));
 		await waitFor(() => expect(localStorage.getItem('sida:shell:navCollapsed')).toBe('false'));
-		await fireEvent.click(screen.getByRole('button', { name: 'Expand aside' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Open aside' }));
 		await waitFor(() => expect(localStorage.getItem('sida:shell:asideOpen')).toBe('true'));
 	});
 });
