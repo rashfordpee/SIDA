@@ -17,7 +17,7 @@
 	const componentCount = allComponents.length;
 	const version = pkg.version;
 	const bugfixCount = 11;
-	const testCount = 265;
+	const testCount = 281;
 
 	let filter = $state('');
 	const filterTerm = $derived(filter.trim().toLowerCase());

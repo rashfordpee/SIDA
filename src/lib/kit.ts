@@ -10,6 +10,11 @@ export { default as ProductNavigation } from './sida/shell/ProductNavigation.sve
 export { default as InfonetPage } from './sida/shell/InfonetPage.svelte';
 export { default as ProfilePage } from './sida/shell/ProfilePage.svelte';
 export { default as ModuleView } from './sida/shell/ModuleView.svelte';
+export { default as AppShell } from './sida/shell/AppShell.svelte';
+export { default as AppHeader } from './sida/shell/AppHeader.svelte';
+export { default as SideNav } from './sida/shell/SideNav.svelte';
+export { default as PageHeader } from './sida/shell/PageHeader.svelte';
+export type { SideNavItem } from './sida/shell/sideNav';
 
 // ── Workflows ─────────────────────────────────────────────────────────────
 export { default as MakePayment } from './sida/workflows/MakePayment.svelte';
@@ -141,8 +146,8 @@ export { default as InfoNetEditor } from './sida/infonet/InfoNetEditor.svelte';
 export { default as InfoNetAdminList } from './sida/infonet/InfoNetAdminList.svelte';
 
 // ── Product registration ────────────────────────────────────────────────────
-export { validateProduct, defineProduct, registerProduct } from './sida/config/register';
-export type { DraftProductConfig } from './sida/config/register';
+export { validateProduct, defineProduct, registerProduct, applyProductTheme } from './sida/config/register';
+export type { DraftProductConfig, ProductIdentity } from './sida/config/register';
 export { registerIntents, registerGlobalCommands } from './sida/shell/intents';
 export type {
 	CommandDef,

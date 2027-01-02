@@ -426,6 +426,56 @@
 		}
 	];
 
+	const dashboardPropGroups: PropGroup[] = [
+		{
+			id: 'dashboard',
+			title: 'Dashboard shell',
+			components: [
+				{
+					name: 'AppShell',
+					rows: [
+						{ name: 'children', type: 'Snippet', default: '—', required: true, description: 'Main page content rendered inside the scrolling shell main.' },
+						{ name: 'header', type: 'Snippet', default: '—', description: 'Top bar content (usually AppHeader).' },
+						{ name: 'nav', type: 'Snippet', default: '—', description: 'Navigation rendered in the desktop rail and mobile Drawer.' },
+						{ name: 'navTitle', type: 'string', default: "'Navigation'", description: 'Mobile drawer title.' },
+						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the root element.' }
+					]
+				},
+				{
+					name: 'AppHeader',
+					rows: [
+						{ name: 'title', type: 'string', default: "''", description: 'Visible app title when no brand snippet is supplied.' },
+						{ name: 'brand', type: 'Snippet', default: '—', description: 'Custom leading brand node; overrides title.' },
+						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Signed-in user shown as an Avatar and name.' },
+						{ name: 'actions', type: 'Snippet', default: '—', description: 'Trailing actions rendered before the user block.' },
+						{ name: 'onmenu', type: '() => void', default: '—', description: 'Mobile nav toggle override; defaults to the AppShell drawer.' },
+						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the header element.' }
+					]
+				},
+				{
+					name: 'SideNav',
+					rows: [
+						{ name: 'items', type: 'SideNavItem[]', default: '—', required: true, description: 'Rows shaped { href, label, icon?, badge?, children? } (Lucide IconComponent for icon).' },
+						{ name: 'active', type: 'string', default: '—', description: 'Active href override; defaults to the current SvelteKit pathname.' },
+						{ name: 'collapsed', type: 'boolean', default: 'false', description: 'Render icon-only rows for a narrow rail.' },
+						{ name: 'label', type: 'string', default: "'Main navigation'", description: 'Accessible label for the nav landmark.' },
+						{ name: 'onNavigate', type: '() => void', default: '—', description: 'Called after a leaf row is selected.' },
+						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the nav element.' }
+					]
+				},
+				{
+					name: 'PageHeader',
+					rows: [
+						{ name: 'title', type: 'string', default: '—', required: true, description: 'Page heading.' },
+						{ name: 'description', type: 'string', default: "''", description: 'Supporting copy under the title.' },
+						{ name: 'actions', type: 'Snippet', default: '—', description: 'Actions aligned right on wide screens and stacked on narrow screens.' },
+						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the heading block.' }
+					]
+				}
+			]
+		}
+	];
+
 	interface CapabilityCard {
 		eyebrow: string;
 		title: string;
@@ -511,6 +561,14 @@
 			alt: 'UNICAL IDID hero carousel with progress bars and copy on the right'
 		},
 		{
+			eyebrow: 'Shell',
+			title: 'Props-driven dashboard shell',
+			description:
+				'AppShell + AppHeader + SideNav + PageHeader over ordinary SvelteKit routes, without product registration.',
+			href: '/',
+			linkLabel: 'Open dashboard shell demo'
+		},
+		{
 			eyebrow: 'Docs',
 			title: 'Per-route SEO meta',
 			description:
@@ -532,6 +590,58 @@
 		</p>
 	</section>
 
+	<section id="dashboard-shell" class="mb-12 scroll-mt-16">
+		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">Dashboard shell (props-driven)</h2>
+		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Compose the app chrome directly with snippets and a nav items array. Pages stay ordinary
+			SvelteKit routes; no product registry or page registry is required.
+		</p>
+		<CodeBlock
+			code={`<script lang="ts">\n  import { AppShell, AppHeader, SideNav, PageHeader } from 'sida-design-system/kit';\n  import { LayoutDashboard, FolderKanban } from '@lucide/svelte';\n\n  const items = [\n    { href: '/', label: 'Overview', icon: LayoutDashboard },\n    { href: '/projects', label: 'Projects', icon: FolderKanban, badge: '2' }\n  ];\n<\/script>\n\n<AppShell>\n  {#snippet header()}\n    <AppHeader title="My app" user={{ name: 'Ada Lovelace' }} />\n  {/snippet}\n  {#snippet nav()}\n    <SideNav {items} />\n  {/snippet}\n\n  <div class="p-6">\n    <PageHeader title="Overview" description="A page header block." />\n    <!-- page content -->\n  </div>\n</AppShell>`}
+			label="Copy dashboard shell composition"
+			class="mt-4 max-w-2xl"
+		/>
+		<div class="mt-8">
+			{#each dashboardPropGroups as group (group.id)}
+				<div class="mt-8">
+					<h3 class="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">{group.title}</h3>
+					<div class="flex flex-col gap-6">
+						{#each group.components as component (component.name)}
+							<div>
+								<h4 class="mb-2 font-mono text-sm font-semibold text-ink">{component.name}</h4>
+								<div class="overflow-x-auto rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel">
+									<table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+										<thead>
+											<tr class="border-b border-line-subtle">
+												<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Name</th>
+												<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Type</th>
+												<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Default</th>
+												<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Description</th>
+											</tr>
+										</thead>
+										<tbody>
+											{#each component.rows as row (row.name)}
+												<tr class="border-b border-line-subtle align-top last:border-b-0">
+													<td class="px-4 py-2.5 align-top">
+														<span class="font-mono text-xs font-medium text-ink">{row.name}</span>
+														{#if row.required}<span class="ml-1.5 text-[11px] font-medium text-accent-text">required</span>{/if}
+													</td>
+													<td class="px-4 py-2.5 align-top font-mono text-xs text-ink-secondary">{row.type}</td>
+													<td class="px-4 py-2.5 align-top font-mono text-xs text-ink-secondary">{row.default}</td>
+													<td class="px-4 py-2.5 align-top text-xs leading-relaxed text-ink-secondary">{row.description}</td>
+												</tr>
+											{/each}
+										</tbody>
+									</table>
+								</div>
+							</div>
+						{/each}
+					</div>
+				</div>
+			{/each}
+		</div>
+	</section>
+
 	<section id="shell" class="mb-12 scroll-mt-16">
 		<h2 class="mb-4 text-lg font-semibold tracking-tight text-ink">The Shell export</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-ink-secondary">
@@ -545,6 +655,9 @@
 			as <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">theme-*</code>
 			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida-product-*</code>
 			classes.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm font-medium text-warning">
+			Deprecated — use AppShell/SideNav; will be removed in a future release.
 		</p>
 	</section>
 
@@ -564,6 +677,9 @@
 			label="Copy product registration prerequisite"
 			class="mt-4 max-w-2xl"
 		/>
+		<p class="mt-3 max-w-2xl text-sm font-medium text-warning">
+			registerProduct is deprecated — use AppShell/SideNav; will be removed in a future release.
+		</p>
 	</section>
 
 	<section id="usage" class="mb-12 scroll-mt-16">
@@ -578,6 +694,9 @@
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@import 'tailwindcss';</code>
 			followed by
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">@import 'sida-design-system/styles.css';</code>.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm font-medium text-warning">
+			PageRenderer is deprecated — use AppShell/SideNav; will be removed in a future release.
 		</p>
 	</section>
 

@@ -1,7 +1,9 @@
 import { products, productsVersion } from './index';
 import { iconRegistry } from './icons';
 import { getPageDef } from './pageRegistry';
-import type { InfoNetKind, ProductConfig } from './types';
+import type { IconComponent, InfoNetKind, ProductAccentTokens, ProductConfig } from './types';
+import { applyProductAccent } from '../foundation/productAccent';
+import type { ThemeId } from '../foundation/stores';
 
 /**
  * Product registration foundation (minimal escape hatch).
@@ -23,10 +25,49 @@ import type { InfoNetKind, ProductConfig } from './types';
  *  registration call-sites read as drafts until validated. */
 export type DraftProductConfig = Omit<ProductConfig, 'id'> & { id: string };
 
+/** Simplified product identity for props-driven apps (no registry/config). */
+export interface ProductIdentity {
+	name?: string;
+	accent?: ProductAccentTokens;
+	logo?: IconComponent;
+}
+
 const INFO_NET_KINDS: InfoNetKind[] = ['news', 'notice', 'alert'];
 
 function nonEmpty(value: unknown): boolean {
 	return typeof value === 'string' && value.trim().length > 0;
+}
+
+function validateAccent(
+	accent: ProductAccentTokens | undefined,
+	at: (where: string, msg: string) => void
+): void {
+	if (accent === undefined) return;
+	if (typeof accent !== 'object' || accent === null) {
+		at('accent', 'must be an object when provided');
+		return;
+	}
+	for (const key of [
+		'accent',
+		'accentHover',
+		'accentActive',
+		'accentSubtle',
+		'accentBorder',
+		'accentText',
+		'accentContrast',
+		'accentSubtle40'
+	] as const) {
+		if (!nonEmpty(accent[key])) at(`accent.${key}`, 'must be a non-empty string');
+	}
+	if (accent.dark !== undefined) {
+		if (typeof accent.dark !== 'object' || accent.dark === null) {
+			at('accent.dark', 'must be an object when provided');
+		} else {
+			for (const key of ['subtle', 'border', 'text', 'subtle40'] as const) {
+				if (!nonEmpty(accent.dark[key])) at(`accent.dark.${key}`, 'must be a non-empty string');
+			}
+		}
+	}
 }
 
 /**
@@ -45,33 +86,7 @@ export function validateProduct(config: ProductConfig): string[] {
 	if (config.members !== undefined && (typeof config.members !== 'number' || config.members < 0))
 		at('members', 'must be a number >= 0 when provided');
 	if (!config.logo) at('logo', 'must be a @lucide/svelte icon component');
-	if (config.accent !== undefined) {
-		if (typeof config.accent !== 'object' || config.accent === null) {
-			at('accent', 'must be an object when provided');
-		} else {
-			for (const key of [
-				'accent',
-				'accentHover',
-				'accentActive',
-				'accentSubtle',
-				'accentBorder',
-				'accentText',
-				'accentContrast',
-				'accentSubtle40'
-			] as const) {
-				if (!nonEmpty(config.accent[key])) at(`accent.${key}`, 'must be a non-empty string');
-			}
-			if (config.accent.dark !== undefined) {
-				if (typeof config.accent.dark !== 'object' || config.accent.dark === null) {
-					at('accent.dark', 'must be an object when provided');
-				} else {
-					for (const key of ['subtle', 'border', 'text', 'subtle40'] as const) {
-						if (!nonEmpty(config.accent.dark[key])) at(`accent.dark.${key}`, 'must be a non-empty string');
-					}
-				}
-			}
-		}
-	}
+	validateAccent(config.accent, at);
 
 	if (config.externalUrl !== undefined) {
 		let url: URL | null = null;
@@ -151,17 +166,39 @@ export function validateProduct(config: ProductConfig): string[] {
 	return problems;
 }
 
+function isLegacyDraft(input: DraftProductConfig | ProductIdentity): input is DraftProductConfig {
+	return 'id' in input || 'navigation' in input || 'hotActions' in input || 'infoNet' in input;
+}
+
 /**
- * Validate a draft config and return it as a ProductConfig. Throws a single
- * Error listing every problem — fail loudly at registration time, never
- * silently render a broken product.
+ * Validate a draft config and return it as a ProductConfig (legacy registry
+ * product), or normalize a simplified ProductIdentity without any registry.
+ * Throws on invalid legacy drafts or invalid accent tokens.
  */
-export function defineProduct(draft: DraftProductConfig): ProductConfig {
-	const problems = validateProduct(draft);
-	if (problems.length > 0) {
-		throw new Error(`[defineProduct] invalid product "${draft.id}":\n- ${problems.join('\n- ')}`);
+export function defineProduct(draft: DraftProductConfig): ProductConfig;
+export function defineProduct(identity: ProductIdentity): ProductIdentity;
+export function defineProduct(input: DraftProductConfig | ProductIdentity): ProductConfig | ProductIdentity {
+	if (isLegacyDraft(input)) {
+		const problems = validateProduct(input);
+		if (problems.length > 0) {
+			throw new Error(`[defineProduct] invalid product "${input.id}":\n- ${problems.join('\n- ')}`);
+		}
+		return input;
 	}
-	return draft;
+	const problems: string[] = [];
+	validateAccent(input.accent, (where, msg) => problems.push(`${where}: ${msg}`));
+	if (problems.length > 0) {
+		throw new Error(`[defineProduct] invalid product identity:\n- ${problems.join('\n- ')}`);
+	}
+	return { ...input };
+}
+
+/** Apply a simplified product identity's accent tokens to <html>. */
+export function applyProductTheme(identity: ProductIdentity, theme?: ThemeId): void {
+	if (typeof document === 'undefined') return;
+	const resolved: ThemeId =
+		theme ?? (document.documentElement.classList.contains('theme-dark') ? 'dark' : 'light');
+	applyProductAccent(identity.accent, resolved);
 }
 
 /**

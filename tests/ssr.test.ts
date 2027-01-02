@@ -18,6 +18,11 @@ import HeroCarousel from '$lib/sida/landing/HeroCarousel.svelte';
 import HeroCopyRegion from '$lib/sida/landing/HeroCopyRegion.svelte';
 import HeroMedia from '$lib/sida/landing/HeroMedia.svelte';
 import type { LandingContent, HeroMedia as HeroMediaData } from '$lib/sida/landing/content/types';
+import AppShell from '$lib/sida/shell/AppShell.svelte';
+import AppHeader from '$lib/sida/shell/AppHeader.svelte';
+import SideNav from '$lib/sida/shell/SideNav.svelte';
+import PageHeader from '$lib/sida/shell/PageHeader.svelte';
+import { applyProductTheme, defineProduct } from '$lib/sida/config/register';
 import { smokeCases } from './catalogSmokeCases';
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
@@ -303,4 +308,66 @@ describe('catalog component SSR smoke', () => {
 			expect(result.body.length).toBeGreaterThan(0);
 		});
 	}
+});
+
+
+describe('props-driven shell SSR', () => {
+	it('AppShell renders header, nav and children snippets on the server', () => {
+		const { body } = ssr(AppShell, {
+			header: html('<span>App header</span>'),
+			nav: html('<nav>App nav</nav>'),
+			children: html('<p>App body</p>')
+		});
+		expect(body).toContain('App header');
+		expect(body).toContain('App nav');
+		expect(body).toContain('App body');
+	});
+
+	it('AppHeader renders title, user and actions on the server', () => {
+		const { body } = ssr(AppHeader, {
+			title: 'Acme',
+			user: { name: 'Ada Lovelace' },
+			actions: html('<span>Action</span>')
+		});
+		expect(body).toContain('Acme');
+		expect(body).toContain('Ada Lovelace');
+		expect(body).toContain('Action');
+	});
+
+	it('SideNav renders items, active link and groups on the server', () => {
+		const { body } = ssr(SideNav, {
+			active: '/projects',
+			items: [
+				{ href: '/', label: 'Overview' },
+				{ href: '/projects', label: 'Projects', badge: '2' },
+				{
+					href: '/reports',
+					label: 'Workspace',
+					children: [{ href: '/reports', label: 'Reports' }]
+				}
+			]
+		});
+		expect(body).toContain('Main navigation');
+		expect(body).toContain('href="/projects"');
+		expect(body).toContain('aria-current="page"');
+		expect(body).toContain('Workspace');
+		expect(body).toContain('2');
+	});
+
+	it('PageHeader renders title, description and actions on the server', () => {
+		const { body } = ssr(PageHeader, {
+			title: 'Projects',
+			description: 'Workspace projects.',
+			actions: html('<button>New</button>')
+		});
+		expect(body).toContain('Projects');
+		expect(body).toContain('Workspace projects.');
+		expect(body).toContain('New');
+	});
+
+	it('applyProductTheme is SSR-safe and identity definition works on the server', () => {
+		const identity = defineProduct({ name: 'Acme' });
+		expect(identity.name).toBe('Acme');
+		expect(() => applyProductTheme(identity)).not.toThrow();
+	});
 });

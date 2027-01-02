@@ -2,6 +2,7 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => ({
 	toc: [
+		{ id: 'dashboard-shell', label: 'Dashboard shell (props-driven)' },
 		{ id: 'shell', label: 'The Shell export' },
 		{ id: 'prerequisites', label: 'Prerequisites' },
 		{ id: 'usage', label: 'Usage' },
