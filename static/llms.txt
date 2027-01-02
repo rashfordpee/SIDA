@@ -6,7 +6,7 @@
 
 - [Overview](https://sida-three.vercel.app/docs): installation, updates, SvelteKit setup, migration notes, and the component catalog.
 - [Using the kit](https://sida-three.vercel.app/docs/shells): Shell setup, landing kit props, capabilities, and reference.
-- [Dashboard shell (props-driven)](https://sida-three.vercel.app/docs/shells#dashboard-shell): AppShell, AppHeader, SideNav, and PageHeader composition over SvelteKit routes.
+- [Dashboard shell (props-driven)](https://sida-three.vercel.app/docs/shells#dashboard-shell): AppShell, AppHeader, SideNav, and PageHeader composition with aside, navFooter, built-in collapsible regions, profile slots, and skip link.
 - [Landing SEO recipe](https://sida-three.vercel.app/docs/landing-seo): routes, metadata, sitemap, robots, and social cards.
 - [Design Principles](https://sida-three.vercel.app/docs/principles): the rules every SIDA surface follows.
 - [Migration notes](https://sida-three.vercel.app/docs#migration): breaking changes and upgrade steps.

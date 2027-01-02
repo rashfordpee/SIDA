@@ -437,6 +437,12 @@
 						{ name: 'children', type: 'Snippet', default: '—', required: true, description: 'Main page content rendered inside the scrolling shell main.' },
 						{ name: 'header', type: 'Snippet', default: '—', description: 'Top bar content (usually AppHeader).' },
 						{ name: 'nav', type: 'Snippet', default: '—', description: 'Navigation rendered in the desktop rail and mobile Drawer.' },
+						{ name: 'navFooter', type: 'Snippet', default: '—', description: 'Custom footer pinned at the bottom of the sidebar and mobile Drawer; overrides the auto profile row.' },
+						{ name: 'aside', type: 'Snippet', default: '—', description: 'Right-hand pane content (xl+ only; hidden below xl, never a mobile drawer).' },
+						{ name: 'asideOpen', type: 'boolean', default: 'true', description: 'Whether the right pane is open; persisted as sida:shell:asideOpen.' },
+						{ name: 'navCollapsed', type: 'boolean', default: 'false', description: 'Whether the desktop nav is collapsed to an icon rail; persisted as sida:shell:navCollapsed.' },
+						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Signed-in user; rendered once in the location chosen by profileSlot.' },
+						{ name: 'profileSlot', type: "'header' | 'navFooter'", default: "'navFooter'", description: 'Where the AppShell user profile renders (default navFooter; header moves it to AppHeader).' },
 						{ name: 'navTitle', type: 'string', default: "'Navigation'", description: 'Mobile drawer title.' },
 						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the root element.' }
 					]
@@ -446,7 +452,7 @@
 					rows: [
 						{ name: 'title', type: 'string', default: "''", description: 'Visible app title when no brand snippet is supplied.' },
 						{ name: 'brand', type: 'Snippet', default: '—', description: 'Custom leading brand node; overrides title.' },
-						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Signed-in user shown as an Avatar and name.' },
+						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Standalone signed-in user; when AppShell provides a context user, profileSlot governs display and this prop is ignored.' },
 						{ name: 'actions', type: 'Snippet', default: '—', description: 'Trailing actions rendered before the user block.' },
 						{ name: 'onmenu', type: '() => void', default: '—', description: 'Mobile nav toggle override; defaults to the AppShell drawer.' },
 						{ name: 'class', type: 'string', default: "''", description: 'Extra classes on the header element.' }
@@ -597,10 +603,54 @@
 			SvelteKit routes; no product registry or page registry is required.
 		</p>
 		<CodeBlock
-			code={`<script lang="ts">\n  import { AppShell, AppHeader, SideNav, PageHeader } from 'sida-design-system/kit';\n  import { LayoutDashboard, FolderKanban } from '@lucide/svelte';\n\n  const items = [\n    { href: '/', label: 'Overview', icon: LayoutDashboard },\n    { href: '/projects', label: 'Projects', icon: FolderKanban, badge: '2' }\n  ];\n<\/script>\n\n<AppShell>\n  {#snippet header()}\n    <AppHeader title="My app" user={{ name: 'Ada Lovelace' }} />\n  {/snippet}\n  {#snippet nav()}\n    <SideNav {items} />\n  {/snippet}\n\n  <div class="p-6">\n    <PageHeader title="Overview" description="A page header block." />\n    <!-- page content -->\n  </div>\n</AppShell>`}
+			code={`<script lang="ts">\n  import { AppShell, AppHeader, SideNav, PageHeader } from 'sida-design-system/kit';\n  import { LayoutDashboard, FolderKanban } from '@lucide/svelte';\n\n  const items = [\n    { href: '/', label: 'Overview', icon: LayoutDashboard },\n    { href: '/projects', label: 'Projects', icon: FolderKanban, badge: '2' }\n  ];\n<\/script>\n\n<AppShell user={{ name: 'Ada Lovelace' }}>\n  {#snippet header()}\n    <AppHeader title="My app" />\n  {/snippet}\n  {#snippet nav()}\n    <SideNav {items} />\n  {/snippet}\n  {#snippet aside()}\n    <aside class="p-4">Product notifications and context</aside>\n  {/snippet}\n\n  <div class="p-6">\n    <PageHeader title="Overview" description="A page header block." />\n    <!-- page content -->\n  </div>\n</AppShell>`}
 			label="Copy dashboard shell composition"
 			class="mt-4 max-w-2xl"
 		/>
+		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			AppHeader automatically renders the nav collapse toggle (lg+) and aside toggle (xl+) when
+			the corresponding region exists in AppShell; no wiring is required. Collapse state persists
+			under <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
+			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:asideOpen</code>.
+		</p>
+		<h3 class="mb-3 mt-8 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">AppShell regions</h3>
+		<div class="overflow-x-auto rounded-[var(--sida-radius-sm)] border border-line-subtle bg-panel">
+			<table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+				<thead>
+					<tr class="border-b border-line-subtle">
+						<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Region</th>
+						<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Slot</th>
+						<th scope="col" class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Behaviour</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Skip link</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">built-in</td><td class="px-4 py-2.5 text-xs text-ink-secondary">First element; href #main, visible on keyboard focus; main has id="main" tabindex="-1".</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Header</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">header</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Top bar; usually AppHeader (title/brand, actions, collapse toggles, mobile menu).</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (collapsible icon rail at 72px) and mobile Drawer below lg.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Nav footer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Pinned sidebar footer and Drawer footer. Custom snippet overrides the auto profile row.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Main</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">children</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Independently scrolling main content; id="main".</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Right pane</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">aside</td><td class="px-4 py-2.5 text-xs text-ink-secondary">xl+ only right panel; hidden below xl (never a mobile drawer); collapsible to width 0.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Mobile drawer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav + navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Below lg; opened from AppHeader menu; auto-closes on route change; pinned footer shows profile row by default.</td></tr>
+					<tr class="align-top"><td class="px-4 py-2.5 font-medium text-ink">Profile</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">profileSlot</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Default 'navFooter' renders Avatar + name in the fixed footer; 'header' moves it to AppHeader. Custom navFooter wins over the auto row.</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			Pass <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">user</code>
+			to AppShell for the default nav-footer profile; set
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">profileSlot="header"</code>
+			to move the same profile to AppHeader. AppShell renders it in exactly one location.
+			InfoNET is product content passed through the
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">aside</code>
+			snippet, not a shell feature.
+		</p>
+		<p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+			For a brand slot example, pass a
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">brand</code>
+			snippet to AppHeader; when omitted, its
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">title</code>
+			fallback renders. Profile and collapse behaviour need no manual toggle wiring.
+		</p>
 		<div class="mt-8">
 			{#each dashboardPropGroups as group (group.id)}
 				<div class="mt-8">

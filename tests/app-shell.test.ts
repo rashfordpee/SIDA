@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { LayoutDashboard } from '@lucide/svelte';
 import { page } from '$app/state';
@@ -10,6 +10,7 @@ import AppShellFixture from './AppShellFixture.svelte';
 import { snippet } from './helpers';
 import { applyProductTheme, defineProduct } from '$lib/sida/config/register';
 import { products } from '$lib/sida/config';
+import { __triggerAfterNavigate } from './mocks/app-navigation';
 
 const ACCENT = {
 	accent: '#0d7c43',
@@ -21,6 +22,9 @@ const ACCENT = {
 	accentContrast: '#ffffff',
 	accentSubtle40: 'rgba(228, 245, 236, 0.4)'
 };
+
+beforeEach(() => localStorage.clear());
+afterEach(() => localStorage.clear());
 
 describe('AppShell', () => {
 	it('renders header, nav and children snippets', () => {
@@ -45,6 +49,119 @@ describe('AppShell', () => {
 		expect(projectsLink.getAttribute('href')).toBe('/projects');
 		await fireEvent.click(projectsLink);
 		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), { timeout: 1500 });
+	});
+
+	it('closes the mobile drawer on route change', async () => {
+		render(AppShellFixture);
+		await fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+		await waitFor(() => screen.getByRole('dialog'));
+		__triggerAfterNavigate();
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), { timeout: 1500 });
+	});
+
+	it('renders the skip link and focusable main target', () => {
+		const { container } = render(AppShell, { props: { children: snippet('<p>Body</p>') } });
+		const skip = container.querySelector('a[href="#main"]');
+		expect(skip?.textContent?.trim()).toBe('Skip to content');
+		const main = container.querySelector('main#main');
+		expect(main).toBeTruthy();
+		expect(main?.getAttribute('tabindex')).toBe('-1');
+	});
+
+	it('renders the aside, toggles it, and hides it from accessibility when collapsed', async () => {
+		const { container } = render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside panel content</p>') }
+		});
+		const aside = container.querySelector('aside[aria-label="Aside"]') as HTMLElement;
+		expect(aside).toBeTruthy();
+		expect(aside.textContent).toContain('Aside panel content');
+		expect(aside.className).toContain('w-80');
+		expect(aside.getAttribute('aria-hidden')).toBe('false');
+		const toggle = screen.getByRole('button', { name: 'Collapse aside' });
+		expect(toggle.getAttribute('aria-expanded')).toBe('true');
+		await fireEvent.click(toggle);
+		expect(aside.className).toContain('w-0');
+		expect(aside.getAttribute('aria-hidden')).toBe('true');
+		expect((aside as HTMLElement & { inert: boolean }).inert).toBe(true);
+		expect(screen.getByRole('button', { name: 'Expand aside' }).getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('collapses the desktop nav to an icon rail via AppHeader', async () => {
+		const { container } = render(AppShellFixture);
+		const sidebar = container.querySelector('aside') as HTMLElement;
+		expect(sidebar.className).toContain('w-64');
+		expect(screen.queryByRole('button', { name: 'Collapse aside' })).toBeNull();
+		const toggle = screen.getByRole('button', { name: 'Collapse navigation' });
+		expect(toggle.getAttribute('aria-expanded')).toBe('true');
+		await fireEvent.click(toggle);
+		expect(sidebar.className).toContain('w-[var(--sida-nav-collapsed)]');
+		expect(screen.getByRole('button', { name: 'Expand navigation' }).getAttribute('aria-expanded')).toBe('false');
+		expect(container.querySelector('a[href="/"]')?.getAttribute('aria-label')).toBe('Overview');
+	});
+
+	it('places the auto profile row in navFooter by default and not in the header', async () => {
+		const { container } = render(AppShellFixture, {
+			props: { user: { name: 'Ada Lovelace' } }
+		});
+		const header = container.querySelector('header') as HTMLElement;
+		expect(header.textContent).not.toContain('Ada Lovelace');
+		expect(container.textContent).toContain('Ada Lovelace');
+		expect(container.textContent?.match(/Ada Lovelace/g)?.length).toBe(1);
+		await fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+		const dialog = await waitFor(() => screen.getByRole('dialog'));
+		expect(within(dialog).getByText('Ada Lovelace')).toBeTruthy();
+	});
+
+	it('moves the profile to AppHeader when profileSlot is header and omits the footer row', () => {
+		const { container } = render(AppShellFixture, {
+			props: { user: { name: 'Ada Lovelace' }, profileSlot: 'header' }
+		});
+		const header = container.querySelector('header') as HTMLElement;
+		expect(header.textContent).toContain('Ada Lovelace');
+		expect(container.textContent?.match(/Ada Lovelace/g)?.length).toBe(1);
+	});
+
+	it('lets AppShell context user win over a direct AppHeader user when profileSlot is navFooter', () => {
+		const { container } = render(AppShellFixture, {
+			props: {
+				user: { name: 'Ada Lovelace' },
+				headerUser: { name: 'Grace Hopper' }
+			}
+		});
+		const header = container.querySelector('header') as HTMLElement;
+		expect(header.textContent).not.toContain('Ada Lovelace');
+		expect(header.textContent).not.toContain('Grace Hopper');
+		expect(container.textContent).toContain('Ada Lovelace');
+	});
+
+	it('lets custom navFooter override the auto profile row in sidebar and drawer footer', async () => {
+		const { container } = render(AppShellFixture, {
+			props: {
+				user: { name: 'Ada Lovelace' },
+				navFooter: snippet('<p data-testid="custom-footer">Custom footer</p>')
+			}
+		});
+		expect(container.textContent).toContain('Custom footer');
+		expect(container.textContent).not.toContain('Ada Lovelace');
+		await fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+		const dialog = await waitFor(() => screen.getByRole('dialog'));
+		expect(within(dialog).getByTestId('custom-footer')).toBeTruthy();
+	});
+
+	it('reads and persists nav and aside collapse state in localStorage', async () => {
+		localStorage.setItem('sida:shell:navCollapsed', 'true');
+		localStorage.setItem('sida:shell:asideOpen', 'false');
+		const { container } = render(AppShellFixture, {
+			props: { aside: snippet('<p>Aside panel</p>') }
+		});
+		const sidebar = container.querySelector('aside') as HTMLElement;
+		const aside = container.querySelector('aside[aria-label="Aside"]') as HTMLElement;
+		await waitFor(() => expect(sidebar.className).toContain('w-[var(--sida-nav-collapsed)]'));
+		await waitFor(() => expect(aside.className).toContain('w-0'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Expand navigation' }));
+		await waitFor(() => expect(localStorage.getItem('sida:shell:navCollapsed')).toBe('false'));
+		await fireEvent.click(screen.getByRole('button', { name: 'Expand aside' }));
+		await waitFor(() => expect(localStorage.getItem('sida:shell:asideOpen')).toBe('true'));
 	});
 });
 

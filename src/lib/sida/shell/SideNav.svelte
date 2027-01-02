@@ -32,6 +32,7 @@
 
 	const shell = getAppShellContext();
 	const activeHref = $derived(active ?? page.url.pathname);
+	const isCollapsed = $derived(collapsed || !!shell?.navCollapsed);
 
 	function hasActive(itemsToCheck: SideNavItem[] | undefined, href: string): boolean {
 		if (!itemsToCheck) return false;
@@ -84,7 +85,7 @@
 			<NavItem
 				label={item.label}
 				badge={item.badge ?? ''}
-				{collapsed}
+				collapsed={isCollapsed}
 				bind:expanded={expandedMap[item.href]}
 			>
 				{#snippet icon()}<Icon size={18} aria-hidden="true" />{/snippet}
@@ -98,7 +99,7 @@
 			<NavItem
 				label={item.label}
 				badge={item.badge ?? ''}
-				{collapsed}
+				collapsed={isCollapsed}
 				bind:expanded={expandedMap[item.href]}
 			>
 				{#snippet children()}
@@ -115,7 +116,7 @@
 				label={item.label}
 				href={item.href}
 				badge={item.badge ?? ''}
-				{collapsed}
+				collapsed={isCollapsed}
 				active={item.href === activeHref}
 				onclick={handleNavigate}
 			>
@@ -126,7 +127,7 @@
 				label={item.label}
 				href={item.href}
 				badge={item.badge ?? ''}
-				{collapsed}
+				collapsed={isCollapsed}
 				active={item.href === activeHref}
 				onclick={handleNavigate}
 			/>

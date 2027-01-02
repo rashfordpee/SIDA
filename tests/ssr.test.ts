@@ -312,15 +312,22 @@ describe('catalog component SSR smoke', () => {
 
 
 describe('props-driven shell SSR', () => {
-	it('AppShell renders header, nav and children snippets on the server', () => {
+	it('AppShell renders regions, skip link, aside and profile footer on the server', () => {
 		const { body } = ssr(AppShell, {
 			header: html('<span>App header</span>'),
 			nav: html('<nav>App nav</nav>'),
+			aside: html('<div>Aside panel</div>'),
+			user: { name: 'Ada Lovelace' },
 			children: html('<p>App body</p>')
 		});
+		expect(body).toContain('href="#main"');
+		expect(body).toContain('Skip to content');
+		expect(body).toContain('id="main"');
 		expect(body).toContain('App header');
 		expect(body).toContain('App nav');
+		expect(body).toContain('Aside panel');
 		expect(body).toContain('App body');
+		expect(body).toContain('Ada Lovelace');
 	});
 
 	it('AppHeader renders title, user and actions on the server', () => {

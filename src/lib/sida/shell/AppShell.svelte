@@ -1,24 +1,95 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
 	import Drawer from '$lib/sida/components/Drawer.svelte';
-	import { setAppShellContext } from './appShellContext';
+	import Avatar from '$lib/sida/components/Avatar.svelte';
+	import { setAppShellContext, type AppShellUser, type ProfileSlot } from './appShellContext';
 
 	interface Props {
 		/** Top bar rendered above the shell body. */
 		header?: Snippet;
 		/** Navigation rendered in the desktop rail and mobile drawer. */
 		nav?: Snippet;
+		/** Right-hand pane content (xl+ only; hidden on smaller screens). */
+		aside?: Snippet;
+		/** Custom footer pinned at the bottom of the nav rail and mobile drawer. */
+		navFooter?: Snippet;
 		/** Main page content. */
 		children: Snippet;
-		/** Drawer title and desktop nav label. */
+		/** Drawer title. */
 		navTitle?: string;
+		/** Which pane the profile block renders in (defaults to navFooter). */
+		profileSlot?: ProfileSlot;
+		/** Signed-in user shown in the profile block selected by profileSlot. */
+		user?: AppShellUser;
+		/** Whether the right-hand aside pane is open (persisted as sida:shell:asideOpen). */
+		asideOpen?: boolean;
+		/** Whether the desktop nav is collapsed to an icon rail (persisted as sida:shell:navCollapsed). */
+		navCollapsed?: boolean;
 		/** Extra classes on the root element. */
 		class?: string;
 	}
 
-	let { header, nav, children, navTitle = 'Navigation', class: klass = '' }: Props = $props();
+	let {
+		header,
+		nav,
+		aside,
+		navFooter,
+		children,
+		navTitle = 'Navigation',
+		profileSlot = 'navFooter',
+		user,
+		asideOpen = $bindable(true),
+		navCollapsed = $bindable(false),
+		class: klass = ''
+	}: Props = $props();
 
 	let navOpen = $state(false);
+	let hydrated = $state(false);
+
+	const hasFooterContent = $derived(!!navFooter || (!!user && profileSlot === 'navFooter'));
+
+	// Persisted shell state: SSR renders defaults; stored state applies after mount.
+	onMount(() => {
+		try {
+			const storedNav = localStorage.getItem('sida:shell:navCollapsed');
+			const storedAside = localStorage.getItem('sida:shell:asideOpen');
+			if (storedNav !== null) navCollapsed = storedNav === 'true';
+			if (storedAside !== null) asideOpen = storedAside === 'true';
+		} catch {
+			/* storage unavailable */
+		}
+		hydrated = true;
+	});
+
+	$effect(() => {
+		if (!hydrated) return;
+		try {
+			localStorage.setItem('sida:shell:navCollapsed', String(navCollapsed));
+		} catch {
+			/* storage unavailable */
+		}
+	});
+
+	$effect(() => {
+		if (!hydrated) return;
+		try {
+			localStorage.setItem('sida:shell:asideOpen', String(asideOpen));
+		} catch {
+			/* storage unavailable */
+		}
+	});
+
+	// Route change closes the mobile nav drawer.
+	$effect(() => {
+		void page.url.pathname;
+		navOpen = false;
+	});
+	afterNavigate(() => {
+		navOpen = false;
+	});
 
 	setAppShellContext({
 		get navOpen() {
@@ -27,14 +98,57 @@
 		get hasNav() {
 			return !!nav;
 		},
+		get navCollapsed() {
+			return navCollapsed;
+		},
+		get asideOpen() {
+			return asideOpen;
+		},
+		get hasAside() {
+			return !!aside;
+		},
+		get user() {
+			return user;
+		},
+		get profileSlot() {
+			return profileSlot;
+		},
 		openNav() {
 			navOpen = true;
 		},
 		closeNav() {
 			navOpen = false;
+		},
+		toggleNav() {
+			navCollapsed = !navCollapsed;
+		},
+		toggleAside() {
+			asideOpen = !asideOpen;
 		}
 	});
 </script>
+
+{#snippet profileRow(showName: boolean)}
+	<div
+		class="flex min-w-0 items-center gap-2 py-2 {showName ? 'px-2' : 'justify-center px-0'}"
+	>
+		<Avatar
+			profile={{ name: user?.name ?? '', avatar: user?.avatar ?? null }}
+			size="sm"
+			class="bg-accent-subtle text-sm font-semibold text-accent-text"
+		/>
+		{#if showName}
+			<span class="truncate text-sm font-medium text-ink">{user?.name}</span>
+		{/if}
+	</div>
+{/snippet}
+
+<a
+	href="#main"
+	class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[var(--sida-radius-xs)] focus:bg-inverse focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-contrast"
+>
+	Skip to content
+</a>
 
 <div
 	class="flex h-screen flex-col overflow-hidden bg-canvas pt-[env(safe-area-inset-top)] text-ink supports-[height:100dvh]:h-dvh {klass}"
@@ -45,25 +159,80 @@
 
 	<div class="flex min-h-0 flex-1 overflow-hidden">
 		{#if nav}
-			<aside class="hidden w-64 shrink-0 overflow-y-auto border-r border-line-subtle bg-panel lg:flex lg:flex-col">
-				{@render nav()}
+			<aside
+				class="hidden shrink-0 flex-col overflow-hidden border-r border-line-subtle bg-panel transition-[width] duration-base ease-standard lg:flex {navCollapsed
+					? 'w-[var(--sida-nav-collapsed)]'
+					: 'w-64'}"
+			>
+				<div class="min-h-0 flex-1 overflow-y-auto">
+					{@render nav()}
+				</div>
+				{#if hasFooterContent}
+					<div class="shrink-0 border-t border-line-subtle p-2">
+						{#if navFooter}
+							{@render navFooter()}
+						{:else if user && profileSlot === 'navFooter'}
+							{@render profileRow(!navCollapsed)}
+						{/if}
+					</div>
+				{/if}
 			</aside>
 		{/if}
-		<main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
+
+		<main
+			id="main"
+			tabindex="-1"
+			class="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden"
+		>
 			{@render children()}
 		</main>
+
+		{#if aside}
+			<aside
+				aria-label="Aside"
+				aria-hidden={!asideOpen}
+				inert={!asideOpen}
+				class="hidden shrink-0 overflow-hidden border-l border-line-subtle bg-panel transition-[width] duration-base ease-standard xl:flex xl:flex-col {asideOpen
+					? 'w-80'
+					: 'w-0 border-l-0'}"
+			>
+				<div class="min-h-0 w-80 flex-1 overflow-y-auto">
+					{@render aside()}
+				</div>
+			</aside>
+		{/if}
 	</div>
 
 	{#if nav}
-		<Drawer
-			bind:open={navOpen}
-			position="left"
-			width="md"
-			title={navTitle}
-			bodyClass="p-0"
-			class="lg:hidden"
-		>
-			{@render nav()}
-		</Drawer>
+		{#if hasFooterContent}
+			<Drawer
+				bind:open={navOpen}
+				position="left"
+				width="md"
+				title={navTitle}
+				bodyClass="p-0"
+				class="lg:hidden"
+			>
+				{@render nav()}
+				{#snippet footer()}
+					{#if navFooter}
+						{@render navFooter()}
+					{:else if user && profileSlot === 'navFooter'}
+						{@render profileRow(true)}
+					{/if}
+				{/snippet}
+			</Drawer>
+		{:else}
+			<Drawer
+				bind:open={navOpen}
+				position="left"
+				width="md"
+				title={navTitle}
+				bodyClass="p-0"
+				class="lg:hidden"
+			>
+				{@render nav()}
+			</Drawer>
+		{/if}
 	{/if}
 </div>

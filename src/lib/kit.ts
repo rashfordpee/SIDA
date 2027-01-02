@@ -15,6 +15,7 @@ export { default as AppHeader } from './sida/shell/AppHeader.svelte';
 export { default as SideNav } from './sida/shell/SideNav.svelte';
 export { default as PageHeader } from './sida/shell/PageHeader.svelte';
 export type { SideNavItem } from './sida/shell/sideNav';
+export type { AppShellUser, ProfileSlot } from './sida/shell/appShellContext';
 
 // ── Workflows ─────────────────────────────────────────────────────────────
 export { default as MakePayment } from './sida/workflows/MakePayment.svelte';

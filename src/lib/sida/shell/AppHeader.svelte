@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Menu } from '@lucide/svelte';
+	import { Menu, PanelLeft, PanelRight } from '@lucide/svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
+	import IconButton from '$lib/sida/components/IconButton.svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import { getAppShellContext } from './appShellContext';
 
 	interface Props {
@@ -9,7 +11,7 @@
 		title?: string;
 		/** Custom leading brand node; overrides title. */
 		brand?: Snippet;
-		/** Signed-in user summary. */
+		/** Signed-in user summary (standalone; AppShell context user takes precedence). */
 		user?: { name: string; avatar?: string | null };
 		/** Trailing actions rendered before the user block. */
 		actions?: Snippet;
@@ -23,6 +25,9 @@
 
 	const shell = getAppShellContext();
 	const showMenu = $derived(!!onmenu || !!shell?.hasNav);
+	const displayUser = $derived(
+		shell && shell.user ? (shell.profileSlot === 'header' ? shell.user : undefined) : user
+	);
 
 	function handleMenu() {
 		if (onmenu) onmenu();
@@ -45,6 +50,21 @@
 		</button>
 	{/if}
 
+	{#if shell?.hasNav}
+		<span class="hidden lg:inline-flex">
+			<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
+				<IconButton
+					label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
+					variant="ghost"
+					aria-expanded={!shell.navCollapsed}
+					onclick={() => shell.toggleNav()}
+				>
+					<PanelLeft size={18} aria-hidden="true" />
+				</IconButton>
+			</Tooltip>
+		</span>
+	{/if}
+
 	<div class="flex min-w-0 items-center gap-2">
 		{#if brand}
 			{@render brand()}
@@ -57,14 +77,28 @@
 		{#if actions}
 			{@render actions()}
 		{/if}
-		{#if user}
+		{#if shell?.hasAside}
+			<span class="hidden xl:inline-flex">
+				<Tooltip content={shell.asideOpen ? 'Collapse aside' : 'Expand aside'}>
+					<IconButton
+						label={shell.asideOpen ? 'Collapse aside' : 'Expand aside'}
+						variant="ghost"
+						aria-expanded={shell.asideOpen}
+						onclick={() => shell.toggleAside()}
+					>
+						<PanelRight size={18} aria-hidden="true" />
+					</IconButton>
+				</Tooltip>
+			</span>
+		{/if}
+		{#if displayUser}
 			<div class="flex min-w-0 items-center gap-2">
 				<Avatar
-					profile={{ name: user.name, avatar: user.avatar ?? null }}
+					profile={{ name: displayUser.name, avatar: displayUser.avatar ?? null }}
 					size="sm"
 					class="bg-accent-subtle text-sm font-semibold text-accent-text"
 				/>
-				<span class="hidden max-w-40 truncate text-sm font-medium text-ink sm:inline">{user.name}</span>
+				<span class="hidden max-w-40 truncate text-sm font-medium text-ink sm:inline">{displayUser.name}</span>
 			</div>
 		{/if}
 	</div>

@@ -53,12 +53,35 @@
 	});
 </script>
 
-<AppShell>
+<AppShell user={{ name: 'Ada Lovelace' }}>
 	{#snippet header()}
-		<AppHeader title="SIDA Demo" user={{ name: 'Ada Lovelace' }} />
+		<AppHeader title="SIDA Demo" />
 	{/snippet}
 	{#snippet nav()}
 		<SideNav items={navItems} />
+	{/snippet}
+	{#snippet aside()}
+		<div class="flex flex-col gap-5 p-4">
+			<h2 class="text-sm font-semibold text-ink">Notifications</h2>
+			<section class="flex flex-col gap-2">
+				<h3 class="text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Mentions</h3>
+				<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas px-3 py-2">
+					<p class="text-sm font-medium text-ink">Ada mentioned you</p>
+					<p class="text-xs text-ink-tertiary">Q3 planning notes</p>
+				</div>
+			</section>
+			<section class="flex flex-col gap-2">
+				<h3 class="text-xs font-semibold uppercase tracking-wide text-ink-tertiary">Updates</h3>
+				<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas px-3 py-2">
+					<p class="text-sm font-medium text-ink">Reports refreshed</p>
+					<p class="text-xs text-ink-tertiary">Weekly summary is ready</p>
+				</div>
+				<div class="rounded-[var(--sida-radius-xs)] border border-line-subtle bg-canvas px-3 py-2">
+					<p class="text-sm font-medium text-ink">Two projects updated</p>
+					<p class="text-xs text-ink-tertiary">Since your last visit</p>
+				</div>
+			</section>
+		</div>
 	{/snippet}
 	{@render children()}
 </AppShell>
