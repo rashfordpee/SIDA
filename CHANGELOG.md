@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `AppHeader` desktop nav-collapse toggle sits immediately to the right of the brand/title.
+- Nav-rail collapse toggle moved from AppHeader to the AppShell desktop sidebar footer (mirrors the old shell pattern); AppHeader no longer renders a nav-collapse toggle.
 
 ### Fixed
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
-	import { Bell, Menu, PanelLeft, PanelRight } from '@lucide/svelte';
+	import { Bell, Menu, PanelRight } from '@lucide/svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
 	import IconButton from '$lib/sida/components/IconButton.svelte';
 	import Tooltip from '$lib/sida/components/Tooltip.svelte';
@@ -100,21 +100,6 @@
 			<span class="truncate text-[15px] font-semibold text-ink">{title}</span>
 		{/if}
 	</div>
-
-	{#if shell?.hasNav}
-		<span class="hidden lg:inline-flex">
-			<Tooltip content={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
-				<IconButton
-					label={shell.navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
-					variant="ghost"
-					aria-expanded={!shell.navCollapsed}
-					onclick={() => shell.toggleNav()}
-				>
-					<PanelLeft size={18} aria-hidden="true" />
-				</IconButton>
-			</Tooltip>
-		</span>
-	{/if}
 
 	<div class="ml-auto flex min-w-0 items-center gap-2">
 		{#if actions}

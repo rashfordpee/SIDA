@@ -110,7 +110,7 @@ describe('AppShell', () => {
 		expect(closedToggle.querySelector('svg.lucide-bell')).toBeTruthy();
 	});
 
-	it('places the desktop nav toggle immediately after the brand/title and keeps aside in the right cluster', () => {
+	it('renders no nav toggle in AppHeader and keeps aside in the right cluster', () => {
 		const { container } = render(AppShellFixture, {
 			props: {
 				user: { name: 'Ada Lovelace' },
@@ -121,11 +121,11 @@ describe('AppShell', () => {
 		});
 		const header = container.querySelector('header') as HTMLElement;
 		const rightCluster = header.lastElementChild as HTMLElement;
-		const navToggle = screen.getByRole('button', { name: 'Collapse navigation' });
+		expect(header.children).toHaveLength(3);
 		expect(header.children[0].getAttribute('aria-label')).toBe('Open navigation');
 		expect(header.children[1].textContent).toContain('Demo App');
-		expect(header.children[2].contains(navToggle)).toBe(true);
-		expect(rightCluster.contains(navToggle)).toBe(false);
+		expect(within(header).queryByRole('button', { name: 'Collapse navigation' })).toBeNull();
+		expect(within(header).queryByRole('button', { name: 'Expand navigation' })).toBeNull();
 		expect(rightCluster.className).toContain('ml-auto');
 		const ordered = [
 			within(rightCluster).getByRole('button', { name: 'Action' }),
@@ -137,7 +137,6 @@ describe('AppShell', () => {
 				ordered[i].compareDocumentPosition(ordered[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING
 			).toBeTruthy();
 		}
-		expect(navToggle.getAttribute('aria-expanded')).toBe('true');
 		expect(screen.getByRole('button', { name: 'Close aside' }).getAttribute('aria-expanded')).toBe('true');
 	});
 
@@ -258,21 +257,45 @@ describe('AppShell', () => {
 		render(AppShellFixture);
 		await fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
 		const dialog = await waitFor(() => screen.getByRole('dialog', { name: 'Navigation' }));
+		expect(within(dialog).queryByRole('button', { name: 'Collapse navigation' })).toBeNull();
+		expect(within(dialog).queryByRole('button', { name: 'Expand navigation' })).toBeNull();
 		expect(within(dialog).getByText('Overview')).toBeTruthy();
 		expect(within(dialog).getByText('Projects')).toBeTruthy();
 	});
 
-	it('collapses the desktop nav to an icon rail via AppHeader', async () => {
-		const { container } = render(AppShellFixture);
+	it('collapses the desktop nav from the sidebar footer rail toggle', async () => {
+		const { container } = render(AppShellFixture, {
+			props: { user: { name: 'Ada Lovelace' } }
+		});
 		const sidebar = container.querySelector('aside') as HTMLElement;
-		expect(sidebar.className).toContain('w-64');
+		expect(sidebar.className).toContain('w-[var(--sida-nav-expanded)]');
 		expect(screen.queryByRole('button', { name: 'Collapse aside' })).toBeNull();
-		const toggle = screen.getByRole('button', { name: 'Collapse navigation' });
+		const toggle = within(sidebar).getByRole('button', { name: 'Collapse navigation' });
 		expect(toggle.getAttribute('aria-expanded')).toBe('true');
+		expect(toggle.querySelector('svg.lucide-panel-left-close')).toBeTruthy();
+		expect(toggle.textContent).toContain('Collapse');
+		const profileName = within(sidebar).getByText('Ada Lovelace');
+		expect(
+			toggle.compareDocumentPosition(profileName) & Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
 		await fireEvent.click(toggle);
 		expect(sidebar.className).toContain('w-[var(--sida-nav-collapsed)]');
-		expect(screen.getByRole('button', { name: 'Expand navigation' }).getAttribute('aria-expanded')).toBe('false');
+		const collapsedToggle = within(sidebar).getByRole('button', { name: 'Expand navigation' });
+		expect(collapsedToggle.getAttribute('aria-expanded')).toBe('false');
+		expect(collapsedToggle.querySelector('svg.lucide-panel-left-open')).toBeTruthy();
+		expect(collapsedToggle.querySelector('svg.lucide-panel-left-close')).toBeNull();
+		expect(collapsedToggle.textContent?.trim()).toBe('');
+		expect(within(sidebar).queryByText('Ada Lovelace')).toBeNull();
 		expect(container.querySelector('a[href="/"]')?.getAttribute('aria-label')).toBe('Overview');
+		await fireEvent.focusIn(collapsedToggle);
+		await waitFor(() => expect(screen.getByRole('tooltip').textContent).toContain('Expand navigation'));
+		await fireEvent.focusOut(collapsedToggle);
+		await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
+		await fireEvent.click(collapsedToggle);
+		expect(sidebar.className).toContain('w-[var(--sida-nav-expanded)]');
+		expect(
+			within(sidebar).getByRole('button', { name: 'Collapse navigation' }).getAttribute('aria-expanded')
+		).toBe('true');
 	});
 
 	it('places the auto profile row in navFooter by default and not in the header', async () => {

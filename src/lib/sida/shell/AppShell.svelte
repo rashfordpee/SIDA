@@ -1,10 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
+	import { PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import Drawer from '$lib/sida/components/Drawer.svelte';
 	import Avatar from '$lib/sida/components/Avatar.svelte';
+	import Tooltip from '$lib/sida/components/Tooltip.svelte';
 	import { setAppShellContext, type AppShellUser, type ProfileSlot } from './appShellContext';
 
 	interface Props {
@@ -28,7 +30,7 @@
 		user?: AppShellUser;
 		/** Whether the right-hand aside pane is open (persisted as sida:shell:asideOpen). */
 		asideOpen?: boolean;
-		/** Whether the desktop nav is collapsed to an icon rail (persisted as sida:shell:navCollapsed). */
+		/** Whether the desktop nav is collapsed to an icon rail; wired to the rail footer toggle and persisted as sida:shell:navCollapsed. */
 		navCollapsed?: boolean;
 		/** Extra classes on the root element. */
 		class?: string;
@@ -54,6 +56,10 @@
 	let hydrated = $state(false);
 
 	const hasFooterContent = $derived(!!navFooter || (!!user && profileSlot === 'navFooter'));
+
+	function toggleNav() {
+		navCollapsed = !navCollapsed;
+	}
 
 	// Persisted shell state: SSR renders defaults; stored state applies after mount.
 	onMount(() => {
@@ -128,9 +134,7 @@
 		closeNav() {
 			navOpen = false;
 		},
-		toggleNav() {
-			navCollapsed = !navCollapsed;
-		},
+		toggleNav,
 		toggleAside() {
 			asideOpen = !asideOpen;
 		},
@@ -177,20 +181,48 @@
 			<aside
 				class="hidden shrink-0 flex-col overflow-hidden border-r border-line-subtle bg-panel transition-[width] duration-base ease-standard lg:flex {navCollapsed
 					? 'w-[var(--sida-nav-collapsed)]'
-					: 'w-64'}"
+					: 'w-[var(--sida-nav-expanded)]'}"
 			>
 				<div class="min-h-0 flex-1 overflow-y-auto">
 					{@render nav()}
 				</div>
-				{#if hasFooterContent}
-					<div class="shrink-0 border-t border-line-subtle p-2">
-						{#if navFooter}
-							{@render navFooter()}
-						{:else if user && profileSlot === 'navFooter'}
-							{@render profileRow(!navCollapsed)}
-						{/if}
-					</div>
-				{/if}
+				<div class="shrink-0 border-t border-line-subtle p-2">
+					{#if navCollapsed}
+						<div class="flex justify-center">
+							<Tooltip content="Expand navigation">
+								<button
+									type="button"
+									aria-label="Expand navigation"
+									aria-expanded={!navCollapsed}
+									onclick={toggleNav}
+									class="flex size-11 items-center justify-center rounded-[var(--sida-radius-xs)] text-ink-secondary transition hover:bg-state-hover hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+								>
+									<PanelLeftOpen size={20} aria-hidden="true" />
+								</button>
+							</Tooltip>
+						</div>
+					{:else}
+						<button
+							type="button"
+							aria-label="Collapse navigation"
+							aria-expanded={!navCollapsed}
+							onclick={toggleNav}
+							class="flex h-11 w-full items-center justify-center gap-2 rounded-[var(--sida-radius-xs)] text-ink-secondary transition hover:bg-state-hover hover:text-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--sida-focus-ring)"
+						>
+							<PanelLeftClose size={20} aria-hidden="true" />
+							<span class="text-sm">Collapse</span>
+						</button>
+					{/if}
+					{#if hasFooterContent}
+						<div class="mt-1">
+							{#if navFooter}
+								{@render navFooter()}
+							{:else if user && profileSlot === 'navFooter'}
+								{@render profileRow(!navCollapsed)}
+							{/if}
+						</div>
+					{/if}
+				</div>
 			</aside>
 		{/if}
 

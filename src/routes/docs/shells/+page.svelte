@@ -441,7 +441,7 @@
 						{ name: 'aside', type: 'Snippet', default: '—', description: 'Right-hand pane content on desktop (xl+) and right-side mobile Drawer below xl.' },
 						{ name: 'asideTitle', type: 'string', default: "'Panel'", description: 'Title for the mobile aside Drawer.' },
 						{ name: 'asideOpen', type: 'boolean', default: 'true', description: 'Whether the desktop right pane is open; persisted as sida:shell:asideOpen.' },
-						{ name: 'navCollapsed', type: 'boolean', default: 'false', description: 'Whether the desktop nav is collapsed to an icon rail; persisted as sida:shell:navCollapsed.' },
+						{ name: 'navCollapsed', type: 'boolean', default: 'false', description: 'Whether the desktop nav is collapsed to an icon rail; wired to the sidebar footer toggle and persisted as sida:shell:navCollapsed.' },
 						{ name: 'user', type: '{ name: string; avatar?: string | null }', default: '—', description: 'Signed-in user; rendered once in the location chosen by profileSlot.' },
 						{ name: 'profileSlot', type: "'header' | 'navFooter'", default: "'navFooter'", description: 'Where the AppShell user profile renders (default navFooter; header moves it to AppHeader).' },
 						{ name: 'navTitle', type: 'string', default: "'Navigation'", description: 'Mobile drawer title.' },
@@ -610,12 +610,13 @@
 			class="mt-4 max-w-2xl"
 		/>
 		<p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-			AppHeader automatically renders the nav collapse toggle (lg+) and aside toggle when the
-			corresponding region exists in AppShell; no wiring is required. The aside toggle stays
-			visible on mobile: below xl it opens the right-side aside Drawer and keeps asideIcon
-			(Bell by default) because the Drawer covers the toggle; at xl+ it opens and closes the
-			desktop aside pane, swapping from asideIcon closed to PanelRight open. Nav and desktop aside state
-			persists under <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
+			AppShell automatically renders the desktop nav-collapse toggle at the bottom of the nav rail
+			(lg+) and AppHeader renders the aside toggle when the aside region exists; no wiring is
+			required. The aside toggle stays visible on mobile: below xl it opens the right-side aside
+			Drawer and keeps asideIcon (Bell by default) because the Drawer covers the toggle; at xl+ it
+			opens and closes the desktop aside pane, swapping from asideIcon closed to PanelRight open.
+			Nav and desktop aside state persists under
+			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:navCollapsed</code>
 			and <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">sida:shell:asideOpen</code>.
 			The shell context exposes <code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">asideDrawerOpen</code>,
 			<code class="rounded-[var(--sida-radius-xs)] bg-elevated px-1.5 py-0.5 font-mono text-xs">openAsideDrawer()</code>, and
@@ -634,9 +635,10 @@
 				</thead>
 				<tbody>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Skip link</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">built-in</td><td class="px-4 py-2.5 text-xs text-ink-secondary">First element; href #main, visible on keyboard focus; main has id="main" tabindex="-1".</td></tr>
-					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Header</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">header</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Top bar; usually AppHeader (title/brand, actions, collapse toggles, mobile menu).</td></tr>
-					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (collapsible icon rail at 72px) and mobile Drawer below lg.</td></tr>
-					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Nav footer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Pinned sidebar footer and Drawer footer. Custom snippet overrides the auto profile row.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Header</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">header</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Top bar; usually AppHeader (title/brand, actions, aside toggle, mobile menu).</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Navigation</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop rail (272px expanded, 72px collapsible icon rail) and mobile Drawer below lg.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Rail toggle</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">built-in (desktop)</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Bottom of the desktop nav rail; full-width PanelLeftClose + Collapse when expanded, centered icon-only PanelLeftOpen with Tooltip when collapsed. Toggles navCollapsed.</td></tr>
+					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Nav footer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Pinned sidebar footer below the rail toggle and Drawer footer. Custom snippet overrides the auto profile row.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Main</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">children</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Independently scrolling main content; id="main".</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Right pane</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">aside</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Desktop xl+ panel collapsible to width 0 via asideOpen; below xl, right-side Drawer titled by asideTitle, opened from the AppHeader aside toggle and closed on route change.</td></tr>
 					<tr class="border-b border-line-subtle align-top"><td class="px-4 py-2.5 font-medium text-ink">Mobile drawer</td><td class="px-4 py-2.5 font-mono text-xs text-ink-secondary">nav + navFooter</td><td class="px-4 py-2.5 text-xs text-ink-secondary">Below lg; opened from AppHeader menu; auto-closes on route change; pinned footer shows profile row by default.</td></tr>
